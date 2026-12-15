@@ -1,0 +1,19 @@
+local slot0_0
+slot0_0 = class("MonopolyCar2026PickPage", import("..MonopolyCar2024.MonopolyCar2024PickPage"))
+
+slot0_0.getUIName = function(slot0)
+	return "MonopolyCar2026PickUI"
+end
+
+slot0_0.UpdateList = function(slot0)
+	local slot1
+	slot0_0.super.UpdateList(slot0)
+
+	slot1 = #slot0.banList == 0 and slot0.turnCnt <= 1
+
+	for slot5 = 2, #slot0.items do
+		setActive(slot0.items[slot5], not slot1)
+	end
+end
+
+return slot0_0
