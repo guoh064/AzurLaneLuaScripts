@@ -1,0 +1,68 @@
+local slot0_0
+slot0_0 = class("BackYardRequestShipExpCommand", pm.SimpleCommand)
+slot0_0.isTipSettle = true
+
+slot0_0.execute = function(slot0_1, slot1)
+	local slot2, slot4
+	slot2 = slot1:getBody()
+
+	if getProxy(ContextProxy):getCurrentContext().mediator.__cname ~= CourtYardMediator.__cname then
+		return
+	end
+
+	slot4 = pg.ConnectionMgr.GetInstance()
+
+	slot4:Send(19026, {
+		type = 0
+	}, 19027, function (slot0)
+		local slot1, slot2, slot3, slot4, slot6, slot7, slot8, slot14, slot15
+		slot1 = getProxy(DormProxy)
+		slot2 = slot1:getRawData()
+		slot3 = slot2:GetLastAddShipExpTime()
+
+		slot2:consumeFood(slot0.food)
+		slot2:UpdateLastAddShipExpTime(pg.TimeMgr.GetInstance():GetServerTime())
+		slot2:UpdateNextSettlementShipExpTime(slot0.next_timestamp)
+		slot1:updateDrom(slot2, BackYardConst.DORM_UPDATE_TYPE_UPDATEFOOD)
+
+		slot4 = slot0.exp
+
+		if slot4 > 0 then
+			slot6 = getProxy(BayProxy)
+			slot7 = {}
+			slot8 = {}
+
+			for slot12, slot13 in pairs(slot2:GetBayShipOnFloor(DormShip.FLOOR_1)) do
+				slot14 = slot6:getShipById(slot13.id)
+				slot15 = slot6:getShipById(slot13.id)
+
+				if slot15.level ~= slot15:getMaxLevel() then
+					slot15:addExp(slot4)
+					slot6:updateShip(slot15)
+					slot0_1:sendNotification(GAME.BACKYARD_SHIP_EXP_ADDED, {
+						id = slot15.id,
+						exp = slot4
+					})
+				end
+
+				slot7[slot15.id] = slot15
+				slot8[slot14.id] = slot14
+			end
+
+			slot0_1:sendNotification(DormProxy.SHIPS_EXP_ADDED, {
+				oldShips = slot8,
+				newShips = slot7,
+				exp = slot4,
+				food = slot0.food,
+				time = slot3,
+				isTipSettle = slot0_0.isTipSettle
+			})
+
+			slot0_0.isTipSettle = false
+		end
+
+		slot1:SettlementShipExp()
+	end)
+end
+
+return slot0_0

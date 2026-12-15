@@ -1,0 +1,154 @@
+local slot0, slot1_0
+slot0 = class("IslandCheaterTavernPrepareMainPage", import("...base.IslandBasePage"))
+slot0.OPEN_SELECT_SHIP = "IslandCheaterTavernPrepareMainPage:OPEN_SELECT_SHIP"
+slot1_0 = {
+	"UICamera/Canvas/UIMain/IslandCheatBarEntranceUI(Clone)",
+	"OverlayCamera/Overlay/UIMain/IslandPlayRoomMainUI(Clone)",
+	"UICamera/Canvas/UIOrigin/IslandPlayRoomMainUI(Clone)"
+}
+
+slot0.AddListeners = function(slot0)
+	slot0:AddListener(CheaterTavernEvent.OPEN_SELECT_SHIP, slot0.OpenShipSelectPage)
+	slot0:AddListener(ISLAND_EVT.SUB_PAGE_OPEN, slot0.OnOpenSubPage)
+	slot0:AddListener(ISLAND_EVT.SUB_PAGE_CLOSE, slot0.OnCloseSubPage)
+	slot0:AddListener(CheaterTavernEvent.PLAY_ROOM_LOAD_ROOM_SCENE, slot0.OnLoadSceneRoom)
+end
+
+slot0.RemoveListeners = function(slot0)
+	slot0:RemoveListener(CheaterTavernEvent.OPEN_SELECT_SHIP, slot0.OpenShipSelectPage)
+	slot0:RemoveListener(ISLAND_EVT.SUB_PAGE_OPEN, slot0.OnOpenSubPage)
+	slot0:RemoveListener(ISLAND_EVT.SUB_PAGE_CLOSE, slot0.OnCloseSubPage)
+	slot0:RemoveListener(CheaterTavernEvent.PLAY_ROOM_LOAD_ROOM_SCENE, slot0.OnLoadSceneRoom)
+end
+
+slot0.getUIName = function(slot0)
+	return "IslandEmptyUI"
+end
+
+slot0.NeedCache = function(slot0)
+	return false
+end
+
+slot0.OnEnable = function(slot0)
+	slot0:LoadChildSubPage(IslandCheaterTavernDisplayPage)
+end
+
+slot0.OnDisable = function(slot0)
+	slot0.subPageStack = {}
+end
+
+slot0.HandleUIDisplay = function(slot0, slot1)
+	local slot7
+	for slot5, slot6 in ipairs(slot1_0) do
+		slot7 = GameObject.Find(slot6)
+
+		if not IsNil(slot7) then
+			setActive(slot7, slot1)
+		end
+	end
+end
+
+slot0.OnOpenSubPage = function(slot0, slot1)
+	if slot1 == "IslandCheaterShipSelectMainPage" or slot1 == "IslandCheaterTavernPlayRoomInfoPage" then
+		slot0:HandleUIDisplay(false)
+	end
+end
+
+slot0.OnCloseSubPage = function(slot0, slot1)
+	local slot3, slot5
+	if not table.contains({
+		"IslandCheaterShipSelectMainPage",
+		"IslandCheaterTavernPlayRoomInfoPage",
+		"IslandCheaterTavernDisplayPage"
+	}, slot1) then
+		return
+	end
+
+	slot3 = 0
+
+	for slot7, slot8 in ipairs(slot0.subPageStack) do
+		if slot8.__cname == slot1 then
+			slot3 = slot7
+		end
+	end
+
+	if slot3 ~= 0 then
+		table.remove(slot0.subPageStack, slot3)
+	end
+
+	if slot3 > 1 then
+		slot5 = slot0.subPageStack[slot3 - 1]
+
+		if slot5.__cname == "IslandCheaterTavernPlayRoomInfoPage" then
+			slot0:OpenPage(slot5, IslandCheaterTavernConst.SceneRoomType.CustomRoom)
+		else
+			slot0:OpenPage(slot5)
+		end
+
+		slot0.pageClass = slot5
+
+		slot0:HandleUIDisplay(true)
+	else
+		slot0:Hide()
+	end
+end
+
+slot0.LoadChildSubPage = function(slot0_1, slot1_1, slot2_1)
+	local slot3
+	if slot0_1.pageClass then
+		slot3 = pg.SceneAnimMgr.GetInstance()
+
+		slot3:CommonSceneChange("Dorm3DLoading", function (slot0)
+			slot0_1:DestorySubPage(slot0_1.pageClass)
+
+			slot0_1.pageClass = nil
+			slot0_1.pageClass = slot1_1
+
+			slot0_1:OpenPage(slot0_1.pageClass, slot2_1)
+			table.insert(slot0_1.subPageStack, slot1_1)
+			slot0()
+		end)
+
+		return
+	end
+
+	slot0_1.pageClass = slot1_1
+
+	slot0_1:OpenPage(slot0_1.pageClass, slot2_1)
+	table.insert(slot0_1.subPageStack, slot1_1)
+end
+
+slot0.OnLoadSceneRoom = function(slot0, slot1)
+	slot0:emit(CheaterTavernEvent.CLOSE_SHIP_SELECT_PAGE)
+	slot0:LoadChildSubPage(IslandCheaterTavernPlayRoomInfoPage, slot1)
+end
+
+slot0.OpenShipSelectPage = function(slot0, slot1)
+	slot0.changeDressType = slot1
+
+	slot0:LoadChildSubPage(IslandCheaterShipSelectMainPage, slot1)
+end
+
+slot0.OnShow = function(slot0, slot1, slot2, slot3)
+	slot0.subPageStack = {}
+
+	if slot1 then
+		slot0:LoadChildSubPage(IslandCheaterTavernPlayRoomInfoPage, slot2)
+	else
+		slot0:LoadChildSubPage(IslandCheaterTavernDisplayPage)
+	end
+
+	if slot3 then
+		slot3()
+	end
+end
+
+slot0.OnExit = function(slot0)
+	if not slot0.exit then
+		slot0:emitCore(CheaterTavernEvent.CLOSE_PREPARE_MAIN_PAGE)
+	end
+
+	slot0.exit = true
+end
+
+return slot0

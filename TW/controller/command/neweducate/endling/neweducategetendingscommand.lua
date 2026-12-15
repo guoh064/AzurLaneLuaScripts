@@ -1,0 +1,33 @@
+slot0 = class("NewEducateGetEndingsCommand", pm.SimpleCommand)
+
+slot0.execute = function(slot0, slot1)
+	local slot2, slot3_1
+	slot3_1 = slot1
+	slot2 = slot1.getBody(slot3_1)
+	slot3_1 = slot2 and slot2.callback
+
+	pg.ConnectionMgr.GetInstance():Send(29003, {
+		id = slot2.id
+	}, 29004, function (slot0)
+		local slot1, slot2
+		if slot0.result == 0 then
+			slot1 = getProxy(NewEducateProxy)
+
+			slot1:AddActivatedEndings(slot0.endings)
+
+			slot2 = slot1:GetCurChar():GetFSM()
+
+			slot2:SetSystemNo(NewEducateFSM.SYSTEM.ENDING)
+			slot2:SetState(NewEducateFSM.SYSTEM.ENDING, NewEducateEndingState.New({
+				select = 0,
+				ends = slot0.endings
+			}))
+			existCall(slot3_1)
+			NewEducateHelper.TrackRoundEnd()
+		else
+			pg.TipsMgr.GetInstance():ShowTips("NewEducate_GetEndings: " .. slot0.result)
+		end
+	end)
+end
+
+return slot0
