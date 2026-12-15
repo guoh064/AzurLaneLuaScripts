@@ -1,0 +1,447 @@
+name: Update LuaScripts
+
+on:
+  schedule:
+    # Set the repository variable LUA_CRON_ENABLED=true to enable hourly publishing.
+    - cron: '40 * * * *'
+  workflow_dispatch:
+    inputs:
+      region:
+        type: choice
+        description: Region
+        options: [all, CN, EN, JP, KR, TW]
+        default: all
+      force:
+        type: boolean
+        description: Rebuild even when the resource manifest is unchanged
+        default: false
+      dry_run:
+        type: boolean
+        description: Test extraction without uploading or publishing
+        default: true
+      refresh_paths:
+        type: string
+        description: Optional comma-separated existing Lua paths relative to the region (unchanged CDN only)
+        required: false
+      refresh_base:
+        type: string
+        description: Previous image SHA for an explicitly scoped extractor upgrade
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lua-data
+  cancel-in-progress: false
+
+env:
+  IMAGE: ghcr.io/guoh064/azurlaneluaextractor
+  LUA_IMAGE_SHA: ${{ vars.LUA_IMAGE_SHA }}
+  FORCE: ${{ inputs.force || false }}
+  REFRESH_PATHS: ${{ inputs.refresh_paths || '' }}
+  REFRESH_BASE: ${{ inputs.refresh_base || '' }}
+  DRY_RUN: ${{ inputs.dry_run || false }}
+
+jobs:
+  plan:
+    if: >-
+      github.repository == 'guoh064/AzurLaneLuaScripts' &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      (github.event_name == 'workflow_dispatch' || vars.LUA_CRON_ENABLED == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      regions: ${{ steps.scan.outputs.regions }}
+    steps:
+      - name: Read resource fingerprints
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: state
+          sparse-checkout: versions
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - &pull
+        name: Pull private prebuilt image
+        env:
+          GHCR_TOKEN: ${{ secrets.GHCR_TOKEN }}
+          TARGET: ${{ github.job == 'plan' && 'scanner' || 'builder' }}
+        run: |
+          [[ "$LUA_IMAGE_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo 'Set LUA_IMAGE_SHA'; exit 1; }
+          test -n "$GHCR_TOKEN" || { echo 'Set GHCR_TOKEN'; exit 1; }
+          export DOCKER_CONFIG="$RUNNER_TEMP/ghcr"
+          mkdir -p "$DOCKER_CONFIG"
+          export PATH="$DOCKER_CONFIG:$PATH"
+          echo '{"credHelpers":{"ghcr.io":"actions"}}' > "$DOCKER_CONFIG/config.json"
+          cat > "$DOCKER_CONFIG/docker-credential-actions" <<'HELPER'
+          #!/bin/bash
+          [[ "$1" == get ]] || exit 1
+          jq -nc '{Username:"guoh064",Secret:env.GHCR_TOKEN}'
+          HELPER
+          chmod 700 "$DOCKER_CONFIG/docker-credential-actions"
+          docker pull "$IMAGE:$TARGET-$LUA_IMAGE_SHA"
+      - id: scan
+        env:
+          REGION: ${{ inputs.region || 'all' }}
+        run: |
+          id=$(docker create "$IMAGE:scanner-$LUA_IMAGE_SHA")
+          docker cp "$id:/scan" "$RUNNER_TEMP/scan"
+          docker rm "$id"
+          python "$RUNNER_TEMP/scan/ci_resources.py" state/versions/resources.json
+      - name: Summarize resource scan
+        env:
+          SELECTED: ${{ inputs.region || 'all' }}
+          REGIONS: ${{ steps.scan.outputs.regions }}
+          FAILED: ${{ steps.scan.outputs.failed }}
+        shell: python
+        run: |
+          import json, os
+          regions = json.loads(os.environ["REGIONS"])
+          failed = json.loads(os.environ["FAILED"])
+          selected = os.environ["SELECTED"]
+          checked = ["CN", "EN", "JP", "KR", "TW"] if selected == "all" else [selected]
+          unchanged = [r for r in checked if r not in regions and r not in failed]
+          lines = ["### Resource scan"]
+          for label, group in [("Build", regions), ("No changes", unchanged), ("Unavailable", failed)]:
+              if group:
+                  lines.append(f"- {label} · {', '.join(group)}")
+          print(*lines, sep="\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print(*lines, sep="\n", file=summary)
+      - name: Report unreachable regions
+        if: steps.scan.outputs.failed != '[]'
+        env:
+          FAILED: ${{ steps.scan.outputs.failed }}
+        run: |
+          echo "Unavailable regions: $FAILED"
+          exit 1
+
+  update:
+    name: Update ${{ matrix.region }}
+    permissions:
+      contents: write
+    needs: plan
+    if: >-
+      !cancelled() && needs.plan.outputs.regions != '' &&
+      needs.plan.outputs.regions != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        region: ${{ fromJSON(needs.plan.outputs.regions) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      REGION: ${{ matrix.region }}
+    steps:
+      # The final step merges this region onto the latest manifest.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+          path: data
+          sparse-checkout: |
+            versions
+            ${{ matrix.region }}
+          persist-credentials: false
+      - name: Prepare manifest input
+        run: |
+          mkdir state
+          if [[ -f data/versions/resources.json ]]; then
+            cp data/versions/resources.json state/resources.json
+          fi
+      - *pull
+      - name: Verify and extract changed resources
+        run: |
+          mkdir generated
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -e REGION -e FORCE -e LUA_IMAGE_SHA -e REFRESH_PATHS -e REFRESH_BASE \
+            -v "$PWD/state:/state:ro" -v "$PWD/generated:/output" \
+            "$IMAGE:builder-$LUA_IMAGE_SHA" /state/resources.json /output
+      - name: Set local commit identity
+        if: github.event_name == 'schedule' || !inputs.dry_run
+        run: |
+          git -C data config user.name 'github-actions[bot]'
+          git -C data config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Validate and commit this region
+        id: commit
+        shell: python
+        run: |
+          import json, os, re, shutil, subprocess, tempfile
+          from collections import Counter
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZipFile
+          REGIONS = ("CN", "EN", "JP", "KR", "TW")
+          STATE = Path("versions/resources.json")
+
+          def badge(region, version):
+              # Match the upstream 11px Verdana badge widths, including wider version numbers.
+              left = {"CN": 25, "EN": 25, "JP": 21, "KR": 25, "TW": 27}[region]
+              dots = version.count(".")
+              right = 10 + (((699 * (len(version) - dots) + 400 * dots) // 100) | 1)
+              width = left + right
+
+              def label(text, start, size):
+                  x = start * 10 + size * 5 + (10 if start == 0 else -10)
+                  length = (size - 10) * 10
+                  return (
+                      '<g transform="scale(.1)"><g aria-hidden="true" fill="#010101">'
+                      f'<text x="{x}" y="150" fill-opacity=".8" filter="url(#blur)" textLength="{length}">{text}</text>'
+                      f'<text x="{x}" y="150" fill-opacity=".3" textLength="{length}">{text}</text></g>'
+                      f'<text x="{x}" y="140" textLength="{length}">{text}</text></g>'
+                  )
+
+              title = f"{region}: {version}"
+              return (
+                  f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="20" role="img" aria-label="{title}">'
+                  f'<title>{title}</title><filter id="blur"><feGaussianBlur stdDeviation="16"/></filter>'
+                  '<linearGradient id="s" x2="0" y2="100%"><stop offset="0" stop-color="#bbb" stop-opacity=".1"/>'
+                  '<stop offset="1" stop-opacity=".1"/></linearGradient>'
+                  f'<clipPath id="r"><rect width="{width}" height="20" rx="3"/></clipPath>'
+                  f'<g clip-path="url(#r)"><rect width="{left}" height="20" fill="#555"/>'
+                  f'<rect x="{left}" width="{right}" height="20" fill="#4b0"/>'
+                  f'<rect width="{width}" height="20" fill="url(#s)"/></g>'
+                  '<g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" '
+                  'text-rendering="geometricPrecision" font-size="110">'
+                  f'{label(region, 0, left)}{label(version, left, right)}</g></svg>'
+              )
+
+          def install(region, archive_path, data, previous):
+              def is_word_filter(path):
+                  name = path.as_posix().lower()
+                  return name in {"sharecfg/word_template.lua", "sharecfg/word_legal_template.lua"} or (
+                      name.startswith(("sharecfg/word_sublist/", "sharecfg/word_legal_sublist/"))
+                  )
+
+              if region not in REGIONS:
+                  raise ValueError("Unknown region")
+              with ZipFile(archive_path) as archive, tempfile.TemporaryDirectory(dir=data) as tmp:
+                  info = json.loads(archive.read("metadata.json"))
+                  if (set(info) != {"version", "sha256", "image", "files"}
+                          or not re.fullmatch(r"[0-9]+(?:\.[0-9]+)+", info["version"])
+                          or info["image"] != os.environ["LUA_IMAGE_SHA"]
+                          or not re.fullmatch(r"[0-9a-f]{64}", info["sha256"])):
+                      raise ValueError("Invalid metadata")
+                  files = info["files"]
+                  if not isinstance(files, dict) or "scripts32" not in files or len(files) < 2:
+                      raise ValueError("Missing resource list")
+                  for key, value in files.items():
+                      if (not re.fullmatch(r"scripts32|sharecfgdata/[a-zA-Z0-9_]+", key)
+                              or not re.fullmatch(r"[0-9a-f]{32}", value)):
+                          raise ValueError("Invalid resource")
+                  force = os.environ["FORCE"].lower() == "true"
+                  old = previous.get("files", {}) if previous.get("image") == info["image"] and not force else {}
+                  changed = {k for k in files if files[k] != old.get(k)}
+                  seen = set()
+                  for member in archive.infolist():
+                      if member.filename == "metadata.json":
+                          continue
+                      p = PurePosixPath(member.filename)
+                      if (p.is_absolute() or p.as_posix() != member.filename or p.suffix != ".lua"
+                              or any(part.startswith(".") for part in p.parts) or "\\" in member.filename
+                              or is_word_filter(p) or p in seen):
+                          raise ValueError("Unexpected artifact path")
+                      seen.add(p)
+                      dest = Path(tmp) / p
+                      dest.parent.mkdir(parents=True, exist_ok=True)
+                      with archive.open(member) as source, dest.open("xb") as target:
+                          shutil.copyfileobj(source, target)
+                  root = data / region
+                  if os.environ.get("REFRESH_PATHS"):
+                      selected = {s.strip() for s in os.environ["REFRESH_PATHS"].split(",")}
+                      base = os.environ.get("REFRESH_BASE") or info["image"]
+                      if force or previous != dict(info, image=base):
+                          raise ValueError("Refresh requires an unchanged resource manifest and matching image")
+                      if {p.as_posix() for p in seen} != selected or not all((root / p).is_file() for p in seen):
+                          raise ValueError("Refresh must match exactly the requested existing files")
+                      modified = [p for p in seen if (Path(tmp) / p).read_bytes() != (root / p).read_bytes()]
+                      print(f"{region}: checked {len(seen)} requested files, {len(modified)} changed")
+                      if os.environ["DRY_RUN"] == "true":
+                          report(region, previous, info, Counter(M=len(modified)))
+                      else:
+                          for p in modified:
+                              (Path(tmp) / p).replace(root / p)
+                      return info
+                  tables = {p for p in seen if p.parts[0] == "sharecfgdata"}
+                  if tables != {PurePosixPath(k + ".lua") for k in changed if k != "scripts32"}:
+                      raise ValueError("Unexpected table changes")
+                  if "scripts32" in changed:
+                      if len(seen - tables) < 10000:
+                          raise ValueError("Incomplete script snapshot")
+                      if root.exists():
+                          for path in root.rglob("*.lua"):
+                              rel = path.relative_to(root)
+                              if rel.parts[0] != "sharecfgdata" and rel not in seen:
+                                  path.unlink()
+                  elif seen != tables or not root.is_dir():
+                      raise ValueError("Missing baseline or unexpected script updates")
+                  for path in (root / "sharecfgdata").glob("*.lua"):
+                      if "sharecfgdata/" + path.stem not in files:
+                          path.unlink()
+                  for rel in seen:
+                      target = root / rel
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      (Path(tmp) / rel).replace(target)
+                  for k in files:
+                      if k != "scripts32" and not (root / (k + ".lua")).is_file():
+                          raise ValueError("Missing table. Retry with force enabled.")
+              return info
+
+
+          def report(region, previous, info, counts):
+              before = previous.get("files", {})
+              after = info["files"]
+              changed = {k for k in before.keys() | after.keys() if before.get(k) != after.get(k)}
+              tables = sorted(k for k in changed if k.startswith("sharecfgdata/"))
+              if os.environ.get("REFRESH_PATHS"):
+                  reason = "Selected files"
+              elif not previous:
+                  reason = "Initial build"
+              elif previous["image"] != info["image"]:
+                  reason = "Extractor upgrade · full build"
+              elif os.environ["FORCE"].lower() == "true":
+                  reason = "Forced full build"
+              elif "scripts32" in changed:
+                  reason = "Script bundle changed"
+              elif tables:
+                  reason = "Table update"
+              else:
+                  reason = "Metadata update"
+              mode = "Dry run" if os.environ["DRY_RUN"] == "true" else "Update"
+              bundle = "changed" if "scripts32" in changed else "unchanged"
+              lines = [
+                  f"### {mode} {region} · {previous.get('version', 'initial')} → {info['version']}",
+                  f"- {reason} · `scripts32` {bundle} · {len(tables)} table changes",
+                  f"- Lua files · {counts['A']} added · {counts['M']} modified · {counts['D']} deleted",
+              ]
+              if tables:
+                  names = [f"`{k.split('/')[-1]}`" + (" (removed)" if k not in after else "") for k in tables[:10]]
+                  more = f" and {len(tables) - 10} more" if len(tables) > 10 else ""
+                  lines.append("- Tables · " + ", ".join(names) + more)
+              print(*lines, sep="\n")
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+                  print(*lines, sep="\n", file=summary)
+
+
+          def publish(data, incoming):
+              if not (data / ".git").is_dir() or any(p.is_symlink() for p in data.rglob("*")):
+                  raise ValueError("Expected a clean data checkout without symlinks")
+              state_file = data / STATE
+              state_file.parent.mkdir(exist_ok=True)
+              state = json.loads(state_file.read_text()) if state_file.exists() else {}
+              region = os.environ["REGION"]
+              previous = state.get(region, {})
+              info = install(region, incoming / f"{region}.zip", data, previous)
+              if os.environ["DRY_RUN"] == "true" and os.environ.get("REFRESH_PATHS"):
+                  return
+              state[region] = info
+              (state_file.parent / f"{region}.txt").write_text(info["version"])
+              (state_file.parent / f"{region}.svg").write_text(badge(region, info["version"]))
+              state_file.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n")
+              subprocess.run(["git", "add", "-A", "--", region, "versions"], cwd=data, check=True)
+              changes = subprocess.check_output(
+                  ["git", "diff", "--cached", "--no-renames", "--name-status", "-z", "--", f"{region}/*.lua"],
+                  cwd=data,
+              ).decode().split("\0")
+              report(region, previous, info, Counter(changes[:-1:2]))
+              if os.environ["DRY_RUN"] == "true":
+                  return
+              result = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=data)
+              if result.returncode == 0:
+                  print("No changes to commit")
+                  with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+                      print("- No changes to commit", file=summary)
+                  return
+              if result.returncode != 1:
+                  result.check_returncode()
+              message = f"Update [{region}]: {previous.get('version', 'initial')} -> {info['version']}"
+              if os.environ.get("REFRESH_PATHS"):
+                  message = f"Refresh [{region}] selected Lua at {info['version']} with {info['image'][:7]}"
+              subprocess.run(["git", "commit", "-q", "-m", message], cwd=data, check=True)
+              with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+                  print("changed=true", file=output)
+
+          publish(Path("data"), Path("generated"))
+      - name: Push this region without force
+        if: steps.commit.outputs.changed == 'true' && !inputs.dry_run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import json
+          import os
+          import random
+          import subprocess
+          import time
+
+          def git(*args, data=None):
+              cmd = ["git", "-C", "data", "-c", "credential.helper=!gh auth git-credential"]
+              return subprocess.check_output(cmd + list(args), input=data).decode().strip()
+
+          def read_tree(ref):
+              entries = {}
+              for line in git("ls-tree", "-z", ref).split("\0"):
+                  if line:
+                      meta, name = line.split("\t", 1)
+                      entries[name] = meta
+              return entries
+
+          def write_tree(entries):
+              raw = "".join(f"{meta}\t{name}\0" for name, meta in entries.items())
+              return git("mktree", "-z", data=raw.encode())
+
+          def snapshot(ref):
+              root = read_tree(ref)
+              versions = read_tree(ref + ":versions")
+              state = {}
+              if "resources.json" in versions:
+                  state = json.loads(git("show", ref + ":versions/resources.json"))
+              return root, versions, state
+
+          region = os.environ["REGION"]
+          if region not in ("CN", "EN", "JP", "KR", "TW"):
+              raise ValueError(region)
+          badges = [region + ext for ext in (".svg", ".txt")]
+
+          def region_data(snapshot):
+              root, versions, state = snapshot
+              return root.get(region), state.get(region), [versions.get(key) for key in badges]
+
+          # Reuse the validated region tree. Each retry starts from the current
+          # branch tip and changes only this region, its badges and its manifest entry.
+          base = region_data(snapshot("HEAD^"))
+          result = region_data(snapshot("HEAD"))
+          message = git("log", "-1", "--format=%s", "HEAD")
+          branch = os.environ["GITHUB_REF"]
+          for attempt in range(8):
+              git("fetch", "--no-tags", "--depth=1", "origin", branch)
+              tip = git("rev-parse", "FETCH_HEAD")
+              latest = snapshot(tip)
+              if region_data(latest) == result:
+                  print(region, "already published")
+                  with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+                      print("Already published. No new commit.", file=summary)
+                  break
+              if region_data(latest) != base:
+                  raise RuntimeError("Concurrent change to " + region)
+              root, versions, state = latest
+              root[region], state[region], values = result
+              versions.update(zip(badges, values))
+              blob = (json.dumps(state, sort_keys=True, indent=2) + "\n").encode()
+              versions["resources.json"] = "100644 blob " + git("hash-object", "-w", "--stdin", data=blob)
+              root["versions"] = "040000 tree " + write_tree(versions)
+              commit = git("commit-tree", write_tree(root), "-p", tip, "-m", message)
+              try:
+                  git("push", "origin", commit + ":" + branch)
+              except subprocess.CalledProcessError:
+                  if attempt == 7 or git("ls-remote", "origin", branch).split()[0] == tip:
+                      raise
+                  print("Branch advanced, retrying", region)
+                  time.sleep(random.uniform(1, 4))
+              else:
+                  url = f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/commit/{commit}"
+                  print(f"{region} published · {url}")
+                  with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+                      print(f"[View {region} commit `{commit[:7]}`]({url})", file=summary)
+                  break
