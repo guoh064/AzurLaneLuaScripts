@@ -1,0 +1,416 @@
+local slot0_0
+slot0_0 = class("CommonCommodity", import(".BaseCommodity"))
+
+slot0_0.InCommodityDiscountTime = function(slot0)
+	local slot2
+	slot2 = ShopConst.GetShopConfig(slot0).discount_time
+
+	if slot2 == "always" then
+		return true
+	end
+
+	if type(slot2) == "table" then
+		return table.getCount(slot2) == 0 or pg.TimeMgr.GetInstance():inTime(slot2)
+	end
+
+	return false
+end
+
+slot0_0.bindConfigTable = function(slot0)
+	return setmetatable({}, {
+		__index = function (slot0, slot1)
+			slot0[slot1] = ShopConst.GetShopConfig(slot1)
+
+			return slot0[slot1]
+		end
+	})
+end
+
+slot0_0.canPurchase = function(slot0)
+	local slot1
+	if slot0.type == Goods.TYPE_MILITARY then
+		return slot0:getBuyCount() == 0
+	elseif slot0.type == Goods.TYPE_GIFT_PACKAGE or slot0.type == Goods.TYPE_SKIN or slot0.type == Goods.TYPE_WORLD or slot0.type == Goods.TYPE_NEW_SERVER then
+		slot1 = slot0:getLimitCount()
+
+		return slot1 <= 0 or slot0:getBuyCount() < slot1
+	elseif slot0.type == Goods.TYPE_CRUISE then
+		return slot0:getLimitCount() - slot0:GetOwnedCnt() > 0
+	else
+		return slot0_0.super.canPurchase(slot0)
+	end
+end
+
+slot0_0.isDisCount = function(slot0)
+	local slot1
+	if slot0:IsItemDiscountType() then
+		return true
+	else
+		slot1 = slot0:getConfig("discount") ~= 0 and slot0_0.InCommodityDiscountTime(slot0.id)
+
+		return slot1
+	end
+end
+
+slot0_0.isShopDiscount = function(slot0)
+	return slot0:getConfig("discount") ~= 0 and slot0_0.InCommodityDiscountTime(slot0.id)
+end
+
+slot0_0.GetDiscountEndTime = function(slot0)
+	local slot8
+	slot2, slot3 = unpack(slot0:getConfig("discount_time"))
+	slot5, slot6, slot7 = unpack(slot3[1])
+	slot8 = pg.TimeMgr.GetInstance()
+
+	return slot8:Table2ServerTime({
+		year = slot5,
+		month = slot6,
+		day = slot7,
+		hour = slot3[2][1],
+		min = slot3[2][2],
+		sec = slot3[2][3]
+	})
+end
+
+slot0_0.IsGroupSale = function(slot0)
+	local slot1, slot3
+	slot1 = slot0:getConfig("group") > 0
+	slot3 = slot0.type
+
+	return slot3 == Goods.TYPE_MILITARY and slot1 and slot0:getConfig("limit_args2")[1][1] == "purchase"
+end
+
+slot0_0.IsShowWhenGroupSale = function(slot0, slot1)
+	local slot4
+	if slot0:IsGroupSale() then
+		slot2 = slot0:getConfig("limit_args2")[1]
+		slot3 = slot2[2]
+		slot4 = slot2[3]
+
+		if slot1 == slot4 and slot4 == slot0:getConfig("group_limit") then
+			return true
+		end
+
+		slot1 = slot1 + 1
+
+		return slot3 <= slot1 and slot1 <= slot4
+	end
+
+	return true
+end
+
+slot0_0.GetOwnedCnt = function(slot0)
+	return slot0:getDropInfo():getOwnedCount()
+end
+
+slot0_0.GetPrice = function(slot0)
+	local slot1, slot2, slot3
+	slot2 = slot0:getConfig("resource_num")
+	slot3 = 0
+
+	if slot0:isShopDiscount() then
+		slot3 = slot0:getConfig("discount")
+		slot1 = slot2 * (100 - slot3) / 100
+	elseif slot0:isDisCount() and slot0:IsItemDiscountType() then
+		slot1 = SkinCouponActivity.GetBestReadySkinCouponAct(slot0.id):GetNewPrice(slot2)
+		slot3 = (slot2 - slot1) * 100 / slot2
+	end
+
+	return slot1, slot3, slot2
+end
+
+slot0_0.GetName = function(slot0)
+	return slot0:getDropInfo():getName()
+end
+
+slot0_0.GetResType = function(slot0)
+	return slot0:getConfig("resource_type")
+end
+
+slot0_0.GetResIcon = function(slot0)
+	local slot1
+	slot1 = slot0:GetResType()
+
+	if slot1 == 4 or slot1 == 14 then
+		return "diamond"
+	elseif slot1 == 1 then
+		return "gold"
+	end
+end
+
+slot0_0.GetConsume = function(slot0)
+	return Drop.New({
+		type = DROP_TYPE_RESOURCE,
+		id = slot0:GetResType(),
+		count = slot0:GetPrice()
+	})
+end
+
+slot0_0.IsItemDiscountType = function(slot0)
+	return slot0:getConfig("genre") == ShopArgs.SkinShop and SkinCouponActivity.StaticExistActivityAndCoupon(slot0.id)
+end
+
+slot0_0.CanUseVoucherType = function(slot0)
+	return slot0:StaticCanUseVoucherType(getProxy(BagProxy):GetSkinShopDiscountItemList())
+end
+
+slot0_0.ExistExclusiveDiscountItem = function(slot0)
+	return #getProxy(BagProxy):GetExclusiveDiscountItem4Shop(slot0.id) > 0
+end
+
+slot0_0.ExistMeshImageSkinExchangeItem = function(slot0)
+	if slot0.type ~= Goods.TYPE_SKIN then
+		return false
+	end
+
+	return getProxy(BagProxy):ExistMeshImageSkinExchangeItem4Skin(slot0:getSkinId())
+end
+
+slot0_0.GetMeshImageSkinExchangeItems = function(slot0)
+	if slot0.type ~= Goods.TYPE_SKIN then
+		return {}
+	end
+
+	return getProxy(BagProxy):GetMeshImageSkinsExchangeItem4Skin(slot0:getSkinId())
+end
+
+slot0_0.StaticCanUseVoucherType = function(slot0, slot1)
+	if #slot1 <= 0 then
+		return false
+	end
+
+	for slot5, slot6 in ipairs(slot1) do
+		if slot6:CanUseForShop(slot0.id) then
+			return true
+		end
+	end
+
+	return false
+end
+
+slot0_0.GetVoucherIdList = function(slot0)
+	local slot1
+	slot1 = {}
+
+	for slot6, slot7 in pairs(getProxy(BagProxy):GetSkinShopDiscountItemList()) do
+		if slot7:CanUseForShop(slot0.id) then
+			table.insert(slot1, slot7.id)
+		end
+	end
+
+	return slot1
+end
+
+slot0_0.getLimitCount = function(slot0)
+	slot1 = slot0:getConfig("limit_args") or {}
+
+	for slot5, slot6 in ipairs(slot1) do
+		if slot6[1] == "time" then
+			return slot6[2]
+		end
+	end
+
+	return 0
+end
+
+slot0_0.GetDiscountItem = function(slot0)
+	if slot0:IsItemDiscountType() then
+		return SkinCouponActivity.StaticGetItemConfig(slot0.id)
+	end
+
+	return nil
+end
+
+slot0_0.isLevelLimit = function(slot0, slot1, slot2)
+	slot3, slot4 = slot0:getLevelLimit()
+
+	if slot2 and slot4 then
+		return false
+	end
+
+	return slot3 > 0 and slot1 < slot3
+end
+
+slot0_0.getLevelLimit = function(slot0)
+	for slot5, slot6 in ipairs(slot0:getConfig("limit_args")) do
+		if type(slot6) == "table" and slot6[1] == "level" then
+			return slot6[2], slot6[3]
+		end
+	end
+
+	return 0
+end
+
+slot0_0.getSkinId = function(slot0)
+	if slot0.type == Goods.TYPE_SKIN then
+		return slot0:getConfig("effect_args")[1]
+	end
+
+	assert(false)
+end
+
+slot0_0.getDropInfo = function(slot0_1)
+	local slot2
+	slot2 = slot0_1:getConfig("effect_args")
+
+	return Drop.New(switch(slot2, {
+		ship_bag_size = function ()
+			return {
+				count = 1,
+				type = DROP_TYPE_ITEM,
+				id = Goods.SHIP_BAG_SIZE_ITEM
+			}
+		end,
+		equip_bag_size = function ()
+			return {
+				count = 1,
+				type = DROP_TYPE_ITEM,
+				id = Goods.EQUIP_BAG_SIZE_ITEM
+			}
+		end,
+		commander_bag_size = function ()
+			return {
+				count = 1,
+				type = DROP_TYPE_ITEM,
+				id = Goods.COMMANDER_BAG_SIZE_ITEM
+			}
+		end,
+		spweapon_bag_size = function ()
+			return {
+				count = 1,
+				type = DROP_TYPE_ITEM,
+				id = Goods.SPWEAPON_BAG_SIZE_ITEM
+			}
+		end,
+		ship_bag_size = function ()
+			return {
+				count = 1,
+				type = DROP_TYPE_ITEM,
+				id = Goods.SHIP_BAG_SIZE_ITEM
+			}
+		end,
+		ship_bag_size = function ()
+			return {
+				count = 1,
+				type = DROP_TYPE_ITEM,
+				id = Goods.SHIP_BAG_SIZE_ITEM
+			}
+		end
+	}, function ()
+		if slot0_1:getConfig("genre") == ShopArgs.WorldCollection then
+			return {
+				type = DROP_TYPE_WORLD_ITEM,
+				id = slot0_1:getConfig("effect_args")[1],
+				count = slot0_1:getConfig("num")
+			}
+		elseif slot0_1:getConfig("genre") == ShopArgs.CruiseSkin then
+			return {
+				type = DROP_TYPE_SKIN,
+				id = slot0_1:getConfig("effect_args")[1],
+				count = slot0_1:getConfig("num")
+			}
+		elseif slot0_1:getConfig("genre") == ShopArgs.CruiseGearSkin then
+			return {
+				type = DROP_TYPE_EQUIPMENT_SKIN,
+				id = slot0_1:getConfig("effect_args")[1],
+				count = slot0_1:getConfig("num")
+			}
+		else
+			return {
+				type = slot0_1:getConfig("type"),
+				id = slot0_1:getConfig("effect_args")[1],
+				count = slot0_1:getConfig("num")
+			}
+		end
+	end))
+end
+
+slot0_0.GetDropList = function(slot0)
+	local slot1, slot2
+	slot1 = {}
+	slot2 = Item.getConfigData(slot0:getConfig("effect_args")[1]).display_icon
+
+	if type(slot2) == "table" then
+		for slot6, slot7 in ipairs(slot2) do
+			table.insert(slot1, {
+				type = slot7[1],
+				id = slot7[2],
+				count = slot7[3]
+			})
+		end
+	end
+
+	return slot1
+end
+
+slot0_0.IsGroupLimit = function(slot0)
+	local slot2
+	if slot0:getConfig("group") <= 0 then
+		return false
+	end
+
+	slot2 = slot0:getConfig("group_limit")
+
+	return slot2 > 0 and slot2 <= (slot0.groupCount or 0)
+end
+
+slot0_0.GetLimitDesc = function(slot0)
+	local slot1, slot3, slot4
+	slot1 = slot0:getLimitCount()
+	slot2 = slot0:getBuyCount()
+
+	if slot1 > 0 then
+		return i18n("charge_limit_all", slot1 - slot2, slot1)
+	end
+
+	slot3 = slot0:getConfig("group_limit")
+
+	if slot3 > 0 then
+		slot4 = slot0:getConfig("group_type")
+		slot4 = slot4 or 0
+
+		if slot4 == 1 then
+			return i18n("charge_limit_daily", slot3 - slot0.groupCount, slot3)
+		elseif slot4 == 2 then
+			return i18n("charge_limit_weekly", slot3 - slot0.groupCount, slot3)
+		elseif slot4 == 3 then
+			return i18n("charge_limit_monthly", slot3 - slot0.groupCount, slot3)
+		end
+	end
+
+	return ""
+end
+
+slot0_0.GetGiftList = function(slot0)
+	if slot0:getConfig("genre") == ShopArgs.SkinShop then
+		return ShipSkin.New({
+			id = slot0:getSkinId()
+		}):GetRewardList()
+	else
+		return slot0_0.super.GetGiftList(slot0)
+	end
+end
+
+slot0_0.GetPackageTag = function(slot0)
+	if slot0:getConfig("genre") ~= ShopArgs.GiftPackage or slot0:getConfig("package_tag_open") == 0 then
+		return ""
+	else
+		return slot0:getConfig("package_tag")
+	end
+end
+
+slot0_0.isTip = function(slot0)
+	local slot2
+	if slot0:isGiftPackage() or slot0:isActGiftPackage() then
+		slot2 = slot0:getConfig("akashi_pick") > 0 and "payshop_pack_red_dot" or "gemshop_pack_red_dot"
+		slot3, slot4 = unpack(getGameset(slot2))
+
+		if PlayerPrefs.GetInt(slot2, 0) ~= slot3 and table.contains(slot4[1], slot0.id) then
+			return true
+		end
+
+		return slot0:isFree()
+	end
+end
+
+return slot0_0

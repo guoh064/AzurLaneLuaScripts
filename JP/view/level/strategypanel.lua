@@ -1,0 +1,59 @@
+local slot0_0
+slot0_0 = class("StrategyPanel", import("..base.BasePanel"))
+
+slot0_0.init = function(slot0)
+	slot0_0.super.init(slot0)
+
+	slot0.icon = slot0._tf:Find("window/panel/item/icon_bg/icon")
+	slot0.count = slot0._tf:Find("window/panel/item/icon_bg/count")
+	slot0.name = slot0._tf:Find("window/panel/item/name")
+	slot0.desc = slot0._tf:Find("window/panel/item/desc")
+	slot0.btnCancel = slot0._tf:Find("window/panel/actions/cancel_button")
+	slot0.btnUse = slot0._tf:Find("window/panel/actions/use_button")
+	slot0.btnBack = slot0._tf:Find("top/btnBack")
+	slot0.tips = slot0._tf:Find("window/panel/tips")
+	slot0.txSwitch = findTF(slot0.btnUse, "switch")
+	slot0.txUse = findTF(slot0.btnUse, "use")
+	slot0.onConfirm = nil
+	slot0.onCancel = nil
+end
+
+slot0_0.set = function(slot0_1, slot1)
+	local slot2
+	slot0_1.strategy = slot1
+	slot2 = pg.strategy_data_template[slot1.id]
+
+	GetImageSpriteFromAtlasAsync("strategyicon/" .. slot2.icon, "", slot0_1.icon)
+
+	if slot2.type == 1 then
+		setText(slot0_1.count, "")
+		setActive(slot0_1.tips, true)
+		setActive(slot0_1.txSwitch, true)
+		setActive(slot0_1.txUse, false)
+	else
+		setText(slot0_1.count, slot1.count)
+		setActive(slot0_1.tips, false)
+		setActive(slot0_1.txSwitch, false)
+		setActive(slot0_1.txUse, true)
+	end
+
+	setText(slot0_1.name, slot2.name)
+	setText(slot0_1.desc, slot2.desc)
+	onButton(slot0_1, slot0_1.btnBack, function ()
+		if slot0_1.onCancel then
+			slot0_1.onCancel()
+		end
+	end, SFX_CANCEL)
+	onButton(slot0_1, slot0_1.btnCancel, function ()
+		if slot0_1.onCancel then
+			slot0_1.onCancel()
+		end
+	end, SFX_CANCEL)
+	onButton(slot0_1, slot0_1.btnUse, function ()
+		if slot0_1.onConfirm then
+			slot0_1.onConfirm()
+		end
+	end, SFX_CONFIRM)
+end
+
+return slot0_0

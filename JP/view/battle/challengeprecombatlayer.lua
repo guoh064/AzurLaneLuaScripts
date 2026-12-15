@@ -1,0 +1,367 @@
+local slot0_0
+slot0_0 = class("ChallengePreCombatLayer", import("..base.BaseUI"))
+
+slot0_0.getUIName = function(slot0)
+	return "ChapterPreCombatUI"
+end
+
+slot0_0.ResUISettings = function(slot0)
+	return true
+end
+
+slot0_0.init = function(slot0)
+	local slot1
+	slot0._startBtn = slot0.rtAdapt:Find("right/start")
+	slot0._popup = slot0.rtAdapt:Find("right/popup")
+
+	setActive(slot0._popup, false)
+
+	slot0._backBtn = slot0.rtAdapt:Find("top/back_btn")
+	slot1 = slot0.rtAdapt:Find("middle")
+	slot0._mainGS = slot1:Find("gear_score/main/Text")
+	slot0._vanguardGS = slot1:Find("gear_score/vanguard/Text")
+
+	setText(slot0._mainGS, 0)
+	setText(slot0._vanguardGS, 0)
+
+	slot0._gridTFs = {
+		[TeamType.Vanguard] = {},
+		[TeamType.Main] = {}
+	}
+	slot0._gridFrame = slot1:Find("mask/GridFrame")
+
+	for slot5 = 1, 3 do
+		slot0._gridTFs[TeamType.Vanguard][slot5] = slot0._gridFrame:Find("vanguard_" .. slot5)
+		slot0._gridTFs[TeamType.Main][slot5] = slot0._gridFrame:Find("main_" .. slot5)
+	end
+
+	slot0._heroContainer = slot1:Find("HeroContainer")
+	slot0._strategy = slot1:Find("strategy")
+
+	setActive(slot0._strategy, false)
+
+	slot0._formationList = slot1:Find("formation_list")
+
+	setActive(slot0._formationList, false)
+
+	slot0._goals = slot0.rtAdapt:Find("right/infomation/goal")
+	slot0._heroInfo = slot0:getTpl("heroInfo")
+	slot0._starTpl = slot0:getTpl("star_tpl")
+	slot0._formationLogic = BaseFormation.New(slot0._tf, slot0._heroContainer, slot0._heroInfo, slot0._gridTFs)
+	slot0._middle = slot0.rtAdapt:Find("middle")
+	slot0._right = slot0.rtAdapt:Find("right")
+	slot0._fleet = slot0.rtAdapt:Find("middle/fleet")
+
+	setText(slot0.rtAdapt:Find("middle/gear_score/vanguard/line/Image/Text1"), i18n("pre_combat_vanguard"))
+	setText(slot0.rtAdapt:Find("middle/gear_score/main/line/Image/Text1"), i18n("pre_combat_main"))
+	setText(slot0._fleet:Find("title_bg/Text"), i18n("pre_combat_team"))
+
+	slot0._ship_tpl = slot0._fleet:Find("shiptpl")
+	slot0._empty_tpl = slot0._fleet:Find("emptytpl")
+
+	setActive(slot0._ship_tpl, false)
+	setActive(slot0._empty_tpl, false)
+
+	slot0._autoToggle = slot0.rtAdapt:Find("middle/auto_toggle")
+	slot0._autoSubToggle = slot0.rtAdapt:Find("middle/sub_toggle_container/sub_toggle")
+	slot0.topPanel = slot0.rtAdapt:Find("top")
+	slot0.strategyInfo = slot0._tf:Find("strategy_info")
+
+	setActive(slot0.strategyInfo, false)
+	setAnchoredPosition(slot0._middle, {
+		x = -840
+	})
+	setAnchoredPosition(slot0._right, {
+		x = 470
+	})
+	slot0:Register()
+end
+
+slot0_0.uiStartAnimating = function(slot0)
+	setAnchoredPosition(slot0.topPanel, {
+		y = 100
+	})
+
+	slot1 = 0
+	slot2 = 0.3
+
+	shiftPanel(slot0._middle, 0, nil, slot2, slot1, true, true)
+	shiftPanel(slot0._right, 0, nil, slot2, slot1, true, true, nil)
+	shiftPanel(slot0.topPanel, nil, 0, slot2, slot1, true, true, nil, nil)
+end
+
+slot0_0.uiExitAnimating = function(slot0)
+	slot1 = 0
+	slot2 = 0.3
+
+	shiftPanel(slot0._middle, -840, nil, slot2, slot1, true, true)
+	shiftPanel(slot0._right, 470, nil, slot2, slot1, true, true)
+	shiftPanel(slot0.topPanel, nil, slot0.topPanel.rect.height, slot2, slot1, true, true, nil, nil)
+end
+
+slot0_0.didEnter = function(slot0_1)
+	local slot1
+	onButton(slot0_1, slot0_1._backBtn, function ()
+		local slot1
+		GetOrAddComponent(slot0_1._tf, typeof(CanvasGroup)).interactable = false
+		slot1 = slot0_1
+
+		slot1:uiExitAnimating()
+		LeanTween.delayedCall(0.3, System.Action(function ()
+			slot0_1:emit(slot0_0.ON_CLOSE)
+		end))
+	end, SFX_CANCEL)
+	onButton(slot0_1, slot0_1._startBtn, function ()
+		local slot6, slot7
+		for slot4, slot5 in pairs(slot0_1.fleet.ships) do
+			slot6, slot7 = ShipStatus.ShipStatusConflict("inActivity", slot5, {
+				inActivity = false
+			})
+
+			if slot6 == ShipStatus.STATE_CHANGE_FAIL then
+				pg.TipsMgr.GetInstance():ShowTips(i18n(slot7))
+
+				return
+			end
+		end
+
+		slot0_1:emit(ChallengePreCombatMediator.ON_START)
+	end, SFX_UI_WEIGHANCHOR)
+	onToggle(slot0_1, slot0_1._autoToggle, function (slot0)
+		slot0_1:emit(ChallengePreCombatMediator.ON_AUTO, {
+			isOn = not slot0,
+			toggle = slot0_1._autoToggle
+		})
+
+		if slot0 and slot0_1.subUseable == true then
+			setActive(slot0_1._autoSubToggle, true)
+			onToggle(slot0_1, slot0_1._autoSubToggle, function (slot0)
+				slot0_1:emit(ChallengePreCombatMediator.ON_SUB_AUTO, {
+					isOn = not slot0,
+					toggle = slot0_1._autoSubToggle
+				})
+			end, SFX_PANEL, SFX_PANEL)
+			triggerToggle(slot0_1._autoSubToggle, ys.Battle.BattleState.IsAutoSubActive())
+		else
+			setActive(slot0_1._autoSubToggle, false)
+		end
+	end, SFX_PANEL, SFX_PANEL)
+
+	slot1 = pg.UIMgr.GetInstance()
+
+	slot1:BlurPanel(slot0_1._tf)
+	setParent(slot0_1.strategyInfo, slot0_1._tf.parent)
+	triggerToggle(slot0_1._autoToggle, ys.Battle.BattleState.IsAutoBotActive())
+	setAnchoredPosition(slot0_1.topPanel, {
+		y = slot0_1.topPanel.rect.height
+	})
+	onNextTick(function ()
+		slot0_1:uiStartAnimating()
+	end)
+end
+
+slot0_0.Register = function(slot0_1)
+	local slot1
+	slot1 = slot0_1._formationLogic
+
+	slot1:AddHeroInfoModify(function (slot0, slot1)
+		local slot2, slot3, slot4, slot5, slot6, slot7, slot8, slot9, slot10, slot11
+		setAnchoredPosition(slot0, {
+			x = 0,
+			y = 0
+		})
+		SetActive(slot0, true)
+
+		slot0.name = "info"
+		slot2 = slot0:Find("info")
+		slot3 = slot2:Find("stars")
+		slot4 = slot1:getEnergy() <= Ship.ENERGY_MID
+		slot5 = slot2:Find("energy")
+
+		if slot4 then
+			slot6, slot7 = slot1:getEnergyPrint()
+			slot8 = GetSpriteFromAtlas("energy", slot6)
+
+			if not slot8 then
+				warning("找不到疲劳")
+			end
+
+			setImageSprite(slot5, slot8)
+		end
+
+		setActive(slot5, slot4)
+
+		slot6 = slot1:getStar()
+
+		for slot10 = 1, slot6 do
+			cloneTplTo(slot0_1._starTpl, slot3)
+		end
+
+		slot7 = GetSpriteFromAtlas("shiptype", shipType2print(slot1:getShipType()))
+
+		if not slot7 then
+			warning("找不到船形, shipConfigId: " .. slot1.configId)
+		end
+
+		setImageSprite(slot2:Find("type"), slot7, true)
+		setText(slot2:Find("frame/lv_contain/lv"), slot1.level)
+
+		slot8 = slot2:Find("blood")
+		slot9 = slot8:Find("fillarea/green")
+		slot10 = slot8:Find("fillarea/red")
+
+		setActive(slot9, ChapterConst.HpGreen <= slot1.hpRant)
+		setActive(slot10, slot1.hpRant < ChapterConst.HpGreen)
+
+		slot11 = slot1.hpRant
+		slot11 = ChapterConst.HpGreen <= slot11 and slot9 or slot10
+		slot11:GetComponent("Image").fillAmount = slot1.hpRant * 0.0001
+
+		setActive(slot2:Find("expbuff"), false)
+	end)
+
+	slot1 = slot0_1._formationLogic
+
+	slot1:AddShiftOnly(function (slot0)
+		slot0_1:updateView(false)
+	end)
+
+	slot1 = slot0_1._formationLogic
+
+	slot1:AddCheckRemove(function (slot0, slot1)
+		slot0()
+	end)
+end
+
+slot0_0.onBackPressed = function(slot0)
+	if slot0.strategyPanel and slot0.strategyPanel._go and isActive(slot0.strategyPanel._go) then
+		pg.CriMgr.GetInstance():PlaySoundEffect_V3(SFX_CANCEL)
+	else
+		pg.CriMgr.GetInstance():PlaySoundEffect_V3(SFX_CANCEL)
+		triggerButton(slot0._backBtn)
+	end
+end
+
+slot0_0.setPlayerInfo = function(slot0, slot1)
+end
+
+slot0_0.updateChallenge = function(slot0, slot1)
+	slot0.challenge = slot1
+	slot0.fleet = slot1:getRegularFleet()
+
+	slot0._formationLogic:SetFleetVO(slot0.fleet)
+	slot0._formationLogic:SetShipVOs(slot0.fleet.ships)
+	slot0:updateView(true)
+end
+
+slot0_0.setSubFlag = function(slot0, slot1)
+	slot0.subUseable = slot1 or false
+end
+
+slot0_0.updateView = function(slot0, slot1)
+	slot0._formationLogic:ResetGrid(TeamType.Vanguard)
+	slot0._formationLogic:ResetGrid(TeamType.Main)
+	SetActive(slot0._gridTFs[TeamType.Main][1]:Find("flag"), true)
+
+	if slot1 then
+		slot0:updateStageView()
+		slot0._formationLogic:LoadAllCharacter()
+	else
+		slot0._formationLogic:SetAllCharacterPos()
+	end
+
+	slot0:updateBattleFleetView()
+	slot0:displayFleetInfo()
+end
+
+slot0_0.updateStageView = function(slot0)
+	slot1 = function(slot0, slot1)
+		if type(slot0) == "table" then
+			setActive(slot1, true)
+			setWidgetText(slot1, i18n(PreCombatLayer.ObjectiveList[slot0[1]], slot0[2]))
+		else
+			setActive(slot1, false)
+		end
+	end
+
+	slot2 = {
+		slot0._goals:Find("goal_tpl"),
+		slot0._goals:Find("goal_sink")
+	}
+	slot3 = slot0._goals
+	slot2[MULTRES] = slot3:Find("goal_time")
+	slot4 = 1
+
+	for slot8, slot9 in ipairs({
+		{
+			1
+		},
+		false,
+		false
+	}) do
+		if type(slot9) ~= "string" then
+			slot1(slot9, slot2[slot4])
+
+			slot4 = slot4 + 1
+		end
+	end
+end
+
+slot0_0.updateBattleFleetView = function(slot0_1)
+	local slot1, slot2
+	slot1 = function(slot0, slot1)
+		local slot6, slot7, slot8, slot9, slot10, slot11
+		removeAllChildren(slot0)
+
+		for slot5 = 1, 3 do
+			if slot1[slot5] then
+				slot6 = cloneTplTo(slot0_1._ship_tpl, slot0)
+
+				updateShip(slot6, slot1[slot5])
+
+				slot7 = slot1[slot5].hpRant
+				slot8 = slot6:Find("blood")
+				slot9 = slot6:Find("blood/fillarea/green")
+				slot10 = slot6:Find("blood/fillarea/red")
+
+				setActive(slot9, ChapterConst.HpGreen <= slot7)
+				setActive(slot10, slot7 < ChapterConst.HpGreen)
+
+				slot11 = ChapterConst.HpGreen
+				slot11 = slot11 <= slot7 and slot9 or slot10
+				slot11:GetComponent("Image").fillAmount = slot7 * 0.0001
+			end
+		end
+	end
+
+	slot2 = slot0_1.challenge:getRegularFleet()
+
+	slot1(slot0_1._fleet:Find("main"), slot2:getShipsByTeam(TeamType.Main, true))
+	slot1(slot0_1._fleet:Find("vanguard"), slot2:getShipsByTeam(TeamType.Vanguard, true))
+end
+
+slot0_0.displayFleetInfo = function(slot0)
+	local slot1, slot4, slot2_1
+	slot1 = slot0.challenge
+	slot1 = slot1:getRegularFleet()
+	slot2_1 = slot1:getCommanders()
+	slot4 = _.reduce(slot1:getShipsByTeam(TeamType.Main, false), 0, function (slot0, slot1)
+		return slot0 + slot1:getShipCombatPower(slot2_1)
+	end)
+
+	FormationUI.tweenNumText(slot0._vanguardGS, _.reduce(slot1:getShipsByTeam(TeamType.Vanguard, false), 0, function (slot0, slot1)
+		return slot0 + slot1:getShipCombatPower(slot2_1)
+	end))
+	FormationUI.tweenNumText(slot0._mainGS, slot4)
+end
+
+slot0_0.willExit = function(slot0)
+	setParent(slot0.strategyInfo, slot0._tf)
+	slot0._formationLogic:Destroy()
+
+	slot0._formationLogic = nil
+
+	pg.UIMgr.GetInstance():UnOverlayPanel(slot0._tf)
+end
+
+return slot0_0
