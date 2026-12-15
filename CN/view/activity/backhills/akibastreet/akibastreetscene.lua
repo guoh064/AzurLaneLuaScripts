@@ -1,0 +1,270 @@
+local slot0_0
+slot0_0 = class("AkibaStreetScene", import("..TemplateMV.BackHillTemplate"))
+slot0_0.UIName = "AkibaStreetUI"
+slot0_0.edge2area = {
+	["4_5"] = "_bottom",
+	default = "_middle",
+	["5_6"] = "_bottom"
+}
+slot0_0.Buildings = {
+	nil,
+	nil,
+	nil,
+	nil,
+	"shudian",
+	"youxidian",
+	"moxingdian",
+	"kafeiting"
+}
+
+slot0_0.init = function(slot0)
+	slot0.top = slot0._tf:Find("top")
+	slot0._map = slot0._tf:Find("map")
+
+	for slot4 = 0, slot0._map.childCount - 1 do
+		slot5 = slot0._map:GetChild(slot4)
+		slot0["map_" .. go(slot5).name] = slot5
+	end
+
+	slot0._upper = slot0._tf:Find("upper")
+
+	for slot4 = 0, slot0._upper.childCount - 1 do
+		slot5 = slot0._upper:GetChild(slot4)
+		slot0["upper_" .. go(slot5).name] = slot5
+	end
+
+	slot0._front = slot0._map:Find("top")
+	slot0._middle = slot0._map:Find("middle")
+	slot1 = slot0._map
+	slot0._bottom = slot1:Find("bottom")
+	slot0.containers = {
+		slot0._front,
+		slot0._middle,
+		slot0._bottom
+	}
+	slot0._shipTpl = slot0._map:Find("ship")
+	slot0.graphPath = GraphPath.New(import("GameCfg.BackHillGraphs.AkibaGraph"))
+	slot0.usableTxt = slot0.top:Find("usable_count/text"):GetComponent(typeof(Text))
+	slot0.materialTxt = slot0.top:Find("material/text"):GetComponent(typeof(Text))
+
+	slot0:RegisterDataResponse()
+
+	if PLATFORM_CODE ~= PLATFORM_JP then
+		setActive(slot0._upper:Find("shujvhuigu"), false)
+
+		GetOrAddComponent(slot0._map:Find("shujvhuigu"), typeof(Button)).enabled = false
+	end
+end
+
+slot0_0.RegisterDataResponse = function(slot0)
+	local slot3, slot7, slot8
+	slot0.Respones = ResponsableTree.CreateShell({})
+
+	slot0.Respones:SetRawData("view", slot0)
+
+	for slot5, slot6_1 in ipairs({
+		"shudian",
+		"youxidian",
+		"moxingdian",
+		"kafeiting"
+	}) do
+		local slot7_1
+		slot7 = slot0.Respones
+		slot7_1 = slot7.AddRawListener
+
+		slot7_1(slot7, {
+			"view",
+			slot6_1
+		}, function (slot0, slot1)
+			local slot2
+			if not slot1 then
+				return
+			end
+
+			slot0._loader:GetImageSprite("ui/AkibaStreetUI_atlas", slot6_1 .. slot1, slot0["map_" .. slot6_1])
+
+			slot2 = slot0["upper_" .. slot6_1]
+
+			if not slot2 or IsNil(slot2:Find("level")) then
+				return
+			end
+
+			setText(slot2:Find("level"), "LV." .. slot1)
+		end)
+	end
+
+	for slot6, slot7_1 in ipairs({
+		"shudian",
+		"youxidian",
+		"moxingdian",
+		"kafeiting",
+		"jiejiting",
+		"huanzhuangshandian",
+		"shujvhuigu",
+		"xianshijianzao"
+	}) do
+		slot8 = slot0.Respones
+
+		slot8:AddRawListener({
+			"view",
+			slot7_1 .. "Tip"
+		}, function (slot0, slot1)
+			local slot2
+			slot2 = slot0["upper_" .. slot7_1]
+
+			if not slot2 or IsNil(slot2:Find("tip")) then
+				return
+			end
+
+			setActive(slot2:Find("tip"), slot1)
+		end)
+	end
+
+	slot0.Respones.hubData = {}
+	slot3 = slot0.Respones
+
+	slot3:AddRawListener({
+		"view",
+		"hubData"
+	}, function (slot0, slot1)
+		slot0.usableTxt.text = "X" .. slot1.count
+	end, {
+		strict = true
+	})
+
+	slot3 = slot0.Respones
+
+	slot3:AddRawListener({
+		"view",
+		"materialCount"
+	}, function (slot0, slot1)
+		slot0.materialTxt.text = slot1
+	end)
+end
+
+slot0_0.didEnter = function(slot0_1)
+	local slot3, slot5, slot4_1
+	slot3 = slot0_1._tf
+
+	onButton(slot0_1, slot3:Find("top/return_btn"), function ()
+		slot0_1:emit(slot0_0.ON_BACK)
+	end)
+
+	slot3 = slot0_1.top
+
+	onButton(slot0_1, slot3:Find("daka_count"), function ()
+		local slot0
+		slot0 = getProxy(ActivityProxy):getActivityByType(ActivityConst.ACTIVITY_TYPE_CLIENT_DISPLAY)
+
+		if slot0 and not slot0:isEnd() then
+			slot0_1:emit(ThirdAnniversarySquareMediator.GO_SCENE, SCENE.ACTIVITY, {
+				id = slot0.id
+			})
+		end
+	end)
+
+	slot3 = slot0_1._tf
+
+	onButton(slot0_1, slot3:Find("top/return_main_btn"), function ()
+		slot0_1:emit(slot0_0.ON_HOME)
+	end)
+
+	slot3 = slot0_1._tf
+	slot5 = "top/help_btn"
+
+	slot4_1 = function()
+		local slot0
+		slot0 = pg.MsgboxMgr.GetInstance()
+
+		slot0:ShowMsgBox({
+			type = MSGBOX_TYPE_HELP,
+			helps = pg.gametip.qingdianguangchang_help.tip
+		})
+	end
+
+	onButton(slot0_1, slot3:Find(slot5), slot4_1)
+
+	for slot4_1, slot5 in pairs(slot0_1.Buildings) do
+		slot0_1:InitFacilityCross(slot0_1._map, slot0_1._upper, slot5, function ()
+			slot0_1:emit(BackHillMediatorTemplate.GO_SUBLAYER, Context.New({
+				mediator = BuildingUpgradeMediator,
+				viewComponent = BuildingUpgradeLayer,
+				data = {
+					buildingID = slot4_1
+				}
+			}))
+		end)
+	end
+
+	slot0_1:InitFacilityCross(slot0_1._map, slot0_1._upper, "jiejiting", function ()
+		pg.m02:sendNotification(GAME.GO_MINI_GAME, 14)
+	end)
+	slot0_1:InitFacilityCross(slot0_1._map, slot0_1._upper, "shujvhuigu", function ()
+		slot0_1:emit(ThirdAnniversarySquareMediator.GO_SCENE, SCENE.SUMMARY)
+	end)
+	slot0_1:InitFacilityCross(slot0_1._map, slot0_1._upper, "xianshijianzao", function ()
+		slot0_1:emit(ThirdAnniversarySquareMediator.GO_SCENE, SCENE.GETBOAT, {
+			projectName = "new",
+			page = 1
+		})
+	end)
+	slot0_1:InitFacilityCross(slot0_1._map, slot0_1._upper, "huanzhuangshandian", function ()
+		slot0_1:emit(ThirdAnniversarySquareMediator.GO_SCENE, SCENE.SKINSHOP)
+	end)
+	slot0_1._loader:GetPrefab("ui/zhuanzhu_caidai", "zhuanzhu_caidai", true, function (slot0)
+		setParent(slot0, slot0_1._map)
+		pg.ViewUtils.SetSortingOrder(tf(slot0), GameObject.Find("UICamera/Canvas"):GetComponent(typeof(Canvas)).sortingOrder + 1)
+	end)
+	pg.UIMgr.GetInstance():OverlayPanel(slot0_1.top, false)
+end
+
+slot0_0.UpdateActivity = function(slot0, slot1)
+	slot0.activity = slot1
+	slot0.Respones.shudian = slot1.data1KeyValueList[2][5] or 1
+	slot0.Respones.youxidian = slot1.data1KeyValueList[2][6] or 1
+	slot0.Respones.moxingdian = slot1.data1KeyValueList[2][7] or 1
+	slot0.Respones.kafeiting = slot1.data1KeyValueList[2][8] or 1
+	slot0.Respones.materialCount = slot1.data1KeyValueList[1][next(slot1.data1KeyValueList[1])] or 0
+
+	slot0:UpdateView()
+end
+
+slot0_0.UpdateView = function(slot0)
+	local slot1, slot2, slot4
+	slot1 = getProxy(ActivityProxy)
+	slot0.Respones.shudianTip = slot0:UpdateBuildingTip(slot0.activity, 5)
+	slot0.Respones.youxidianTip = slot0:UpdateBuildingTip(slot0.activity, 6)
+	slot0.Respones.moxingdianTip = slot0:UpdateBuildingTip(slot0.activity, 7)
+	slot0.Respones.kafeitingTip = slot0:UpdateBuildingTip(slot0.activity, 8)
+	slot0.Respones.shujvhuiguTip = false
+	slot2 = slot1:getActivityByType(ActivityConst.ACTIVITY_TYPE_MINIGAME)
+	slot4 = getProxy(MiniGameProxy):GetHubByHubId(slot2:getConfig("config_id"))
+	slot0.Respones.jiejitingTip = slot4.count > 0
+
+	slot0:UpdateHubData(slot4)
+
+	if not slot0.InitStudentBegin then
+		slot0:InitStudents(slot2.id, 3, 4)
+
+		slot0.InitStudentBegin = true
+	end
+end
+
+slot0_0.UpdateHubData = function(slot0, slot1)
+	slot0.Respones.hubData.count = slot1.count
+	slot0.Respones.hubData.usedtime = slot1.usedtime
+	slot0.Respones.hubData.id = slot1.id
+
+	slot0.Respones:PropertyChange("hubData")
+end
+
+slot0_0.willExit = function(slot0)
+	pg.UIMgr.GetInstance():UnOverlayPanel(slot0.top, slot0._tf)
+	slot0:clearStudents()
+
+	slot0.Respones = nil
+
+	slot0_0.super.willExit(slot0)
+end
+
+return slot0_0

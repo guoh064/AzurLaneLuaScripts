@@ -1,0 +1,128 @@
+local slot0_0
+slot0_0 = class("WinterFestival2025ShrinePage", import("view.activity.CorePage.CoreActivityPage"))
+slot0_0.GO_MINI_GAME_ID = 80
+
+slot0_0.getUIName = function(slot0)
+	return "WinterFestival2025ShrinePage"
+end
+
+slot0_0.OnInit = function(slot0)
+	slot1 = slot0._tf:Find("AD")
+	slot0.progressTpl = slot1:Find("progress_tpl")
+	slot0.progressTplContainer = slot1:Find("progress")
+	slot0.progressUIItemList = UIItemList.New(slot0.progressTplContainer, slot0.progressTpl)
+	slot2 = slot1:Find("Award")
+	slot0.lockTF = slot2:Find("Unlock")
+	slot0.getTag = slot2:Find("Achieve")
+	slot0.gotTag = slot2:Find("Got")
+	slot0.goBtn = slot1:Find("btn_go")
+	slot0.goBtnRedDot = slot0.goBtn:Find("red")
+	slot0.gotBtn = slot1:Find("btn_got")
+	slot0.getBtn = slot1:Find("btn_get")
+
+	setActive(slot0.gotBtn, false)
+end
+
+slot0_0.OnDataSetting = function(slot0)
+	local slot1, slot2, slot8
+	slot0.isAchieved = slot0.activity.data1
+	slot0.playCount = slot0.activity.data2
+	slot0.startTimestamp = slot0.activity.data3
+	slot0.maxDay = slot0.activity:getConfig("config_id")
+	slot0.dayFromStart = pg.TimeMgr.GetInstance():DiffDay(slot0.startTimestamp, pg.TimeMgr.GetInstance():GetServerTime()) + 1
+	slot0.curDay = math.clamp(slot0.dayFromStart, 1, slot0.maxDay)
+	slot0.storyIDTable = {}
+	slot1 = slot0.activity:getConfig("config_client")
+
+	if slot1 and type(slot1) == "table" then
+		slot2 = slot1.story
+
+		if slot2 then
+			for slot6, slot7 in ipairs(slot2) do
+				slot8 = slot7[1]
+
+				if slot8 then
+					slot0.storyIDTable[slot6] = slot8
+				end
+			end
+		end
+	end
+
+	print(tostring(slot0.isAchieved), tostring(slot0.playCount), tostring(slot0.curDay))
+end
+
+slot0_0.OnFirstFlush = function(slot0_1)
+	local slot4, slot1_1, slot2_1, slot3_1
+	slot1_1 = math.clamp(slot0_1.playCount, 0, slot0_1.maxDay)
+	slot2_1 = slot0_1.progressUIItemList
+
+	slot2_1:make(function (slot0, slot1, slot2)
+		if slot0 == UIItemList.EventUpdate then
+			slot1 = slot1 + 1
+
+			if slot1 <= slot0_1.curDay then
+				setActive(slot2, slot1 <= slot1_1)
+			else
+				setActive(slot2, false)
+			end
+		end
+	end)
+
+	slot2_1 = slot0_1.progressUIItemList
+
+	slot2_1:align(slot0_1.maxDay)
+	onButton(slot0_1, slot0_1.getBtn, function ()
+		if slot0_1.maxDay <= slot0_1.curDay and slot0_1.maxDay <= slot0_1.playCount and slot0_1.isAchieved <= 0 then
+			slot0_1:emit(ActivityMediator.EVENT_OPERATION, {
+				cmd = 1,
+				activity_id = slot0_1.activity.id
+			})
+		end
+	end, SFX_PANEL)
+	onButton(slot0_1, slot0_1.goBtn, function ()
+		pg.m02:sendNotification(GAME.GO_MINI_GAME, slot0_0.GO_MINI_GAME_ID, {})
+	end, SFX_PANEL)
+
+	slot2_1 = {}
+	slot3_1 = pg.NewStoryMgr.GetInstance()
+	slot4 = math.clamp(slot0_1.playCount, 0, slot0_1.maxDay)
+
+	for slot8 = 1, slot0_1.maxDay do
+		local slot9_1
+		slot9_1 = slot0_1.storyIDTable[slot8]
+
+		if slot9_1 and slot8 <= slot0_1.curDay and slot8 <= slot4 then
+			table.insert(slot2_1, function (slot0)
+				slot3_1:Play(slot9_1, slot0)
+			end)
+		end
+	end
+
+	seriesAsync(slot2_1, function ()
+		print("play story done,count:", #slot2_1)
+	end)
+end
+
+slot0_0.OnUpdateFlush = function(slot0)
+	setActive(slot0.gotTag, slot0.isAchieved > 0)
+	setActive(slot0.goBtnRedDot, Shrine2022View.IsNeedShowTipForShipCount())
+
+	if slot0.maxDay <= slot0.curDay and slot0.maxDay <= slot0.playCount and slot0.isAchieved <= 0 then
+		setActive(slot0.lockTF, false)
+		setActive(slot0.getTag, true)
+		setActive(slot0.getBtn, true)
+		setActive(slot0.goBtn, false)
+	elseif slot0.isAchieved > 0 then
+		setActive(slot0.lockTF, false)
+		setActive(slot0.getTag, true)
+		setActive(slot0.getBtn, false)
+		setActive(slot0.goBtn, true)
+	else
+		setActive(slot0.lockTF, true)
+		setActive(slot0.getTag, false)
+		setActive(slot0.getBtn, false)
+		setActive(slot0.goBtn, true)
+	end
+end
+
+return slot0_0

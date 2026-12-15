@@ -1,0 +1,42 @@
+{
+  "CN": {
+    "files": {
+      "scripts32": "26c90f37c57cb82c4ae47060ee07ce65",
+      "sharecfgdata/activity_coloring_template": "7699510a503539e64ad8c89c6f56c6b0",
+      "sharecfgdata/aircraft_template": "b93a8ad8bdbf39f0ef59553cd8145a4f",
+      "sharecfgdata/barrage_template_1": "f1c61087b39e30cf0137544a82d4426f",
+      "sharecfgdata/barrage_template_2": "3d88e550b469f63cc90136dadbac1ced",
+      "sharecfgdata/barrage_template_3": "cca6d29c037724d04218c8a63030cbfb",
+      "sharecfgdata/bullet_template_1": "5c6e143357a7b60a267075ef08155011",
+      "sharecfgdata/bullet_template_2": "60ab4bf116e40c3270522563f5a37172",
+      "sharecfgdata/bullet_template_3": "23280de42800591aea57fdce98b56384",
+      "sharecfgdata/chapter_template": "72224f55dc4b573d77cbf00b11f8f5e5",
+      "sharecfgdata/chapter_template_loop": "1397ea01c62912f1f4af76ef951022c1",
+      "sharecfgdata/enemy_data_statistics": "6c119d9c94419c308334929bc2d5a032",
+      "sharecfgdata/equip_data_statistics": "548189c9fbe49884df9fbb8ec0574817",
+      "sharecfgdata/equip_data_template": "81a310e9d0e697c5e26d34ab6b6e4dc9",
+      "sharecfgdata/expedition_data_template": "3b96cfd436e04931d7d045a769d80a37",
+      "sharecfgdata/gametip": "f90a600b9bb63ca38a258902da415206",
+      "sharecfgdata/item_data_statistics": "0613ced33dda0902d3a9667d2305aef1",
+      "sharecfgdata/item_virtual_data_statistics": "a66eb97d6616235c08b2181488d395ed",
+      "sharecfgdata/ship_data_breakout": "87f522749428ce430085858ffaaf041b",
+      "sharecfgdata/ship_data_statistics": "5cc1f45112998ff122d11767b4a16bd1",
+      "sharecfgdata/ship_data_template": "e7d8e19b3445726667165ef7bb752b01",
+      "sharecfgdata/ship_skin_template": "3a42cfbed3a942c028252d1c880018d2",
+      "sharecfgdata/ship_skin_words": "6b0b537483c98debc0498b72006e61e0",
+      "sharecfgdata/shop_template": "6f3b137fa23a3c2087012f3825595969",
+      "sharecfgdata/spweapon_data_statistics": "a36f0df056c1bb4eec44a1460dfb86ec",
+      "sharecfgdata/task_data_template": "1e06b3987b3e82044d863f5bd137f34b",
+      "sharecfgdata/weapon_name": "ee668bc95362b504c58881755224e052",
+      "sharecfgdata/weapon_property_1": "8ddcf867e76acd5ba27c365327585687",
+      "sharecfgdata/weapon_property_2": "28a1e6799247cbfd837d2d538539b4d3",
+      "sharecfgdata/weapon_property_3": "465bbb22443c0fa05027f94d8ea80efd",
+      "sharecfgdata/world_chapter_template": "c4dc690422076c5a0dff77ab997f85f6",
+      "sharecfgdata/world_effect_data": "c3f89fb7137109119ef0ca7d99ea4a5b",
+      "sharecfgdata/world_event_data": "2b370bd5d995dbcb6c24eb01859e8576"
+    },
+    "image": "61e813051700f541445f35687dc79f9c0dbcdb66",
+    "sha256": "b6ba516a0f1c61743b82c99fcf34259170872f8de5292e45cf6e4e4c3a07cca4",
+    "version": "9.8.160"
+  }
+}

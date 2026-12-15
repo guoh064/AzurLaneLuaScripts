@@ -1,0 +1,14 @@
+local slot0_0
+slot0_0 = class("JapanV3SkinPage", import(".TemplatePage.SkinTemplatePage"))
+
+slot0_0.OnUpdateFlush = function(slot0)
+	slot0_0.super.OnUpdateFlush(slot0)
+	setText(slot0.dayTF, setColorStr(slot0.nday, "#f7ecd9") .. "/" .. #slot0.taskGroup)
+	GetImageSpriteFromAtlasAsync("ui/activityuipage/japanv3skinpage_atlas", "bj_" .. slot0.nday, slot0.bg:Find("painting"))
+end
+
+slot0_0.GetProgressColor = function(slot0)
+	return "#b37a4a"
+end
+
+return slot0_0
