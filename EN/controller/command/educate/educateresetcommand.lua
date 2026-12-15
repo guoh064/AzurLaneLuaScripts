@@ -1,0 +1,21 @@
+slot0 = class("EducateResetCommand", pm.SimpleCommand)
+
+slot0.execute = function(slot0_1, slot1)
+	local slot2, slot3
+	slot2 = slot1:getBody()
+	slot3 = slot2 and slot2.callback
+
+	pg.ConnectionMgr.GetInstance():Send(27029, {
+		type = 1
+	}, 27030, function (slot0)
+		if slot0.result == 0 then
+			getProxy(EducateProxy):Reset(function ()
+				slot0_1:sendNotification(GAME.EDUCATE_REFRESH_DONE)
+			end)
+		else
+			pg.TipsMgr.GetInstance():ShowTips(errorTip("educate reset error: ", slot0.result))
+		end
+	end)
+end
+
+return slot0

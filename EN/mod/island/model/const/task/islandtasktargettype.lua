@@ -1,0 +1,109 @@
+local slot0_0
+slot0_0 = class("IslandTaskTargetType")
+slot0_0.INTERACTION = 1
+slot0_0.APPROACH = 2
+slot0_0.ORDER = 3
+slot0_0.RECYCLE = 4
+slot0_0.OBTAIN = 5
+slot0_0.HAND_GATHER = 6
+slot0_0.PRODUCTION = 7
+slot0_0.TECHNOLOGY = 8
+slot0_0.ISLAND_LV = 9
+slot0_0.FRAGMENT = 10
+slot0_0.UNLOCK_SHIP = 11
+slot0_0.SHIP_ORDER = 12
+slot0_0.SIGN_IN = 13
+slot0_0.HAND_PROD = 14
+slot0_0.FURNITURE = 15
+slot0_0.COMMANDER_DRESS = 16
+slot0_0.SHIP_DRESS = 17
+slot0_0.SHIP_SKIN = 18
+slot0_0.SKIN_ALL_COLOR = 19
+slot0_0.SKIN_COLOR = 20
+slot0_0.ACHIEVEMENT = 21
+slot0_0.TASK = 22
+slot0_0.TASK_TYPE = 23
+slot0_0.TASK_TYPE_PLUS = 24
+slot0_0.GIVE_GIFT = 25
+slot0_0.PROD_ITEM = 26
+slot0_0.RESTAURANT_SHELVE = 27
+slot0_0.RESTAURANT_SELL = 28
+slot0_0.RESTAURANT_SALES = 29
+slot0_0.RESTAURANT_RANK = 30
+slot0_0.RESTAURANT_OPEN = 31
+slot0_0.SHIP_EXP_BOOK = 32
+slot0_0.SHIP_SKILL_UPGRADE = 33
+slot0_0.STORY = 34
+slot0_0.ACTION = 35
+slot0_0.ACTION_END = 36
+slot0_0.ACTION_HELLO = 37
+slot0_0.FOLLOW = 38
+slot0_0.ACTIVITY_ORDER = 39
+slot0_0.ACTIVIEY_GATHER = 40
+slot0_0.ACTIVIEY_FORMULA = 41
+slot0_0.START_DELEGATE = 42
+slot0_0.TAKE_PHOTO = 43
+slot0_0.COMMANDER_DRESS_ID = 44
+slot0_0.SHIP_DRESS_ID = 45
+slot0_0.ORDER_TYPE = 46
+slot0_0.ITEM_IN_PLACE = 47
+slot0_0.DELEGATE_IN_PLACE = 48
+slot0_0.HAND_IN_PLACE = 49
+slot0_0.DELEGATE_FORMULA_TYPE = 50
+slot0_0.HAND_FORMULA_TYPE = 51
+slot0_0.ITEM_TYPE_PRODU = 52
+slot0_0.ITEM_TYPE_ANY = 53
+slot0_0.ORDER_DAILY = 54
+slot0_0.ACTION_HELLO_DAILY = 55
+slot0_0.TASK_DAILY_IN_WEEK = 56
+slot0_0.START_FISHING = 57
+slot0_0.FISHING = 58
+slot0_0.GAME_MAX_SCORE = 1001
+slot0_0.GAME_CUR_SCORE = 1002
+
+slot0_0.GetRuntimeTypes = function()
+	return {
+		slot0_0.RECYCLE,
+		slot0_0.TECHNOLOGY,
+		slot0_0.ISLAND_LV,
+		slot0_0.FRAGMENT,
+		slot0_0.UNLOCK_SHIP,
+		slot0_0.FURNITURE,
+		slot0_0.COMMANDER_DRESS,
+		slot0_0.SHIP_DRESS,
+		slot0_0.SHIP_SKIN,
+		slot0_0.SKIN_ALL_COLOR,
+		slot0_0.SKIN_COLOR,
+		slot0_0.ACHIEVEMENT,
+		slot0_0.TASK,
+		slot0_0.TASK_TYPE_PLUS,
+		slot0_0.RESTAURANT_RANK,
+		slot0_0.STORY,
+		slot0_0.ACTION,
+		slot0_0.COMMANDER_DRESS_ID,
+		slot0_0.SHIP_DRESS_ID,
+		slot0_0.ACTIVITY_ORDER,
+		slot0_0.ORDER_DAILY,
+		slot0_0.ACTION_HELLO_DAILY,
+		slot0_0.TASK_DAILY_IN_WEEK,
+		slot0_0.GAME_MAX_SCORE,
+		slot0_0.GAME_CUR_SCORE
+	}
+end
+
+slot0_0.GetClientTypes = function()
+	return {
+		slot0_0.INTERACTION,
+		slot0_0.APPROACH,
+		slot0_0.ACTION_END,
+		slot0_0.TAKE_PHOTO
+	}
+end
+
+slot0_0.GetObjectLinkTypes = function()
+	return {
+		slot0_0.APPROACH
+	}
+end
+
+return slot0_0
