@@ -9,7 +9,7 @@ slot0_0.Ctor = function(slot0, slot1, slot2)
 end
 
 slot0_0.Flush = function(slot0_1)
-	local slot1, slot2, slot3, slot4, slot6
+	local slot1, slot2, slot3, slot6, slot4_1
 	slot0_1:Clear()
 	onButton(slot0_1, slot0_1._tf, function ()
 		slot0_1:emit(PlayerVitaeMediator.ON_SEL_CG_CHAR)
@@ -19,17 +19,22 @@ slot0_0.Flush = function(slot0_1)
 	slot1 = slot1:getRawData()
 	slot2 = VirtualCgCharShip.New(slot1:GetCgCharacter())
 	slot3 = slot2:getPrefab()
-	slot4 = slot0_1.nameTxt
+	slot4_1 = slot0_1.nameTxt
 
-	slot4:SetText(slot2.name)
+	slot4_1:SetText(slot2.name)
 
 	slot0_1.ship = slot2
 	slot6 = slot0_1.ship
+	slot4_1 = "cgpaintingvitaeicon/" .. string.lower(slot6:getPrefab())
 
-	LoadSpriteAsync("cgpaintingvitaeicon/" .. slot6:getPrefab(), "", function (slot0)
-		if not IsNil(slot0_1.paintingTr) then
-			slot0_1.paintingTr:GetComponent("Image").sprite = slot0
-		end
+	SplitPackConst.DownloadByLuaArr({
+		slot4_1
+	}, function ()
+		LoadSpriteAsync(slot4_1, "", function (slot0)
+			if not IsNil(slot0_1.paintingTr) then
+				slot0_1.paintingTr:GetComponent("Image").sprite = slot0
+			end
+		end)
 	end)
 end
 

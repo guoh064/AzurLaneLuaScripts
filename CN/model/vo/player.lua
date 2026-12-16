@@ -740,24 +740,25 @@ slot0_0.GetShipPhantomMarks = function(slot0)
 end
 
 slot0_0.GetFlagShip = function(slot0)
-	local slot2
+	local slot2, slot3
 	slot1 = getProxy(SettingsProxy)
 	slot2 = slot1:getCurrentSecretaryIndex()
 	slot3 = nil
+	slot3 = (not slot1:IsOpenRandomFlagShip() or slot0:GetRandomFlagShip(slot2)) and slot0:GetNativeFlagShip(slot2)
 
-	return (not slot1:IsOpenRandomFlagShip() or slot0:GetRandomFlagShip(slot2)) and slot0:GetNativeFlagShip(slot2)
+	return slot3, slot3 and slot3.id or nil
 end
 
-slot0_0.CollectionFlagShipList = function(slot0, slot1, slot2)
+slot0_0.CollectionFlagShipList = function(slot0, slot1)
+	slot2 = {}
 	slot3 = {}
-	slot4 = {}
 
 	slot0:updateCharSettings()
-	slot0:collectChar(slot4, slot0:GetShipPhantomMarks(), slot3)
-	slot0:collectEduChar(slot4, slot0:GetShipPhantomMarks(), slot3)
-	slot0:collectCgChar(slot4, slot0:GetShipPhantomMarks(), slot3)
+	slot0:collectChar(slot3, slot1, slot2)
+	slot0:collectEduChar(slot3, slot2)
+	slot0:collectCgChar(slot3, slot2)
 
-	return slot3, slot4
+	return slot2, slot3
 end
 
 slot0_0.GetNativeFlagShip = function(slot0, slot1)
@@ -800,37 +801,56 @@ slot0_0.collectChar = function(slot0, slot1, slot2, slot3)
 	end
 end
 
-slot0_0.collectEduChar = function(slot0, slot1, slot2, slot3)
-	slot4 = getProxy(SettingsProxy):GetFlagShipDisplayMode()
+slot0_0.collectEduChar = function(slot0, slot1, slot2)
+	slot3 = getProxy(SettingsProxy):GetFlagShipDisplayMode()
 
-	if getProxy(PlayerProxy):getRawData():ExistEducateChar() and slot4 ~= FlAG_SHIP_DISPLAY_NO_EDUCATECHAR then
+	if getProxy(PlayerProxy):getRawData():ExistEducateChar() and slot3 ~= FlAG_SHIP_DISPLAY_NO_EDUCATECHAR then
 		table.insert(slot1, PlayerVitaeShipsPage.EDUCATE_CHAR_SLOT_ID)
 
-		slot3[PlayerVitaeShipsPage.EDUCATE_CHAR_SLOT_ID] = VirtualEducateCharShip.New(getProxy(PlayerProxy):getRawData():GetEducateCharacter())
+		slot2[PlayerVitaeShipsPage.EDUCATE_CHAR_SLOT_ID] = VirtualEducateCharShip.New(getProxy(PlayerProxy):getRawData():GetEducateCharacter())
 	end
 end
 
-slot0_0.collectCgChar = function(slot0, slot1, slot2, slot3)
-	slot5 = getProxy(SettingsProxy):GetFlagCgShipDisplayMode()
+slot0_0.collectCgChar = function(slot0, slot1, slot2)
+	slot4 = getProxy(SettingsProxy):GetFlagCgShipDisplayMode()
 
-	if getProxy(PlayerProxy):getRawData():ExistCgChar() and slot5 ~= FlAG_SHIP_DISPLAY_NO_CG then
+	if getProxy(PlayerProxy):getRawData():ExistCgChar() and slot4 ~= FlAG_SHIP_DISPLAY_NO_CG then
 		table.insert(slot1, PlayerVitaeShipsPage.CG_CHAR_SLOT_ID)
 
-		slot3[PlayerVitaeShipsPage.CG_CHAR_SLOT_ID] = VirtualCgCharShip.New(getProxy(PlayerProxy):getRawData():GetCgCharacter())
+		slot2[PlayerVitaeShipsPage.CG_CHAR_SLOT_ID] = VirtualCgCharShip.New(getProxy(PlayerProxy):getRawData():GetCgCharacter())
 	end
+end
+
+slot0_0.randomSecretarySlot = function(slot0, slot1, slot2)
+	local slot3, slot4, slot5
+	slot3 = getProxy(PlayerProxy)
+
+	if not slot3:getFlag("random_skin") then
+		return slot2
+	end
+
+	slot3:setFlag("random_skin", false)
+
+	if not slot1 or #slot1 <= 0 then
+		return slot2
+	end
+
+	slot4 = slot1[math.random(#slot1)]
+	slot5 = table.indexof(PlayerVitaeShipsPage.GetSlotIndexList(), slot4)
+
+	if not slot5 then
+		return slot2
+	end
+
+	getProxy(SettingsProxy):setCurrentSecretaryIndex(slot5)
+
+	return slot4
 end
 
 slot0_0.fillterRawShip = function(slot0, slot1, slot2, slot3)
 	local slot4, slot6, slot7
 	slot4 = getProxy(SettingsProxy)
-
-	if getProxy(PlayerProxy):getFlag("random_skin") then
-		slot5 = math.random(#slot2)
-		slot3 = slot2[slot5]
-
-		slot4:setCurrentSecretaryIndex(slot5)
-		getProxy(PlayerProxy):setFlag("random_skin", false)
-	end
+	slot3 = slot0:randomSecretarySlot(slot2, slot3)
 
 	if not slot1[slot3] then
 		slot6 = PlayerVitaeShipsPage.GetSlotIndexList()
@@ -861,62 +881,42 @@ slot0_0.fillterRawShip = function(slot0, slot1, slot2, slot3)
 end
 
 slot0_0.GetSecretaryShip = function(slot0, slot1)
-	local slot3, slot11
+	local slot3, slot10
 	slot1 = slot1 and slot1 or 1
 	slot3 = {}
-	slot4 = {}
-	slot5 = getProxy(BayProxy)
+	slot4 = getProxy(BayProxy)
 
-	for slot9, slot10 in ipairs(slot0:GetShipPhantomMarks()) do
-		slot3[slot9] = false
-		slot11 = slot5:GetShipPhantom(slot10)
+	for slot8, slot9 in ipairs(slot0:GetShipPhantomMarks()) do
+		slot3[slot8] = false
+		slot10 = slot4:GetShipPhantom(slot9)
 
-		if slot11 then
-			slot3[slot9] = slot11
+		if slot10 then
+			slot3[slot8] = slot10
 		end
-
-		table.insert(slot4, slot9)
 	end
 
 	if slot3[slot1] then
 		return slot3[slot1]
 	end
 
-	slot6 = nil
+	slot5 = nil
 
-	for slot10, slot11 in ipairs(slot3) do
-		if slot11 then
-			slot6 = slot11
+	for slot9, slot10 in ipairs(slot3) do
+		if slot10 then
+			slot5 = slot10
 
 			break
 		end
 	end
 
-	return slot6
-end
-
-slot0_0.GetSecAndEduFlagShip = function(slot0, slot1)
-	slot2 = {}
-	slot3 = {}
-
-	slot0:collectChar(slot3, slot0:GetShipPhantomMarks(), slot2)
-	slot0:collectEduChar(slot3, slot0:GetShipPhantomMarks(), slot2)
-
-	return slot0:fillterRawShip(slot2, slot3, slot1)
+	return slot5
 end
 
 slot0_0.GetRandomFlagShip = function(slot0, slot1)
 	local slot2, slot6, slot7
 	slot2 = getProxy(SettingsProxy)
 	slot3, slot4 = slot0:CollectionFlagShipList(slot2:GetRandomFlagShipList())
-
-	if getProxy(PlayerProxy):getFlag("random_skin") then
-		slot5 = math.random(#slot4)
-		slot1 = slot4[slot5]
-
-		slot2:setCurrentSecretaryIndex(slot5)
-		getProxy(PlayerProxy):setFlag("random_skin", false)
-	end
+	slot1 = slot0:randomSecretarySlot(slot4, slot1)
 
 	if not slot3[slot1] then
 		slot6 = PlayerVitaeShipsPage.GetSlotIndexList()
@@ -945,7 +945,7 @@ slot0_0.GetRandomFlagShip = function(slot0, slot1)
 		if #slot6 > 0 then
 			slot1 = slot6[math.random(1, #slot6)]
 			slot5 = slot3[slot1]
-			slot7 = table.indexof(slot4, slot1)
+			slot7 = table.indexof(PlayerVitaeShipsPage.GetSlotIndexList(), slot1)
 
 			if slot7 then
 				slot2:setCurrentSecretaryIndex(slot7)
@@ -968,9 +968,8 @@ slot0_0.GetDisplayShipList = function(slot0)
 	local slot1
 	slot1 = getProxy(SettingsProxy)
 	slot2 = nil
-	slot3, slot4 = slot0:CollectionFlagShipList((not slot1:IsOpenRandomFlagShip() or slot1:GetRandomFlagShipList()) and slot0:GetShipPhantomMarks())
 
-	return slot3
+	return slot0:CollectionFlagShipList((not slot1:IsOpenRandomFlagShip() or slot1:GetRandomFlagShipList()) and slot0:GetShipPhantomMarks())
 end
 
 slot0_0.GetNextFlagShip = function(slot0)

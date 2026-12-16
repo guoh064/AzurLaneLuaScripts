@@ -187,9 +187,9 @@ slot3_0.GetBuffBulletRes = function(slot0, slot1_1, slot2_1, slot3_1, slot4_1)
 	return slot5_1
 end
 
-slot3_0.getWeaponResource = function(slot0, slot1)
-	for slot6, slot7 in ipairs(slot0_0.Battle.BattleResourceManager.GetWeaponResource(slot0)) do
-		slot1[#slot1 + 1] = slot7
+slot3_0.getWeaponResource = function(slot0, slot1, slot2)
+	for slot7, slot8 in ipairs(slot0_0.Battle.BattleResourceManager.GetWeaponResource(slot0, nil, slot2)) do
+		slot1[#slot1 + 1] = slot8
 	end
 end
 
@@ -270,7 +270,7 @@ slot3_0.GetResFromBuff = function(slot0, slot1, slot2, slot3)
 		slot15 = slot11.arg_list.bullet_id
 
 		if slot15 then
-			for slot20, slot21 in ipairs(slot0_0.Battle.BattleResourceManager.GetBulletResource(slot15)) do
+			for slot20, slot21 in ipairs(slot0_0.Battle.BattleResourceManager.GetBulletResource(slot15, nil, slot2)) do
 				slot4[#slot4 + 1] = slot21
 			end
 		end
@@ -278,14 +278,14 @@ slot3_0.GetResFromBuff = function(slot0, slot1, slot2, slot3)
 		slot16 = slot11.arg_list.weapon_id
 
 		if slot16 then
-			slot3_0.getWeaponResource(slot16, slot4)
+			slot3_0.getWeaponResource(slot16, slot4, slot2)
 		end
 
 		slot17 = slot11.arg_list.aircraft_id_list
 
 		if slot17 then
 			for slot21, slot22 in ipairs(slot17) do
-				slot3_0.getWeaponResource(slot22, slot4)
+				slot3_0.getWeaponResource(slot22, slot4, slot2)
 			end
 		end
 
@@ -396,7 +396,7 @@ slot3_0.GetResFromSkill = function(slot0, slot1_1, slot2_1, slot3)
 				end
 
 				for slot12, slot13 in ipairs(slot6.weapon_id_list) do
-					slot3_0.getWeaponResource(slot13, slot4_1)
+					slot3_0.getWeaponResource(slot13, slot4_1, slot2_1)
 				end
 
 				for slot13, slot14 in ipairs(slot6.buff_list) do
@@ -409,7 +409,7 @@ slot3_0.GetResFromSkill = function(slot0, slot1_1, slot2_1, slot3)
 			slot6 = slot5.arg_list.weapon_id
 
 			if slot6 ~= nil then
-				slot3_0.getWeaponResource(slot6, slot4_1)
+				slot3_0.getWeaponResource(slot6, slot4_1, slot2_1)
 			end
 
 			slot7 = slot5.arg_list.buff_id
