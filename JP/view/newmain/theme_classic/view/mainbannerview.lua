@@ -16,15 +16,24 @@ slot0_0.Init = function(slot0)
 
 	slot0:UpdateItems(slot1)
 
-	slot0.banners = slot1
+	slot0.banners = slot1 or {}
 end
 
-slot0_0.Refresh = function(slot0)
-	if #slot0.banners ~= #getProxy(ActivityProxy):getBannerDisplays() then
-		slot0:Clear()
-		slot0:Init()
+slot0_0.Refresh = function(slot0_1)
+	local slot1
+	if not slot0_1.banners then
+		return
+	end
+
+	slot1 = getProxy(ActivityProxy):getBannerDisplays()
+
+	if #slot0_1.banners ~= #slot1 or _.any(slot1, function (slot0)
+		return not table.contains(slot0_1.banners, slot0)
+	end) then
+		slot0_1:Clear()
+		slot0_1:Init()
 	else
-		slot0.scrollSnap:Resume()
+		slot0_1.scrollSnap:Resume()
 	end
 end
 

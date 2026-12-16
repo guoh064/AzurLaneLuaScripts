@@ -69,11 +69,22 @@ end
 setParent = SetParent
 
 setText = function(slot0, slot1)
+	local slot2, slot3
 	if not slot1 then
 		return
 	end
 
-	slot0.GetComponent(slot0, typeof(Text)).text = tostring(slot1)
+	slot2 = slot0.GetComponent(slot0, typeof(Text))
+	slot3 = tostring(slot1)
+	slot2.text = slot3
+
+	if type(slot1) == "number" or not string.find(slot3, "[\\x80-\\xff]") then
+		return
+	end
+
+	if pg.FontMgr.CheckTextFontHaveHan(slot2.font, slot3) then
+		warning("出现了非思源字体使用中文的情况！！！报错配置:", slot3)
+	end
 end
 
 setTextInNewStyleBox = function(slot0, slot1)

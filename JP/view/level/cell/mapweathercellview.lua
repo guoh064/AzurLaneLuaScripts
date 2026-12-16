@@ -52,6 +52,17 @@ slot0_0.Update = function(slot0_1, slot1)
 	end
 end
 
+slot0_0.Clear = function(slot0)
+	for slot4, slot5 in pairs(slot0.weatherPrefabs) do
+		if isa(slot5, RequestPackage) then
+			slot0:GetLoader():CancelRequest(slot5)
+		end
+	end
+
+	table.clear(slot0.weatherPrefabs)
+	slot0_0.super.Clear(slot0)
+end
+
 slot0_0.OnLoadedPrefab = function(slot0, slot1, slot2)
 	local slot4, slot3_1
 	if slot2 == ChapterConst.FlagWeatherFog then

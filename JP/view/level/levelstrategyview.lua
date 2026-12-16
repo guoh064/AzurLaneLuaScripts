@@ -65,7 +65,12 @@ end
 slot0_0.setAfterDownload = function(slot0_1, slot1, slot2)
 	GetImageSpriteFromAtlasAsync("strategyicon/" .. slot2.icon, "", slot0_1.icon)
 
-	if slot2.type == 1 then
+	if slot2.type == ChapterConst.StgTypeForm then
+		setText(slot0_1.count, "")
+		setActive(slot0_1.tips, true)
+		setActive(slot0_1.txSwitch, true)
+		setActive(slot0_1.txUse, false)
+	elseif slot2.type == ChapterConst.StgTypeSpecialForm then
 		setText(slot0_1.count, "")
 		setActive(slot0_1.tips, true)
 		setActive(slot0_1.txSwitch, true)

@@ -42,7 +42,9 @@ slot0.getSortGoods = function(slot0)
 	slot1 = {}
 
 	for slot5, slot6 in pairs(slot0.goods) do
-		table.insert(slot1, slot6)
+		if slot6:ShouldShow() then
+			table.insert(slot1, slot6)
+		end
 	end
 
 	slot0:SortGoods(slot1)
@@ -86,7 +88,7 @@ slot0.GetSplitNameCodes = function(slot0)
 end
 
 slot0.GetSplitCommodities = function(slot0)
-	local slot1, slot7
+	local slot1, slot7, slot13
 	slot1 = {}
 
 	if slot0.config and slot0.config.config_client and slot0.config.config_client.category then
@@ -94,7 +96,11 @@ slot0.GetSplitCommodities = function(slot0)
 			slot7 = {}
 
 			for slot11, slot12 in ipairs(slot6[2]) do
-				table.insert(slot7, slot0.goods[slot12])
+				slot13 = slot0.goods[slot12]
+
+				if slot13 and slot13:ShouldShow() then
+					table.insert(slot7, slot13)
+				end
 			end
 
 			slot0:SortGoods(slot7)
@@ -107,6 +113,23 @@ end
 
 slot0.bindConfigTable = function(slot0)
 	return pg.activity_shop_template
+end
+
+slot0.HasNpcLimit = function(slot0, slot1)
+	local slot7
+	for slot5, slot6 in pairs(slot0.goods) do
+		slot7 = slot6:getConfig("limit_args")
+
+		if type(slot7) == "table" then
+			for slot11, slot12 in ipairs(slot7) do
+				if slot12[1] == ShopArgs.LIMIT_ARGS_NPC and (not slot1 or slot12[2] == slot1) then
+					return true
+				end
+			end
+		end
+	end
+
+	return false
 end
 
 slot0.getGoodsById = function(slot0, slot1)

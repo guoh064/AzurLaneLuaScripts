@@ -1150,24 +1150,33 @@ slot0_0.updateStageStrategy = function(slot0_1)
 end
 
 slot0_0.updateStageStrategyAfterDownload = function(slot0_1)
-	local slot2, slot4, slot5, slot6, slot7, slot1_1, slot3_1, slot8_1, slot9_1, slot10_1
+	local slot2, slot3, slot5, slot6, slot7, slot8, slot1_1, slot4_1, slot9_1, slot10_1, slot11_1
 	slot1_1 = slot0_1.contextData.chapterVO
-	slot2 = findTF(slot0_1.rightStage, "event")
-	slot3_1 = findTF(slot2, "detail")
-	slot4 = findTF(slot3_1, "click")
-	slot5 = findTF(slot3_1, "items")
-	slot6 = slot5:GetComponent(typeof(GridLayoutGroup))
-	slot7 = slot0_1._showStrategyDetail and slot2_0
-	slot6.cellSize = slot7 or slot3_0
-	slot7 = findTF(slot5, "item")
-	slot8_1 = findTF(slot2, "collapse")
+	slot2 = slot1_1 and slot1_1.fleet
 
-	setActive(slot7, false)
+	if slot2 and slot2.pendingSpecialFormOffTipName then
+		slot3 = slot2.pendingSpecialFormOffTipName
+		slot2.pendingSpecialFormOffTipName = nil
 
-	slot9_1 = slot1_1:GetInteractableStrategies()
-	slot10_1 = nil
+		pg.TipsMgr.GetInstance():ShowTips(i18n("chapter_tip_change_special_off", slot3))
+	end
 
-	slot10_1 = function(slot0_2, slot1_2, slot2_2)
+	slot3 = findTF(slot0_1.rightStage, "event")
+	slot4_1 = findTF(slot3, "detail")
+	slot5 = findTF(slot4_1, "click")
+	slot6 = findTF(slot4_1, "items")
+	slot7 = slot6:GetComponent(typeof(GridLayoutGroup))
+	slot8 = slot0_1._showStrategyDetail and slot2_0
+	slot7.cellSize = slot8 or slot3_0
+	slot8 = findTF(slot6, "item")
+	slot9_1 = findTF(slot3, "collapse")
+
+	setActive(slot8, false)
+
+	slot10_1 = slot1_1:GetInteractableStrategies()
+	slot11_1 = nil
+
+	slot11_1 = function(slot0_2, slot1_2, slot2_2)
 		local slot3, slot4, slot7, slot8, slot5_2, slot6_2
 		if slot0_2 ~= UIItemList.EventUpdate then
 			return
@@ -1178,7 +1187,7 @@ slot0_0.updateStageStrategyAfterDownload = function(slot0_1)
 		setActive(slot3, slot0_1._showStrategyDetail)
 
 		slot4 = slot2_2:Find("icon")
-		slot5_2 = slot9_1[slot1_2 + 1]
+		slot5_2 = slot10_1[slot1_2 + 1]
 		slot6_2, slot7 = nil
 
 		if slot5_2.id == ChapterConst.StrategyHuntingRange then
@@ -1201,10 +1210,10 @@ slot0_0.updateStageStrategyAfterDownload = function(slot0_1)
 
 		GetImageSpriteFromAtlasAsync("strategyicon/" .. slot7, "", slot4:Find("icon"))
 		onButton(slot0_1, slot4, function ()
-			local slot1
+			local slot2
 			if slot5_2.id == ChapterConst.StrategyHuntingRange then
 				slot0_1.grid:toggleHuntingRange()
-				slot10_1(slot0_2, slot1_2, slot2_2)
+				slot11_1(slot0_2, slot1_2, slot2_2)
 			elseif slot5_2.id == ChapterConst.StrategySubAutoAttack then
 				pg.TipsMgr.GetInstance():ShowTips(i18n("ai_change_" .. 1 - slot1_1.subAutoAttack + 1))
 				slot0_1:emit(LevelMediator2.ON_OP, {
@@ -1212,8 +1221,8 @@ slot0_0.updateStageStrategyAfterDownload = function(slot0_1)
 					arg1 = 1 - slot1_1.subAutoAttack
 				})
 			else
+				local slot0_3
 				if slot5_2.id == ChapterConst.StrategyExchange then
-					local slot0_3
 					slot0_3 = slot1_1:getNextValidIndex()
 
 					if slot0_3 > 0 and slot5_2.count > 0 then
@@ -1267,12 +1276,28 @@ slot0_0.updateStageStrategyAfterDownload = function(slot0_1)
 					slot0_1:SwitchBottomStagePanel(true)
 					slot0_1.grid:updateQuadCells(ChapterConst.QuadStateExpel)
 				elseif slot6_2 == ChapterConst.StgTypeForm then
-					slot1 = table.indexof(ChapterConst.StrategyForms, slot5_2.id)
+					slot0_3 = slot1_1.fleet
+					slot2 = nil
 
 					slot0_1:emit(LevelMediator2.ON_OP, {
 						type = ChapterConst.OpStrategy,
-						id = slot1_1.fleet.id,
-						arg1 = ChapterConst.StrategyForms[slot1 % #ChapterConst.StrategyForms + 1]
+						id = slot0_3.id,
+						arg1 = (not (slot5_2.id == slot0_3:getActiveFormationStg()) or ChapterConst.StrategyForms[table.indexof(ChapterConst.StrategyForms, slot5_2.id) % #ChapterConst.StrategyForms + 1]) and slot5_2.id
+					})
+				elseif slot6_2 == ChapterConst.StgTypeSpecialForm then
+					slot0_3 = slot1_1.fleet
+					slot2 = slot0_3:getSpecialFormClickTarget(slot5_2.id, slot5_2.id == slot0_3:getActiveFormationStg())
+
+					if slot2 == 0 then
+						pg.TipsMgr.GetInstance():ShowTips(i18n("chapter_tip_change_special_ban"))
+
+						return
+					end
+
+					slot0_1:emit(LevelMediator2.ON_OP, {
+						type = ChapterConst.OpStrategy,
+						id = slot0_3.id,
+						arg1 = slot2
 					})
 				else
 					slot0_1:emit(LevelUIConst.DISPLAY_STRATEGY_INFO, slot5_2)
@@ -1280,10 +1305,18 @@ slot0_0.updateStageStrategyAfterDownload = function(slot0_1)
 			end
 		end, SFX_PANEL)
 
-		if slot6_2 == ChapterConst.StgTypeForm then
+		if slot6_2 == ChapterConst.StgTypeForm or slot6_2 == ChapterConst.StgTypeSpecialForm then
 			setText(slot4:Find("nums"), "")
-			setActive(slot4:Find("mask"), false)
-			setActive(slot4:Find("selected"), true)
+
+			slot8 = slot1_1.fleet
+
+			setActive(slot4:Find("selected"), slot5_2.id == slot8:getActiveFormationStg())
+
+			if slot6_2 == ChapterConst.StgTypeSpecialForm then
+				setActive(slot4:Find("mask"), not slot8:canActivateSpecialForm(slot5_2.id))
+			else
+				setActive(slot4:Find("mask"), false)
+			end
 		else
 			setText(slot4:Find("nums"), slot5_2.count or "")
 			setActive(slot4:Find("mask"), slot5_2.count == 0)
@@ -1291,14 +1324,14 @@ slot0_0.updateStageStrategyAfterDownload = function(slot0_1)
 		end
 	end
 
-	UIItemList.StaticAlign(slot5, slot7, #slot9_1, slot10_1)
-	onButton(slot0_1, slot4, function ()
-		shiftPanel(slot3_1, slot3_1.rect.width + 200, nil, 0.3, 0, true, nil, LeanTweenType.easeOutSine)
-		shiftPanel(slot8_1, -30, nil, 0.3, 0, true, nil, LeanTweenType.easeOutSine)
+	UIItemList.StaticAlign(slot6, slot8, #slot10_1, slot11_1)
+	onButton(slot0_1, slot5, function ()
+		shiftPanel(slot4_1, slot4_1.rect.width + 200, nil, 0.3, 0, true, nil, LeanTweenType.easeOutSine)
+		shiftPanel(slot9_1, -30, nil, 0.3, 0, true, nil, LeanTweenType.easeOutSine)
 	end, SFX_PANEL)
-	onButton(slot0_1, slot8_1, function ()
-		shiftPanel(slot3_1, 35, nil, 0.3, 0, true, nil, LeanTweenType.easeOutSine)
-		shiftPanel(slot8_1, slot8_1.rect.width + 200, nil, 0.3, 0, true, nil, LeanTweenType.easeOutSine)
+	onButton(slot0_1, slot9_1, function ()
+		shiftPanel(slot4_1, 35, nil, 0.3, 0, true, nil, LeanTweenType.easeOutSine)
+		shiftPanel(slot9_1, slot9_1.rect.width + 200, nil, 0.3, 0, true, nil, LeanTweenType.easeOutSine)
 	end, SFX_PANEL)
 end
 

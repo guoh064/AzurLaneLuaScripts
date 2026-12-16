@@ -31,7 +31,7 @@ slot0_0.didEnter = function(slot0)
 
 	slot2 = pg.activity_secret_template[slot0.contextData.id]
 
-	setImageSprite(slot0.uiContentImage, GetSpriteFromAtlas(slot2.desc[1], slot2.desc[2]), true)
+	setImageSprite(slot0.uiContentImage, LoadSprite(slot2.desc[1], slot2.desc[2]), true)
 	slot0:PlayVoice(slot2.voice)
 end
 

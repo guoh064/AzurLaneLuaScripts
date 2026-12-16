@@ -25,10 +25,15 @@ slot1_0.DoDataEffectWithoutTarget = function(slot0, slot1)
 end
 
 slot1_0._GetWeapon = function(slot0, slot1)
+	local slot3
 	slot2 = nil
 
 	if slot0._weaponType == "AirAssist" then
-		slot2 = slot1:GetAirAssistQueue():GetQueueHead()
+		slot3 = slot1:GetAirAssistQueue()
+		slot2 = slot3 and slot3:GetQueueHead()
+	elseif slot0._weaponType == "ChargeWeapon" then
+		slot3 = slot1:GetChargeQueue()
+		slot2 = slot3 and slot3:GetQueueHead()
 	end
 
 	return slot2

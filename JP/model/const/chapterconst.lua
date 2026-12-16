@@ -1,4 +1,4 @@
-local slot1, slot0_0
+local slot1, slot7, slot0_0
 slot0_0 = class("ChapterConst")
 slot0_0.ExitFromChapter = 0
 slot0_0.ExitFromMap = 1
@@ -141,6 +141,7 @@ slot0_0.StgTypeBindChapter = 5
 slot0_0.StgTypeBindFleetPassive = 6
 slot0_0.StgTypeBindSupportConsume = 7
 slot0_0.StgTypeStatus = 10
+slot0_0.StgTypeSpecialForm = 11
 slot0_0.StrategyAmmoRich = 10001
 slot0_0.StrategyAmmoPoor = 10002
 slot0_0.StrategyHuntingRange = -1
@@ -396,8 +397,16 @@ slot1 = function(slot0, slot1)
 	slot0_0.Buff2Stg[slot1.buff_id] = slot0
 end
 
+slot0_0.SpecialFormations = {}
+
 for slot5, slot6 in ipairs(pg.strategy_data_template.all) do
-	slot1(slot6, pg.strategy_data_template[slot6])
+	slot7 = pg.strategy_data_template[slot6]
+
+	slot1(slot6, slot7)
+
+	if slot7.type == slot0_0.StgTypeSpecialForm then
+		slot0_0.SpecialFormations[slot6] = slot7.arg or {}
+	end
 end
 
 slot0_0.HpGreen = 3000

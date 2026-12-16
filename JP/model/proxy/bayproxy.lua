@@ -3,6 +3,7 @@ slot0_0 = class("BayProxy", import(".NetProxy"))
 slot0_0.SHIP_ADDED = "ship added"
 slot0_0.SHIP_REMOVED = "ship removed"
 slot0_0.SHIP_UPDATED = "ship updated"
+slot0_0.ACTIVITY_NPC_UPDATED = "BayProxy ACTIVITY_NPC_UPDATED"
 slot0_0.SHIP_EQUIPMENT_ADDED = "ship equipment added"
 slot0_0.SHIP_EQUIPMENT_REMOVED = "ship equipment removed"
 
@@ -255,6 +256,10 @@ slot0_0.addShip = function(slot0, slot1, slot2)
 
 	if getProxy(PlayerProxy):getInited() then
 		slot0:sendNotification(slot0_0.SHIP_ADDED, slot1:clone())
+
+		if slot1:isActivityNpc() then
+			slot0:NotifyActivityNpcUpdated(slot1.activityNpc)
+		end
 	end
 end
 
@@ -409,6 +414,19 @@ slot0_0.getConfigShipCount = function(slot0, slot1)
 	return slot2
 end
 
+slot0_0.getConfigShips = function(slot0, slot1)
+	local slot2
+	slot2 = {}
+
+	for slot6, slot7 in pairs(slot0.data) do
+		if slot7.configId == slot1 then
+			table.insert(slot2, slot7)
+		end
+	end
+
+	return slot2
+end
+
 slot0_0.getShips = function(slot0)
 	local slot1
 	slot1 = {}
@@ -467,6 +485,11 @@ end
 
 slot0_0.RawGetShipById = function(slot0, slot1)
 	return slot0.data[slot1]
+end
+
+slot0_0.NotifyActivityNpcUpdated = function(slot0, slot1)
+	slot0:sendNotification(slot0_0.ACTIVITY_NPC_UPDATED, slot1)
+	getProxy(ShopsProxy):RefreshNpcActivityShops(slot1)
 end
 
 slot0_0.getActivityNPCShipByActId = function(slot0, slot1)
@@ -531,6 +554,16 @@ slot0_0.updateShip = function(slot0, slot1)
 	end
 
 	slot0:sendNotification(slot0_0.SHIP_UPDATED, slot1:clone())
+
+	if slot2.activityNpc ~= slot1.activityNpc then
+		if slot2:isActivityNpc() then
+			slot0:NotifyActivityNpcUpdated(slot2.activityNpc)
+		end
+
+		if slot1:isActivityNpc() then
+			slot0:NotifyActivityNpcUpdated(slot1.activityNpc)
+		end
+	end
 end
 
 slot0_0.removeShip = function(slot0, slot1)
@@ -562,6 +595,10 @@ slot0_0.removeShipById = function(slot0, slot1)
 	slot2:display("removed")
 	slot0:UpdateShipEquipAndSkinCount(slot2, false)
 	slot0:sendNotification(slot0_0.SHIP_REMOVED, slot2)
+
+	if slot2:isActivityNpc() then
+		slot0:NotifyActivityNpcUpdated(slot2.activityNpc)
+	end
 end
 
 slot0_0.findShipByGroup = function(slot0, slot1)

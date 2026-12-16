@@ -298,6 +298,10 @@ slot0_0.UpdatePainting = function(slot0, slot1)
 	for slot8, slot9 in ipairs(slot0.btns) do
 		slot10 = slot9:IsActive(slot2)
 
+		if isa(slot2, VirtualCgCharShip) then
+			slot10 = false
+		end
+
 		if slot10 then
 			table.insert(slot4, slot9)
 		end

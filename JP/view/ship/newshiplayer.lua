@@ -622,7 +622,8 @@ slot0_0.didEnter = function(slot0_1)
 			return
 		end
 
-		SettingsOtherPanel.OnCommonSwitchByKey(DISPLAY_SHIP_GET_EFFECT, slot0)
+		PlayerPrefs.SetInt(DISPLAY_SHIP_GET_EFFECT, slot0 and 1 or 0)
+		PlayerPrefs.Save()
 
 		if slot0 then
 			pg.TipsMgr.GetInstance():ShowTips(i18n("trun_on_display_ship_get_repeat"))
@@ -896,7 +897,7 @@ slot0_0.starsAnimation = function(slot0_1)
 
 				slot0_1.inAnimating = false
 
-				setActive(slot0_1.npc, slot0_1._shipVO:isActivityNpc())
+				UpdateNpcTag(slot0_1.npc, slot0_1._shipVO, nil, "npc_tag_big")
 				setActive(slot0_1._shade, false)
 			end, go(slot0_1.metaRepeatTF), slot0_1.metaRepeatTF.rect.width, 0, 1)
 
@@ -912,7 +913,7 @@ slot0_0.starsAnimation = function(slot0_1)
 		else
 			slot0_1.inAnimating = false
 
-			setActive(slot0_1.npc, slot0_1._shipVO:isActivityNpc())
+			UpdateNpcTag(slot0_1.npc, slot0_1._shipVO, nil, "npc_tag_big")
 			setActive(slot0_1._shade, false)
 		end
 	end)

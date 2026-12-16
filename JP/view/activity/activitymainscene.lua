@@ -366,7 +366,7 @@ slot0_0.createEntranceData = function()
 					for slot3, slot4 in ipairs(slot6_1.act_ids) do
 						slot5 = getProxy(ActivityProxy):getActivityById(slot4)
 
-						if slot5 and not slot5:isEnd() then
+						if slot5 and not slot5:isHide() then
 							return true
 						end
 					end

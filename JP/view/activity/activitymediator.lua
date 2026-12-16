@@ -525,6 +525,48 @@ slot0_0.initNotificationHandleDic = function(slot0_1)
 		[ActivityProxy.ACTIVITY_DELETED] = function (slot0, slot1)
 			slot0.viewComponent:removeActivity(slot1:getBody())
 		end,
+		[ActivityPageSyncCommand.PAGE_ADD] = function (slot0, slot1)
+			local slot8
+			slot2 = getProxy(ActivityProxy)
+
+			for slot6, slot7 in ipairs(slot1:getBody()) do
+				slot8 = slot2:getActivityById(slot7)
+
+				if slot8 then
+					slot0.viewComponent:updateActivity(slot8)
+				end
+			end
+		end,
+		[ActivityPageSyncCommand.PAGE_REMOVE] = function (slot0, slot1)
+			local slot2, slot4, slot5, slot9, slot10, slot3_2
+			slot2 = getProxy(ActivityProxy)
+			slot3_2 = {}
+
+			for slot7, slot8 in ipairs(slot1:getBody()) do
+				slot9 = ActivityConst.PageIdLink[slot8]
+				slot9 = slot9 or slot8
+				slot10 = slot2:getActivityById(slot9)
+
+				if not slot10 or not slot10:isShow() then
+					table.insert(slot3_2, slot9)
+				end
+			end
+
+			slot4 = slot0.viewComponent.activities or {}
+			slot5 = underscore.reduce(slot4, 0, function (slot0, slot1)
+				return table.contains(slot3_2, slot1.id) and slot0 or slot0 + 1
+			end)
+
+			if #slot4 > 0 and slot5 == 0 then
+				slot0:sendNotification(GAME.FORCE_RETURN_HOME)
+
+				return
+			end
+
+			for slot9, slot10 in ipairs(slot3_2) do
+				slot0.viewComponent:removeActivity(slot10)
+			end
+		end,
 		[ActivityProxy.ACTIVITY_OPERATION_DONE] = function (slot0_2, slot1)
 			local slot2, slot4, slot3_2
 			slot2 = slot1:getBody()

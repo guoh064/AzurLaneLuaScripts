@@ -21,39 +21,49 @@ slot0_0.ACTIVITY_PT_ID = 110
 
 slot0_0.register = function(slot0_1)
 	slot0_1:on(11200, function (slot0)
-		local slot1, slot2, slot4, slot6, slot7
+		local slot1, slot2, slot3, slot5, slot6, slot7, slot8, slot13
+		slot1 = nil
+
+		if slot0_1.data and next(slot0_1.data) then
+			slot1 = {}
+
+			for slot5, slot6 in pairs(slot0_1.data) do
+				slot1[slot6.id] = slot6:isLevelLimited()
+			end
+		end
+
 		slot0_1.data = {}
 		slot0_1.params = {}
 		slot0_1.hxList = {}
 		slot0_1.stopList = {}
 
 		if slot0.hx_list then
-			for slot4, slot5 in ipairs(slot0.hx_list) do
-				table.insert(slot0_1.hxList, slot5)
+			for slot5, slot6 in ipairs(slot0.hx_list) do
+				table.insert(slot0_1.hxList, slot6)
 			end
 		end
 
-		for slot4, slot5 in ipairs(slot0.activity_list) do
-			if not pg.activity_template[slot5.id] then
-				Debugger.LogError("活动acvitity_template不存在: " .. slot5.id)
+		for slot5, slot6 in ipairs(slot0.activity_list) do
+			if not pg.activity_template[slot6.id] then
+				Debugger.LogError("活动acvitity_template不存在: " .. slot6.id)
 			else
-				slot6 = Activity.Create(slot5)
-				slot7 = slot6:getConfig("type")
+				slot7 = Activity.Create(slot6)
+				slot8 = slot7:getConfig("type")
 
-				if slot7 == ActivityConst.ACTIVITY_TYPE_PARAMETER then
-					slot0_1:addActivityParameter(slot6)
-				elseif slot7 == ActivityConst.ACTIVITY_TYPE_EVENT_SINGLE then
-					slot0_1:CheckDailyEventRequest(slot6)
+				if slot8 == ActivityConst.ACTIVITY_TYPE_PARAMETER then
+					slot0_1:addActivityParameter(slot7)
+				elseif slot8 == ActivityConst.ACTIVITY_TYPE_EVENT_SINGLE then
+					slot0_1:CheckDailyEventRequest(slot7)
 				else
-					slot0_1:CheckCreateActivityFleet(slot6, slot5)
+					slot0_1:CheckCreateActivityFleet(slot7, slot6)
 				end
 
-				slot0_1.data[slot5.id] = slot6
+				slot0_1.data[slot6.id] = slot7
 
-				if slot6.stopTime > 0 then
+				if slot7.stopTime > 0 then
 					table.insert(slot0_1.stopList, {
-						slot6.stopTime,
-						slot6.id
+						slot7.stopTime,
+						slot7.id
 					})
 					table.sort(slot0_1.stopList, CompareFuncs({
 						function (slot0)
@@ -64,16 +74,16 @@ slot0_0.register = function(slot0_1)
 			end
 		end
 
-		slot1 = slot0_1:getActivityByType(ActivityConst.ACTIVITY_TYPE_CHALLENGE)
+		slot2 = slot0_1:getActivityByType(ActivityConst.ACTIVITY_TYPE_CHALLENGE)
 
-		if slot1 and not slot1:isEnd() then
+		if slot2 and not slot2:isEnd() then
 			slot0_1:sendNotification(GAME.CHALLENGE2_INFO, {})
 		end
 
-		slot2 = slot0_1:getActivityByType(ActivityConst.ACTIVITY_TYPE_TASK_LIST_MONITOR)
+		slot3 = slot0_1:getActivityByType(ActivityConst.ACTIVITY_TYPE_TASK_LIST_MONITOR)
 
-		if slot2 and not slot2:isEnd() and slot2.data1 == 0 then
-			slot0_1:monitorTaskList(slot2)
+		if slot3 and not slot3:isEnd() and slot3.data1 == 0 then
+			slot0_1:monitorTaskList(slot3)
 		end
 
 		pg.ShipFlagMgr.GetInstance():UpdateFlagShips("inElite");
@@ -88,13 +98,40 @@ slot0_0.register = function(slot0_1)
 			slot0_1:sendNotification(GAME.REQUEST_ATELIER, slot0.id)
 		end)()
 
-		slot4 = slot0_1:getActivityByType(ActivityConst.ACTIVITY_TYPE_COLLECTION_EVENT)
+		slot5 = slot0_1:getActivityByType(ActivityConst.ACTIVITY_TYPE_COLLECTION_EVENT)
 
-		if slot4 and not slot4:isEnd() then
+		if slot5 and not slot5:isEnd() then
 			getProxy(EventProxy):CheckAddActivityEvent()
 		end
 
 		BuffHelper.GetAllBuff()
+
+		if slot1 then
+			slot6 = {}
+			slot7 = {}
+
+			for slot11, slot12 in pairs(slot0_1.data) do
+				if slot12:getConfig("is_show") > 0 then
+					slot13 = slot12:isLevelLimited()
+
+					if slot13 and not slot1[slot11] then
+						table.insert(slot6, slot11)
+					end
+
+					if not slot13 and slot1[slot11] then
+						table.insert(slot7, slot11)
+					end
+				end
+			end
+
+			if #slot6 > 0 or #slot7 > 0 then
+				slot0_1:sendNotification(GAME.ACTIVITY_PAGE_SYNC, {
+					addIds = slot7,
+					removeIds = slot6,
+					reason = ActivityConst.PAGE_SYNC_REASON.GMT_LEVEL_LIMIT
+				})
+			end
+		end
 	end)
 	slot0_1:on(11201, function (slot0)
 		local slot1, slot2
@@ -617,8 +654,8 @@ slot0_0.checkHxActivity = function(slot0, slot1)
 	return false
 end
 
-slot0_0.getBannerDisplays = function(slot0)
-	local slot1, slot8, slot4_1
+slot0_0.getBannerDisplays = function(slot0_1)
+	local slot1, slot8
 	slot1 = _(pg.activity_banner.all):chain():map(function (slot0)
 		return pg.activity_banner[slot0]
 	end):filter(function (slot0)
@@ -633,10 +670,7 @@ slot0_0.getBannerDisplays = function(slot0)
 		end
 	end
 
-	slot4_1 = pg.SdkMgr.GetInstance()
-	slot4_1 = slot4_1:GetChannelUIDIncludeHarmony()
-
-	return _.select(_.select(slot1, function (slot0)
+	return _.filter(_.select(slot1, function (slot0)
 		local slot1
 		slot1 = slot0.platform
 
@@ -646,15 +680,46 @@ slot0_0.getBannerDisplays = function(slot0)
 
 		return true
 	end), function (slot0)
-		local slot1
-		slot1 = slot0.channel
+		return slot0.type ~= GAMEUI_BANNER_3 or not slot0_1:IsActivityLevelLimited(tonumber(slot0.param))
+	end)
+end
 
-		if slot1 and type(slot1) == "table" and #slot1 > 0 then
-			return table.contains(slot1, slot4_1)
+slot0_0.IsActivityLevelLimited = function(slot0, slot1)
+	local slot2
+	slot2 = slot1 and slot0:getActivityById(slot1)
+
+	return slot2 ~= nil and slot2:isLevelLimited()
+end
+
+slot0_0.OnPlayerLevelChanged = function(slot0, slot1, slot2)
+	local slot3, slot4, slot10, slot11
+	if not slot0.data or slot1 == slot2 then
+		return
+	end
+
+	slot3 = {}
+	slot4 = {}
+
+	for slot8, slot9 in pairs(slot0.data) do
+		slot10 = slot9:isLevelLimited(slot1)
+		slot11 = slot9:isLevelLimited(slot2)
+
+		if slot10 and not slot11 then
+			table.insert(slot3, slot8)
 		end
 
-		return true
-	end)
+		if not slot10 and slot11 then
+			table.insert(slot4, slot8)
+		end
+	end
+
+	if #slot3 > 0 or #slot4 > 0 then
+		slot0:sendNotification(GAME.ACTIVITY_PAGE_SYNC, {
+			addIds = slot3,
+			removeIds = slot4,
+			reason = ActivityConst.PAGE_SYNC_REASON.PLAYER_LEVEL_UP
+		})
+	end
 end
 
 slot0_0.getActiveBannerByType = function(slot0, slot1)
@@ -755,7 +820,7 @@ slot0_0.findNextAutoActivity = function(slot0, slot1)
 
 	if not slot2 then
 		for slot9, slot10 in pairs(slot0.data) do
-			if not slot10:isShow() and slot10:getConfig("type") == ActivityConst.ACTIVITY_TYPE_7DAYSLOGIN and slot10.data1 < #pg.activity_7_day_sign[slot10:getConfig("config_id")].front_drops and not slot3:IsSameDay(slot4, slot10.data2) and slot10.data2 < slot4 then
+			if not slot10:isShow() and slot10:getConfig("type") == ActivityConst.ACTIVITY_TYPE_7DAYSLOGIN and slot10.data1 < #pg.activity_7_day_sign[slot10:getConfig("config_id")].front_drops and not slot3:IsSameDay(slot4, slot10.data2) and slot10.data2 < slot4 and not slot10:isLevelLimited() then
 				slot2 = slot10
 
 				break

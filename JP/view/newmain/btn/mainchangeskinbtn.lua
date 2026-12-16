@@ -15,7 +15,7 @@ slot0.Flush = function(slot0, slot1)
 end
 
 slot0.UpdateChangeSkinBtn = function(slot0)
-	local slot2, slot3
+	local slot2, slot3, slot4
 	slot1 = nil
 
 	if getProxy(SettingsProxy):IsOpenRandomFlagShip() then
@@ -28,13 +28,18 @@ slot0.UpdateChangeSkinBtn = function(slot0)
 	end
 
 	slot2 = getProxy(SettingsProxy):GetFlagShipDisplayMode()
-	slot3 = slot2 == FlAG_SHIP_DISPLAY_ONLY_EDUCATECHAR and 0 or #slot1
+	slot3 = getProxy(SettingsProxy):GetFlagCgShipDisplayMode()
+	slot4 = (slot2 == FlAG_SHIP_DISPLAY_ONLY_EDUCATECHAR or slot3 == FlAG_SHIP_DISPLAY_ONLY_CG) and 0 or #slot1
 
-	if getProxy(PlayerProxy):getRawData():ExistEducateChar() and slot2 ~= FlAG_SHIP_DISPLAY_ONLY_SHIP then
-		slot3 = slot3 + 1
+	if getProxy(PlayerProxy):getRawData():ExistEducateChar() and slot2 ~= FlAG_SHIP_DISPLAY_NO_EDUCATECHAR then
+		slot4 = slot4 + 1
 	end
 
-	setActive(slot0._tf, slot3 > 1)
+	if getProxy(PlayerProxy):getRawData():ExistCgChar() and slot3 ~= FlAG_SHIP_DISPLAY_NO_CG then
+		slot4 = slot4 + 1
+	end
+
+	setActive(slot0._tf, slot4 > 1)
 end
 
 return slot0

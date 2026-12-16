@@ -5,11 +5,10 @@ slot0_0.SELECT_CHAR_LIGHT_FADE_TIME = 0.3
 slot0_0.Ctor = function(slot0_1, slot1_1, slot2_1)
 	local slot3
 	slot0_0.super.Ctor(slot0_1)
-	slot0_1:setAutoLoaderRegister(true)
 
-	slot3 = slot0_1._loader
+	slot3 = PoolMgr.GetInstance()
 
-	slot3:GetPrefab("ui/" .. slot0_1:getUIName(), "", true, function (slot0)
+	slot3:GetUI(slot0_1:getUIName(), true, function (slot0)
 		slot0.transform:SetParent(slot1_1, false)
 		slot0_1:onUILoaded(slot0)
 
@@ -253,7 +252,7 @@ slot0_0.getMaxNum = function(slot0, slot1)
 end
 
 slot0_0.willExit = function(slot0)
-	slot0:setAutoLoaderRegister(false)
+	PoolMgr.GetInstance():ReturnUI(slot0:getUIName(), slot0._go)
 end
 
 slot0_0.getShipBluePrintCurExp = function(slot0, slot1)

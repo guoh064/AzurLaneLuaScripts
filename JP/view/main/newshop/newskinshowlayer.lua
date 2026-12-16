@@ -36,10 +36,12 @@ slot0_0.init = function(slot0)
 	slot0.spTF = slot0._tf:Find("painting/paint/spinePainting")
 	slot0.spBg = slot0._tf:Find("painting/paintBg/spinePainting")
 	slot0.equipBtn = slot0._tf:Find("adapt/equipBtn")
+	slot0.noShipBtn = slot0._tf:Find("adapt/noShipBtn")
 
 	setText(slot0._tf:Find("bgs/empty/Text"), i18n("shop_new_unfound"))
 	setText(slot0._tf:Find("adapt/top/title/Text"), i18n("shop_new_shop"))
 	setText(slot0.equipBtn:Find("Text"), i18n("shop_new_wear"))
+	setText(slot0.noShipBtn:Find("Text"), i18n("common_not_get_ship"))
 	setActive(slot0.switchPreviewBtn, false)
 	setActive(slot0.limitTime, false)
 
@@ -89,6 +91,9 @@ slot0_0.didEnter = function(slot0_1)
 
 		slot0_1.selectShipPage:ExecuteAction("Show", slot0_1.shipSkin)
 	end, SFX_PANEL)
+	onButton(slot0_1, slot0_1.noShipBtn, function ()
+		pg.TipsMgr.GetInstance():ShowTips(i18n("without_ship_to_wear"))
+	end, SFX_PANEL)
 	onButton(slot0_1, slot0_1.changeSkin, function ()
 		if ShipSkin.IsChangeSkin(slot0_1.skinId) then
 			slot0_1.changeSkinId = ShipSkin.GetChangeSkinNextId(slot0_1.skinId)
@@ -127,6 +132,11 @@ slot0_0.UpdateMainView = function(slot0)
 	slot0:FlushTag()
 	slot0:FlushBG()
 	slot0:FlushPainting()
+
+	slot2 = slot0.shipSkin:CantUse()
+
+	setActive(slot0.equipBtn, not slot2)
+	setActive(slot0.noShipBtn, slot2)
 end
 
 slot0_0.FlushChangeSkin = function(slot0)

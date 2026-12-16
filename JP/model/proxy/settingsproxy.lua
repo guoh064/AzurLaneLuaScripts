@@ -1,4 +1,4 @@
-local slot0, slot1_0
+local slot0, slot1_0, slot2_0
 slot0 = class("SettingsProxy", pm.Proxy)
 
 slot0.onRegister = function(slot0)
@@ -216,18 +216,19 @@ slot0.getCurrentSecretaryIndex = function(slot0)
 end
 
 slot0.rotateCurrentSecretaryIndex = function(slot0)
-	local slot2
-	slot1 = function()
-		return getProxy(PlayerProxy):getRawData():ExistEducateChar() and getProxy(SettingsProxy):GetFlagShipDisplayMode() ~= FlAG_SHIP_DISPLAY_ONLY_SHIP
+	local slot3
+	slot4, slot5 = PlayerVitaeShipsPage.GetSlotMaxCnt()
+	slot3 = PlayerPrefs.GetInt("currentSecretaryIndex", 1) + 1
+
+	if slot5 + ((function ()
+		return getProxy(PlayerProxy):getRawData():ExistEducateChar() and getProxy(SettingsProxy):GetFlagShipDisplayMode() ~= FlAG_SHIP_DISPLAY_NO_EDUCATECHAR
+	end)() and 1 or 0) + ((function ()
+		return getProxy(PlayerProxy):getRawData():ExistCgChar() and getProxy(SettingsProxy):GetFlagCgShipDisplayMode() ~= FlAG_SHIP_DISPLAY_NO_CG
+	end)() and 1 or 0) < slot3 then
+		slot3 = 1
 	end
 
-	slot2 = PlayerPrefs.GetInt("currentSecretaryIndex", 1) + 1
-
-	if PlayerVitaeShipsPage.GetAllUnlockSlotCnt() < slot2 or slot2 == PlayerVitaeShipsPage.EDUCATE_CHAR_SLOT_ID and not slot1() then
-		slot2 = 1
-	end
-
-	slot0:setCurrentSecretaryIndex(slot2)
+	slot0:setCurrentSecretaryIndex(slot3)
 	pg.m02:sendNotification(GAME.ROTATE_PAINTING_INDEX)
 end
 
@@ -836,7 +837,40 @@ slot0.SetFlagShipDisplayMode = function(slot0, slot1)
 
 		PlayerPrefs.SetInt("flag-ship-display-mode" .. getProxy(PlayerProxy):getRawData().id, slot1)
 		PlayerPrefs.Save()
+
+		if slot1 == FlAG_SHIP_DISPLAY_ONLY_EDUCATECHAR then
+			slot0:SetFlagCgShipDisplayMode(FlAG_SHIP_DISPLAY_NO_CG)
+		end
+
+		if slot1 == FlAG_SHIP_DISPLAY_ALL and slot0:GetFlagCgShipDisplayMode() == FlAG_SHIP_DISPLAY_ONLY_CG then
+			slot0:SetFlagCgShipDisplayMode(FlAG_SHIP_DISPLAY_ALL_CG)
+		end
 	end
+end
+
+slot0.SetFlagCgShipDisplayMode = function(slot0, slot1)
+	if slot0.flagCgShipDisplayMode ~= slot1 then
+		slot0.flagCgShipDisplayMode = slot1
+
+		PlayerPrefs.SetInt("flag-cg-ship-display-mode" .. getProxy(PlayerProxy):getRawData().id, slot1)
+		PlayerPrefs.Save()
+
+		if slot1 == FlAG_SHIP_DISPLAY_ONLY_CG then
+			slot0:SetFlagShipDisplayMode(FlAG_SHIP_DISPLAY_NO_EDUCATECHAR)
+		end
+
+		if slot1 == FlAG_SHIP_DISPLAY_ALL_CG and slot0:GetFlagShipDisplayMode() == FlAG_SHIP_DISPLAY_ONLY_EDUCATECHAR then
+			slot0:SetFlagShipDisplayMode(FlAG_SHIP_DISPLAY_ALL)
+		end
+	end
+end
+
+slot0.GetFlagCgShipDisplayMode = function(slot0)
+	if not slot0.flagCgShipDisplayMode then
+		slot0.flagCgShipDisplayMode = PlayerPrefs.GetInt("flag-cg-ship-display-mode" .. getProxy(PlayerProxy):getRawData().id, FlAG_SHIP_DISPLAY_ALL_CG)
+	end
+
+	return slot0.flagCgShipDisplayMode
 end
 
 slot0.RecordContinuousOperationAutoSubStatus = function(slot0, slot1)
@@ -1185,6 +1219,55 @@ end
 slot0.RecordIslandRestEvet = function(slot0)
 	PlayerPrefs.SetInt(slot1_0 .. getProxy(PlayerProxy):getRawData().id, GetZeroTime())
 	PlayerPrefs.Save()
+end
+
+slot2_0 = "NPC_FLAG_SHIP_EVENT"
+
+slot0.SetNpcFlagShipRecord = function(slot0, slot1)
+	local slot3, slot4, slot5
+	slot3 = _.map(_.select(slot1, function (slot0)
+		local slot1, slot2
+		slot1 = getProxy(BayProxy)
+		slot2 = slot1
+		slot1 = slot1.RawGetShipById(slot2, slot0)
+
+		return slot1 and slot1:isActivityNpc()
+	end), function (slot0)
+		return slot0 .. "@" .. getProxy(BayProxy):RawGetShipById(slot0).configId
+	end)
+	slot4 = ""
+
+	if #slot3 > 0 then
+		slot4 = table.concat(slot3, "#")
+	end
+
+	slot5 = getProxy(PlayerProxy):getRawData().id
+
+	PlayerPrefs.SetString(slot2_0 .. slot5, slot4)
+	PlayerPrefs.SetInt("_" .. slot2_0 .. slot5, #slot1)
+	PlayerPrefs.Save()
+end
+
+slot0.GetNpcFlagShipRecord = function(slot0)
+	local slot1, slot3, slot5, slot11
+	slot1 = getProxy(PlayerProxy):getRawData().id
+	slot3 = PlayerPrefs.GetInt("_" .. slot2_0 .. slot1, 0)
+	slot5 = {}
+
+	for slot9, slot10 in ipairs(string.split(PlayerPrefs.GetString(slot2_0 .. slot1, ""), "#")) do
+		if slot10 and slot10 ~= "" then
+			slot11 = string.split(slot10, "@")
+
+			if #slot11 == 2 and tonumber(slot11[1]) and tonumber(slot11[2]) then
+				table.insert(slot5, {
+					tonumber(slot11[1]),
+					tonumber(slot11[2])
+				})
+			end
+		end
+	end
+
+	return slot5, slot3
 end
 
 slot0.Reset = function(slot0)

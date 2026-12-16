@@ -1,4 +1,4 @@
-local slot0_0, slot1_0, slot2_0, slot3_0, slot4_0, slot5_0, slot6_0, slot7_0, slot8_0, slot9_0, slot10_0, slot11_0, slot12_0, slot13_0, slot14_0, slot15_0, slot16_0, slot17_0, slot18_0, slot19_0, slot20_0, slot21_0, slot22_0, slot23_0, slot24_0, slot25_0, slot26_0, slot27_0
+local slot0_0, slot1_0, slot2_0, slot3_0, slot4_0, slot5_0, slot6_0, slot7_0, slot8_0, slot9_0, slot10_0, slot11_0, slot12_0, slot13_0, slot14_0, slot15_0, slot16_0, slot17_0, slot18_0, slot19_0, slot20_0, slot21_0, slot22_0, slot23_0, slot24_0, slot25_0, slot26_0, slot27_0, slot28_0, slot29_0, slot30_0, slot31_0
 slot0_0 = UnityEngine
 
 flog = function(slot0, slot1)
@@ -235,28 +235,50 @@ GetImageSpriteFromAtlasAsync = function(slot0_1, slot1_1, slot2, slot3_1)
 	end)
 end
 
-GetPrefabFromAtlasAsync = function(slot0_1, slot1_1, slot2_1)
-	local slot3_1
-	slot3_1 = pg.PoolMgr.GetInstance()
-	slot1_0[slot1_1] = slot0_1
+slot2_0 = setmetatable({}, {
+	__mode = "k"
+})
 
-	slot3_1:GetPrefab(slot0_1, "", true, function (slot0)
-		if IsNil(slot1_1) or slot1_0[slot1_1] ~= slot0_1 then
-			slot3_1:ReturnPrefab(slot0_1, "", slot0)
+UpdateNpcTag = function(slot0, slot1, slot2, slot3)
+	local slot4, slot5, slot6
+	slot5 = slot0
 
-			return
-		elseif tf(slot1_1):Find(slot0.name) then
-			slot3_1:ReturnPrefab(slot0_1, "", slot0)
+	if IsNil(slot5) then
+		return
+	end
 
-			slot0 = tf(slot1_1):Find(slot0.name).gameObject
-		else
-			setParent(slot0, slot1_1)
-		end
+	slot4 = tobool(slot1 and slot1:isActivityNpc()) and slot2 ~= false
 
-		slot1_0[slot1_1] = nil
+	setActive(slot0, slot4)
 
-		slot2_1(slot0)
-	end)
+	if not slot4 then
+		return
+	end
+
+	slot5 = slot0:GetComponent(typeof(Image))
+
+	if IsNil(slot5) then
+		return
+	end
+
+	slot6 = slot2_0[slot5]
+
+	if not slot6 then
+		slot6 = {
+			sprite = slot5.sprite,
+			size = slot5.rectTransform.sizeDelta
+		}
+		slot2_0[slot5] = slot6
+	end
+
+	if slot1:getGroupId() == pg.gameset.special_npc_flag.key_value then
+		GetImageSpriteFromAtlasAsync("ui/CommonUI_atlas", slot3 or "npc_tag", slot0, true)
+	else
+		slot1_0[slot5] = nil
+		slot5.enabled = true
+		slot5.sprite = slot6.sprite
+		slot5.rectTransform.sizeDelta = slot6.size
+	end
 end
 
 SetAction = function(slot0, slot1, slot2)
@@ -353,7 +375,7 @@ setPaintingPrefab = function(slot0, slot1, slot2, slot3, slot4, slot5_1)
 	PaintingShiftTransform(slot6_1, slot2, slot4)
 end
 
-slot2_0 = {}
+slot3_0 = {}
 
 setPaintingPrefabAsync = function(slot0, slot1, slot2, slot3, slot4)
 	slot5 = slot1
@@ -376,18 +398,18 @@ LoadPaintingPrefabAsync = function(slot0_1, slot1_1, slot2_1, slot3, slot4_1, sl
 	slot7 = GetOrAddComponent(slot8, "PaintingScaler")
 	slot7.FrameName = slot3 or ""
 	slot7.Tween = 1
-	slot2_0[slot0_1] = slot2_1
+	slot3_0[slot0_1] = slot2_1
 
 	PoolMgr.GetInstance():GetPainting(slot2_1, true, function (slot0)
 		local slot1, slot2, slot3
-		if IsNil(slot0_1) or slot2_0[slot0_1] ~= slot2_1 then
+		if IsNil(slot0_1) or slot3_0[slot0_1] ~= slot2_1 then
 			PoolMgr.GetInstance():ReturnPainting(slot2_1, slot0)
 
 			return
 		else
 			setParent(slot0, slot6_1, false)
 
-			slot2_0[slot0_1] = nil
+			slot3_0[slot0_1] = nil
 
 			ShipExpressionHelper.SetExpression(slot0, slot1_1)
 		end
@@ -417,7 +439,7 @@ LoadPaintingPrefabAsync = function(slot0_1, slot1_1, slot2_1, slot3, slot4_1, sl
 	PaintingShiftTransform(slot6_1, slot3, slot5)
 end
 
-slot3_0 = {
+slot4_0 = {
 	pifu = "skin_card_shift",
 	biandui = "formation_shift"
 }
@@ -425,7 +447,7 @@ slot3_0 = {
 PaintingShiftTransform = function(slot0, slot1, slot2)
 	local slot3, slot4, slot5, slot6
 	slot3 = slot0.parent:GetComponent(typeof(RectTransform))
-	slot4 = slot3_0[slot1]
+	slot4 = slot4_0[slot1]
 
 	if slot4 ~= nil and slot2 ~= nil then
 		slot5 = pg.ship_skin_newmainui_shift[slot2.skinID]
@@ -468,7 +490,7 @@ retPaintingPrefab = function(slot0, slot1, slot2)
 			end
 		end
 
-		slot2_0[slot0] = nil
+		slot3_0[slot0] = nil
 	end
 end
 
@@ -525,14 +547,14 @@ onLoadedPaintingPrefabAsync = function(slot0)
 	slot5 = slot0.defaultPaintingName
 	slot6 = slot0.callback
 
-	if IsNil(slot3) or slot2_0[slot3] ~= slot4 then
+	if IsNil(slot3) or slot3_0[slot3] ~= slot4 then
 		PoolMgr.GetInstance():ReturnPainting(slot4, slot1)
 
 		return
 	else
 		setParent(slot1, slot2, false)
 
-		slot2_0[slot3] = nil
+		slot3_0[slot3] = nil
 
 		ShipExpressionHelper.SetExpression(slot1, slot5)
 	end
@@ -571,7 +593,7 @@ end
 setCommanderPaintingPrefabAsync = function(slot0_1, slot1, slot2, slot3_1, slot4)
 	local slot8, slot5_1, slot6_1, slot7_1
 	slot5_1, slot6_1, slot7_1 = checkPaintingPrefab(slot0_1, slot1, slot2, slot4)
-	slot2_0[slot0_1] = slot6_1
+	slot3_0[slot0_1] = slot6_1
 	slot8 = PoolMgr.GetInstance()
 
 	slot8:GetPaintingWithPrefix(slot6_1, true, function (slot0)
@@ -607,7 +629,7 @@ end
 setMetaPaintingPrefabAsync = function(slot0_1, slot1, slot2, slot3_1, slot4)
 	local slot8, slot5_1, slot6_1, slot7_1
 	slot5_1, slot6_1, slot7_1 = checkPaintingPrefab(slot0_1, slot1, slot2, slot4)
-	slot2_0[slot0_1] = slot6_1
+	slot3_0[slot0_1] = slot6_1
 	slot8 = PoolMgr.GetInstance()
 
 	slot8:GetPaintingWithPrefix(slot6_1, true, function (slot0)
@@ -643,7 +665,7 @@ end
 setGuildPaintingPrefabAsync = function(slot0_1, slot1, slot2, slot3_1, slot4)
 	local slot8, slot5_1, slot6_1, slot7_1
 	slot5_1, slot6_1, slot7_1 = checkPaintingPrefab(slot0_1, slot1, slot2, slot4)
-	slot2_0[slot0_1] = slot6_1
+	slot3_0[slot0_1] = slot6_1
 	slot8 = PoolMgr.GetInstance()
 
 	slot8:GetPaintingWithPrefix(slot6_1, true, function (slot0)
@@ -691,7 +713,7 @@ end
 setBuildPaintingPrefabAsync = function(slot0_1, slot1, slot2, slot3_1, slot4)
 	local slot8, slot5_1, slot6_1, slot7_1
 	slot5_1, slot6_1, slot7_1 = checkPaintingPrefab(slot0_1, slot1, slot2, slot4)
-	slot2_0[slot0_1] = slot6_1
+	slot3_0[slot0_1] = slot6_1
 	slot8 = PoolMgr.GetInstance()
 
 	slot8:GetPaintingWithPrefix(slot6_1, true, function (slot0)
@@ -907,7 +929,7 @@ getBounds = function(slot0)
 	return slot2
 end
 
-slot4_0 = function(slot0, slot1)
+slot5_0 = function(slot0, slot1)
 	slot0.localScale = Vector3.one
 	slot0.anchorMin = Vector2.zero
 	slot0.anchorMax = Vector2.one
@@ -915,7 +937,7 @@ slot4_0 = function(slot0, slot1)
 	slot0.offsetMax = Vector2(-slot1[3], -slot1[4])
 end
 
-slot5_0 = {
+slot6_0 = {
 	frame4_0 = {
 		-8,
 		-8.5,
@@ -989,7 +1011,7 @@ slot5_0 = {
 		-16.5
 	}
 }
-slot6_0 = {
+slot7_0 = {
 	["IconColorful(Clone)"] = 1,
 	["Item_duang5(Clone)"] = 99,
 	specialFrame = 2
@@ -1018,14 +1040,14 @@ setFrame = function(slot0, slot1, slot2)
 			removeAllChildren(slot6)
 		end
 
-		slot4_0(slot6, slot5_0[slot2] or slot5_0.other)
+		slot5_0(slot6, slot6_0[slot2] or slot6_0.other)
 		GetImageSpriteFromAtlasAsync("weaponframes", slot2, slot6)
 	elseif slot6 then
 		setActive(slot6, false)
 	end
 end
 
-slot7_0 = setmetatable({}, {
+slot8_0 = setmetatable({}, {
 	__mode = "k"
 })
 
@@ -1040,8 +1062,8 @@ setIconColorful = function(slot0_1, slot1, slot2, slot3)
 		}
 	}
 	slot4_1 = findTF(slot0_1, "icon_bg/frame")
-	slot7_0[slot4_1] = slot7_0[slot4_1] or {}
-	slot5 = slot7_0[slot4_1]
+	slot8_0[slot4_1] = slot8_0[slot4_1] or {}
+	slot5 = slot8_0[slot4_1]
 
 	for slot9, slot10 in pairs(slot3) do
 		local slot11_1
@@ -1058,11 +1080,11 @@ setIconColorful = function(slot0_1, slot1, slot2, slot3)
 				if IsNil(slot0_1) or slot4_1:Find(slot11_1 .. "(Clone)") then
 					Object.Destroy(slot0)
 				else
-					slot1 = slot6_0[slot0.name] or 999
+					slot1 = slot7_0[slot0.name] or 999
 					slot2 = underscore.range(slot4_1.childCount):chain():map(function (slot0)
 						return slot4_1:GetChild(slot0 - 1)
 					end):map(function (slot0)
-						return slot6_0[slot0.name] or 0
+						return slot7_0[slot0.name] or 0
 					end):value()
 					slot3 = 0
 
@@ -1077,7 +1099,7 @@ setIconColorful = function(slot0_1, slot1, slot2, slot3)
 					setParent(slot0, slot4_1)
 					tf(slot0):SetSiblingIndex(slot3)
 
-					slot4 = slot7_0[slot4_1]
+					slot4 = slot8_0[slot4_1]
 
 					setActive(slot0, slot4 ~= nil and slot4[slot11_1] == true)
 				end
@@ -1109,7 +1131,7 @@ setIconStars = function(slot0, slot1, slot2)
 	setActive(slot4, true)
 end
 
-slot8_0 = function(slot0, slot1)
+slot9_0 = function(slot0, slot1)
 	local slot2
 	slot2 = findTF(slot0, "icon_bg/slv")
 
@@ -1151,7 +1173,7 @@ updateEquipment = function(slot0, slot1, slot2)
 
 	slot4 = findTF(slot0, "icon_bg/icon")
 
-	slot4_0(slot4, {
+	slot5_0(slot4, {
 		16,
 		16,
 		16,
@@ -1159,7 +1181,7 @@ updateEquipment = function(slot0, slot1, slot2)
 	})
 	GetImageSpriteFromAtlasAsync("equips/" .. slot1:getConfig("icon"), "", slot4)
 	setIconStars(slot0, true, slot1:getConfig("rarity"))
-	slot8_0(slot0, slot1:getConfig("level") - 1)
+	slot9_0(slot0, slot1:getConfig("level") - 1)
 	setIconName(slot0, slot1:getConfig("name"), slot2)
 	setIconCount(slot0, slot1.count)
 	setIconColorful(slot0, slot1:getConfig("rarity") - 1, slot2)
@@ -1567,7 +1589,7 @@ updateSpWeapon = function(slot0, slot1, slot2)
 
 	slot4 = findTF(slot0, "icon_bg/icon")
 
-	slot4_0(slot4, {
+	slot5_0(slot4, {
 		16,
 		16,
 		16,
@@ -1575,7 +1597,7 @@ updateSpWeapon = function(slot0, slot1, slot2)
 	})
 	GetImageSpriteFromAtlasAsync(slot1:GetIconPath(), "", slot4)
 	setIconStars(slot0, true, slot1:GetRarity())
-	slot8_0(slot0, slot1:GetLevel() - 1)
+	slot9_0(slot0, slot1:GetLevel() - 1)
 	setIconName(slot0, slot1:GetName(), slot2)
 	setIconCount(slot0, slot1.count)
 	setIconColorful(slot0, slot1:GetRarity(), slot2)
@@ -1587,7 +1609,7 @@ UpdateSpWeaponSlot = function(slot0, slot1, slot2)
 
 	slot4 = findTF(slot0, "Icon/Mask/icon_bg/icon")
 
-	slot4_0(slot4, slot2 or {
+	slot5_0(slot4, slot2 or {
 		16,
 		16,
 		16,
@@ -1615,10 +1637,13 @@ setLoveLetterMedal = function(slot0_1, slot1_1, slot2_1)
 
 	seriesAsync({
 		function (slot0_2)
-			local slot2
-			slot2 = slot1_1
+			local slot1, slot3
+			slot1 = pg.PoolMgr.GetInstance()
+			slot3 = slot1_1
 
-			GetPrefabFromAtlasAsync(slot2:GetPrefabName(), slot0_1, function (slot0_3)
+			slot1:GetPrefab(slot3:GetPrefabName(), "", true, function (slot0_3)
+				setParent(slot0_3, slot0_1, false)
+
 				slot3_1 = slot0_3.transform
 
 				eachChild(slot0_1, function (slot0, slot1)
@@ -1653,7 +1678,7 @@ returnLoveLetterMedal = function(slot0)
 	pg.PoolMgr.GetInstance():ReturnPrefab("lovelettermedal/" .. string.lower(string.gsub(slot0.name, "%(Clone%)", "")), "", slot0.gameObject)
 end
 
-slot9_0 = nil
+slot10_0 = nil
 
 findCullAndClipWorldRect = function(slot0)
 	local slot1, slot2, slot3
@@ -1671,10 +1696,10 @@ findCullAndClipWorldRect = function(slot0)
 		return false
 	end
 
-	slot2 = slot9_0
-	slot9_0 = slot2 or GameObject.Find("UICamera/Canvas").transform
-	slot2 = slot9_0:TransformPoint(Vector3(slot1.x, slot1.y, 0))
-	slot3 = slot9_0:TransformPoint(Vector3(slot1.x + slot1.width, slot1.y + slot1.height, 0))
+	slot2 = slot10_0
+	slot10_0 = slot2 or GameObject.Find("UICamera/Canvas").transform
+	slot2 = slot10_0:TransformPoint(Vector3(slot1.x, slot1.y, 0))
+	slot3 = slot10_0:TransformPoint(Vector3(slot1.x + slot1.width, slot1.y + slot1.height, 0))
 
 	return true, Vector4(slot2.x, slot2.y, slot3.x, slot3.y)
 end
@@ -1762,7 +1787,7 @@ updateDrop = function(slot0, slot1, slot2)
 				end
 			}
 		})
-		slot4_0(findTF(slot0, "icon_bg/icon"), {
+		slot5_0(findTF(slot0, "icon_bg/icon"), {
 			2,
 			2,
 			2,
@@ -2199,7 +2224,7 @@ clearDrop = function(slot0)
 	end
 end
 
-slot10_0 = {
+slot11_0 = {
 	red = Color.New(1, 0.25, 0.25),
 	blue = Color.New(0.11, 0.55, 0.64),
 	yellow = Color.New(0.92, 0.52, 0)
@@ -2221,7 +2246,7 @@ updateSkill = function(slot0, slot1, slot2, slot3)
 		slot8 = findTF(slot4, "level")
 
 		setText(slot8, "LEVEL: " .. (slot2 and slot2.level or "??"))
-		setTextColor(slot8, slot10_0[slot1.color or "blue"])
+		setTextColor(slot8, slot11_0[slot1.color or "blue"])
 	else
 		setActive(slot4, false)
 		setActive(slot6, true)
@@ -2229,7 +2254,7 @@ updateSkill = function(slot0, slot1, slot2, slot3)
 	end
 end
 
-slot11_0 = true
+slot12_0 = true
 
 onBackButton = function(slot0, slot1, slot2_1, slot3)
 	local slot4, slot5, slot6, slot7
@@ -2242,7 +2267,7 @@ onBackButton = function(slot0, slot1, slot2_1, slot3)
 	slot5 = function(slot0_2)
 		return function ()
 			local slot0, slot1
-			if slot11_0 then
+			if slot12_0 then
 				pg.CriMgr.GetInstance():PlaySoundEffect_V3(SOUND_BACK)
 			end
 
@@ -2595,7 +2620,7 @@ floatAni = function(slot0, slot1, slot2, slot3)
 	return LeanTween.moveY(rtf(slot0), slot7, slot2):setLoopPingPong(slot3 or 0)
 end
 
-slot12_0 = tostring
+slot13_0 = tostring
 
 tostring = function(slot0)
 	local slot1
@@ -2603,7 +2628,7 @@ tostring = function(slot0)
 		return "nil"
 	end
 
-	slot1 = slot12_0(slot0)
+	slot1 = slot13_0(slot0)
 
 	if slot1 == nil then
 		if type(slot0) == "table" then
@@ -2700,12 +2725,12 @@ wordLegalMatch = function(slot0, slot1, slot2, slot3, slot4)
 	end
 end
 
-slot13_0 = string.byte("a")
-slot14_0 = string.byte("z")
-slot15_0 = string.byte("A")
-slot16_0 = string.byte("Z")
+slot14_0 = string.byte("a")
+slot15_0 = string.byte("z")
+slot16_0 = string.byte("A")
+slot17_0 = string.byte("Z")
 
-slot17_0 = function(slot0)
+slot18_0 = function(slot0)
 	local slot1
 	if not slot0 then
 		return slot0
@@ -2717,9 +2742,9 @@ slot17_0 = function(slot0)
 		return
 	end
 
-	if slot13_0 <= slot1 and slot1 <= slot14_0 then
+	if slot14_0 <= slot1 and slot1 <= slot15_0 then
 		return string.char(slot1 - 32)
-	elseif slot15_0 <= slot1 and slot1 <= slot16_0 then
+	elseif slot16_0 <= slot1 and slot1 <= slot17_0 then
 		return string.char(slot1 + 32)
 	else
 		return slot0
@@ -2743,7 +2768,7 @@ wordVerMatch = function(slot0, slot1, slot2, slot3, slot4, slot5, slot6, slot7)
 		end
 	end
 
-	slot10 = slot17_0(slot8)
+	slot10 = slot18_0(slot8)
 	slot9 = slot1[slot10]
 
 	if slot10 ~= slot8 and slot9 then
@@ -3086,11 +3111,11 @@ comma_value = function(slot0)
 	return slot1
 end
 
-slot18_0 = 0.2
+slot19_0 = 0.2
 
 SwitchPanel = function(slot0, slot1, slot2, slot3, slot4, slot5)
 	local slot6, slot7
-	slot3 = defaultValue(slot3, slot18_0)
+	slot3 = defaultValue(slot3, slot19_0)
 
 	if slot5 then
 		LeanTween.cancel(go(slot0))
@@ -3856,10 +3881,156 @@ setScrollTextWithSize = function(slot0, slot1, slot2, slot3)
 	end
 end
 
-slot19_0, slot20_0, slot21_0, slot22_0 = nil
+slot20_0, slot21_0, slot22_0, slot23_0, slot24_0, slot25_0 = nil
 
-slot19_0 = function(slot0, slot1, slot2)
-	local slot3, slot5
+slot26_0 = function(slot0, slot1)
+	local slot2, slot3, slot5, slot6, slot11, slot18, slot20, slot21, slot22, slot28, slot29, slot30, slot4_1, slot7_1, slot8_1, slot9_1, slot10_1, slot12_1, slot13_1, slot14_1, slot15_1, slot16_1, slot17_1, slot19_1
+	slot2 = slot0:GetComponent(typeof(Text))
+	slot3 = slot1 and tostring(slot1)
+	slot3 = slot3 or ""
+	slot4_1 = slot2.font
+	slot5 = pg.FontMgr
+	slot6 = slot5.CheckTextFontHaveHan(slot4_1, slot3)
+	slot7_1 = slot0:Find("__font_runs")
+
+	if slot6 then
+		slot8_1 = slot5.GetDefaultFont()
+
+		if not slot8_1 then
+			slot8_1 = nil
+		end
+	end
+
+	if not slot6 or not slot8_1 or IsNil(slot8_1) then
+		if slot7_1 then
+			setActive(slot7_1, false)
+
+			slot0:GetComponent(typeof(LayoutElement)).enabled = false
+		end
+
+		slot2.enabled = true
+		slot2.text = slot3
+
+		return
+	end
+
+	if not slot24_0 then
+		slot24_0 = ReflectionHelp.RefGetField(typeof("UnityEngine.HorizontalWrapMode"), "Overflow")
+		slot25_0 = ReflectionHelp.RefGetField(typeof("UnityEngine.VerticalWrapMode"), "Overflow")
+	end
+
+	slot9_1 = slot0.gameObject.layer
+
+	slot10_1 = function(slot0, slot1)
+		local slot2, slot3
+		slot2 = GameObject.New(slot0)
+		slot2.layer = slot9_1
+		slot3 = GetOrAddComponent(slot2, typeof(RectTransform))
+
+		setParent(slot3, slot1)
+
+		return slot3, slot2
+	end
+
+	slot11 = nil
+
+	if not slot7_1 then
+		slot7_1 = slot10_1("__font_runs", slot0)
+		slot7_1.anchorMin = Vector2.zero
+		slot7_1.anchorMax = Vector2.one
+		slot7_1.offsetMin = Vector2.zero
+		slot7_1.offsetMax = Vector2.zero
+		slot11 = GetOrAddComponent(slot0, typeof(LayoutElement))
+	else
+		slot11 = slot0:GetComponent(typeof(LayoutElement))
+	end
+
+	setActive(slot7_1, true)
+
+	slot2.text = slot3
+	slot2.enabled = false
+	slot12_1 = slot2.fontSize
+	slot13_1 = slot2.fontStyle
+	slot14_1 = slot2.color
+	slot15_1 = slot2.lineSpacing
+	slot16_1 = slot2.supportRichText
+	slot17_1 = slot2.maskable
+	slot18 = nil
+	slot18 = (not string.find(slot3, "[\r\n]") or {
+		{
+			useHanFont = true,
+			text = slot3
+		}
+	}) and slot5.SplitTextFontRuns(slot3, slot16_1)
+
+	if #slot18 == 1 then
+		slot19_1 = slot2.alignment
+
+		if not slot19_1 then
+			slot19_1 = TextAnchor.MiddleLeft
+		end
+	end
+
+	slot20 = function(slot0, slot1)
+		local slot2, slot3, slot4, slot5, slot6, slot7
+		slot2 = "run_" .. slot0
+		slot3 = slot7_1:Find(slot2)
+		slot4 = nil
+
+		if not slot3 then
+			slot5 = nil
+			slot3, slot7 = slot10_1(slot2, slot7_1)
+			slot4 = slot7:AddComponent(typeof(Text))
+			slot6 = Vector2.New(0, 0.5)
+			slot3.anchorMin = slot6
+			slot3.anchorMax = slot6
+			slot3.pivot = slot6
+			slot4.horizontalOverflow = slot24_0
+			slot4.verticalOverflow = slot25_0
+			slot4.raycastTarget = false
+		else
+			slot4 = slot3:GetComponent(typeof(Text))
+		end
+
+		setActive(slot3, true)
+
+		slot5 = slot1.useHanFont and slot8_1
+		slot4.font = slot5 or slot4_1
+		slot4.fontSize = slot12_1
+		slot4.fontStyle = slot13_1
+		slot4.color = slot14_1
+		slot4.lineSpacing = slot15_1
+		slot4.supportRichText = slot16_1
+		slot4.alignment = slot19_1
+		slot4.maskable = slot17_1
+		slot4.text = slot1.text
+
+		return slot3, math.ceil(slot4.preferredWidth), math.ceil(slot4.preferredHeight)
+	end
+
+	slot21 = 0
+	slot22 = 0
+
+	for slot26, slot27 in ipairs(slot18) do
+		slot28, slot29, slot30 = slot20(slot26, slot27)
+		slot28.sizeDelta = Vector2.New(slot29, slot30)
+		slot28.anchoredPosition = Vector2.New(slot21, 0)
+		slot21 = slot21 + slot29
+		slot22 = math.max(slot22, slot30)
+	end
+
+	for slot26 = #slot18, slot7_1.childCount - 1 do
+		setActive(slot7_1:GetChild(slot26), false)
+	end
+
+	slot11.enabled = true
+	slot11.preferredWidth = slot21
+	slot11.preferredHeight = slot22
+	slot0.sizeDelta = Vector2.New(slot21, slot22)
+end
+
+slot20_0 = function(slot0, slot1, slot2)
+	local slot3, slot4, slot5, slot6, slot8, slot9
 	slot3 = slot0:Find("base")
 	slot4, slot5, slot6 = Equipment.GetInfoTrans(slot1, slot2)
 
@@ -3875,11 +4046,10 @@ slot19_0 = function(slot0, slot1, slot2)
 	setText(slot3:Find("name"), slot4)
 
 	if slot6 then
-		setText(slot3:Find("value"), slot5 .. ("<color=#afff72>(+" .. ys.Battle.BattleConst.UltimateBonus.AuxBoostValue * 100 .. "%)</color>"))
-	else
-		setText(slot3:Find("value"), slot5)
+		slot5 = slot5 .. ("<color=#afff72>(+" .. ys.Battle.BattleConst.UltimateBonus.AuxBoostValue * 100 .. "%)</color>")
 	end
 
+	slot26_0(slot3:Find("value"), slot5)
 	setActive(slot3:Find("value/up"), slot1.compare and slot1.compare > 0)
 	setActive(slot3:Find("value/down"), slot1.compare and slot1.compare < 0)
 	triggerToggle(slot3, slot1.lock_open)
@@ -3894,24 +4064,24 @@ slot19_0 = function(slot0, slot1, slot2)
 	end
 end
 
-slot20_0 = function(slot0, slot1, slot2, slot3)
-	slot19_0(slot0, slot2, slot3)
+slot21_0 = function(slot0, slot1, slot2, slot3)
+	slot20_0(slot0, slot2, slot3)
 
 	if not slot2.sub or #slot2.sub == 0 then
 		return
 	end
 
-	slot21_0(slot0:Find("subs"), slot1, slot2.sub, slot3)
-end
-
-slot21_0 = function(slot0, slot1, slot2, slot3)
-	removeAllChildren(slot0)
-	slot22_0(slot0, slot1, slot2, slot3)
+	slot22_0(slot0:Find("subs"), slot1, slot2.sub, slot3)
 end
 
 slot22_0 = function(slot0, slot1, slot2, slot3)
+	removeAllChildren(slot0)
+	slot23_0(slot0, slot1, slot2, slot3)
+end
+
+slot23_0 = function(slot0, slot1, slot2, slot3)
 	for slot7, slot8 in ipairs(slot2) do
-		slot20_0(cloneTplTo(slot1, slot0), slot1, slot8, slot3)
+		slot21_0(cloneTplTo(slot1, slot0), slot1, slot8, slot3)
 	end
 end
 
@@ -3919,13 +4089,13 @@ updateEquipInfo = function(slot0, slot1, slot2, slot3)
 	local slot4, slot5, slot6, slot7_1, slot8_1, slot9_1
 	slot4 = slot0:Find("attr_tpl")
 
-	slot21_0(slot0:Find("attrs"), slot4, slot1.attrs, slot3)
+	slot22_0(slot0:Find("attrs"), slot4, slot1.attrs, slot3)
 	setActive(slot0:Find("skill"), slot2)
 
 	if slot2 then
 		slot6 = slot0:Find("skill/attr")
 
-		slot20_0(slot6, slot4, {
+		slot21_0(slot6, slot4, {
 			name = i18n("skill"),
 			value = setColorStr(slot2.name, "#FFDE00FF")
 		}, slot3)
@@ -3937,7 +4107,7 @@ updateEquipInfo = function(slot0, slot1, slot2, slot3)
 	if #slot1.weapon.sub > 0 then
 		slot6 = slot0:Find("weapon")
 
-		slot21_0(slot6, slot4, {
+		slot22_0(slot6, slot4, {
 			slot1.weapon
 		}, slot3)
 	end
@@ -3947,14 +4117,14 @@ updateEquipInfo = function(slot0, slot1, slot2, slot3)
 	if #slot1.equipInfo.sub > 0 then
 		slot6 = slot0:Find("equip_info")
 
-		slot21_0(slot6, slot4, {
+		slot22_0(slot6, slot4, {
 			slot1.equipInfo
 		}, slot3)
 	end
 
 	slot6 = slot0:Find("part/attr")
 
-	slot20_0(slot6, slot4, {
+	slot21_0(slot6, slot4, {
 		name = i18n("equip_info_23")
 	}, slot3)
 
@@ -4005,13 +4175,13 @@ updateEquipUpgradeInfo = function(slot0, slot1, slot2)
 	local slot3, slot5
 	slot3 = slot0:Find("attr_tpl")
 
-	slot21_0(slot0:Find("attrs"), slot3, slot1.attrs, slot2)
+	slot22_0(slot0:Find("attrs"), slot3, slot1.attrs, slot2)
 	setActive(slot0:Find("weapon"), #slot1.weapon.sub > 0)
 
 	if #slot1.weapon.sub > 0 then
 		slot5 = slot0:Find("weapon")
 
-		slot21_0(slot5, slot3, {
+		slot22_0(slot5, slot3, {
 			slot1.weapon
 		}, slot2)
 	end
@@ -4021,7 +4191,7 @@ updateEquipUpgradeInfo = function(slot0, slot1, slot2)
 	if #slot1.equipInfo.sub > 0 then
 		slot5 = slot0:Find("equip_info")
 
-		slot21_0(slot5, slot3, {
+		slot22_0(slot5, slot3, {
 			slot1.equipInfo
 		}, slot2)
 	end
@@ -4229,7 +4399,7 @@ DropResultIntegration = function(slot0)
 	}))
 end
 
-slot23_0 = function()
+slot27_0 = function()
 	local slot0, slot1, slot3, slot7, slot8, slot10, slot2_1
 	slot0 = {}
 	slot1 = pg.TimeMgr.GetInstance():GetServerTime()
@@ -4316,7 +4486,7 @@ getLoginConfig = function()
 	end
 
 	slot1 = pg.TimeMgr.GetInstance():GetServerTime()
-	slot2 = slot23_0()
+	slot2 = slot27_0()
 	slot3 = pg.login[slot2].login_static
 	slot3 = slot3 ~= "" and slot3 or "login"
 	slot4 = pg.login[slot2].login_cri
@@ -4391,21 +4561,21 @@ setIntimacyIcon = function(slot0_1, slot1_1, slot2_1)
 	})
 end
 
-slot24_0 = nil
+slot28_0 = nil
 
 nowWorld = function()
 	local slot0
-	slot0 = slot24_0
-	slot24_0 = slot0 or getProxy(WorldProxy)
+	slot0 = slot28_0
+	slot28_0 = slot0 or getProxy(WorldProxy)
 
-	return slot24_0 and slot24_0.world
+	return slot28_0 and slot28_0.world
 end
 
 removeWorld = function()
-	slot24_0.world:Dispose()
+	slot28_0.world:Dispose()
 
-	slot24_0.world = nil
-	slot24_0 = nil
+	slot28_0.world = nil
+	slot28_0 = nil
 end
 
 switch = function(slot0, slot1, slot2, ...)
@@ -4428,7 +4598,7 @@ parseTimeConfig = function(slot0)
 	end
 end
 
-slot25_0 = {
+slot29_0 = {
 	__add = function (slot0, slot1)
 		return NewPos(slot0.x + slot1.x, slot0.y + slot1.y)
 	end,
@@ -4457,7 +4627,7 @@ NewPos = function(slot0, slot1)
 	slot2 = setmetatable({
 		x = slot0,
 		y = slot1
-	}, slot25_0)
+	}, slot29_0)
 
 	slot2.SqrMagnitude = function(slot0)
 		return slot0.x * slot0.x + slot0.y * slot0.y
@@ -4477,12 +4647,12 @@ NewPos = function(slot0, slot1)
 	return slot2
 end
 
-slot26_0 = nil
+slot30_0 = nil
 
 Timekeeping = function()
-	warning(Time.realtimeSinceStartup - (slot26_0 or Time.realtimeSinceStartup), Time.realtimeSinceStartup)
+	warning(Time.realtimeSinceStartup - (slot30_0 or Time.realtimeSinceStartup), Time.realtimeSinceStartup)
 
-	slot26_0 = Time.realtimeSinceStartup
+	slot30_0 = Time.realtimeSinceStartup
 end
 
 GetRomanDigit = function(slot0)
@@ -4787,7 +4957,7 @@ CheckShipExpOverflow = function(slot0)
 	return true
 end
 
-slot27_0 = {
+slot31_0 = {
 	[11.0] = "equip_skin_detail_tip",
 	[17.0] = "item_type17_tip2",
 	[16.0] = "item_type16_tip2",
@@ -4855,12 +5025,12 @@ RegisterDetailButton = function(slot0_1, slot1_1, slot2_1)
 					slot0 = slot2_1:getConfig(slot2_2)
 				end
 
-				if slot27_0[slot0] then
+				if slot31_0[slot0] then
 					slot1_2 = {
 						item2Row = true
 					}
 					slot2_2 = i18n
-					slot2_2 = slot2_2(slot27_0[slot0])
+					slot2_2 = slot2_2(slot31_0[slot0])
 					slot1_2.content = slot2_2
 					slot2_2 = underscore
 					slot2_2 = slot2_2.map
@@ -4885,7 +5055,7 @@ RegisterDetailButton = function(slot0_1, slot1_1, slot2_1)
 					end
 				end
 
-				setActive(slot1_1, tobool(slot27_0[slot0]))
+				setActive(slot1_1, tobool(slot31_0[slot0]))
 			end
 		end,
 		[DROP_TYPE_EQUIP] = function ()
@@ -4921,12 +5091,12 @@ RegisterNewStyleDetailButton = function(slot0_1, slot1_1, slot2_1)
 			local slot0
 			slot0 = getProxy(TechnologyProxy):getItemCanUnlockBluePrint(slot2_1.id) and "tech" or slot2_1:getConfig("type")
 
-			if slot27_0[slot0] then
+			if slot31_0[slot0] then
 				local slot1_2
 				slot1_2 = {
 					useDeepShow = true,
 					showOwn = slot0 == 11,
-					content = i18n(slot27_0[slot0]),
+					content = i18n(slot31_0[slot0]),
 					itemList = underscore.map(slot2_1:getConfig("display_icon"), function (slot0)
 						return Drop.Create(slot0)
 					end)
@@ -4937,7 +5107,7 @@ RegisterNewStyleDetailButton = function(slot0_1, slot1_1, slot2_1)
 				end, SFX_PANEL)
 			end
 
-			setActive(slot1_1, tobool(slot27_0[slot0]))
+			setActive(slot1_1, tobool(slot31_0[slot0]))
 		end
 	}, function ()
 		setActive(slot1_1, false)

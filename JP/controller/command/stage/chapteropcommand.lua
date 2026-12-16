@@ -5,7 +5,7 @@ slot0.execute = function(slot0_1, slot1)
 	slot2_1 = slot1:getBody()
 
 	if (function ()
-		local slot0, slot1, slot3
+		local slot0, slot1, slot2, slot3
 		if slot2_1.type == ChapterConst.OpRetreat then
 			slot1 = getProxy(ChapterProxy):getActiveChapter()
 
@@ -46,6 +46,21 @@ slot0.execute = function(slot0_1, slot1)
 			pg.TipsMgr.GetInstance():ShowTips(i18n("formation_switch_success", slot1.fleet.name))
 
 			return true
+		end
+
+		if slot2_1.type == ChapterConst.OpStrategy and slot2_1.arg1 then
+			slot2 = pg.strategy_data_template[slot2_1.arg1]
+
+			if slot2 and slot2.type == ChapterConst.StgTypeSpecialForm then
+				slot3 = slot1:getFleetById(slot2_1.id)
+				slot3 = slot3 or slot1.fleet
+
+				if not slot3:canActivateSpecialForm(slot2.id) then
+					pg.TipsMgr.GetInstance():ShowTips(i18n("chapter_tip_change_special_ban"))
+
+					return true
+				end
+			end
 		end
 	end)() then
 		return

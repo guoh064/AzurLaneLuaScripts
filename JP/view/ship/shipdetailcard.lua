@@ -70,7 +70,7 @@ slot0.flush = function(slot0_1)
 
 		slot4 = slot1:isActivityNpc()
 
-		setActive(slot0_1.npc, slot4)
+		UpdateNpcTag(slot0_1.npc, slot1)
 
 		if slot0_1.lock then
 			slot0_1.lock.gameObject:SetActive(slot1:GetLockState() == Ship.LOCK_STATE_LOCK)
