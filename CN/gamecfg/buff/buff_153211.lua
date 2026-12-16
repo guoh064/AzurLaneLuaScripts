@@ -13,7 +13,7 @@ return {
 	name = "",
 	init_effect = "",
 	id = 153211,
-	time = 20,
+	time = 0,
 	picture = "",
 	desc = "",
 	stack = 1,

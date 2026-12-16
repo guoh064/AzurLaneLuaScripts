@@ -9,7 +9,7 @@ return {
 	{},
 	{},
 	{},
-	time = 5.1,
+	time = 5.2,
 	name = "回复效果",
 	init_effect = "",
 	picture = "",
@@ -25,9 +25,11 @@ return {
 				"onUpdate"
 			},
 			arg_list = {
-				skill_id = 153233,
+				quota = 5,
+				initialCD = true,
 				time = 1,
-				target = "TargetSelf"
+				target = "TargetSelf",
+				skill_id = 153233
 			}
 		}
 	}

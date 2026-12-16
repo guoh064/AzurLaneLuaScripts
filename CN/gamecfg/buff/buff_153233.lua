@@ -13,7 +13,7 @@ return {
 	name = "",
 	time = 1,
 	picture = "",
-	stack = 1,
+	stack = 2,
 	color = "red",
 	icon = 153230,
 	last_effect = "",
@@ -21,7 +21,8 @@ return {
 		{
 			type = "BattleBuffCastSkill",
 			trigger = {
-				"onAttach"
+				"onAttach",
+				"onStack"
 			},
 			arg_list = {
 				minTargetNumber = 1,

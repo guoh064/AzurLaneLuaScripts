@@ -265207,7 +265207,7 @@ _G.pg.base.task_data_template[27873] = {
 	scene = {
 		"LEVEL",
 		{
-			mapIdx = 1850001,
+			mapIdx = 2080001,
 			displayMode = 2
 		}
 	}

@@ -49,15 +49,25 @@ slot0_0.GetActivityLeftDay = function(slot0, slot1)
 	return slot2:GetLeftDay()
 end
 
-slot0_0.ShowMsgBox = function(slot0, slot1_1, slot2, slot3)
-	local slot4
-	slot4 = pg.MsgboxMgr.GetInstance()
+slot0_0.ShowMsgBox = function(slot0, slot1, slot2, slot3)
+	local slot5, slot4_1
+	slot4_1 = getProxy(ActivityProxy):getActivityByType(ActivityConst.ACTIVITY_TYPE_UR_EXCHANGE)
 
-	slot4:ShowMsgBox({
+	if not slot4_1 or slot4_1:isEnd() then
+		pg.TipsMgr.GetInstance():ShowTips(i18n("common_activity_end"))
+		slot3()
+
+		return
+	end
+
+	slot5 = pg.MsgboxMgr.GetInstance()
+
+	slot5:ShowMsgBox({
 		content = i18n("npc_time_tip", slot2),
 		onYes = function ()
-			pg.m02:sendNotification(GAME.GO_SCENE, SCENE.ACTIVITY, {
-				id = slot1_1
+			pg.m02:sendNotification(GAME.GO_SCENE, SCENE.CORE_ACTIVITY, {
+				coreName = slot4_1:getConfig("page_core"),
+				id = slot4_1.id
 			})
 		end,
 		onNo = slot3,

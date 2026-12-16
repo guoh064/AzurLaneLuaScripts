@@ -1,7 +1,7 @@
 {
   "CN": {
     "files": {
-      "scripts32": "d6f0dee3c660fd137e9c7751fbc3d07a",
+      "scripts32": "44b66f9e9f43d803fbc2d6ab561ff539",
       "sharecfgdata/activity_coloring_template": "7699510a503539e64ad8c89c6f56c6b0",
       "sharecfgdata/aircraft_template": "2b157711cc416599142f08405e526960",
       "sharecfgdata/barrage_template_1": "f1c61087b39e30cf0137544a82d4426f",
@@ -26,7 +26,7 @@
       "sharecfgdata/ship_skin_words": "8daf57dbc52eeb6482820a4ac8a83db3",
       "sharecfgdata/shop_template": "480234761eb4decc4371beebcb453c8b",
       "sharecfgdata/spweapon_data_statistics": "a36f0df056c1bb4eec44a1460dfb86ec",
-      "sharecfgdata/task_data_template": "52fdff9bdec65d9828123d79b8873b38",
+      "sharecfgdata/task_data_template": "d513629662b18145fbff0c4d62f7bb07",
       "sharecfgdata/weapon_name": "ee668bc95362b504c58881755224e052",
       "sharecfgdata/weapon_property_1": "8ddcf867e76acd5ba27c365327585687",
       "sharecfgdata/weapon_property_2": "424ea23813f488c82065acb232adbf78",
@@ -36,8 +36,8 @@
       "sharecfgdata/world_event_data": "2b370bd5d995dbcb6c24eb01859e8576"
     },
     "image": "e1c7554166dcc4684a9680d1f81c28bdd76e01e6",
-    "sha256": "c58591348b8d6370ccc2f1d3d904c9f4b5bf8a46d06118fa31bbfd7c0fff0e7a",
-    "version": "9.8.165"
+    "sha256": "f708963b8ddd14c4866c7df42da36ba6b491d8231f3f4af7e19658dae4d662c8",
+    "version": "9.8.166"
   },
   "EN": {
     "files": {
