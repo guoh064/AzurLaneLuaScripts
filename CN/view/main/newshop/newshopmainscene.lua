@@ -413,7 +413,7 @@ slot0_0.SetShop = function(slot0, slot1, slot2)
 end
 
 slot0_0.didEnter = function(slot0_1)
-	local slot2, slot4, slot5
+	local slot2, slot3, slot4, slot5
 	slot0_1.eventIDList = {
 		slot0_1:bind(slot0_0.ON_CLICK_SKIN_SHOP, handler(slot0_1, slot0_1.OnClickSkinShop))
 	}
@@ -565,7 +565,17 @@ slot0_0.didEnter = function(slot0_1)
 		slot2 = slot0_1.contextData.shop1
 	end
 
-	triggerToggle(slot0_1.buttonList:Find("shop1List/" .. slot2 .. "/shop1Tg"), true)
+	slot3 = "shop1List/" .. slot2 .. "/shop1Tg"
+
+	if slot0_1.contextData.warp == ChargeScene.TYPE_CG and #CgSkin.GetCgShopList() > 0 then
+		slot0_1.shop2 = slot0_1:GetDefaultSkinShop()
+		slot0_1.shop1 = "skinShop"
+
+		triggerToggle(slot0_1.buttonList:Find("shop1List/skinShop/cgList"), true)
+		slot0_1:ShowChargeWarp(false)
+	end
+
+	triggerToggle(slot0_1.buttonList:Find(slot3), true)
 
 	if slot2 == "skinShop" then
 		-- Nothing
@@ -1239,17 +1249,43 @@ slot0_0.addRefreshTimer = function(slot0_1, slot1_1)
 end
 
 slot0_0.InitSkinToggleList = function(slot0_1)
+	local slot2_1
 	slot0_1.uiSkinToggleParent = slot0_1.buttonList:Find("shop1List/skinShop/shop2List")
 	slot0_1.uiSkinToggleItem = slot0_1.buttonList:Find("shop1List/skinShop/shop2List/skinToggleItem")
 
 	setActive(slot0_1.buttonList:Find("shop1List/skinShop/shop1Tg/timeLimit"), #getProxy(ShipSkinProxy):GetInTimeSkins() > 0)
+	setActive(slot0_1.buttonList:Find("shop1List/skinShop/cgList"), false)
 
 	slot0_1.skinShopList = slot0_1:GetSkinShopList()
 	slot0_1.skinShopItemList = {}
+	slot2_1 = CgSkin.GetCgShopList()
 
+	setText(slot0_1.buttonList:Find("shop1List/skinShop/cgList/skinToggleItem/name"), i18n("cg_skin_toggle_item"))
+	setText(slot0_1.buttonList:Find("shop1List/skinShop/cgList/skinToggleItem/selected/name"), i18n("cg_skin_toggle_item"))
+	onToggle(slot0_1, slot0_1.buttonList:Find("shop1List/skinShop/cgList"), function (slot0)
+		if slot0 then
+			setActive(slot0_1.buttonList:Find("shop1List/skinShop/shop2List"), slot0)
+
+			if #slot2_1 > 0 then
+				setActive(slot0_1.buttonList:Find("shop1List/skinShop/cgList"), slot0)
+			end
+		end
+
+		slot0_1.contextData.shop2 = nil
+		slot0_1.shop2 = nil
+
+		if slot0 then
+			pg.m02:sendNotification(slot0_0.CLOSE_ALL_LAYER)
+			slot0_1:emit(NewShopMainMediator.OPEN_LAYER, CgSkinShopLayer, CgSkinShopMediator, {})
+		end
+	end)
 	onToggle(slot0_1, slot0_1.buttonList:Find("shop1List/skinShop/shop1Tg"), function (slot0)
 		local slot1
 		setActive(slot0_1.buttonList:Find("shop1List/skinShop/shop2List"), slot0)
+
+		if #slot2_1 > 0 then
+			setActive(slot0_1.buttonList:Find("shop1List/skinShop/cgList"), slot0)
+		end
 
 		if slot0 then
 			if slot0_1.shop1 == "skinShop" then
@@ -1265,14 +1301,16 @@ slot0_0.InitSkinToggleList = function(slot0_1)
 
 			slot0_1.contextData.shop1 = "skinShop"
 
-			slot1:TriggerToggle()
+			if slot0_1.contextData.warp ~= ChargeScene.TYPE_CG then
+				slot1:TriggerToggle()
+			end
 		end
 	end, SFX_PANEL)
 
-	for slot5, slot6 in ipairs(slot0_1.skinShopList) do
-		slot0_1.skinShopItemList[slot5] = slot0_1.skinShopItemList[slot5] or NewShopMainSkinToggleItem.New(Object.Instantiate(slot0_1.uiSkinToggleItem, slot0_1.uiSkinToggleParent), slot0_1)
+	for slot6, slot7 in ipairs(slot0_1.skinShopList) do
+		slot0_1.skinShopItemList[slot6] = slot0_1.skinShopItemList[slot6] or NewShopMainSkinToggleItem.New(Object.Instantiate(slot0_1.uiSkinToggleItem, slot0_1.uiSkinToggleParent), slot0_1)
 
-		slot0_1.skinShopItemList[slot5]:didEnter(slot6)
+		slot0_1.skinShopItemList[slot6]:didEnter(slot7)
 	end
 end
 

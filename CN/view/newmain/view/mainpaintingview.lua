@@ -5,7 +5,8 @@ slot0_0.STATE_L2D = 2
 slot0_0.STATE_SPINE_PAINTING = 3
 slot0_0.STATE_EDUCATE_CHAR = 4
 slot0_0.STATE_EDUCATE_SPINE = 5
-slot0_0.STATE_EDUCATE_L2D = 6
+slot0_0.STATE_CG = 6
+slot0_0.STATE_EDUCATE_L2D = 7
 slot0_0.MESH_POSITION_X_OFFSET = 145
 
 slot0_0.Ctor = function(slot0, slot1, slot2, slot3)
@@ -25,7 +26,8 @@ slot0_0.Ctor = function(slot0, slot1, slot2, slot3)
 		MainLive2dPainting.New(slot0._tf, slot0.event),
 		MainSpinePainting.New(slot0._tf, slot0.event, slot0._bgGo),
 		MainEducateCharPainting.New(slot0._tf, slot0.event),
-		MainEducateSpinePainting.New(slot0._tf, slot0.event, slot0._bgGo)
+		MainEducateSpinePainting.New(slot0._tf, slot0.event, slot0._bgGo),
+		MainCGPainting.New(slot0._tf, slot0.event, slot0._bgGo)
 	}
 
 	slot0:Register()
@@ -439,12 +441,18 @@ slot0_0.GetAssistantStatus = function(slot0)
 	slot6 = slot0_0.Live2dIsDownload(slot5) and checkABExist(slot5)
 	slot7 = slot2:getCharacterSetting(slot0.id, SHIP_FLAG_BG)
 
+	if isa(slot0, VirtualCgCharShip) then
+		return slot0_0.STATE_CG, false
+	end
+
 	if slot2:getCharacterSetting(slot0.id, SHIP_FLAG_L2D) and slot6 then
 		return isa(slot0, VirtualEducateCharShip) and slot0_0.STATE_EDUCATE_L2D or slot0_0.STATE_L2D, slot7
 	elseif slot2:getCharacterSetting(slot0.id, SHIP_FLAG_SP) and slot4 then
 		return isa(slot0, VirtualEducateCharShip) and slot0_0.STATE_EDUCATE_SPINE or slot0_0.STATE_SPINE_PAINTING, slot7
+	elseif isa(slot0, VirtualEducateCharShip) then
+		return slot0_0.STATE_EDUCATE_CHAR, slot7
 	else
-		return isa(slot0, VirtualEducateCharShip) and slot0_0.STATE_EDUCATE_CHAR or slot0_0.STATE_PAINTING, slot7
+		return slot0_0.STATE_PAINTING, slot7
 	end
 end
 

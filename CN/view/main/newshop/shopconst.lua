@@ -3,6 +3,7 @@ ChargeScene.TYPE_DIAMOND = 1
 ChargeScene.TYPE_GIFT = 2
 ChargeScene.TYPE_ITEM = 3
 ChargeScene.TYPE_PICK = 4
+ChargeScene.TYPE_CG = 5
 slot0.CATEGORY_ACTIVITY = 1
 slot0.CATEGORY_MONTH = 2
 slot0.CATEGORY_SUPPLY = 3

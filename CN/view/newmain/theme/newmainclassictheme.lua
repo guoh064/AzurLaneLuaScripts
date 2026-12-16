@@ -122,6 +122,10 @@ slot0_0.GetAsmrChatView = function(slot0)
 	return MainAsmrChatView.New(slot0._tf:Find("frame/bottom/asmr_chat"), slot0.event)
 end
 
+slot0_0.GetNpcFlag = function(slot0)
+	return slot0._tf:Find("frame/top/npc")
+end
+
 slot0_0.RegisterRedDots = function(slot0)
 	local slot3, slot4, slot9, slot11, slot1_1, slot2_1, slot5_1, slot6_1, slot7_1, slot8_1
 	slot1_1 = pg.EasyRedDotMgr.GetInstance()

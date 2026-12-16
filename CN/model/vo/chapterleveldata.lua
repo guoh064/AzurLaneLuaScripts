@@ -752,7 +752,7 @@ slot0_0.getFleetAmmo = function(slot0, slot1)
 end
 
 slot0_0.GetInteractableStrategies = function(slot0)
-	local slot1, slot4
+	local slot1, slot3, slot4, slot5
 	slot1 = _.filter(slot0.fleet:getStrategies(), function (slot0)
 		local slot1, slot2
 		slot2 = slot0.id
@@ -764,6 +764,18 @@ slot0_0.GetInteractableStrategies = function(slot0)
 	table.insert(slot1, 1, {
 		id = slot0.fleet:getFormationStg()
 	})
+
+	slot3 = slot0.fleet:getOwnedSpecialForms()
+
+	if #slot3 > 0 then
+		slot4 = slot0.fleet:getStoredSpecialFormStg()
+		slot5 = nil
+
+		table.insert(slot1, {
+			isSpecialFormSlot = true,
+			id = slot4 ~= 0 and slot0.fleet:ownsSpecialFormTrigger(slot4) and slot4 or slot0.fleet:getUsableSpecialForms()[1] or slot3[1]
+		})
+	end
 
 	if slot0:GetSubmarineFleet() then
 		table.insert(slot1, 3, {
@@ -777,10 +789,10 @@ slot0_0.GetInteractableStrategies = function(slot0)
 		})
 	end
 
-	slot4 = slot0:getChapterSupportFleet()
+	slot5 = slot0:getChapterSupportFleet()
 
-	if slot4 then
-		table.insertto(slot1, _.filter(slot4:getStrategies(), function (slot0)
+	if slot5 then
+		table.insertto(slot1, _.filter(slot5:getStrategies(), function (slot0)
 			local slot1, slot2
 			slot2 = slot0.id
 			slot1 = pg.strategy_data_template[slot2]
@@ -790,10 +802,10 @@ slot0_0.GetInteractableStrategies = function(slot0)
 	end
 
 	if #slot0.strategies > 0 then
-		for slot8, slot9 in pairs(slot0.strategies) do
+		for slot9, slot10 in pairs(slot0.strategies) do
 			table.insert(slot1, {
-				id = slot8,
-				count = slot9
+				id = slot9,
+				count = slot10
 			})
 		end
 	end
@@ -802,7 +814,7 @@ slot0_0.GetInteractableStrategies = function(slot0)
 end
 
 slot0_0.getFleetStates = function(slot0_1, slot1)
-	local slot3, slot4, slot7, slot8, slot9, slot10, slot12, slot2_1
+	local slot3, slot4, slot6, slot8, slot9, slot10, slot11, slot13, slot2_1, slot12_1
 	slot2_1 = {}
 	slot3, slot4 = slot0_1:getFleetAmmo(slot1)
 
@@ -823,10 +835,21 @@ slot0_0.getFleetStates = function(slot0_1, slot1)
 
 		return slot1 and slot1.type == ChapterConst.StgTypeBindFleetPassive and slot0.count > 0
 	end), slot10))
-	table.insertto(slot2_1, slot1.stgIds)
 
-	for slot10, slot11_1 in ipairs(slot0_1:getConfig("chapter_strategy")) do
-		table.insert(slot2_1, slot11_1)
+	slot6 = slot1:getActiveFormationStg()
+
+	for slot10, slot11 in ipairs(slot1.stgIds) do
+		slot12_1 = pg.strategy_data_template[slot11]
+
+		if slot12_1 and slot12_1.type == ChapterConst.StgTypeForm then
+			table.insert(slot2_1, slot6)
+		else
+			table.insert(slot2_1, slot11)
+		end
+	end
+
+	for slot11, slot12_1 in ipairs(slot0_1:getConfig("chapter_strategy")) do
+		table.insert(slot2_1, slot12_1)
 	end
 
 	if slot0_1:IsFogStage() then
@@ -837,14 +860,14 @@ slot0_0.getFleetStates = function(slot0_1, slot1)
 		table.insert(slot2_1, slot0_1:getAirDominanceStg())
 	end
 
-	for slot10, slot11_1 in ipairs(slot0_1:getExtraFlags()) do
-		table.insert(slot2_1, ChapterConst.Status2Stg[slot11_1])
+	for slot11, slot12_1 in ipairs(slot0_1:getExtraFlags()) do
+		table.insert(slot2_1, ChapterConst.Status2Stg[slot12_1])
 	end
 
-	slot7 = slot0_1:getOperationBuffDescStg()
+	slot8 = slot0_1:getOperationBuffDescStg()
 
-	if slot7 then
-		table.insert(slot2_1, slot7)
+	if slot8 then
+		table.insert(slot2_1, slot8)
 	end
 
 	underscore.each(slot0_1.buff_list, function (slot0)
@@ -853,29 +876,28 @@ slot0_0.getFleetStates = function(slot0_1, slot1)
 		end
 	end)
 
-	slot8 = getProxy(ActivityProxy):getActivityById(ActivityConst.YUMIA_EXPEDITION_BUFF_ACT_ID)
+	slot9 = getProxy(ActivityProxy):getActivityById(ActivityConst.YUMIA_EXPEDITION_BUFF_ACT_ID)
 
-	if slot8 and not slot8:isEnd() then
-		local slot11_1
-		slot9, slot10 = unpack(getGameset("yumia_buff_mapping")[2])
-		slot11_1 = {}
+	if slot9 and not slot9:isEnd() then
+		slot10, slot11 = unpack(getGameset("yumia_buff_mapping")[2])
+		slot12_1 = {}
 
-		for slot15 = 1, #slot9 do
-			slot11_1[slot9[slot15]] = slot10[slot15]
+		for slot16 = 1, #slot10 do
+			slot12_1[slot10[slot16]] = slot11[slot16]
 		end
 
-		slot12 = underscore.filter(slot8:GetBuffList(), function (slot0)
+		slot13 = underscore.filter(slot9:GetBuffList(), function (slot0)
 			return slot0:isActivate() and slot0:checkChaper(slot0_1.id)
 		end)
 
-		table.sort(slot12, CompareFuncs({
+		table.sort(slot13, CompareFuncs({
 			function (slot0)
 				return slot0.id
 			end
 		}))
-		underscore.each(slot12, function (slot0)
-			if slot11_1[slot0.id] then
-				table.insert(slot2_1, slot11_1[slot0.id])
+		underscore.each(slot13, function (slot0)
+			if slot12_1[slot0.id] then
+				table.insert(slot2_1, slot12_1[slot0.id])
 			end
 		end)
 	end
@@ -1918,7 +1940,7 @@ slot0_0.isOverFleetCost = function(slot0, slot1, slot2)
 end
 
 slot0_0.writeBack = function(slot0, slot1, slot2_1)
-	local slot4, slot6, slot7, slot8, slot9, slot10, slot11, slot13, slot14, slot3_1
+	local slot4, slot5, slot6, slot7, slot8, slot9, slot10, slot11, slot12, slot14, slot15, slot3_1
 	slot3_1 = slot0.fleet
 
 	slot4 = function(slot0)
@@ -1938,6 +1960,22 @@ slot0_0.writeBack = function(slot0, slot1, slot2_1)
 
 	slot3_1:ResortShips()
 
+	slot5 = slot3_1:getStoredSpecialFormStg()
+
+	if slot5 ~= 0 and not slot3_1:getSpecialFormFrozen() and slot3_1:ownsSpecialFormTrigger(slot5) and not slot3_1:canActivateSpecialForm(slot5) then
+		slot3_1:setSpecialFormFrozen(true)
+
+		slot6 = pg.strategy_data_template[slot3_1:getFormationStg()]
+		slot3_1.pendingSpecialFormOffTipName = slot6 and slot6.name or ""
+		slot9 = ChapterProxy
+		slot8 = getProxy(slot9)
+		slot9 = slot8 and slot8:getActiveChapter()
+
+		if slot9 then
+			slot8:updateChapter(slot9, ChapterConst.DirtyStrategy)
+		end
+	end
+
 	if not slot2_1.skipAmmo then
 		slot3_1.restAmmo = math.max(slot3_1.restAmmo - 1, 0)
 	end
@@ -1953,69 +1991,69 @@ slot0_0.writeBack = function(slot0, slot1, slot2_1)
 	end)
 
 	if slot2_1.statistics.submarineAid then
-		slot6 = slot0:GetSubmarineFleet()
+		slot7 = slot0:GetSubmarineFleet()
 
-		if slot6 and not slot6:inHuntingRange(slot3_1.line.row, slot3_1.line.column) then
-			slot6:consumeOneStrategy(ChapterConst.StrategyCallSubOutofRange)
+		if slot7 and not slot7:inHuntingRange(slot3_1.line.row, slot3_1.line.column) then
+			slot7:consumeOneStrategy(ChapterConst.StrategyCallSubOutofRange)
 		end
 
-		if slot6 then
-			for slot10, slot11 in pairs(slot6.ships) do
-				slot4(slot11)
+		if slot7 then
+			for slot11, slot12 in pairs(slot7.ships) do
+				slot4(slot12)
 			end
 
-			slot6.restAmmo = math.max(slot6.restAmmo - 1, 0)
+			slot7.restAmmo = math.max(slot7.restAmmo - 1, 0)
 		end
 	end
 
 	slot0:UpdateComboHistory(slot2_1.statistics._battleScore)
 
 	if slot1 then
-		slot6, slot7 = nil
-		slot8 = slot0:getChampion(slot3_1.line.row, slot3_1.line.column)
+		slot7, slot8 = nil
+		slot9 = slot0:getChampion(slot3_1.line.row, slot3_1.line.column)
 
-		if slot8 then
-			slot8:Iter()
+		if slot9 then
+			slot9:Iter()
 
-			slot6 = slot8.attachment
-			slot7 = slot8.attachmentId
+			slot7 = slot9.attachment
+			slot8 = slot9.attachmentId
 
-			if slot8.flag == ChapterConst.CellFlagDisabled then
-				slot0:RemoveChampion(slot8)
+			if slot9.flag == ChapterConst.CellFlagDisabled then
+				slot0:RemoveChampion(slot9)
 			end
 		else
-			slot9 = slot0:getChapterCell(slot3_1.line.row, slot3_1.line.column)
-			slot6 = slot9.attachment
-			slot7 = slot9.attachmentId
+			slot10 = slot0:getChapterCell(slot3_1.line.row, slot3_1.line.column)
+			slot7 = slot10.attachment
+			slot8 = slot10.attachmentId
 
-			if slot6 == ChapterConst.AttachEnemy or slot6 == ChapterConst.AttachBoss then
-				slot9.flag = ChapterConst.CellFlagDisabled
+			if slot7 == ChapterConst.AttachEnemy or slot7 == ChapterConst.AttachBoss then
+				slot10.flag = ChapterConst.CellFlagDisabled
 
-				slot0:updateChapterCell(slot9)
+				slot0:updateChapterCell(slot10)
 			else
-				slot0:clearChapterCell(slot9.row, slot9.column)
+				slot0:clearChapterCell(slot10.row, slot10.column)
 			end
 		end
 
-		assert(slot6, "attachment can not be nil.")
+		assert(slot7, "attachment can not be nil.")
 
-		if slot6 == ChapterConst.AttachEnemy or slot6 == ChapterConst.AttachElite or slot6 == ChapterConst.AttachChampion then
-			if not slot8 or slot8.flag == ChapterConst.CellFlagDisabled then
-				slot9 = _.detect(slot0.achieves, function (slot0)
+		if slot7 == ChapterConst.AttachEnemy or slot7 == ChapterConst.AttachElite or slot7 == ChapterConst.AttachChampion then
+			if not slot9 or slot9.flag == ChapterConst.CellFlagDisabled then
+				slot10 = _.detect(slot0.achieves, function (slot0)
 					return slot0.type == ChapterConst.AchieveType2
 				end)
 
-				if slot9 then
-					slot9.count = slot9.count + 1
+				if slot10 then
+					slot10.count = slot10.count + 1
 				end
 			end
-		elseif slot6 == ChapterConst.AttachBoss then
-			slot9 = _.detect(slot0.achieves, function (slot0)
+		elseif slot7 == ChapterConst.AttachBoss then
+			slot10 = _.detect(slot0.achieves, function (slot0)
 				return slot0.type == ChapterConst.AchieveType1
 			end)
 
-			if slot9 then
-				slot9.count = slot9.count + 1
+			if slot10 then
+				slot10.count = slot10.count + 1
 			end
 		end
 
@@ -2023,53 +2061,53 @@ slot0_0.writeBack = function(slot0, slot1, slot2_1)
 			pg.TrackerMgr.GetInstance():Tracking(TRACKING_KILL_BOSS)
 		end
 
-		slot9 = false
+		slot10 = false
 
-		if slot8 and slot8.flag == ChapterConst.CellFlagDisabled or (slot2_1.system ~= SYSTEM_SCENARIO_SUB_STRIKE or false) and slot6 ~= ChapterConst.AttachBox then
+		if slot9 and slot9.flag == ChapterConst.CellFlagDisabled or (slot2_1.system ~= SYSTEM_SCENARIO_SUB_STRIKE or false) and slot7 ~= ChapterConst.AttachBox then
 			slot3_1.defeatEnemies = slot3_1.defeatEnemies + 1
 
-			if slot6 ~= ChapterConst.AttachAmbush and slot0:IsFogStage() then
+			if slot7 ~= ChapterConst.AttachAmbush and slot0:IsFogStage() then
 				slot3_1.visibleLevel = slot3_1.visibleLevel + 1
 
 				slot3_1:UpdateVisible()
 			end
 
 			slot0.defeatEnemies = slot0.defeatEnemies + 1
-			slot10 = pg.expedition_data_template[slot7]
+			slot11 = pg.expedition_data_template[slot8]
 
-			if not slot0:isLoop() and slot10 and slot10.type == ChapterConst.ExpeditionTypeMulBoss then
-				local slot12_1
-				slot11 = pg.chapter_model_multistageboss[slot0.id].guild_buff
-				slot12_1 = slot3_1:GetStatusStrategy()
+			if not slot0:isLoop() and slot11 and slot11.type == ChapterConst.ExpeditionTypeMulBoss then
+				local slot13_1
+				slot12 = pg.chapter_model_multistageboss[slot0.id].guild_buff
+				slot13_1 = slot3_1:GetStatusStrategy()
 
-				_.each(slot11, function (slot0)
-					if not table.contains(slot12_1, slot0) then
-						table.insert(slot12_1, slot0)
+				_.each(slot12, function (slot0)
+					if not table.contains(slot13_1, slot0) then
+						table.insert(slot13_1, slot0)
 					end
 				end)
 
-				slot13 = slot0:getNextValidIndex()
+				slot14 = slot0:getNextValidIndex()
 
-				if slot13 > 0 then
-					slot14 = slot0.fleets[slot13]
-					slot12_1 = slot14:GetStatusStrategy()
+				if slot14 > 0 then
+					slot15 = slot0.fleets[slot14]
+					slot13_1 = slot15:GetStatusStrategy()
 
-					_.each(slot11, function (slot0)
-						table.removebyvalue(slot12_1, slot0)
+					_.each(slot12, function (slot0)
+						table.removebyvalue(slot13_1, slot0)
 					end)
 				end
 			end
 
-			slot11 = getProxy(ChapterProxy)
+			slot12 = getProxy(ChapterProxy)
 
-			slot11:RecordLastDefeatedEnemy(slot0.id, {
+			slot12:RecordLastDefeatedEnemy(slot0.id, {
 				score = slot2_1.statistics._battleScore,
 				line = {
 					row = slot3_1.line.row,
 					column = slot3_1.line.column
 				},
-				attachment = slot6,
-				attachmentId = slot7
+				attachment = slot7,
+				attachmentId = slot8
 			})
 		end
 	end

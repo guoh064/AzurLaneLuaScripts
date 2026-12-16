@@ -163,7 +163,7 @@ slot0_0.loadScene = function(slot0_1, slot1_1, slot2_1, slot3, slot4_1)
 	end), function ()
 		existCall(slot4_1)
 		pg.UIMgr.GetInstance():LoadingOff()
-		slot0_1:sendNotification(GAME.LOAD_SCENE_DONE, slot1_1.scene)
+		slot0_1:sendNotification(GAME.LOAD_SCENE_DONE, slot1_1.scene, slot1_1)
 	end)
 end
 

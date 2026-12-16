@@ -2462,6 +2462,13 @@ slot9_0.DispatchGridmanSkill = function(slot0, slot1, slot2)
 	}))
 end
 
+slot9_0.DispatchSkillFloatSpecial = function(slot0, slot1, slot2)
+	slot0:DispatchEvent(slot0_0.Event.New(slot1_0.SKILL_FLOAT_SPECIAL, {
+		prefabName = slot1,
+		IFF = slot2
+	}))
+end
+
 slot9_0.SpawnFusionUnit = function(slot0, slot1, slot2, slot3, slot4)
 	local slot7
 	slot7 = slot0:generatePlayerUnit(slot2, slot1:GetIFF(), Clone(slot1:GetPosition()), slot0._commanderBuff)
