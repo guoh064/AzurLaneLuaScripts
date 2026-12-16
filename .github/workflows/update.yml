@@ -389,7 +389,9 @@ jobs:
 
           def write_tree(entries):
               raw = "".join(f"{meta}\t{name}\0" for name, meta in entries.items())
-              return git("mktree", "-z", data=raw.encode())
+              # Other regions' badges from FETCH_HEAD may be absent in a blobless clone.
+              # Only reuse entries from the remote tree or objects written locally.
+              return git("mktree", "-z", "--missing", data=raw.encode())
 
           def snapshot(ref):
               root = read_tree(ref)
