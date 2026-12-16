@@ -41,7 +41,7 @@
   },
   "EN": {
     "files": {
-      "scripts32": "6bd22bda7410c4bbb70f22a54279b979",
+      "scripts32": "0daddb30192c7acb0670af4cb9af6858",
       "sharecfgdata/activity_coloring_template": "7699510a503539e64ad8c89c6f56c6b0",
       "sharecfgdata/aircraft_template": "2b157711cc416599142f08405e526960",
       "sharecfgdata/barrage_template_1": "f1c61087b39e30cf0137544a82d4426f",
@@ -56,7 +56,7 @@
       "sharecfgdata/equip_data_statistics": "98a3a1a05dce85c3d16ae15bd0ced2fc",
       "sharecfgdata/equip_data_template": "b590a882be3d1b53da88700348ccb4ac",
       "sharecfgdata/expedition_data_template": "16bafb9a7fe78da1318437bc9dc0a83a",
-      "sharecfgdata/gametip": "a7e1a29225e41828e70550bb0076e2e8",
+      "sharecfgdata/gametip": "5a469e1cb38d49fd4e364b4f39aea837",
       "sharecfgdata/item_data_statistics": "b05177ae20a25ab2c2e624035cdb8096",
       "sharecfgdata/item_virtual_data_statistics": "70fa2af2f5cbb08e0177decc2180f756",
       "sharecfgdata/ship_data_breakout": "7ff13a18ef608d02b16a9f981bc0fefa",
@@ -76,7 +76,7 @@
       "sharecfgdata/world_event_data": "e5490cbad1be14e277ab02424bd9cf3a"
     },
     "image": "e1c7554166dcc4684a9680d1f81c28bdd76e01e6",
-    "sha256": "617bbcbd38f4b38f5e7a45fe0d00d4f8bef67aeeae9104f9756215971cbf3675",
+    "sha256": "9b59a32298885dde8097d9e756fe9797bb0db6b594cdde76b7375bac2107650e",
     "version": "9.4.85"
   },
   "JP": {
