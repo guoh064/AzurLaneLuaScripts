@@ -126,6 +126,7 @@ slot0_0.setSummaryInfo = function(slot0, slot1)
 end
 
 slot0_0.updatePlayer = function(slot0, slot1)
+	local slot2, slot3
 	assert(isa(slot1, Player), "should be an instance of Player")
 
 	if slot0.data then
@@ -135,10 +136,20 @@ slot0_0.updatePlayer = function(slot0, slot1)
 		})
 	end
 
+	slot2 = slot0.data
+	slot2 = slot2 and slot0.data.level
 	slot0.data = slot1:clone()
 
 	slot0.data:display("updated")
 	slot0:sendNotification(slot0_0.UPDATED, slot1:clone())
+
+	if slot2 and slot2 ~= slot1.level then
+		slot3 = getProxy(ActivityProxy)
+
+		if slot3 then
+			slot3:OnPlayerLevelChanged(slot2, slot1.level)
+		end
+	end
 end
 
 slot0_0.UpdatePlayerRes = function(slot0, slot1)

@@ -1,5 +1,6 @@
 local slot0_0
 slot0_0 = class("CowboyTownBackHillScene", import("..TemplateMV.BackHillTemplate"))
+slot0_0.STORY_ACT_ID = 5535
 
 slot0_0.getUIName = function(slot0)
 	return "CowboyTownBackHillUI"
@@ -51,7 +52,12 @@ slot0_0.IsShowMainTip = function(slot0)
 end
 
 slot0_0.UpdateStoryView = function(slot0)
-	setActive(slot0._tf:Find("btn/btn_story/tip"), slot0_0.StoryTips())
+	local slot1, slot2
+	slot1 = slot0._tf:Find("btn/btn_story")
+	slot2 = getProxy(ActivityProxy):IsActivityLevelLimited(slot0_0.STORY_ACT_ID)
+
+	setActive(slot1, not slot2)
+	setActive(slot1:Find("tip"), not slot2 and slot0_0.StoryTips())
 end
 
 slot0_0.UpdateActivity = function(slot0, slot1)
@@ -70,7 +76,10 @@ slot0_0.UpdateTaskTips = function(slot0)
 end
 
 slot0_0.StoryTips = function()
-	if getProxy(ActivityProxy):getActivityById(5535).data1 > 0 then
+	local slot0
+	slot0 = getProxy(ActivityProxy):getActivityById(slot0_0.STORY_ACT_ID)
+
+	if slot0 and slot0.data1 > 0 and not slot0:isLevelLimited() then
 		return true
 	end
 

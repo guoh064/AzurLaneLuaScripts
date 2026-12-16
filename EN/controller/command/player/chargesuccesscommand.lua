@@ -1,7 +1,7 @@
 slot0 = class("ChargeSuccessCommand", pm.SimpleCommand)
 
 slot0.execute = function(slot0, slot1)
-	local slot3, slot4, slot5, slot6, slot7, slot8, slot9, slot10, slot11, slot14, slot15, slot18
+	local slot3, slot4, slot5, slot6, slot7, slot8, slot9, slot10, slot11, slot14, slot15, slot18, slot19, slot20
 	slot2 = slot1:getBody()
 	slot3 = slot2.shopId
 	slot4 = slot2.payId
@@ -108,6 +108,25 @@ slot0.execute = function(slot0, slot1)
 			skinId = slot17,
 			id = slot3
 		})
+	end
+
+	slot18 = slot7:GetCgSkinList()
+
+	if #slot18 > 0 then
+		slot19 = getProxy(PlayerProxy):getRawData()
+		slot20 = {}
+
+		for slot24 = 1, #slot18 do
+			if not table.contains(slot19.cgList, slot18[slot24]) then
+				table.insert(slot20, slot18[slot24])
+				table.insert(slot19.cgList, slot18[slot24])
+			end
+		end
+
+		if slot20 and #slot20 > 0 then
+			slot0:sendNotification(GAME.CG_SKIN_CHARGE_DONE, slot20)
+			getProxy(PlayerProxy):updatePlayer(slot19)
+		end
 	end
 
 	pg.TipsMgr.GetInstance():ShowTips(i18n("charge_success"))

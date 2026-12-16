@@ -1,40 +1,58 @@
+local slot0_0
 pg = pg or {}
 pg.GuildMsgBoxMgr = singletonClass("GuildMsgBoxMgr")
-slot0 = pg.GuildMsgBoxMgr
+slot0_0 = pg.GuildMsgBoxMgr
+slot0_0.UI_PATH = "ui/GuildMsgBoxUI"
 
-slot0.Init = function(slot0_1, slot1_1)
+slot0_0.Init = function(slot0_1, slot1_1)
 	pg.UIMgr.GetInstance():LoadingOn()
-	LoadAnyAsync("ui/GuildMsgBoxUI", "", typeof(GameObject), function (slot0)
-		pg.DelegateInfo.New(slot0_1)
+	seriesAsync({
+		function (slot0)
+			SplitPackConst.DownloadByLuaArr({
+				slot0_0.UI_PATH
+			}, slot0)
+		end,
+		function ()
+			LoadAnyAsync("ui/GuildMsgBoxUI", "", typeof(GameObject), function (slot0)
+				if IsNil(slot0) then
+					warning("GuildMsgBoxMgr: load " .. slot0_0.UI_PATH .. " failed")
+					pg.UIMgr.GetInstance():LoadingOff()
 
-		slot0_1._go = slot0
+					return
+				end
 
-		slot0_1._go:SetActive(false)
+				pg.DelegateInfo.New(slot0_1)
 
-		slot0_1._tf = slot0_1._go.transform
-		slot0_1.UIOverlay = GameObject.Find("Overlay/UIOverlay")
+				slot0_1._go = slot0
 
-		slot0_1._go.transform:SetParent(slot0_1.UIOverlay.transform, false)
+				slot0_1._go:SetActive(false)
 
-		slot0_1.confirmBtn = findTF(slot0_1._go, "frame/confirm_btn")
-		slot0_1.cancelBtn = findTF(slot0_1._go, "frame/cancel_btn")
+				slot0_1._tf = slot0_1._go.transform
+				slot0_1.UIOverlay = GameObject.Find("Overlay/UIOverlay")
 
-		setText(slot0_1.cancelBtn:Find("Text"), i18n("text_iknow"))
-		setText(slot0_1.confirmBtn:Find("Text"), i18n("text_forward"))
+				slot0_1._go.transform:SetParent(slot0_1.UIOverlay.transform, false)
 
-		slot0_1.contextTxt = findTF(slot0_1._go, "frame/content/Text"):GetComponent(typeof(Text))
+				slot0_1.confirmBtn = findTF(slot0_1._go, "frame/confirm_btn")
+				slot0_1.cancelBtn = findTF(slot0_1._go, "frame/cancel_btn")
 
-		pg.UIMgr.GetInstance():LoadingOff()
+				setText(slot0_1.cancelBtn:Find("Text"), i18n("text_iknow"))
+				setText(slot0_1.confirmBtn:Find("Text"), i18n("text_forward"))
 
-		slot0_1.isInited = true
+				slot0_1.contextTxt = findTF(slot0_1._go, "frame/content/Text"):GetComponent(typeof(Text))
 
-		if slot1_1 then
-			slot1_1()
+				pg.UIMgr.GetInstance():LoadingOff()
+
+				slot0_1.isInited = true
+
+				if slot1_1 then
+					slot1_1()
+				end
+			end)
 		end
-	end)
+	})
 end
 
-slot0.Notification = function(slot0_1, slot1_1)
+slot0_0.Notification = function(slot0_1, slot1_1)
 	assert(slot1_1.condition)
 
 	if slot1_1.condition() then
@@ -50,7 +68,7 @@ slot0.Notification = function(slot0_1, slot1_1)
 	end
 end
 
-slot0.RefreshView = function(slot0_1, slot1_1)
+slot0_0.RefreshView = function(slot0_1, slot1_1)
 	local slot2
 	slot0_1.settings = slot1_1
 
@@ -95,7 +113,7 @@ slot0.RefreshView = function(slot0_1, slot1_1)
 	slot0_1._tf:SetAsLastSibling()
 end
 
-slot0.Close = function(slot0)
+slot0_0.Close = function(slot0)
 	if slot0._tf and isActive(slot0._tf) then
 		slot0.settings = nil
 
@@ -104,7 +122,7 @@ slot0.Close = function(slot0)
 	end
 end
 
-slot0.Hide = function(slot0)
+slot0_0.Hide = function(slot0)
 	if slot0._tf and isActive(slot0._tf) and slot0.settings.OnHide then
 		slot0.settings.OnHide()
 	end
@@ -112,7 +130,7 @@ slot0.Hide = function(slot0)
 	slot0:Close()
 end
 
-slot0.Destroy = function(slot0)
+slot0_0.Destroy = function(slot0)
 	if slot0.isInited then
 		pg.DelegateInfo.Dispose(slot0)
 
@@ -122,7 +140,7 @@ slot0.Destroy = function(slot0)
 	end
 end
 
-slot0.NotificationForGuildEvent = function(slot0, slot1)
+slot0_0.NotificationForGuildEvent = function(slot0, slot1)
 	local slot2
 	slot2 = getProxy(GuildProxy):getRawData()
 
@@ -144,7 +162,7 @@ slot0.NotificationForGuildEvent = function(slot0, slot1)
 	end
 end
 
-slot0.OnBeginBattle = function(slot0)
+slot0_0.OnBeginBattle = function(slot0)
 	local slot1, slot2, slot3
 	if not getProxy(GuildProxy) then
 		return
@@ -161,7 +179,7 @@ slot0.OnBeginBattle = function(slot0)
 	end
 end
 
-slot0.OnFinishBattle = function(slot0, slot1)
+slot0_0.OnFinishBattle = function(slot0, slot1)
 	local slot2, slot3
 	if not getProxy(GuildProxy) then
 		return
@@ -181,7 +199,7 @@ slot0.OnFinishBattle = function(slot0, slot1)
 	slot0.taskFinished = nil
 end
 
-slot0.NotificationForBattle = function(slot0_1, slot1_1)
+slot0_0.NotificationForBattle = function(slot0_1, slot1_1)
 	local slot2
 	if slot0_1.shouldShowBattleTip then
 		local slot3_1
@@ -239,7 +257,7 @@ slot0.NotificationForBattle = function(slot0_1, slot1_1)
 	slot0_1.shouldShowBattleTip = nil
 end
 
-slot0.NotificationForDailyBattle = function(slot0_1)
+slot0_0.NotificationForDailyBattle = function(slot0_1)
 	local slot1
 	if slot0_1.shouldShowBattleTip then
 		local slot2_1
@@ -280,7 +298,7 @@ slot0.NotificationForDailyBattle = function(slot0_1)
 	slot0_1.shouldShowBattleTip = nil
 end
 
-slot0.NotificationForWorld = function(slot0_1, slot1_1)
+slot0_0.NotificationForWorld = function(slot0_1, slot1_1)
 	local slot2
 	if slot0_1.shouldShowBattleTip then
 		local slot3_1
@@ -326,15 +344,15 @@ slot0.NotificationForWorld = function(slot0_1, slot1_1)
 	slot0_1.shouldShowBattleTip = nil
 end
 
-slot0.GetShouldShowBattleTip = function(slot0)
+slot0_0.GetShouldShowBattleTip = function(slot0)
 	return slot0.shouldShowBattleTip
 end
 
-slot0.CancelShouldShowBattleTip = function(slot0)
+slot0_0.CancelShouldShowBattleTip = function(slot0)
 	slot0.shouldShowBattleTip = nil
 end
 
-slot0.SubmitTask = function(slot0, slot1_1)
+slot0_0.SubmitTask = function(slot0, slot1_1)
 	local slot2, slot6, slot9, slot3_1, slot4_1, slot5_1, slot8_1
 	slot1_1 = slot1_1 or function ()
 	end

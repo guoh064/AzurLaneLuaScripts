@@ -54,6 +54,7 @@ slot1_0.onBulletHitFunc = function(slot0, slot1, slot2)
 	slot11_1 = (not slot5_1.range or slot6_1:SpawnColumnArea(slot7_1:GetEffectField(), slot7_1:GetIFF(), pg.Tool.FilterY(slot0:GetPosition():Clone()), slot5_1.range, slot5_1.time, slot12)) and slot6_1:SpawnCubeArea(slot7_1:GetEffectField(), slot7_1:GetIFF(), pg.Tool.FilterY(slot0:GetPosition():Clone()), slot5_1.width, slot5_1.height, slot5_1.time, slot12)
 
 	slot11_1:SetDiveFilter(slot7_1:GetDiveFilter())
+	slot11_1:SetIndiscriminate(slot8.extra_param.indiscriminate)
 
 	slot13, slot14 = slot1_0.GetFXPool():GetFX(slot0:GetFXID())
 

@@ -136,56 +136,56 @@ slot0_0.updateSelected = function(slot0, slot1)
 end
 
 slot0_0.flush = function(slot0_1)
-	local slot1, slot2, slot5, slot7, slot10
+	local slot1, slot2, slot4, slot6, slot9
 	slot1 = slot0_1.shipVO
 	slot2 = tobool(slot1)
 
 	if slot2 then
-		local slot6_1
+		local slot5_1
 		if not slot1:getConfigTable() then
 			return
 		end
 
 		flushShipCard(slot0_1.tr, slot1)
-		setActive(slot0_1.npc, slot1:isActivityNpc())
+		UpdateNpcTag(slot0_1.npc, slot1)
 
 		if slot0_1.lock then
 			slot0_1.lock.gameObject:SetActive(slot1:GetLockState() == Ship.LOCK_STATE_LOCK)
 		end
 
-		slot5 = slot1.energy <= Ship.ENERGY_MID
+		slot4 = slot1.energy <= Ship.ENERGY_MID
 
-		if slot5 then
-			slot6_1 = LoadSprite("energy", slot1:getEnergyPrint())
+		if slot4 then
+			slot5_1 = LoadSprite("energy", slot1:getEnergyPrint())
 
-			if not slot6_1 then
+			if not slot5_1 then
 				warning("找不到疲劳")
 			end
 
-			setImageSprite(slot0_1.energyTF, slot6_1)
+			setImageSprite(slot0_1.energyTF, slot5_1)
 		end
 
-		setActive(slot0_1.energyTF, slot5)
+		setActive(slot0_1.energyTF, slot4)
 		setText(slot0_1.nameTF, slot1:GetColorName(shortenString(slot1:getName(), PLATFORM_CODE == PLATFORM_US and 6 or 7)))
 
-		slot6_1 = nil
+		slot5_1 = nil
 
 		if slot1.user then
-			slot7 = Clone(slot1)
-			slot7.id = GuildAssaultFleet.GetRealId(slot7.id)
-			slot6_1 = ShipStatus.ShipStatusToTag(slot7, slot0_1.hideTagFlags)
+			slot6 = Clone(slot1)
+			slot6.id = GuildAssaultFleet.GetRealId(slot6.id)
+			slot5_1 = ShipStatus.ShipStatusToTag(slot6, slot0_1.hideTagFlags)
 		else
-			slot6_1 = ShipStatus.ShipStatusToTag(slot1, slot0_1.hideTagFlags)
+			slot5_1 = ShipStatus.ShipStatusToTag(slot1, slot0_1.hideTagFlags)
 		end
 
-		if slot6_1 then
-			slot0_1.iconStatusTxt.text = slot6_1[3]
+		if slot5_1 then
+			slot0_1.iconStatusTxt.text = slot5_1[3]
 
-			LoadSpriteAsync(slot6_1[1], slot6_1[2], function (slot0)
+			LoadSpriteAsync(slot5_1[1], slot5_1[2], function (slot0)
 				setImageSprite(slot0_1.iconStatus, slot0, true)
 				setActive(slot0_1.iconStatus, true)
 
-				if slot6_1[1] == "shipstatus" then
+				if slot5_1[1] == "shipstatus" then
 					slot0_1.iconStatus.sizeDelta = Vector2(195, 36)
 					slot0_1.iconStatusTxt.fontSize = 30
 					slot0_1.iconStatusTxt.transform.sizeDelta = Vector2(195, 36)
@@ -201,10 +201,10 @@ slot0_0.flush = function(slot0_1)
 			if slot0_1.proposeModel then
 				slot0_1.sg.enabled = slot0_1:CheckHeartState()
 			elseif slot0_1:CheckHeartState() and not slot0_1:GetLoader():GetInstRequest(slot0_1.proposeTF) then
-				slot7 = slot0_1:GetLoader()
-				slot10 = slot0_1:GetLoader()
+				slot6 = slot0_1:GetLoader()
+				slot9 = slot0_1:GetLoader()
 
-				slot7:RegisterInst(slot0_1.proposeTF, slot10:GetPrefab("ui/heartShipCard", "", false, function (slot0)
+				slot6:RegisterInst(slot0_1.proposeTF, slot9:GetPrefab("ui/heartShipCard", "", false, function (slot0)
 					slot0_1.proposeModel = slot0
 					slot0_1.sg = GetComponent(slot0_1.proposeModel, "SkeletonGraphic")
 

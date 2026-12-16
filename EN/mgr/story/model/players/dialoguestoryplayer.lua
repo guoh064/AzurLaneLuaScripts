@@ -29,9 +29,11 @@ slot0_0.Ctor = function(slot0, slot1)
 	slot0.contentBgAlpha = 1
 	slot0.live2dChars = {}
 	slot0.spinePainings = {}
+	slot0.paintingMovedFrom = {}
 end
 
 slot0_0.OnStart = function(slot0, slot1)
+	slot0.paintingMovedFrom = {}
 	slot0.nextTr = slot0.dialogueWin:Find("next_container")
 	slot0.conentTr = slot0.dialogueWin:Find("content")
 	slot0.conentTxt = slot0.dialogueWin:Find("content"):GetComponent(typeof(Text))
@@ -930,6 +932,7 @@ slot0_0.UpdateMeshPainting = function(slot0_1, slot1_1, slot2_1, slot3, slot4, s
 		slot9 = findTF(slot2_1, "fitter").childCount
 
 		if slot4 or slot9 <= 0 then
+			slot0_1:ClearMovedPainting(slot2_1)
 			slot8()
 		end
 
@@ -1277,12 +1280,18 @@ slot0_0.StartMovePrevPaintingToSide = function(slot0, slot1, slot2, slot3)
 	end
 
 	if slot1.side ~= slot2.side then
-		if slot5:Find("fitter").childCount > 0 then
+		if slot8_1 ~= slot5 and slot5:Find("fitter").childCount > 0 then
 			slot9 = slot5:Find("fitter"):GetChild(0)
+
+			if slot8_1:Find("fitter").childCount > 0 then
+				slot0:ClearMeshPainting(slot8_1)
+			end
 
 			removeAllChildren(slot8_1:Find("fitter"))
 			setParent(slot9, slot8_1:Find("fitter"))
 
+			slot0.paintingMovedFrom[slot8_1] = slot0.paintingMovedFrom[slot5] or slot5
+			slot0.paintingMovedFrom[slot5] = nil
 			slot10 = slot2:GetPaintingDir()
 			slot8_1.localScale = Vector3(slot10, math.abs(slot10), 1)
 		end
@@ -1290,6 +1299,8 @@ slot0_0.StartMovePrevPaintingToSide = function(slot0, slot1, slot2, slot3)
 		slot9 = slot2:GetPainting()
 
 		if slot9 then
+			slot0:ClearMovedPainting(slot8_1)
+
 			slot10 = slot0:GetLoader()
 
 			slot10:GetPaintingPrefab({
@@ -1522,7 +1533,23 @@ end
 
 slot0_0.ClearMeshPainting = function(slot0, slot1)
 	slot0:ResetMeshPainting(slot1)
-	slot0:GetLoader():RemoveInst(slot1)
+
+	slot0.paintingMovedFrom[slot1] = nil
+
+	slot0:GetLoader():RemoveInst(slot0.paintingMovedFrom[slot1] or slot1)
+end
+
+slot0_0.ClearMovedPainting = function(slot0, slot1)
+	local slot2
+	slot2 = slot0.paintingMovedFrom[slot1]
+
+	if not slot2 then
+		return
+	end
+
+	slot0.paintingMovedFrom[slot1] = nil
+
+	slot0:GetLoader():RemoveInst(slot2)
 end
 
 slot0_0.ResetMeshPainting = function(slot0, slot1)

@@ -62,10 +62,6 @@ slot0.ShouldRandom = function(slot0)
 end
 
 slot2_0 = function(slot0, slot1)
-	if slot1:isActivityNpc() then
-		return false
-	end
-
 	if slot0 == SettingsRandomFlagShipAndSkinPanel.SHIP_FREQUENTLYUSED then
 		return slot1.phantomId == 0 and slot1:GetPreferenceTag() ~= 0
 	elseif slot0 == SettingsRandomFlagShipAndSkinPanel.SHIP_LOCKED then

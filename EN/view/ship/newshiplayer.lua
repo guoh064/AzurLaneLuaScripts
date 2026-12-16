@@ -892,7 +892,7 @@ slot0_0.starsAnimation = function(slot0_1)
 
 				slot0_1.inAnimating = false
 
-				setActive(slot0_1.npc, slot0_1._shipVO:isActivityNpc())
+				UpdateNpcTag(slot0_1.npc, slot0_1._shipVO, nil, "npc_tag_big")
 				setActive(slot0_1._shade, false)
 			end, go(slot0_1.metaRepeatTF), slot0_1.metaRepeatTF.rect.width, 0, 1)
 
@@ -908,7 +908,7 @@ slot0_0.starsAnimation = function(slot0_1)
 		else
 			slot0_1.inAnimating = false
 
-			setActive(slot0_1.npc, slot0_1._shipVO:isActivityNpc())
+			UpdateNpcTag(slot0_1.npc, slot0_1._shipVO, nil, "npc_tag_big")
 			setActive(slot0_1._shade, false)
 		end
 	end)
