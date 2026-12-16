@@ -2,8 +2,8 @@ name: Update LuaScripts
 
 on:
   schedule:
-    # Set the repository variable LUA_CRON_ENABLED=true to enable hourly publishing.
-    - cron: '40 * * * *'
+    # Set the repository variable LUA_CRON_ENABLED=true to enable scheduled publishing.
+    - cron: '17,47 * * * *'
   workflow_dispatch:
     inputs:
       region:
