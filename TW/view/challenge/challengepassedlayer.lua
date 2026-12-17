@@ -64,7 +64,7 @@ slot0_0.findUI = function(slot0)
 	slot0.squareContainer = slot0.slider:Find("SquareList")
 	slot0.squareTpl = slot0.slider:Find("Squre")
 	slot0.squareList = UIItemList.New(slot0.squareContainer, slot0.squareTpl)
-	slot0.sliderSC = GetComponent(slot0.slider, "Slider")
+	slot0.sliderSC = GetComponent(slot0.slider, typeof(Slider))
 end
 
 slot0_0.initData = function(slot0)

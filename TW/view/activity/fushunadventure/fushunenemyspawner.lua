@@ -66,7 +66,7 @@ slot0.Spawn = function(slot0_1)
 	assert(slot3_1)
 	LoadAnyAsync("ui/fa_" .. slot3_1.name, "", nil, function (slot0)
 		local slot1
-		slot1 = instantiate(slot0)
+		slot1 = slot0
 
 		slot1.transform:SetParent(slot0_1.parent, false)
 

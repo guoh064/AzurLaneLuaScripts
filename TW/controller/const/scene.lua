@@ -829,6 +829,7 @@ end
 slot0_0[SCENE.SPWEAPON_STOREHOUSE] = function (slot0, slot1)
 	slot0.mediator = SpWeaponStoreHouseMediator
 	slot0.viewComponent = SpWeaponStoreHouseScene
+	slot0.cleanChild = true
 end
 
 slot0_0[SCENE.WORLD_COLLECTION] = function (slot0, slot1)
@@ -2269,10 +2270,12 @@ SCENE.CheckPreloadData = function(slot0_1, slot1)
 			__index = slot2
 		})
 		slot3_2 = slot3_2:getResource()
-		slot4, slot5 = pcall(function ()
+		slot4, slot5 = xpcall(function ()
 			SplitPackConst.DownloadByLuaArr(slot3_2, slot0_2, {
 				showMask = true
 			})
+		end, function (...)
+			return debug.traceback(...)
 		end)
 
 		if not slot4 then

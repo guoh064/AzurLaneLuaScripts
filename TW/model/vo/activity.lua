@@ -1173,6 +1173,10 @@ slot0_0.activityTasksSubTypeFunc = function(slot0, slot1)
 				return true
 			end
 		end
+
+		if slot0:getConfig("config_client").storys then
+			return ActivitySpStoryNode.HasReadableStory(slot0)
+		end
 	end
 
 	if slot1 == TASK_SUB_TYPE_CLIENT_TRIGGER then

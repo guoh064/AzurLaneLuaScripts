@@ -12,7 +12,7 @@ slot0.UpdateListItem = function(slot0_1, slot1, slot2)
 	slot8_1 = findTF(slot7, "desc")
 	slot9_1 = slot1 + 1
 
-	LoadImageSpriteAtlasAsync("ui/blackfriday2026returnpage_atlas", "day_" .. slot9_1, findTF(slot3, "day/dayimage"), true)
+	GetImageSpriteFromAtlasAsync("ui/blackfriday2026returnpage_atlas", "day_" .. slot9_1, findTF(slot3, "day/dayimage"), true)
 	slot0_1:UpdateTaskItem(slot9_1, slot6)
 
 	slot10 = slot0_1:isTaskLock(slot9_1)

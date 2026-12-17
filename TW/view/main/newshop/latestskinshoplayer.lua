@@ -28,6 +28,14 @@ slot0_0.Ctor = function(slot0)
 	slot0_0.super.Ctor(slot0)
 end
 
+slot0_0.OnOpenSkinCouponMultiMsgBox = function(slot0, slot1)
+	slot0.skinCouponMultiMsgBox = slot0.skinCouponMultiMsgBox or SkinCouponMultiMsgBox.New(pg.UIMgr.GetInstance().OverlayMain, slot0)
+	slot1 = slot1 or {}
+	slot1.commodityID = slot0.selectedId
+
+	slot0.skinCouponMultiMsgBox:ExecuteAction("Show", slot1)
+end
+
 slot19_0 = function(slot0)
 	if not slot0_0.obtainBtnSpriteNames then
 		slot0_0.obtainBtnSpriteNames = {
@@ -2850,6 +2858,12 @@ slot0_0.willExit = function(slot0)
 		slot0.voucherMulOpMsgBox:Destroy()
 
 		slot0.voucherMulOpMsgBox = nil
+	end
+
+	if slot0.skinCouponMultiMsgBox then
+		slot0.skinCouponMultiMsgBox:Destroy()
+
+		slot0.skinCouponMultiMsgBox = nil
 	end
 
 	if slot0.purchaseView then

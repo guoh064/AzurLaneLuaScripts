@@ -237,6 +237,10 @@ slot0_0.CreateOrbitUI = function(slot0_1, slot1, slot2, slot3, slot4, slot5, slo
 
 	SetActive(slot14_1, false)
 	onNextTick(function ()
+		if slot0_1.state == slot0_0.STATE_DISPOSE then
+			return
+		end
+
 		SetActive(slot14_1, slot0_1._visible)
 	end)
 	slot0_1:sortAttachmentGO()

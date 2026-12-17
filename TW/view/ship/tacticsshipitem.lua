@@ -24,7 +24,7 @@ slot0_0.Ctor = function(slot0_1, slot1_1, slot2, slot3_1, slot4_1)
 		end
 
 		LoadAnyAsync("template/shipcardtpl", "", nil, function (slot0)
-			slot5_1(Instantiate(slot0))
+			slot5_1(slot0)
 		end)
 
 		return

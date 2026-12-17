@@ -604,13 +604,17 @@ slot0.UpdateFailedPainting = function(slot0_1, slot1_1)
 	slot2 = slot0_1.contextData.oldMainShips
 
 	LoadAnyAsync("BattleResultItems/FailedPainting", "", nil, function (slot0)
+		local slot1
 		if slot0_1.exited or IsNil(slot0) then
 			slot1_1()
 
 			return
 		end
 
-		Object.Instantiate(slot0, slot0_1.paintingTr).transform:SetAsFirstSibling()
+		slot1 = slot0
+
+		setParent(slot1.transform, slot0_1.paintingTr, true)
+		slot1.transform:SetAsFirstSibling()
 		slot1_1()
 	end)
 	slot0_1:DisplayShipDialogue(slot2[math.random(#slot2)])

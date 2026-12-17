@@ -19,7 +19,7 @@ slot0_0.GetOrder = function(slot0)
 end
 
 slot0_0.Set = function(slot0_1, slot1)
-	local slot3, slot2_1
+	local slot2_1
 	if slot0_1.name == slot1 then
 		return
 	end
@@ -36,8 +36,7 @@ slot0_0.Set = function(slot0_1, slot1)
 	end
 
 	slot2_1 = nil
-	slot3 = slot0_1:GetLoader()
-	slot2_1 = slot3:GetSpine(slot1, function (slot0)
+	slot2_1 = slot0_1:GetLoader():GetSpine(slot1, function (slot0)
 		if slot0_1.requestDic.SD then
 			slot0_1:GetLoader():CancelRequest(slot0_1.requestDic.SD)
 
@@ -53,6 +52,8 @@ slot0_0.Set = function(slot0_1, slot1)
 		slot0:SetLocalScale(slot0_1.SDScale)
 		slot0_1:PlayAction(slot0_1.AnimIndex)
 	end)
+
+	slot0_1:GetLoader():RegisterInst(slot0_1.tf, slot2_1)
 end
 
 slot0_0.SetRoutine = function(slot0, slot1)
@@ -119,6 +120,14 @@ end
 slot0_0.Clear = function(slot0)
 	slot0:ClearTimer()
 
+	if slot0.requestDic.SD then
+		slot0:GetLoader():CancelRequest(slot0.requestDic.SD)
+
+		slot0.requestDic.SD = nil
+	end
+
+	slot0.spineChar = nil
+	slot0.model = nil
 	slot0.name = nil
 
 	slot0_0.super.Clear(slot0)

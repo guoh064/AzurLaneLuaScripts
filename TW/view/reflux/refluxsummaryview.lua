@@ -215,7 +215,7 @@ slot0_0.FlushProgress = function(slot0)
 		return slot0 + (slot1.isFinished and 1 or 0)
 	end) .. "/" .. #slot0.leftDisplays)
 	setText(slot0.uiRightProgressText, underscore.reduce(slot0.rightDisplays, 0, function (slot0, slot1)
-		return slot0 + (slot1.isFinished and 1 or 0)
+		return slot0 + (slot1.isFinishedPlus and 1 or 0)
 	end) .. "/" .. #slot0.rightDisplays)
 end
 
@@ -225,7 +225,11 @@ slot0_0.SortDisplay = function(slot0, slot1)
 			return slot0.type == slot0_0.TYPE.LIMIT_TIME and 0 or 1
 		end,
 		function (slot0)
-			return slot0.isFinished and 1 or 0
+			if slot0.type == slot0_0.TYPE.PERMANENT then
+				return slot0.isFinishedPlus and 1 or 0
+			else
+				return slot0.isFinished and 1 or 0
+			end
 		end,
 		function (slot0)
 			return slot0.id
@@ -303,22 +307,24 @@ slot0_0.IsValidAct = function(slot0, slot1)
 end
 
 slot0_0.GetInfos = function(slot0, slot1, slot2_1)
-	local slot4, slot5, slot7, slot8, slot11, slot13, slot3_1, slot6_1
+	local slot5, slot6, slot8, slot9, slot12, slot14, slot3_1, slot4_1, slot7_1
 	slot3_1 = nil
-	slot4 = ""
+	slot4_1 = false
 	slot5 = ""
-	slot6_1 = {}
+	slot6 = ""
+	slot7_1 = {}
 
-	slot11 = function()
+	slot12 = function()
 		slot3_1 = pg.activity_task_permanent[slot2_1]
-		slot6_1 = Clone(slot3_1.drop_display)
+		slot7_1 = Clone(slot3_1.drop_display)
+		slot4_1 = getProxy(ActivityPermanentProxy):isActivityFinish(slot2_1)
 	end
 
 	switch(slot1, {
 		[slot0_0.TYPE.LIMIT_TIME] = function ()
 			local slot0, slot2, slot3, slot8
 			slot3_1 = pg.activity_guidepage[slot2_1]
-			slot6_1 = type(slot3_1.extra_reward) == "table" and Clone(slot3_1.extra_reward) or {}
+			slot7_1 = type(slot3_1.extra_reward) == "table" and Clone(slot3_1.extra_reward) or {}
 			slot0 = slot3_1.re_activity_id
 
 			if slot0 ~= 0 then
@@ -328,7 +334,7 @@ slot0_0.GetInfos = function(slot0, slot1, slot2_1)
 					for slot6, slot7 in ipairs(slot2) do
 						slot8 = ActivityRemasterAward.GetDropStatic(slot7)
 
-						table.insert(slot6_1, {
+						table.insert(slot7_1, {
 							slot8.type,
 							slot8.id
 						})
@@ -340,7 +346,7 @@ slot0_0.GetInfos = function(slot0, slot1, slot2_1)
 
 				if slot3 and type(slot3) == "table" then
 					for slot7, slot8 in ipairs(slot3) do
-						table.insert(slot6_1, {
+						table.insert(slot7_1, {
 							slot2[slot8].type,
 							slot2[slot8].drop_id
 						})
@@ -352,40 +358,40 @@ slot0_0.GetInfos = function(slot0, slot1, slot2_1)
 			local slot0
 			slot3_1 = pg.re_map_template[slot2_1]
 			slot0 = BossRushChapterRemasterHelper.ChapterAwardInfo(slot3_1.id)
-			slot6_1 = underscore.map(slot3_1.drop_display, function (slot0)
+			slot7_1 = underscore.map(slot3_1.drop_display, function (slot0)
 				return slot0[1]
 			end)
 
 			if slot0 then
-				table.insert(slot6_1, 1, {
+				table.insert(slot7_1, 1, {
 					slot0[2][2],
 					slot0[2][3]
 				})
 			elseif #slot3_1.drop_display_sp > 0 then
-				slot6_1 = table.mergeArray(underscore.map(slot3_1.drop_display_sp, function (slot0)
+				slot7_1 = table.mergeArray(underscore.map(slot3_1.drop_display_sp, function (slot0)
 					return slot0[1]
-				end), slot6_1)
+				end), slot7_1)
 			end
 		end,
-		[slot0_0.TYPE.PERMANENT] = slot11
+		[slot0_0.TYPE.PERMANENT] = slot12
 	})
 
-	slot7 = {}
+	slot8 = {}
 
-	for slot11, slot12 in ipairs(slot6_1) do
-		slot13 = Drop.New({
-			type = slot12[1],
-			id = slot12[2]
+	for slot12, slot13 in ipairs(slot7_1) do
+		slot14 = Drop.New({
+			type = slot13[1],
+			id = slot13[2]
 		})
 
-		if slot0_0.IsEquipmentSkinBox(slot13) then
-			slot7 = table.mergeArray(slot0_0.GetEquipmentSkinDrops(slot13), slot7)
+		if slot0_0.IsEquipmentSkinBox(slot14) then
+			slot8 = table.mergeArray(slot0_0.GetEquipmentSkinDrops(slot14), slot8)
 		else
-			table.insert(slot7, slot13)
+			table.insert(slot8, slot14)
 		end
 	end
 
-	slot8 = underscore.all(slot7, function (slot0)
+	slot9 = underscore.all(slot8, function (slot0)
 		return slot0_0.ExistDrop(slot0)
 	end)
 
@@ -393,8 +399,9 @@ slot0_0.GetInfos = function(slot0, slot1, slot2_1)
 		id = slot2_1,
 		type = slot1,
 		config = slot3_1,
-		drops = slot7,
-		isFinished = slot8
+		drops = slot8,
+		isFinished = slot9,
+		isFinishedPlus = slot4_1
 	}
 end
 
