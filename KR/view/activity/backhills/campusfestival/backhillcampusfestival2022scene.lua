@@ -146,7 +146,7 @@ slot0_0.RegisterDataResponse = function(slot0_1)
 				return
 			end
 
-			slot0.loader:GetSpriteQuiet("ui/" .. slot0_1:getUIName() .. "_atlas", "entrance_" .. slot6_1 .. slot1, slot0["map_" .. slot6_1], true)
+			slot0._loader:GetImageSprite("ui/" .. slot0_1:getUIName() .. "_atlas", "entrance_" .. slot6_1 .. slot1, slot0["map_" .. slot6_1], true)
 
 			slot2 = slot0["upper_" .. slot6_1]
 

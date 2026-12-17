@@ -259,7 +259,7 @@ end
 slot0_0.Init = function(slot0_1, slot1_1)
 	slot0_1.state = slot1_0
 
-	LoadAndInstantiateAsync("ui", "NewStoryUI", function (slot0)
+	LoadAnyAsync("ui/NewStoryUI", "", typeof(GameObject), function (slot0)
 		slot0_1.UIOverlay = GameObject.Find("Overlay/UIOverlay")
 
 		slot0.transform:SetParent(slot0_1.UIOverlay.transform, false)
@@ -558,9 +558,9 @@ slot0_0.CheckResDownload = function(slot0, slot1, slot2)
 end
 
 slot15_0 = function(slot0, slot1_1)
-	ResourceMgr.Inst:getAssetAsync("ui/" .. slot0, "", UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+	LoadAnyAsync("ui/" .. slot0, "", nil, function (slot0)
 		slot1_1(slot0)
-	end), true, true)
+	end)
 end
 
 slot0_0.CheckAndLoadDialogue = function(slot0_1, slot1, slot2_1)
@@ -569,7 +569,9 @@ slot0_0.CheckAndLoadDialogue = function(slot0_1, slot1, slot2_1)
 
 	if not slot0_1.dialogueContainer:Find(slot3_1) then
 		slot15_0("NewStoryDialogue" .. slot3_1, function (slot0)
-			Object.Instantiate(slot0, slot0_1.dialogueContainer).name = slot3_1
+			setParent(slot0, slot0_1.dialogueContainer)
+
+			slot0.name = slot3_1
 
 			slot2_1()
 		end)

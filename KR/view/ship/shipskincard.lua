@@ -1,5 +1,9 @@
 slot0 = class("ShipSkinCard")
 
+slot0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
 slot0.Ctor = function(slot0, slot1)
 	slot0.go = slot1
 	slot0.tr = slot1.transform
@@ -216,30 +220,36 @@ slot0.updateUsing = function(slot0, slot1)
 end
 
 slot0.flushSkin = function(slot0)
-	slot0:clearPainting()
 	slot0:loadPainting()
 end
 
 slot0.clearPainting = function(slot0)
 	if slot0.paintingName then
-		retPaintingPrefab(slot0.painting, slot0.paintingName)
+		slot0:GetLoader():RemoveInst(slot0.painting)
 
 		slot0.paintingName = nil
 	end
 end
 
 slot0.loadPainting = function(slot0)
+	local slot3
 	slot1 = nil
 	slot0.paintingName = (HXSet.isHx() or slot0.skin.painting) and (slot0.skin.painting_hx ~= "" and slot0.skin.painting_hx or slot0.skin.painting) or "unknown"
 
 	setActive(slot0.hideObjToggle, checkABExist("painting/" .. slot0.paintingName .. "_n"))
 
 	slot0.hideObjToggle.isOn = PlayerPrefs.GetInt("paint_hide_other_obj_" .. slot0.paintingName, 0) ~= 0
+	slot3 = slot0:GetLoader()
 
-	setPaintingPrefabAsync(slot0.painting, slot0.paintingName, "pifu", nil, {
-		skinID = slot0.skin.id,
-		rotateZ = slot0.paintingDefaultAngle
-	})
+	slot3:GetPaintingPrefab({
+		slot0.painting,
+		slot0.paintingName,
+		"pifu",
+		[6] = {
+			skinID = slot0.skin.id,
+			rotateZ = slot0.paintingDefaultAngle
+		}
+	}, true, nil)
 end
 
 slot0.clear = function(slot0)

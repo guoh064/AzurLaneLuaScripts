@@ -32,12 +32,12 @@ slot0.Update = function(slot0_1, slot1, slot2)
 	slot4 = slot1:GetMaxCnt()
 	slot0_1.cntTxt.text = slot4 - slot1:GetAvailableCnt() .. "/" .. slot4
 	slot0_1.capcityTxt.text = slot3:GetCost()
-	slot0_1.rarityTr.sprite = GetSpriteFromAtlas("ui/IslandDecorationUI_atlas", "r" .. slot3:GetRarity())
+	slot0_1.rarityTr.sprite = LoadSprite("ui/IslandDecorationUI_atlas", "r" .. slot3:GetRarity())
 
 	setActive(slot0_1.newTr, slot1:IsNew())
 	setActive(slot0_1.cntTr, not slot3:IsOptionalShapeType())
 	setActive(slot0_1.canInteractionTF, slot3:CanInteraction())
-	LoadSpriteAsync("island/IslandFurnitureIcon/" .. slot3:GetIcon(), function (slot0)
+	LoadSpriteAsync("island/IslandFurnitureIcon/" .. slot3:GetIcon(), "", function (slot0)
 		if not IsNil(slot0_1.icon) then
 			slot0_1.icon.sprite = slot0
 

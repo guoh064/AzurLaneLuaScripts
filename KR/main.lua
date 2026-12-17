@@ -1,4 +1,4 @@
-local slot0, slot4_0
+local slot0, slot3_0
 ys = {}
 pg = {}
 cs = {}
@@ -34,7 +34,7 @@ if not IsUnityEditor then
 end
 
 QualitySettings.vSyncCount = 0
-QualitySettings.skinWeights = ReflectionHelp.RefGetField(typeof("UnityEngine.SkinWeights"), "Unlimited", nil)
+QualitySettings.skinWeights = UnityEngine.SkinWeights.Unlimited
 tf(GameObject.Find("EventSystem")):GetComponent(typeof(EventSystem)).sendNavigationEvents = false
 
 if IsUnityEditor then
@@ -244,12 +244,9 @@ PressBack = function()
 	end
 end
 
-slot4_0 = os.clock()
+slot3_0 = os.clock()
 
 seriesAsync({
-	function (slot0)
-		pg.ShaderMgr.GetInstance():Init(slot0)
-	end,
 	function (slot0_1)
 		require("HybridCLRConst")
 		Sandystar.HybridCLRTool.HybridCLRHelper.LoadPatchDLL(Application.streamingAssetsPath .. "/AssetBundles/hybridclr/patch/", HybridCLRConst.PatchDllList)
@@ -265,6 +262,9 @@ seriesAsync({
 	function (slot0)
 		parallelAsync({
 			function (slot0)
+				pg.AutoLoaderMgr.GetInstance():Init(slot0)
+			end,
+			function (slot0)
 				pg.LayerWeightMgr.GetInstance():Init(slot0)
 			end,
 			function (slot0)
@@ -279,6 +279,9 @@ seriesAsync({
 		parallelAsync({
 			function (slot0)
 				pg.FontMgr.GetInstance():Init(slot0)
+			end,
+			function (slot0)
+				pg.ShaderMgr.GetInstance():Init(slot0)
 			end,
 			function (slot0)
 				pg.PoolMgr.GetInstance():Init(slot0)
@@ -382,7 +385,7 @@ seriesAsync({
 }, function (slot0)
 	local slot1, slot2
 	pg.SdkMgr.GetInstance():QueryWithProduct()
-	print("loading cost: " .. os.clock() - slot4_0)
+	print("loading cost: " .. os.clock() - slot3_0)
 	VersionMgr.Inst:DestroyUI()
 
 	slot1 = GameObject.Find("OverlayCamera/Overlay/UIMain/ServerChoosePanel")

@@ -1,5 +1,10 @@
 local slot0, slot1_0
 slot0 = class("CatterySettlementCard")
+
+slot0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
 slot1_0 = 1
 
 slot0.Ctor = function(slot0, slot1)
@@ -125,16 +130,24 @@ slot0.DoUpgradeAnim = function(slot0_1, slot1)
 end
 
 slot0.LoadCommander = function(slot0, slot1)
+	local slot2
 	slot0:ReturnCommander()
 
 	slot0.painting = slot1:getPainting()
+	slot2 = slot0:GetLoader()
 
-	setCommanderPaintingPrefab(slot0.char, slot0.painting, "result")
+	slot2:GetPaintingPrefab({
+		slot0.char,
+		slot0.painting,
+		"result",
+		nil,
+		"commanderpainting/"
+	}, false, nil)
 end
 
 slot0.ReturnCommander = function(slot0)
 	if slot0.painting then
-		retCommanderPaintingPrefab(slot0.char, slot0.painting)
+		slot0:GetLoader():RemoveInst(slot0.char)
 
 		slot0.painting = nil
 	end

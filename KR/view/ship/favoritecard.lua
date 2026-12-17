@@ -40,7 +40,7 @@ slot1_0 = function(slot0)
 		local slot3, slot4, slot5, slot7, slot9
 		slot1_1.name.text = slot1:getConfig("name")
 
-		LoadSpriteAsync("shipmodels/" .. Ship.getPaintingName(slot1.configId), function (slot0)
+		LoadSpriteAsync("shipmodels/" .. Ship.getPaintingName(slot1.configId), "", function (slot0)
 			if slot0 then
 				rtf(slot0_2.icon).pivot = getSpritePivot(slot0)
 				slot1_1.iconImg.sprite = slot0

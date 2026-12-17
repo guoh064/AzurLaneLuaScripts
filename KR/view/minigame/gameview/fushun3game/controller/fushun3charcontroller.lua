@@ -24,7 +24,7 @@ slot0.Ctor = function(slot0_1, slot1, slot2, slot3, slot4, slot5)
 		slot1 = slot0_1._animator:GetCurrentAnimatorClipInfo(0)
 
 		if slot1 and slot1.Length > 0 then
-			slot0 = ReflectionHelp.RefGetProperty(typeof("UnityEngine.AnimatorClipInfo"), "clip", slot1[0])
+			slot0 = slot1[0].clip
 		end
 
 		if slot0 then

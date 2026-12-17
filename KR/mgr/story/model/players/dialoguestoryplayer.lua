@@ -202,10 +202,8 @@ slot0_0.HideSpineEffect = function(slot0_1, slot1)
 	slot2 = function(slot0)
 		local slot7
 		for slot5, slot6 in ipairs(slot0:GetComponentsInChildren(typeof("UnityEngine.ParticleSystemRenderer")):ToTable()) do
-			slot7 = ReflectionHelp.RefGetProperty(typeof("UnityEngine.ParticleSystemRenderer"), "sortingOrder", slot6)
-
-			ReflectionHelp.RefSetProperty(typeof("UnityEngine.ParticleSystemRenderer"), "sortingOrder", slot6, -1)
-
+			slot7 = slot6.sortingOrder
+			slot6.sortingOrder = -1
 			slot0_1.spineEffectOrderCaches[slot6] = slot7
 		end
 	end
@@ -224,7 +222,7 @@ slot0_0.RevertSpineEffect = function(slot0, slot1, slot2_1)
 
 	slot3 = function(slot0)
 		for slot5, slot6 in ipairs(slot0:GetComponentsInChildren(typeof("UnityEngine.ParticleSystemRenderer")):ToTable()) do
-			ReflectionHelp.RefSetProperty(typeof("UnityEngine.ParticleSystemRenderer"), "sortingOrder", slot6, slot2_1[slot6] or 950)
+			slot6.sortingOrder = slot2_1[slot6] or 950
 		end
 	end
 
@@ -267,7 +265,7 @@ slot0_0.UpdatePortrait = function(slot0_1, slot1_1, slot2_1)
 		return
 	end
 
-	LoadSpriteAsync("StoryIcon/" .. slot1_1:GetPortrait(), function (slot0)
+	LoadSpriteAsync("StoryIcon/" .. slot1_1:GetPortrait(), "", function (slot0)
 		setImageSprite(slot0_1.portraitTr, slot0, true)
 		setActive(slot0_1.portraitTr, true)
 		slot0_1:AdjustPortraitPosition(slot1_1)
@@ -397,20 +395,20 @@ slot0_0.UpdateCanMarkNode = function(slot0_1, slot1, slot2_1)
 
 	if not slot0_1.canMarkNode then
 		slot5_0(slot4_1.name, function (slot0)
-			local slot1
 			if slot0_1.stop or not slot0 then
 				slot2_1()
 
 				return
 			end
 
-			slot1 = Object.Instantiate(slot0, slot0_1.backPanel)
+			setParent(slot0, slot0_1.backPanel)
+
 			slot0_1.canMarkNode = {
 				name = slot4_1.name,
-				go = slot1
+				go = slot0
 			}
 
-			slot5_1(slot1)
+			slot5_1(slot0)
 			slot2_1()
 		end)
 	else
@@ -754,7 +752,7 @@ slot7_0 = function(slot0, slot1, slot2)
 	slot8 = {}
 
 	for slot12, slot13 in ipairs(slot7) do
-		slot14 = ReflectionHelp.RefGetProperty(typeof("UnityEngine.ParticleSystemRenderer"), "sortingOrder", slot13)
+		slot14 = slot13.sortingOrder
 		slot8[slot12] = slot14
 		slot15 = slot14 - slot4
 
@@ -782,8 +780,7 @@ slot7_0 = function(slot0, slot1, slot2)
 
 	for slot14, slot15 in ipairs(slot7) do
 		slot17 = slot9 + slot8[slot14] - slot4
-
-		ReflectionHelp.RefSetProperty(typeof("UnityEngine.ParticleSystemRenderer"), "sortingOrder", slot15, slot17)
+		slot15.sortingOrder = slot17
 
 		if slot9 < slot17 then
 			slot10 = slot17
@@ -814,7 +811,7 @@ slot8_0 = function(slot0, slot1, slot2)
 	slot6 = {}
 
 	for slot10, slot11 in ipairs(slot4) do
-		slot12 = ReflectionHelp.RefGetProperty(typeof("UnityEngine.ParticleSystemRenderer"), "sortingOrder", slot11)
+		slot12 = slot11.sortingOrder
 		slot6[slot10] = slot12
 
 		if slot12 < slot5 then
@@ -836,8 +833,7 @@ slot8_0 = function(slot0, slot1, slot2)
 
 	for slot12, slot13 in ipairs(slot4) do
 		slot15 = slot8 + slot6[slot12]
-
-		ReflectionHelp.RefSetProperty(typeof("UnityEngine.ParticleSystemRenderer"), "sortingOrder", slot13, slot15)
+		slot13.sortingOrder = slot15
 
 		if slot7 < slot15 then
 			slot7 = slot15
@@ -906,12 +902,13 @@ slot0_0.UpdateSpineExpression = function(slot0, slot1, slot2)
 	end
 end
 
-slot0_0.UpdateMeshPainting = function(slot0, slot1_1, slot2_1, slot3, slot4, slot5)
+slot0_0.UpdateMeshPainting = function(slot0_1, slot1_1, slot2_1, slot3, slot4, slot5)
 	local slot7, slot8, slot9, slot10, slot11, slot13, slot14, slot15, slot6_1
 	slot6_1 = slot1_1:GetPainting()
 	slot7 = false
 
 	slot8 = function()
+		local slot0
 		if slot1_1:IsShowNPainting() and checkABExist("painting/" .. slot6_1 .. "_n") then
 			slot6_1 = slot6_1 .. "_n"
 		end
@@ -920,7 +917,13 @@ slot0_0.UpdateMeshPainting = function(slot0, slot1_1, slot2_1, slot3, slot4, slo
 			slot6_1 = slot6_1 .. "_wjz"
 		end
 
-		setPaintingPrefab(slot2_1, slot6_1, "duihua")
+		slot0 = slot0_1:GetLoader()
+
+		slot0:GetPaintingPrefab({
+			slot2_1,
+			slot6_1,
+			"duihua"
+		}, false, nil)
 	end
 
 	if slot6_1 then
@@ -942,9 +945,9 @@ slot0_0.UpdateMeshPainting = function(slot0, slot1_1, slot2_1, slot3, slot4, slo
 		slot13 = findTF(slot2_1, "fitter"):GetChild(0)
 		slot13.name = slot6_1
 
-		slot0:UpdateActorPostion(slot2_1, slot1_1)
-		slot0:UpdateExpression(slot13, slot1_1)
-		slot0:AddGlitchArtEffectForPating(slot2_1, slot13, slot1_1)
+		slot0_1:UpdateActorPostion(slot2_1, slot1_1)
+		slot0_1:UpdateExpression(slot13, slot1_1)
+		slot0_1:AddGlitchArtEffectForPating(slot2_1, slot13, slot1_1)
 		slot2_1:SetAsLastSibling()
 
 		if slot1_1:ShouldGrayPainting() then
@@ -960,7 +963,7 @@ slot0_0.UpdateMeshPainting = function(slot0, slot1_1, slot2_1, slot3, slot4, slo
 		slot15 = slot1_1:GetPaintingAlpha()
 
 		if slot15 then
-			slot0:setPaintingAlpha(slot2_1, slot15)
+			slot0_1:setPaintingAlpha(slot2_1, slot15)
 		end
 	end
 
@@ -981,8 +984,15 @@ end
 slot0_0.InitSubPainting = function(slot0_1, slot1, slot2_1, slot3_1)
 	local slot4_1
 	slot4_1 = function(slot0, slot1)
-		local slot3, slot4, slot5
-		setPaintingPrefab(slot1, slot9_0(slot0), "duihua")
+		local slot2, slot3, slot4, slot5
+		slot2 = slot9_0(slot0)
+		slot3 = slot0_1:GetLoader()
+
+		slot3:GetPaintingPrefab({
+			slot1,
+			slot2,
+			"duihua"
+		}, false, nil)
 
 		slot3 = findTF(slot1, "fitter"):GetChild(0)
 		slot4 = findTF(slot3, "face")
@@ -994,7 +1004,7 @@ slot0_0.InitSubPainting = function(slot0_1, slot1, slot2_1, slot3_1)
 
 		if slot5 then
 			setActive(slot4, true)
-			setImageSprite(slot4, GetSpriteFromAtlas("paintingface/" .. slot0.name, slot0.expression))
+			setImageSprite(slot4, LoadSprite("paintingface/" .. slot0.name, slot0.expression))
 		end
 
 		if slot0.pos then
@@ -1074,7 +1084,7 @@ slot0_0.UpdateExpression = function(slot0, slot1, slot2)
 	slot4 = findTF(slot1, "face")
 
 	if slot3 then
-		slot6 = GetSpriteFromAtlas("paintingface/" .. slot2:GetPainting(), slot3)
+		slot6 = LoadSprite("paintingface/" .. slot2:GetPainting(), slot3)
 
 		setActive(slot4, true)
 		setImageSprite(slot4, slot6)
@@ -1280,7 +1290,13 @@ slot0_0.StartMovePrevPaintingToSide = function(slot0, slot1, slot2, slot3)
 		slot9 = slot2:GetPainting()
 
 		if slot9 then
-			setPaintingPrefab(slot8_1, slot9, "duihua")
+			slot10 = slot0:GetLoader()
+
+			slot10:GetPaintingPrefab({
+				slot8_1,
+				slot9,
+				"duihua"
+			}, false, nil)
 		end
 	end
 
@@ -1494,7 +1510,7 @@ slot12 = function(slot0)
 		end
 
 		setGray(slot1, false, true)
-		retPaintingPrefab(slot0, slot1.name)
+		self:GetLoader():RemoveInst(slot0)
 
 		slot4 = slot1:Find("temp_mask")
 
@@ -1505,18 +1521,8 @@ slot12 = function(slot0)
 end
 
 slot0_0.ClearMeshPainting = function(slot0, slot1)
-	local slot2
 	slot0:ResetMeshPainting(slot1)
-
-	if slot1:Find("fitter").childCount == 0 then
-		return
-	end
-
-	slot2 = slot1:Find("fitter"):GetChild(0)
-
-	if slot2 then
-		retPaintingPrefab(slot1, slot2.name)
-	end
+	slot0:GetLoader():RemoveInst(slot1)
 end
 
 slot0_0.ResetMeshPainting = function(slot0, slot1)

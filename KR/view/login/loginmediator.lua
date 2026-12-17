@@ -298,7 +298,7 @@ slot0_0.handleNotification = function(slot0_1, slot1)
 				local slot0
 				slot0 = pg.SdkMgr.GetInstance():GetLoginType()
 
-				if slot0 == LoginType.PLATFORM or slot0 == LoginType.PLATFORM_TENCENT then
+				if slot0 == LoginType.PLATFORM or LoginType.PLATFORM_TENCENT then
 					slot0_1.viewComponent:switchToServer()
 				elseif slot0 == LoginType.PLATFORM_YOSTARJP or slot0 == LoginType.PLATFORM_YOSTARUS then
 					slot0_1.viewComponent:switchToAiriLogin()

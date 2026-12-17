@@ -316,9 +316,9 @@ slot0.flushShip = function(slot0)
 	setShipCardFrame(slot0.imageFrame, slot3, nil)
 	GetImageSpriteFromAtlasAsync("bg/star_level_card_" .. slot3, "", slot0.imageBg)
 
-	slot0.iconShip.sprite = GetSpriteFromAtlas("shipYardIcon/unknown", "")
+	slot0.iconShip.sprite = LoadSprite("shipYardIcon/unknown", "")
 
-	LoadImageSpriteAsync("shipYardIcon/" .. slot2, slot0.iconShip)
+	LoadImageSpriteAsync("shipYardIcon/" .. slot2, "", slot0.iconShip)
 
 	slot0.labelName.text = slot0.shipGroup:getName(slot0.showTrans)
 
@@ -326,7 +326,7 @@ slot0.flushShip = function(slot0)
 		slot0.scrollText:SetText(slot0.shipGroup:getName(slot0.showTrans))
 	end
 
-	slot4 = GetSpriteFromAtlas("shiptype", shipType2print(slot0.shipGroup:getShipType(slot0.showTrans)))
+	slot4 = LoadSprite("shiptype", shipType2print(slot0.shipGroup:getShipType(slot0.showTrans)))
 
 	if not slot4 then
 		warning("找不到船形, shipConfigId: " .. slot1.id)

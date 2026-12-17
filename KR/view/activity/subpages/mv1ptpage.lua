@@ -363,9 +363,9 @@ slot0_0.loadMv = function(slot0_1)
 
 	slot1_1 = "psplive_" .. slot0_1.mvIndex
 	slot0_1.isLoading = true
-	slot2 = PoolMgr.GetInstance()
+	slot2 = slot0_1._loader
 
-	slot2:GetUI(slot1_1, true, function (slot0)
+	slot2:GetPrefab("ui/" .. slot1_1, "", true, function (slot0)
 		local slot1
 		slot0_1.mvGo = slot0
 		slot0_1.mvName = slot1_1

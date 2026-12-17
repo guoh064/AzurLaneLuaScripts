@@ -739,8 +739,8 @@ slot7_0.PlayAction = function(slot0, slot1)
 	slot2 = slot1
 	slot3 = false
 
-	if slot0._skeleton then
-		slot2, slot3 = SpineAnimUtil.GetCharAnimDirect(slot0._skeleton, math.sign(slot0._modelScale.x), slot2)
+	if slot0._skeletonRenderer then
+		slot2, slot3 = SpineAnimUtil.GetCharAnimDirect(slot0._skeletonRenderer, math.sign(slot0._modelScale.x), slot2)
 	end
 
 	if slot3 then
@@ -779,8 +779,9 @@ slot7_0.PlayAction = function(slot0, slot1)
 end
 
 slot7_0.SetAnimaSpeed = function(slot0, slot1)
-	slot0._skeleton = slot0._skeleton or slot0:GetTf():GetComponent("SkeletonAnimation")
-	slot0._skeleton.timeScale = slot1 or 1
+	slot0._skeletonRenderer = slot0._skeletonRenderer or slot0:GetTf():GetComponent("SkeletonRenderer")
+	slot0._skeletonAnimation = slot0._skeletonAnimation or slot0:GetTf():GetComponent("SkeletonAnimation")
+	slot0._skeletonAnimation.timeScale = slot1 or 1
 end
 
 slot7_0.UpdatePosition = function(slot0)
@@ -1003,7 +1004,8 @@ slot7_0.Dispose = function(slot0)
 		slot0._animator = nil
 	end
 
-	slot0._skeleton = nil
+	slot0._skeletonRenderer = nil
+	slot0._skeletonAnimation = nil
 	slot0._posMatrix = nil
 	slot0._shockFX = nil
 	slot0._waveFX = nil
@@ -1029,7 +1031,8 @@ slot7_0.AddModel = function(slot0_1, slot1)
 
 	slot0_1._hpBarOffset = Vector3(0, slot0_1._unitData:GetBoxSize().y, 0)
 	slot0_1._animator = slot0_1:GetTf():GetComponent(typeof(SpineAnim))
-	slot0_1._skeleton = slot0_1:GetTf():GetComponent("SkeletonAnimation")
+	slot0_1._skeletonRenderer = slot0_1:GetTf():GetComponent("SkeletonRenderer")
+	slot0_1._skeletonAnimation = slot0_1:GetTf():GetComponent("SkeletonAnimation")
 
 	if slot0_1._animator then
 		slot0_1._animator:Start()
@@ -1088,7 +1091,8 @@ slot7_0.SwitchModel = function(slot0_1, slot1, slot2)
 	slot0_1:SetGO(slot1)
 
 	slot0_1._animator = slot0_1:GetTf():GetComponent(typeof(SpineAnim))
-	slot0_1._skeleton = slot0_1:GetTf():GetComponent("SkeletonAnimation")
+	slot0_1._skeletonRenderer = slot0_1:GetTf():GetComponent("SkeletonRenderer")
+	slot0_1._skeletonAnimation = slot0_1:GetTf():GetComponent("SkeletonAnimation")
 
 	if slot0_1._animator then
 		slot0_1._animator:Start()
@@ -1378,10 +1382,10 @@ slot7_0.onUpdateCloakLock = function(slot0, slot1)
 end
 
 slot7_0.IsDoubleChar = function(slot0)
-	if slot0._skeleton then
-		slot2 = slot0._skeleton.skeleton:FindBoneIndex("char2_face")
+	if slot0._skeletonRenderer then
+		slot2 = slot0._skeletonRenderer.skeleton:FindBone("char2_face")
 
-		if slot0._skeleton.skeleton:FindBoneIndex("char1_face") >= 0 and slot2 >= 0 then
+		if slot0._skeletonRenderer.skeleton:FindBone("char1_face") and slot2 then
 			return true
 		end
 	end

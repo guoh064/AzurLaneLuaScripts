@@ -39,7 +39,7 @@ slot0_0.getResource = function(slot0)
 end
 
 slot0_0.preload = function(slot0, slot1)
-	LoadSpriteAtlasAsync("bg/star_level_bg_" .. getProxy(CollectionProxy):getShipGroup(slot0.contextData.groupId):rarity2bgPrintForGet(slot0.contextData.showTrans), "", slot1)
+	LoadSpriteAsync("bg/star_level_bg_" .. getProxy(CollectionProxy):getShipGroup(slot0.contextData.groupId):rarity2bgPrintForGet(slot0.contextData.showTrans), "", slot1)
 end
 
 slot0_0.setShipGroup = function(slot0, slot1)
@@ -303,7 +303,7 @@ slot0_0.InitCommon = function(slot0)
 	slot5 = slot0.shipGroup
 	slot6 = slot5
 
-	setImageSprite(slot0.shipType, GetSpriteFromAtlas("shiptype", slot5.getShipType(slot6, slot0.showTrans)))
+	setImageSprite(slot0.shipType, LoadSprite("shiptype", slot5.getShipType(slot6, slot0.showTrans)))
 
 	slot0.labelName.text = slot0.shipGroup:getName(slot0.showTrans)
 	slot1 = slot0.shipGroup.shipConfig
@@ -320,27 +320,23 @@ end
 
 slot0_0.SetPainting = function(slot0_1, slot1, slot2)
 	local slot3
-	slot0_1:RecyclePainting()
-
 	if slot2 and slot0_1.shipGroup.trans then
 		slot1 = slot0_1.shipGroup.groupConfig.trans_skin
 	end
 
 	slot3 = pg.ship_skin_template[slot1].painting
 
-	setPaintingPrefabAsync(slot0_1.painting, slot3, "chuanwu", function ()
+	slot0_1._loader:GetPaintingPrefab({
+		slot0_1.painting,
+		slot3,
+		"chuanwu"
+	}, true, function ()
 		setActive(slot0_1.commonPainting, true)
 	end)
 
 	slot0_1.paintingName = slot3
 
 	slot0_1:UpdateCryptolaliaBtn(slot1)
-end
-
-slot0_0.RecyclePainting = function(slot0)
-	if slot0.paintingName then
-		retPaintingPrefab(slot0.painting, slot0.paintingName)
-	end
 end
 
 slot0_0.FlushHearts = function(slot0)
@@ -356,76 +352,50 @@ slot0_0.FlushHearts = function(slot0)
 end
 
 slot0_0.LoadSkinBg = function(slot0_1, slot1_1)
-	local slot6
+	local slot4
 	slot0_1.bluePintBg = slot0_1.isBluePrintGroup and slot0_1.shipGroup:rarity2bgPrintForGet(slot0_1.showTrans)
 	slot0_1.metaMainBg = slot0_1.isMetaGroup and slot0_1.shipGroup:rarity2bgPrintForGet(slot0_1.showTrans)
 
 	if slot0_1.shipSkinBg ~= slot1_1 then
-		local slot3_1, slot4_1
 		slot0_1.shipSkinBg = slot1_1
+		slot4 = pg.DynamicBgMgr.GetInstance()
 
-		slot3_1 = function()
-			local slot0, slot3
-			slot0 = PoolMgr.GetInstance()
-			slot3 = slot0_1.shipGroup
-
-			slot0:GetUI("raritydesign" .. slot3:getRarity(slot0_1.showTrans), true, function (slot0)
-				slot0_1.designBg = slot0
-				slot0_1.designName = "raritydesign" .. slot0_1.shipGroup:getRarity(slot0_1.showTrans)
-
-				slot0.transform:SetParent(slot0_1.staticBg, false)
-
-				slot0.transform.localPosition = Vector3(1, 1, 1)
-				slot0.transform.localScale = Vector3(1, 1, 1)
-
-				slot0.transform:SetSiblingIndex(1)
-				SetTFLayerOrder(slot0.transform, LayerWeightConst.PAINTING_RARITY_DESIGN_LAYER)
-				setActive(slot0, true)
-			end)
-		end
-
-		slot4_1 = function()
-			local slot0, slot3
-			slot0 = PoolMgr.GetInstance()
-			slot3 = slot0_1.shipGroup
-
-			slot0:GetUI("raritymeta" .. slot3:getRarity(slot0_1.showTrans), true, function (slot0)
-				slot0_1.metaBg = slot0
-				slot0_1.metaName = "raritymeta" .. slot0_1.shipGroup:getRarity(slot0_1.showTrans)
-
-				slot0.transform:SetParent(slot0_1.staticBg, false)
-
-				slot0.transform.localPosition = Vector3(1, 1, 1)
-				slot0.transform.localScale = Vector3(1, 1, 1)
-
-				slot0.transform:SetSiblingIndex(1)
-				setActive(slot0, true)
-			end)
-		end
-
-		slot6 = pg.DynamicBgMgr.GetInstance()
-
-		slot6:LoadBg(slot0_1, slot1_1, slot0_1.bg, slot0_1.staticBg, function (slot0)
+		slot4:LoadBg(slot0_1, slot1_1, slot0_1.bg, slot0_1.staticBg, function (slot0)
 			rtf(slot0).localPosition = Vector3(0, 0, 200)
 			rtf(slot0).anchorMin = Vector2.zero
 			rtf(slot0).anchorMax = Vector2.one
 			rtf(slot0).offsetMin = Vector2(0, 0)
 			rtf(slot0).offsetMax = Vector2(0, 0)
 		end, function (slot0)
+			local slot2, slot3
 			if slot0_1.bluePintBg and slot1_1 == slot0_1.bluePintBg then
 				if slot0_1.metaBg then
 					setActive(slot0_1.metaBg, false)
 				end
 
-				if slot0_1.designBg and slot0_1.designName ~= "raritydesign" .. slot0_1.shipGroup:getRarity(slot0_1.showTrans) then
-					PoolMgr.GetInstance():ReturnUI(slot0_1.designName, slot0_1.designBg)
+				if not slot0_1.requestDesign or slot0_1.designName ~= "raritydesign" .. slot0_1.shipGroup:getRarity(slot0_1.showTrans) then
+					if slot0_1.requestDesign then
+						slot0_1._loader:CancelRequest(slot0_1.requestDesign)
 
-					slot0_1.designBg = nil
-				end
+						slot0_1.requestDesign = nil
+					end
 
-				if not slot0_1.designBg then
-					slot3_1()
-				else
+					slot3 = slot0_1.shipGroup
+					slot0_1.designName = "raritydesign" .. slot3:getRarity(slot0_1.showTrans)
+					slot2 = slot0_1._loader
+					slot0_1.requestDesign = slot2:GetPrefab("ui/" .. slot0_1.designName, "", true, function (slot0)
+						slot0_1.designBg = slot0
+
+						slot0.transform:SetParent(slot0_1.staticBg, false)
+
+						slot0.transform.localPosition = Vector3(1, 1, 1)
+						slot0.transform.localScale = Vector3(1, 1, 1)
+
+						slot0.transform:SetSiblingIndex(1)
+						SetTFLayerOrder(slot0.transform, LayerWeightConst.PAINTING_RARITY_DESIGN_LAYER)
+						setActive(slot0, true)
+					end)
+				elseif slot0_1.designBg then
 					setActive(slot0_1.designBg, true)
 				end
 			elseif slot0_1.metaMainBg and slot1_1 == slot0_1.metaMainBg then
@@ -433,15 +403,29 @@ slot0_0.LoadSkinBg = function(slot0_1, slot1_1)
 					setActive(slot0_1.designBg, false)
 				end
 
-				if slot0_1.metaBg and slot0_1.metaName ~= "raritymeta" .. slot0_1.shipGroup:getRarity(slot0_1.showTrans) then
-					PoolMgr.GetInstance():ReturnUI(slot0_1.metaName, slot0_1.metaBg)
+				if not slot0_1.requestMeta or slot0_1.metaName ~= "raritydesign" .. slot0_1.shipGroup:getRarity(slot0_1.showTrans) then
+					if slot0_1.requestMeta then
+						slot0_1._loader:CancelRequest(slot0_1.requestMeta)
 
-					slot0_1.metaBg = nil
-				end
+						slot0_1.requestMeta = nil
+					end
 
-				if not slot0_1.metaBg then
-					slot4_1()
-				else
+					slot3 = slot0_1.shipGroup
+					slot0_1.metaName = "raritymeta" .. slot3:getRarity(slot0_1.showTrans)
+					slot2 = slot0_1._loader
+					slot0_1.requestMeta = slot2:GetPrefab("ui/" .. slot0_1.metaName, "", true, function (slot0)
+						slot0_1.metaBg = slot0
+						slot0_1.metaName = "raritymeta" .. slot0_1.shipGroup:getRarity(slot0_1.showTrans)
+
+						slot0.transform:SetParent(slot0_1.staticBg, false)
+
+						slot0.transform.localPosition = Vector3(1, 1, 1)
+						slot0.transform.localScale = Vector3(1, 1, 1)
+
+						slot0.transform:SetSiblingIndex(1)
+						setActive(slot0, true)
+					end)
+				elseif slot0_1.metaBg then
 					setActive(slot0_1.metaBg, true)
 				end
 			else
@@ -547,7 +531,7 @@ slot0_0.ShiftSkin = function(slot0_1, slot1)
 
 	slot2 = nil
 
-	LoadSpriteAtlasAsync("ui/share/btn_l2d_atlas", slot1 and slot1.spine_use_live2d == 1 and "spine_painting_bg" or "live2d_bg", function (slot0)
+	LoadSpriteAsync("ui/share/btn_l2d_atlas", slot1 and slot1.spine_use_live2d == 1 and "spine_painting_bg" or "live2d_bg", function (slot0)
 		GetComponent(slot0_1.blurPanel:Find("L2D_btn"), typeof(Image)).sprite = slot0
 		GetComponent(slot0_1.blurPanel:Find("L2D_btn/img"), typeof(Image)).sprite = slot0
 
@@ -1098,7 +1082,6 @@ slot0_0.willExit = function(slot0)
 	slot0.live2DBtn:Dispose()
 	slot0.cvLoader:Dispose()
 	slot0:ReturnModel()
-	slot0:RecyclePainting()
 	_.each(slot0.skinBtns or {}, function (slot0)
 		slot0:Dispose()
 	end)

@@ -20,22 +20,26 @@ slot0_0.Update = function(slot0_1)
 
 		parallelAsync({
 			function (slot0_2)
-				local slot1
+				local slot1, slot4
 				slot1 = slot0_1
 				slot1 = slot1:GetLoader()
+				slot4 = slot0_1
+				slot4 = slot4:GetLoader()
 
-				slot1:GetPrefab("boxprefab/" .. slot2_1.icon, slot2_1.icon, function (slot0)
+				slot1:RegisterInst(slot0_1.tf, slot4:GetPrefab("boxprefab/" .. slot2_1.icon, slot2_1.icon, true, function (slot0)
 					slot5_1 = slot0
 
 					slot0_2()
-				end)
+				end))
 			end,
 			function (slot0_2)
-				local slot1
+				local slot1, slot4
 				slot1 = slot0_1
 				slot1 = slot1:GetLoader()
+				slot4 = slot0_1
+				slot4 = slot4:GetLoader()
 
-				slot1:GetPrefab("leveluiview/tpl_box", "tpl_box", function (slot0)
+				slot1:RegisterInst(slot0_1.tf, slot4:GetPrefab("leveluiview/tpl_box", "", true, function (slot0)
 					slot4_1 = slot0
 
 					setParent(tf(slot4_1), slot0_1.tf)
@@ -49,9 +53,13 @@ slot0_0.Update = function(slot0_1)
 					slot0_1.box = slot4_1
 
 					slot0_2()
-				end)
+				end))
 			end
 		}, function ()
+			if IsNil(slot0_1.tf) then
+				return
+			end
+
 			setParent(slot5_1, tf(slot4_1):Find("icon"))
 			slot0_1:ResetCanvasOrder()
 			slot0_1:Update()

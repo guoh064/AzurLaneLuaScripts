@@ -734,31 +734,49 @@ slot0_0.readyToAchieve = function(slot0)
 			return false
 		end,
 		[ActivityConst.ACTIVITY_TYPE_TASK_POOL] = function (slot0)
-			local slot1, slot3, slot4, slot5, slot2_2
-			slot1 = slot0:getConfig("config_data")
-			slot2_2 = getProxy(TaskProxy)
+			local slot1, slot2, slot3, slot5, slot6, slot7, slot8, slot9, slot4_2
+			slot1 = slot0:getConfig("config_client") or {}
+			slot2 = getProxy(ActivityProxy)
 
-			if slot0.data1 >= #slot1 then
+			for slot6, slot7 in ipairs({
+				"pt_act",
+				"task_act"
+			}) do
+				slot8 = slot1[slot7]
+
+				if slot8 and slot8 ~= 0 then
+					slot9 = slot2:getActivityById(slot8)
+
+					if slot9 and slot9:readyToAchieve() then
+						return true
+					end
+				end
+			end
+
+			slot3 = slot0:getConfig("config_data")
+			slot4_2 = getProxy(TaskProxy)
+
+			if slot0.data1 >= #slot3 then
 				return false
 			end
 
-			slot3 = pg.TimeMgr.GetInstance()
-			slot4 = (slot3:DiffDay(slot0:getStartTime(), slot3:GetServerTime()) + 1) * slot0:getConfig("config_id")
+			slot5 = pg.TimeMgr.GetInstance()
+			slot6 = (slot5:DiffDay(slot0:getStartTime(), slot5:GetServerTime()) + 1) * slot0:getConfig("config_id")
 
-			if slot4 > #slot1 then
-				slot4 = #slot1 or slot4
+			if slot6 > #slot3 then
+				slot6 = #slot3 or slot6
 			end
 
-			slot5 = _.any(slot1, function (slot0)
+			slot7 = _.any(slot3, function (slot0)
 				local slot1, slot2
-				slot1 = slot2_2
+				slot1 = slot4_2
 				slot2 = slot1
 				slot1 = slot1.getTaskById(slot2, slot0)
 
 				return slot1 and slot1:isFinish()
 			end)
 
-			return slot4 - slot0.data1 > 0 and slot5
+			return slot6 - slot0.data1 > 0 and slot7
 		end,
 		[ActivityConst.ACTIVITY_TYPE_EVENT] = function (slot0)
 			return PlayerPrefs.GetInt("ACTIVITY_TYPE_EVENT_" .. slot0.id .. "_" .. getProxy(PlayerProxy):getData().id) == 0

@@ -24,8 +24,12 @@ slot0.Init = function(slot0, slot1)
 	slot0.effectClick = nil
 	slot0.effectDic = {}
 
-	SetActive(slot0.OverlayEffect, PlayerPrefs.GetInt(SHOW_TOUCH_EFFECT, 1) > 0)
+	slot0:UpdateTouchEffect()
 	slot0:SetClickEffect("NORMAL", nil, nil, slot1)
+end
+
+slot0.UpdateTouchEffect = function(slot0)
+	SetActive(slot0.OverlayEffect, SettingsConst.GetConfigSettingsActivate(SettingsConst.ShowTouchEffect))
 end
 
 slot0.ClearClickEffect = function(slot0)
@@ -61,7 +65,7 @@ slot0.SetClickEffect = function(slot0_1, slot1, slot2_1, slot3_1, slot4_1)
 	if slot0_1.clickEffect then
 		slot7_1()
 	else
-		LoadAndInstantiateAsync(slot5, slot6_1, function (slot0)
+		LoadAnyAsync(slot5 .. "/" .. slot6_1, "", typeof(GameObject), function (slot0)
 			slot0_1.effectDic[slot6_1] = go(slot0)
 
 			setParent(slot0_1.effectDic[slot6_1], slot0_1.OverlayEffect)

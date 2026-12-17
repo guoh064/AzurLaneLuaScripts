@@ -78,7 +78,7 @@ slot0_0.UpdateFreeUsageSkinTag = function(slot0_1)
 	slot1 = slot1 or Object.Instantiate(slot0_1.buffs[1], slot0_1.buffs[1].transform.parent).transform
 	slot0_1.skinFreeUsageTag = slot1
 	slot3 = slot1:GetComponent(typeof(Image))
-	slot3.sprite = GetSpriteFromAtlas("ui/mainui_atlas", "huanzhuangtiyan")
+	slot3.sprite = LoadSprite("ui/mainui_atlas", "huanzhuangtiyan")
 
 	slot3:SetNativeSize()
 	onButton(slot0_1, slot1, function ()
@@ -135,7 +135,7 @@ slot0_0.UpdateBuffs = function(slot0, slot1)
 end
 
 slot0_0.UpdateVirtualBuff = function(slot0_1, slot1, slot2)
-	LoadImageSpriteAtlasAsync("ui/mainui_atlas", slot2.Image, slot1)
+	LoadImageSpriteAsync("ui/mainui_atlas", slot2.Image, slot1)
 	onButton(slot0_1, slot1, function ()
 		slot0_1.buffDesMsgbox = slot0_1.buffDesMsgbox or MainBuffDesMsgbox.New(pg.UIMgr.GetInstance().UIMain)
 
@@ -145,7 +145,7 @@ slot0_0.UpdateVirtualBuff = function(slot0_1, slot1, slot2)
 end
 
 slot0_0.UpdateBuff = function(slot0_1, slot1_1, slot2_1)
-	LoadImageSpriteAsync(slot2_1:getConfig("icon"), slot1_1)
+	LoadImageSpriteAsync(slot2_1:getConfig("icon"), "", slot1_1)
 	onButton(slot0_1, slot1_1, function ()
 		local slot0
 		slot0 = pg.UIMgr.GetInstance().UIMain:InverseTransformPoint(slot1_1.transform.position)

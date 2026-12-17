@@ -618,7 +618,7 @@ slot0_0.checkHxActivity = function(slot0, slot1)
 end
 
 slot0_0.getBannerDisplays = function(slot0)
-	local slot1, slot8
+	local slot1, slot8, slot4_1
 	slot1 = _(pg.activity_banner.all):chain():map(function (slot0)
 		return pg.activity_banner[slot0]
 	end):filter(function (slot0)
@@ -633,7 +633,28 @@ slot0_0.getBannerDisplays = function(slot0)
 		end
 	end
 
-	return slot1
+	slot4_1 = pg.SdkMgr.GetInstance()
+	slot4_1 = slot4_1:GetChannelUIDIncludeHarmony()
+
+	return _.select(_.select(slot1, function (slot0)
+		local slot1
+		slot1 = slot0.platform
+
+		if slot1 and type(slot1) == "table" and #slot1 > 0 then
+			return table.contains(slot1, PLATFORM)
+		end
+
+		return true
+	end), function (slot0)
+		local slot1
+		slot1 = slot0.channel
+
+		if slot1 and type(slot1) == "table" and #slot1 > 0 then
+			return table.contains(slot1, slot4_1)
+		end
+
+		return true
+	end)
 end
 
 slot0_0.getActiveBannerByType = function(slot0, slot1)

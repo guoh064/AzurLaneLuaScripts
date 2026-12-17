@@ -177,12 +177,12 @@ slot0_0.UpdatePageFooter = function(slot0_1, slot1_1, slot2_1)
 		x = slot0_1.pagefooterStartPosX + (slot2_0 + slot0_1.pagefooterWid) * (slot2_1 - 1)
 	})
 
-	slot1_1:Find("Text"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/newservershopui_atlas", "p" .. slot2_1)
-	slot1_1:Find("mark"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/newservershopui_atlas", "p" .. slot2_1 .. "_s")
+	slot1_1:Find("Text"):GetComponent(typeof(Image)).sprite = LoadSprite("ui/newservershopui_atlas", "p" .. slot2_1)
+	slot1_1:Find("mark"):GetComponent(typeof(Image)).sprite = LoadSprite("ui/newservershopui_atlas", "p" .. slot2_1 .. "_s")
 	slot6 = slot1_1:Find("lock")
 
 	if slot2_1 ~= 1 then
-		slot6:GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/newservershopui_atlas", "p" .. slot2_1 .. "_l")
+		slot6:GetComponent(typeof(Image)).sprite = LoadSprite("ui/newservershopui_atlas", "p" .. slot2_1 .. "_l")
 	end
 
 	slot9 = slot0_1.shop

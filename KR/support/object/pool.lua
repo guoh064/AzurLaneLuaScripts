@@ -1,11 +1,10 @@
-local slot2, slot0_0, slot1_0
+local slot1, slot0_0
 pg = pg or {}
 slot0_0 = pg
-slot1_0 = require("Mgr/Pool/PoolUtil")
-slot2 = class("Pool")
-slot0_0.Pool = slot2
+slot1 = class("Pool")
+slot0_0.Pool = slot1
 
-slot2.Ctor = function(slot0, slot1, slot2, slot3, slot4, slot5, slot6)
+slot1.Ctor = function(slot0, slot1, slot2, slot3, slot4, slot5, slot6)
 	assert(slot2, "template or transform should exist")
 
 	slot0.template = slot2
@@ -21,7 +20,7 @@ slot2.Ctor = function(slot0, slot1, slot2, slot3, slot4, slot5, slot6)
 	slot0.resizeTime = slot4
 end
 
-slot2.InitSize = function(slot0, slot1)
+slot1.InitSize = function(slot0, slot1)
 	local slot2
 	slot1 = slot1 or slot0.min
 	slot2 = {}
@@ -37,23 +36,23 @@ slot2.InitSize = function(slot0, slot1)
 	return slot0
 end
 
-slot2.SetInitFuncs = function(slot0, slot1)
+slot1.SetInitFuncs = function(slot0, slot1)
 	slot0.initFunc = slot1
 end
 
-slot2.SetRecycleFuncs = function(slot0, slot1)
+slot1.SetRecycleFuncs = function(slot0, slot1)
 	slot0.recycleFunc = slot1
 end
 
-slot2.IsEmpty = function(slot0)
+slot1.IsEmpty = function(slot0)
 	return slot0.usedEnd == slot0.list.Tail
 end
 
-slot2.GetRootTF = function(slot0)
+slot1.GetRootTF = function(slot0)
 	return slot0.parentTF
 end
 
-slot2.GetObject = function(slot0)
+slot1.GetObject = function(slot0)
 	local slot1, slot2
 	slot1 = nil
 	slot2 = slot0.usedEnd
@@ -106,7 +105,7 @@ slot2.GetObject = function(slot0)
 	return slot1
 end
 
-slot2.ResetParent = function(slot0, slot1)
+slot1.ResetParent = function(slot0, slot1)
 	slot0.parentTF = slot1
 
 	for slot5 in slot0.list:Iterator() do
@@ -114,7 +113,7 @@ slot2.ResetParent = function(slot0, slot1)
 	end
 end
 
-slot2.Recycle = function(slot0, slot1)
+slot1.Recycle = function(slot0, slot1)
 	local slot2
 	slot2 = slot0.map[slot1]
 
@@ -146,7 +145,7 @@ slot2.Recycle = function(slot0, slot1)
 	slot2.liveTime = slot0_0.TimeMgr.GetInstance():GetCombatTime() + slot0.resizeTime
 end
 
-slot2.AllRecycle = function(slot0)
+slot1.AllRecycle = function(slot0)
 	local slot1
 	slot1 = {}
 
@@ -159,7 +158,7 @@ slot2.AllRecycle = function(slot0)
 	end
 end
 
-slot2.Resize = function(slot0)
+slot1.Resize = function(slot0)
 	local slot1, slot2, slot3
 	if slot0.list.Count <= slot0.min then
 		return
@@ -175,7 +174,7 @@ slot2.Resize = function(slot0)
 			break
 		end
 
-		slot1_0.Destroy(slot1.Data)
+		PoolUtil.Destroy(slot1.Data)
 		slot0.list:Remove(slot1)
 
 		slot1 = slot1.Next
@@ -186,9 +185,9 @@ slot2.Resize = function(slot0)
 	end
 end
 
-slot2.Dispose = function(slot0)
+slot1.Dispose = function(slot0)
 	for slot4 in slot0.list:Iterator() do
-		slot1_0.Destroy(slot4.Data)
+		PoolUtil.Destroy(slot4.Data)
 	end
 
 	slot0.list = nil

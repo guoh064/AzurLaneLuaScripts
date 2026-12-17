@@ -99,7 +99,7 @@ slot0_0.UpdateFeastShips = function(slot0_1, slot1_1)
 			local slot3_2
 			slot3_2 = slot1_1[slot1 + 1]
 
-			LoadSpriteAsync("FeastIcon/" .. slot3_2:GetPrefab(), function (slot0)
+			LoadSpriteAsync("FeastIcon/" .. slot3_2:GetPrefab(), "", function (slot0)
 				local slot1
 				slot1 = slot2_2:Find("icon"):GetComponent(typeof(Image))
 				slot1.sprite = slot0
@@ -131,12 +131,12 @@ slot0_0.UpdateMain = function(slot0_1, slot1_1)
 	slot0_1.ticketTxt.text = slot1_0[slot1_1:GetInvitationState()]
 	slot2 = slot1_1:GetPrefab()
 
-	LoadSpriteAsync("FeastPainting/" .. slot2, function (slot0)
+	LoadSpriteAsync("FeastPainting/" .. slot2, "", function (slot0)
 		slot0_1.painting.sprite = slot0
 
 		slot0_1.painting:SetNativeSize()
 	end)
-	LoadSpriteAsync("FeastCharGift/" .. slot2, function (slot0)
+	LoadSpriteAsync("FeastCharGift/" .. slot2, "", function (slot0)
 		slot0_1.giftImg.sprite = slot0
 
 		slot0_1.giftImg:SetNativeSize()

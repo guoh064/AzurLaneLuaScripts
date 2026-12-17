@@ -123,13 +123,13 @@ slot0.loadImage = function(slot0_1, slot1, slot2)
 
 	slot0_1.loadingPaintingName = slot4_1
 
-	GetSpriteFromAtlasAsync("shipYardIcon/" .. slot4_1, "", function (slot0)
+	LoadSpriteAsync("shipYardIcon/" .. slot4_1, "", function (slot0)
 		if not IsNil(slot0_1.go) and slot0_1.loadingPaintingName == slot4_1 then
 			slot0_1.iconShip.sprite = slot0
 		end
 	end)
 
-	slot0_1.iconType.sprite = GetSpriteFromAtlas("shiptype", shipType2print(slot1:getShipType(slot0_1.showTrans)))
+	slot0_1.iconType.sprite = LoadSprite("shiptype", shipType2print(slot1:getShipType(slot0_1.showTrans)))
 
 	setScrollText(slot0_1.labelName, slot1:getName(slot0_1.showTrans))
 	setShipCardFrame(slot0_1.shipFrameImg, slot3)

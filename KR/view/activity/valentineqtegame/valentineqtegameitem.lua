@@ -19,7 +19,7 @@ slot0.Ctor = function(slot0, slot1, slot2, slot3)
 	slot0:SetPosition(slot2)
 
 	slot0.bound = getBounds(slot0._tf)
-	slot0.image.sprite = GetSpriteFromAtlas("ui/minigameui/valentineqtegame_atlas", slot1_0[math.random(1, #slot1_0)])
+	slot0.image.sprite = LoadSprite("ui/minigameui/valentineqtegame_atlas", slot1_0[math.random(1, #slot1_0)])
 
 	slot0.image:SetNativeSize()
 end

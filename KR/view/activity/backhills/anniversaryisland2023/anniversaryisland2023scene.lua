@@ -24,14 +24,8 @@ slot0_0.Buildings = {
 	[23.0] = "living"
 }
 
-slot0_0.Ctor = function(slot0)
-	slot0_0.super.Ctor(slot0)
-
-	slot0.loader = AutoLoader.New()
-end
-
 slot0_0.preload = function(slot0, slot1)
-	slot0.loader:LoadBundle("ui/" .. slot0:getUIName() .. "_level" .. slot0:CalculateSceneLevel(), slot1)
+	slot0._loader:StoreBundle("ui/" .. slot0:getUIName() .. "_level" .. slot0:CalculateSceneLevel(), slot1)
 end
 
 slot0_0.init = function(slot0)
@@ -173,7 +167,7 @@ slot0_0.RegisterDataResponse = function(slot0_1)
 
 			slot2 = slot0["map_" .. slot6_1]:Find(tostring(slot1))
 
-			slot0.loader:GetSpriteQuiet("ui/" .. slot0_1:getUIName() .. "_atlas", slot6_1 .. "_" .. slot1, slot2, true)
+			slot0._loader:GetImageSprite("ui/" .. slot0_1:getUIName() .. "_atlas", slot6_1 .. "_" .. slot1, slot2, true)
 
 			GetComponent(slot0["map_" .. slot6_1], typeof(Button)).targetGraphic = GetComponent(slot2, typeof(Image))
 			slot3 = slot0["upper_" .. slot6_1]
@@ -182,7 +176,7 @@ slot0_0.RegisterDataResponse = function(slot0_1)
 				return
 			end
 
-			slot0.loader:GetSpriteQuiet("ui/" .. slot0_1:getUIName() .. "_atlas", tostring(slot1), slot3:Find("Level"), true)
+			slot0._loader:GetImageSprite("ui/" .. slot0_1:getUIName() .. "_atlas", tostring(slot1), slot3:Find("Level"), true)
 		end)
 	end
 
@@ -225,7 +219,7 @@ slot0_0.RegisterDataResponse = function(slot0_1)
 
 			slot2 = slot5_2["map_" .. slot0]:Find(tostring(slot4_2))
 
-			slot5_2.loader:GetSpriteQuiet("ui/" .. slot0_1:getUIName() .. "_level" .. slot4_2, ({
+			slot5_2._loader:GetImageSprite("ui/" .. slot0_1:getUIName() .. "_level" .. slot4_2, ({
 				xianshijianzao = "buildship",
 				huanzhuangshangdian = "skinshop",
 				taskboard = "taskboard"
@@ -237,8 +231,8 @@ slot0_0.RegisterDataResponse = function(slot0_1)
 		slot6("xianshijianzao")
 		slot6("huanzhuangshangdian")
 		slot6("taskboard")
-		slot5_2.loader:GetSpriteQuiet("ui/" .. slot0_1:getUIName() .. "_atlas", "title_" .. slot4_2, slot5_2._tf:Find("top/Title/Number"), true)
-		slot5_2.loader:GetSpriteQuiet("ui/" .. slot0_1:getUIName() .. "_level" .. slot4_2, "bg", slot5_2._tf:Find("map"))
+		slot5_2._loader:GetImageSprite("ui/" .. slot0_1:getUIName() .. "_atlas", "title_" .. slot4_2, slot5_2._tf:Find("top/Title/Number"), true)
+		slot5_2._loader:GetImageSprite("ui/" .. slot0_1:getUIName() .. "_level" .. slot4_2, "bg", slot5_2._tf:Find("map"))
 	end, slot6)
 
 	slot2 = {

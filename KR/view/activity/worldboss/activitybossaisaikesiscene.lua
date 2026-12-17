@@ -6,12 +6,6 @@ slot0_0.getUIName = function(slot0)
 	return "ActivityBossAisaikesiUI"
 end
 
-slot0_0.init = function(slot0)
-	slot0_0.super.init(slot0)
-
-	slot0.loader = AutoLoader.New()
-end
-
 slot0_0.didEnter = function(slot0_1)
 	local slot4, slot1_1
 	slot0_0.super.didEnter(slot0_1)
@@ -44,9 +38,9 @@ slot0_0.EnterAnim = function(slot0_1)
 		local slot0
 		slot0_0.super.EnterAnim(slot0_1)
 
-		slot0 = slot0_1.loader
+		slot0 = slot0_1._loader
 
-		slot0:GetPrefab("ui/ASKS_Loop", "", function (slot0)
+		slot0:GetPrefab("ui/ASKS_Loop", "", true, function (slot0)
 			setParent(slot0, slot0_1.mainTF)
 			setAnchoredPosition(slot0, {
 				x = -154.7,
@@ -77,12 +71,16 @@ slot0_0.EnterAnim = function(slot0_1)
 	slot4_1 = function()
 		setActive(slot2_1, true)
 		setActive(slot3_1, false)
-		slot0_1.loader:ReturnPrefab(slot3_1)
+
+		if slot0_1.requestAnim then
+			slot0_1._loader:CancelRequest(slot0_1.requestAnim)
+
+			slot0_1.requestAnim = nil
+		end
 	end
 
-	slot5 = slot0_1.loader
-
-	slot5:GetPrefab("ui/asks", "asks", function (slot0)
+	slot5 = slot0_1._loader
+	slot0_1.requestAnim = slot5:GetPrefab("ui/asks", "asks", true, function (slot0)
 		local slot2, slot1_2
 		setParent(slot0, slot0_1._tf)
 
@@ -126,7 +124,6 @@ slot0_0.RemasterSuffering = function(slot0_1)
 end
 
 slot0_0.willExit = function(slot0)
-	slot0.loader:Clear()
 	slot0_0.super.willExit(slot0)
 end
 

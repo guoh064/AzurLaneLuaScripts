@@ -135,7 +135,7 @@ slot0_0.displayShips = function(slot0_1)
 			slot23 = slot18:Find("result/type")
 			slot18:Find("result/mask/icon"):GetComponent(typeof(Image)).sprite = LoadSprite("herohrzicon/" .. slot14:getPainting())
 
-			setImageSprite(slot23, GetSpriteFromAtlas("shiptype", shipType2print(slot14:getShipType())), true)
+			setImageSprite(slot23, LoadSprite("shiptype", shipType2print(slot14:getShipType())), true)
 			slot0_1:setAtkAnima(slot18, slot19, slot3[slot14.id].output / slot5, slot5, slot0_1.mvpShipVO == slot14, slot3[slot14.id].output, slot3[slot14.id].kill_count)
 
 			if slot14.id == slot3._flagShipID then

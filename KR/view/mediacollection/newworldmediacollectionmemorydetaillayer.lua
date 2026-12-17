@@ -11,7 +11,6 @@ slot0_0.OnInit = function(slot0)
 
 	slot0.memoryItemList = slot0._tf:Find("AD/task/ItemRect"):GetComponent("LScrollRect")
 	slot0.memoryItems = {}
-	slot0.loader = AutoLoader.New()
 
 	setText(slot0._tf:Find("AD/task/ProgressDesc"), i18n("activity_permanent_progress"))
 end
@@ -131,7 +130,11 @@ slot0_0.ShowSubMemories = function(slot0_1, slot1, slot2)
 
 	setText(slot0_1._tf:Find("AD/icon_bg/painting/name_bg/name"), slot5.name)
 	SetActive(slot0_1._tf:Find("AD/icon_bg/painting/name_bg/off"), slot6_1)
-	setPaintingPrefabAsync(slot0_1._tf:Find("AD/icon_bg/painting"), pg.ship_skin_template[slot5.skin_id].painting, "duihua", function (slot0)
+	slot0_1._loader:GetPaintingPrefab({
+		slot0_1._tf:Find("AD/icon_bg/painting"),
+		pg.ship_skin_template[slot5.skin_id].painting,
+		"duihua"
+	}, true, function (slot0)
 		slot0_1.rtPaint = slot0
 	end)
 

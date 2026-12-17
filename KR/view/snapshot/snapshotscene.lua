@@ -355,12 +355,12 @@ slot0_0.willExit = function(slot0)
 	slot0:SetDummyForIOS(false)
 	cameraPaintViewAdjust(false)
 	slot0:clearSkin()
-	setActive(pg.UIMgr.GetInstance().OverlayEffect, PlayerPrefs.GetInt(SHOW_TOUCH_EFFECT, 1) > 0)
+	setActive(pg.UIMgr.GetInstance().OverlayEffect, SettingsConst.GetConfigSettingsActivate(SettingsConst.ShowTouchEffect))
 end
 
 slot0_0.clearSkin = function(slot0)
 	if slot0.paintSkin and slot0.showType == slot0_0.SHOW_PAINT then
-		retPaintingPrefab(slot0.paint, slot0.paintSkin)
+		slot0._loader:RemoveInst(slot0.paint)
 	end
 
 	if slot0.spineSkin and slot0.showType == slot0_0.SHOW_SPINE and slot0.spineChar then
@@ -374,16 +374,14 @@ slot0_0.clearSkin = function(slot0)
 		slot0.live2dCom.EventAction = nil
 	end
 
-	if slot0.live2dCom and slot0.showType == slot0_0.SHOW_LIVE2D then
-		Destroy(slot0.live2dCom.gameObject)
-
-		slot0.live2dCom = nil
-	end
-
 	if slot0.live2dRequestId then
 		pg.Live2DMgr.GetInstance():StopLoadingLive2d(slot0.live2dRequestId)
 
 		slot0.live2dRequestId = nil
+	end
+
+	if slot0.live2dCom and slot0.showType == slot0_0.SHOW_LIVE2D then
+		slot0.live2dCom = nil
 	end
 end
 
@@ -482,7 +480,7 @@ end
 
 slot0_0.updateSkin = function(slot0_1)
 	local slot1, slot2, slot3, slot4
-	if slot0_1.showType == slot0_0.SHOW_LIVE2D and (not ResourceMgr.Inst:AssetExist("live2d/" .. slot0_1.paintSkin) or not checkABExist("live2d/" .. slot0_1.paintSkin)) then
+	if slot0_1.showType == slot0_0.SHOW_LIVE2D and not checkABExist("live2d/" .. slot0_1.paintSkin) then
 		slot0_1.showType = slot0_0.SHOW_PAINT
 
 		slot0_1:updateShowType()
@@ -569,7 +567,11 @@ slot0_0.updateSkin = function(slot0_1)
 	elseif slot0_1.showType == slot0_0.SHOW_PAINT then
 		SetActive(slot0_1.live2d, false)
 		SetActive(slot0_1.spine, false)
-		setPaintingPrefabAsync(slot0_1.paint, slot0_1.paintSkin, "mainNormal")
+		slot0_1._loader:GetPaintingPrefab({
+			slot0_1.paint,
+			slot0_1.paintSkin,
+			"mainNormal"
+		}, true, nil)
 	elseif slot0_1.showType == slot0_0.SHOW_SPINE then
 		SetActive(slot0_1.live2d, false)
 		SetActive(slot0_1.spine, true)

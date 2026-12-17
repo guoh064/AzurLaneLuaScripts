@@ -63,20 +63,19 @@ slot0_0.Show = function(slot0_1, slot1, slot2)
 end
 
 slot0_0.LoadWindow = function(slot0_1, slot1_1, slot2_1)
-	local slot4
 	if slot0_1.window[slot1_1] then
 		slot2_1()
 
 		return
 	end
 
-	slot4 = ResourceMgr.Inst
+	LoadAnyAsync("ui/" .. slot1_1 .. "TipWindow", "", nil, function (slot0)
+		setParent(slot0, slot0_1.container)
 
-	slot4:getAssetAsync("ui/" .. slot1_1 .. "TipWindow", "", UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
-		slot0_1.window[slot1_1] = Object.Instantiate(slot0, slot0_1.container).transform
+		slot0_1.window[slot1_1] = slot0.transform
 
 		slot2_1()
-	end), true, true)
+	end)
 end
 
 slot0_0.UpdateWindow = function(slot0, slot1, slot2)

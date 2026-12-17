@@ -31,7 +31,9 @@ slot0.LoadRes = function(slot0_1, slot1, slot2_1)
 			return
 		end
 
-		slot1 = Object.Instantiate(slot0, slot0_1.root).transform
+		setParent(slot0, slot0_1.root)
+
+		slot1 = slot0.transform
 
 		table.insert(slot0_1.caches, slot1)
 

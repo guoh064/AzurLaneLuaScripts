@@ -499,7 +499,7 @@ slot0_0.updateEquipmentPanel = function(slot0, slot1, slot2, slot3, slot4)
 
 		slot8 = findTF(slot5, "equip")
 
-		setImageSprite(findTF(slot8, "bg"), GetSpriteFromAtlas("ui/equipmentinfoui_atlas", "equip_bg_" .. EquipmentRarity.Rarity2Print(slot2:getConfig("rarity"))))
+		setImageSprite(findTF(slot8, "bg"), LoadSprite("ui/equipmentinfoui_atlas", "equip_bg_" .. EquipmentRarity.Rarity2Print(slot2:getConfig("rarity"))))
 		updateEquipment(slot8, slot2, {
 			noIconColorful = true
 		})
@@ -522,7 +522,7 @@ slot0_0.updateEquipmentPanel = function(slot0, slot1, slot2, slot3, slot4)
 		eachChild(slot9, function (slot0)
 			setActive(slot0, tostring(slot10_1) == slot0.gameObject.name)
 		end)
-		setImageSprite(findTF(slot8, "title"), GetSpriteFromAtlas("equiptype", EquipType.type2Tag(slot2:getConfig("type"))))
+		setImageSprite(findTF(slot8, "title"), LoadSprite("equiptype", EquipType.type2Tag(slot2:getConfig("type"))))
 		setText(slot8:Find("speciality/Text"), slot2:getConfig("speciality") ~= "无" and slot2:getConfig("speciality") or i18n1("—"))
 
 		slot13 = slot5

@@ -198,7 +198,7 @@ slot0.updateCommander = function(slot0_1, slot1, slot2_1, slot3, slot4)
 			setText(slot9, slot3:getName())
 		end
 
-		setImageSprite(slot8, GetSpriteFromAtlas("weaponframes", "commander_" .. Commander.rarity2Frame(slot3:getRarity())))
+		setImageSprite(slot8, LoadSprite("weaponframes", "commander_" .. Commander.rarity2Frame(slot3:getRarity())))
 	end
 
 	if slot4 then

@@ -6,8 +6,6 @@ slot2 = class("ChampionCellView", DecorateClass(slot0_0, slot1_0))
 slot2.Ctor = function(slot0)
 	slot0_0.Ctor(slot0)
 	slot1_0.Ctor(slot0)
-
-	slot0.autoLoader = AutoLoader.New()
 end
 
 slot2.InitChampionCellTransform = function(slot0)
@@ -62,9 +60,9 @@ slot2.LoadExtraEffects = function(slot0_1, slot1)
 	if slot1 and #slot1 > 0 then
 		local slot2_1
 		slot2_1 = "effect/" .. slot1
-		slot3 = slot0_1.autoLoader
+		slot3 = slot0_1:GetLoader()
 
-		slot3:LoadPrefab(slot2_1, slot1, function (slot0)
+		slot3:GetPrefab(slot2_1, slot1, true, function (slot0)
 			slot0_1._extraEffectList[slot2_1] = slot0
 
 			setParent(slot0, slot0_1.tf, false)
@@ -79,10 +77,6 @@ end
 slot2.Clear = function(slot0)
 	slot1_0.ClearSpine(slot0)
 	slot0_0.Clear(slot0)
-
-	if slot0.autoLoader then
-		slot0.autoLoader:ClearRequests()
-	end
 end
 
 return slot2

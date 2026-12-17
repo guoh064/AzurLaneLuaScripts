@@ -173,7 +173,7 @@ end
 
 slot1_0 = function(slot0, slot1, slot2)
 	if slot1[2] == -1 then
-		LoadImageSpriteAtlasAsync("ui/educatecommonui_atlas", "res_-1", findTF(slot0, "Image"), true)
+		LoadImageSpriteAsync("ui/educatecommonui_atlas", "res_-1", findTF(slot0, "Image"), true)
 		setText(findTF(slot0, "Text"), i18n("child_random_ops_drop"))
 	else
 		slot3 = ""
@@ -187,7 +187,7 @@ slot1_0 = function(slot0, slot1, slot2)
 			slot4 = pg.child_resource[slot1[2]].name
 		end
 
-		LoadImageSpriteAtlasAsync("ui/educatecommonui_atlas", slot3 .. slot1[2], findTF(slot0, "Image"), true)
+		LoadImageSpriteAsync("ui/educatecommonui_atlas", slot3 .. slot1[2], findTF(slot0, "Image"), true)
 		setText(findTF(slot0, "Text"), slot4 .. "+" .. slot1[3])
 	end
 end
@@ -201,7 +201,7 @@ slot2_0 = function(slot0, slot1)
 		slot2 = "res_"
 	end
 
-	LoadImageSpriteAtlasAsync("ui/educatecommonui_atlas", slot2 .. slot1[2], findTF(slot0, "Image"), true)
+	LoadImageSpriteAsync("ui/educatecommonui_atlas", slot2 .. slot1[2], findTF(slot0, "Image"), true)
 	setText(findTF(slot0, "Text"), "-" .. slot1[3])
 end
 
@@ -288,7 +288,7 @@ slot0.showDetailPanel = function(slot0)
 	setActive(slot0.windowTF, true)
 	setText(slot0.nameTF, slot0.config.name)
 	setText(slot0.descTF, slot0.config.desc)
-	LoadImageSpriteAsync("educatesite/" .. slot0.config.pic, slot0.picTF, true)
+	LoadImageSpriteAsync("educatesite/" .. slot0.config.pic, "", slot0.picTF, true)
 
 	slot0.optionVOs = getProxy(EducateProxy):GetOptionsBySiteId(slot0.siteId)
 

@@ -43,9 +43,8 @@ end
 slot0_0.Update = function(slot0_1)
 	local slot2, slot1_1
 	slot1_1 = slot0_1.info
-	slot2 = slot0_1.loader
-
-	slot2:GetPrefabBYStopLoading("chapter/" .. slot1_1.item, slot1_1.item, function (slot0)
+	slot2 = slot0_1:GetLoader()
+	slot0_1.cellRequest = slot2:GetPrefab("chapter/" .. slot1_1.item, slot1_1.item, true, function (slot0)
 		local slot1
 		slot1 = slot0.transform
 		slot1.name = slot1_1.item
@@ -56,7 +55,7 @@ slot0_0.Update = function(slot0_1)
 
 		slot0_1:RecordCanvasOrder(slot1)
 		slot0_1:AddCanvasOrder(slot1, slot0_1:GetCurrentOrder())
-	end, "ChapterItem" .. slot0_1.line.row .. "_" .. slot0_1.line.column)
+	end)
 end
 
 slot0_0.UpdateAsset = function(slot0, slot1)
@@ -69,11 +68,13 @@ slot0_0.UpdateAsset = function(slot0, slot1)
 	slot0:Update()
 end
 
-slot0_0.ClearLoader = function(slot0)
-end
-
 slot0_0.Clear = function(slot0)
-	slot0.loader:ClearRequest("ChapterItem" .. slot0.line.row .. "_" .. slot0.line.column)
+	if slot0.cellRequest then
+		slot0:GetLoader():CancelRequest(slot0.cellRequest)
+
+		slot0.cellRequest = nil
+	end
+
 	slot0_0.super.Clear(slot0)
 end
 

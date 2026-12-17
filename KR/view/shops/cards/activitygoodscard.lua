@@ -90,7 +90,7 @@ slot0_0.updateSingle = function(slot0_1, slot1, slot2, slot3, slot4)
 		end
 	end
 
-	GetSpriteFromAtlasAsync(Drop.New({
+	LoadSpriteAsync(Drop.New({
 		type = slot1:getConfig("resource_category"),
 		id = slot1:getConfig("resource_type")
 	}):getIcon(), "", function (slot0)
@@ -130,7 +130,7 @@ slot0_0.updateSelectable = function(slot0_1, slot1, slot2, slot3, slot4)
 
 	removeOnButton(slot0_1.mask)
 	setActive(slot0_1.limitTimeSellTF, false)
-	GetSpriteFromAtlasAsync(Drop.New({
+	LoadSpriteAsync(Drop.New({
 		type = slot1:getConfig("resource_category"),
 		id = slot1:getConfig("resource_type")
 	}):getIcon(), "", function (slot0)

@@ -81,7 +81,7 @@ slot0_0.init = function(slot0)
 end
 
 slot0_0.didEnter = function(slot0_1)
-	LoadImageSpriteAsync("neweducateicon/" .. slot0_1.contextData.char:getConfig("child2_data_personality_icon")[2], slot0_1.mindBtn, true)
+	LoadImageSpriteAsync("neweducateicon/" .. slot0_1.contextData.char:getConfig("child2_data_personality_icon")[2], "", slot0_1.mindBtn, true)
 	onButton(slot0_1, slot0_1.paintTF:Find("fitter"), function ()
 		slot0_1:ShowDialogue()
 	end, SFX_PANEL)
@@ -206,7 +206,11 @@ slot0_0.UpdatePaintingUI = function(slot0)
 
 	slot0.paintingName = slot0.contextData.char:GetPaintingName()
 
-	setPaintingPrefab(slot0.paintTF, slot0.paintingName, "yangcheng")
+	slot0._loader:GetPaintingPrefab({
+		slot0.paintTF,
+		slot0.paintingName,
+		"yangcheng"
+	}, false, nil)
 
 	slot0.wordList, slot0.faceList = slot0.contextData.char:GetMainDialogueInfo()
 end
@@ -256,7 +260,7 @@ slot0_0.UpdatePaintingFace = function(slot0, slot1)
 				setActive(slot2, false)
 			end
 		else
-			slot6 = GetSpriteFromAtlas("paintingface/" .. slot0.paintingName, slot5)
+			slot6 = LoadSprite("paintingface/" .. slot0.paintingName, slot5)
 
 			if slot2 and slot6 then
 				setImageSprite(slot2, slot6)
@@ -276,7 +280,7 @@ slot0_0.ShowDialogue = function(slot0_1)
 
 	setText(slot0_1.dialogueContent, string.gsub(pg.child2_word[slot0_1.wordList[slot1]].word, "$1", slot0_1.contextData.char:GetCallName()))
 
-	slot3 = GetSpriteFromAtlas("paintingface/" .. slot0_1.paintingName, slot0_1.faceList[slot1])
+	slot3 = LoadSprite("paintingface/" .. slot0_1.paintingName, slot0_1.faceList[slot1])
 	slot4_1 = slot0_1.paintTF:Find("fitter"):GetChild(0):Find("face")
 
 	if slot4_1 and slot3 then

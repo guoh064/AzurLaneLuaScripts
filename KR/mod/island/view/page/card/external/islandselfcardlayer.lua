@@ -199,7 +199,7 @@ slot0_0.UpdataAchvItem = function(slot0, slot1, slot2)
 	if slot3 then
 		slot4 = pg.island_achievement[slot3]
 
-		LoadImageSpriteAtlasAsync("islandachievement", "achv_stage_" .. slot4.stage, slot2:Find("content/Image"), true)
+		LoadImageSpriteAsync("islandachievement", "achv_stage_" .. slot4.stage, slot2:Find("content/Image"), true)
 		setText(slot2:Find("content/Text"), slot4.name)
 	end
 end
@@ -216,7 +216,7 @@ slot0_0.UpdataPhoto = function(slot0)
 	slot0.photoId = tonumber(slot0.card.photoStr)
 
 	if slot0.photoId then
-		LoadImageSpriteAsync(pg.island_card_diy[slot0.photoId].resource, slot0.photoTF, true)
+		LoadImageSpriteAsync(pg.island_card_diy[slot0.photoId].resource, "", slot0.photoTF, true)
 	end
 end
 
@@ -255,7 +255,7 @@ slot0_0.UpdateNoramlLabel = function(slot0, slot1, slot2)
 	local slot3, slot4
 	slot3 = pg.island_card_label[slot2.id]
 
-	LoadImageSpriteAtlasAsync("ui/islandcardui_atlas", "label_bg_" .. slot3.color, slot1, true)
+	LoadImageSpriteAsync("ui/islandcardui_atlas", "label_bg_" .. slot3.color, slot1, true)
 
 	slot4 = slot0_0.COLORS[slot3.color]
 
@@ -268,7 +268,7 @@ end
 
 slot0_0.UpdateGrayLabel = function(slot0_1, slot1)
 	local slot2
-	LoadImageSpriteAtlasAsync("ui/islandcardui_atlas", "bg_label_gray", slot1, true)
+	LoadImageSpriteAsync("ui/islandcardui_atlas", "bg_label_gray", slot1, true)
 
 	slot2 = #slot0_1.labels == 0
 

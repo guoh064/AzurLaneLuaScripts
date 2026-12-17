@@ -73,7 +73,7 @@ slot1_0 = function(slot0_1)
 				end
 
 				if slot0_1.resIcon then
-					LoadImageSpriteAsync(slot0_1.resIcon, slot2:Find("target/icon"), false)
+					LoadImageSpriteAsync(slot0_1.resIcon, "", slot2:Find("target/icon"), false)
 				end
 
 				setActive(slot2:Find("target/icon"), slot0_1.resIcon)

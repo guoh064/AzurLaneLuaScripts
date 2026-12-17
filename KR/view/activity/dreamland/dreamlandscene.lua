@@ -509,9 +509,8 @@ slot0_0.LoadThemeMask = function(slot0_1, slot1_1)
 		return
 	end
 
-	slot2 = PoolMgr.GetInstance()
-
-	slot2:GetUI("DreamlandMask", true, function (slot0)
+	slot2 = slot0_1._loader
+	slot0_1.requestMask = slot2:GetPrefab("ui/DreamlandMask", "", true, function (slot0)
 		slot0_1.themeMask = slot0
 
 		setParent(slot0, slot0_1.themeContainer)
@@ -521,9 +520,13 @@ end
 
 slot0_0.UnLoadThemeMask = function(slot0)
 	if slot0.themeMask then
-		PoolMgr.GetInstance():ReturnUI("DreamlandMask", slot0.themeMask)
-
 		slot0.themeMask = nil
+	end
+
+	if slot0.requestMask then
+		slot0._loader:CancelRequest(slot0.requestMask)
+
+		slot0.requestMask = nil
 	end
 end
 
@@ -551,9 +554,8 @@ end
 
 slot0_0.LoadTheme = function(slot0_1, slot1_1, slot2_1)
 	local slot3
-	slot3 = PoolMgr.GetInstance()
-
-	slot3:GetUI(slot1_1, true, function (slot0)
+	slot3 = slot0_1._loader
+	slot0_1.requestTheme = slot3:GetPrefab("ui/" .. slot1_1, "", true, function (slot0)
 		local slot4
 		slot0_1.theme = slot0
 		slot0_1.theme.name = slot1_1
@@ -587,9 +589,13 @@ slot0_0.UnloadTheme = function(slot0)
 			slot5:SetActionCallBack(nil)
 		end
 
-		PoolMgr.GetInstance():ReturnUI(slot0.theme.name, slot0.theme)
-
 		slot0.theme = nil
+	end
+
+	if slot0.requestTheme then
+		slot0._loader:CancelRequest(slot0.requestTheme)
+
+		slot0.requestTheme = nil
 	end
 
 	slot0.spineAnimUIList = {}

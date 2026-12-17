@@ -27,9 +27,6 @@ slot0_0.OnInit = function(slot0_1)
 	end
 
 	setActive(slot1:Find("Item"), false)
-
-	slot0_1.loader = AutoLoader.New()
-
 	setText(slot0_1._tf:Find("ArchiveList/ProgressDesc"), i18n("world_collection_1"))
 end
 
@@ -124,7 +121,7 @@ slot0_0.OnUpdateFile = function(slot0_1, slot1_1, slot2)
 	setActive(slot5:Find("Icon"), slot7)
 	setActive(slot5:Find("Cover"), slot7)
 	setActive(slot5:Find("Locked"), not slot7)
-	slot0_1.loader:GetSprite("ui/WorldMediaCollectionFileDetailUI_atlas", "cover" .. slot6.type, slot5:Find("Cover"))
+	slot0_1._loader:GetImageSprite("ui/WorldMediaCollectionFileDetailUI_atlas", "cover" .. slot6.type, slot5:Find("Cover"))
 	onButton(slot0_1, slot5, function ()
 		if not nowWorld():GetCollectionProxy():IsUnlock(slot3_1.id) then
 			return
@@ -185,7 +182,7 @@ slot0_0.SetDocument = function(slot0, slot1, slot2)
 			setActive(slot0.documentStamp, slot1.is_classified == 1)
 
 			if slot1.is_classified == 1 then
-				slot0.loader:GetSprite("ui/WorldMediaCollectionFileDetailUI_atlas", "stamp" .. WorldCollectionProxy.GetCollectionFileGroupTemplate(WorldCollectionProxy.GetCollectionGroup(slot1.id)).type, slot0.documentStamp)
+				slot0._loader:GetImageSprite("ui/WorldMediaCollectionFileDetailUI_atlas", "stamp" .. WorldCollectionProxy.GetCollectionFileGroupTemplate(WorldCollectionProxy.GetCollectionGroup(slot1.id)).type, slot0.documentStamp)
 			end
 		end
 	else

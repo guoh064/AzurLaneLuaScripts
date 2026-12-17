@@ -44,7 +44,8 @@ slot0_0.init = function(slot0_1)
 	slot0_1.usableTxt = slot0_1.top:Find("usable_count/Text"):GetComponent(typeof(Text))
 	slot0_1.diedieleTF = slot0_1.top:Find("diediele_count")
 	slot0_1.diedieleTxt = slot0_1.diedieleTF:Find("Text"):GetComponent(typeof(Text))
-	slot0_1.effectReq = LoadPrefabRequestPackage.New("ui/map_donghuangchunjie", "map_donghuangchunjie", function (slot0)
+
+	slot0_1._loader:GetPrefab("ui/map_donghuangchunjie", "map_donghuangchunjie", true, function (slot0)
 		local slot2
 		setParent(slot0, slot0_1._map, false)
 
@@ -55,8 +56,7 @@ slot0_0.init = function(slot0_1)
 		end
 
 		slot0_1.mapeffect = slot0
-	end):Start()
-
+	end)
 	slot0_1:managedTween(LeanTween.value, nil, go(slot0_1._map), System.Action_UnityEngine_Color(function (slot0)
 		go(slot0_1._map):GetComponent(typeof(Image)).material:SetColor("_Color", slot0)
 	end), Color(0, 0, 0, 0), Color(1, 1, 0, 0), 1.5):setLoopPingPong(-1)
@@ -161,8 +161,6 @@ slot0_0.TryPlayStory = function(slot0)
 end
 
 slot0_0.willExit = function(slot0)
-	slot0.effectReq:Stop()
-
 	slot0.mapeffect = nil
 
 	pg.UIMgr.GetInstance():UnOverlayPanel(slot0.top, slot0._tf)

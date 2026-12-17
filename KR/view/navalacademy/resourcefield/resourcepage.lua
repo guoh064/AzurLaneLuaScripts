@@ -92,7 +92,7 @@ end
 slot0_0.Refresh = function(slot0)
 	local slot3, slot4, slot5
 	slot1 = slot0.resourceField
-	slot0.iconImg.sprite = GetSpriteFromAtlas("ui/ResourceFieldUI_atlas", slot1:GetKeyWord())
+	slot0.iconImg.sprite = LoadSprite("ui/ResourceFieldUI_atlas", slot1:GetKeyWord())
 	slot0.titleTxt.text = slot1:GetName()
 	slot3 = slot0.resourceField
 	slot0.descTxt.text = slot3:GetDesc()

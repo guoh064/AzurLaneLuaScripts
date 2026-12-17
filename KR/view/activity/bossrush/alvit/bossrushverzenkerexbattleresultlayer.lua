@@ -92,11 +92,11 @@ slot0.didEnter = function(slot0_1)
 end
 
 slot0.setPainting = function(slot0, slot1, slot2, slot3)
-	setPaintingPrefabAsync(slot1, slot2, "biandui", slot3)
-end
-
-slot0.retPainting = function(slot0, slot1, slot2)
-	retPaintingPrefab(slot1, slot2)
+	slot0._loader:GetPaintingPrefab({
+		slot1,
+		slot2,
+		"biandui"
+	}, true, slot3)
 end
 
 slot0.onBackPressed = function(slot0)
@@ -105,12 +105,6 @@ end
 
 slot0.willExit = function(slot0)
 	pg.UIMgr.GetInstance():UnOverlayPanel(slot0._tf)
-
-	if slot0.retPaintings and #slot0.retPaintings > 0 then
-		for slot4, slot5 in ipairs(slot0.retPaintings) do
-			slot0:retPainting(slot5[1], slot5[2])
-		end
-	end
 end
 
 slot0.loadUI = function(slot0)

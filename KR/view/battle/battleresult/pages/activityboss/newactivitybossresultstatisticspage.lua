@@ -72,7 +72,7 @@ slot0_0.UpdateTicket = function(slot0, slot1)
 	local slot4, slot5, slot7, slot10
 	slot2 = slot0:GetTicketItemID(slot0.contextData.actId)
 
-	setImageSprite(slot1:Find("playAgain/ticket/icon"), GetSpriteFromAtlas(Drop.New({
+	setImageSprite(slot1:Find("playAgain/ticket/icon"), LoadSprite(Drop.New({
 		type = DROP_TYPE_RESOURCE,
 		id = slot2
 	}):getIcon(), ""))
@@ -95,17 +95,15 @@ slot0_0.UpdateTicket = function(slot0, slot1)
 end
 
 slot0_0.LoadActivityBossRes = function(slot0_1, slot1_1)
-	local slot2
-	slot2 = ResourceMgr.Inst
-
-	slot2:getAssetAsync("BattleResultItems/Activityboss", "", UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+	LoadAnyAsync("BattleResultItems/Activityboss", "", nil, function (slot0)
 		if slot0_1.exited then
 			return
 		end
 
-		slot0_1:InitActivityPanel(Object.Instantiate(slot0, slot0_1.bottomPanel).transform)
+		setParent(slot0, slot0_1.bottomPanel)
+		slot0_1:InitActivityPanel(slot0.transform)
 		slot1_1()
-	end), true, true)
+	end)
 end
 
 slot0_0.RegisterEvent = function(slot0_1, slot1_1)

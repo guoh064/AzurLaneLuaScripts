@@ -1880,7 +1880,7 @@ slot0_0.PopFavorTrigger = function(slot0_1, slot1)
 
 			if not slot12_1 then
 				table.insert(slot10, function (slot0_2)
-					LoadAndInstantiateAsync("Dorm3D/Effect/Prefab/ExpressionUI", "uifx_dorm3d_yinfu01", function (slot0)
+					LoadAnyAsync("Dorm3D/Effect/Prefab/ExpressionUI/uifx_dorm3d_yinfu01", "", typeof(GameObject), function (slot0)
 						setParent(slot0, slot11_1)
 
 						slot12_1 = tf(slot0)

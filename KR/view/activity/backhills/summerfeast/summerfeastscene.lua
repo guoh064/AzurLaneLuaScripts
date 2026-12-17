@@ -92,70 +92,42 @@ slot0_0.GenerateRandomFanPosition = function(slot0, slot1, slot2, slot3, slot4, 
 	return slot12
 end
 
+slot0_0.preload = function(slot0, slot1)
+	pg.PoolMgr.GetInstance():PreloadAsset("ui/firework", "", nil, true, slot1)
+end
+
 slot0_0.init = function(slot0)
-	slot1 = slot0._tf
-	slot0.top = slot1:Find("top")
-	slot1 = slot0._tf
-	slot0._closeBtn = slot1:Find("top/back")
-	slot1 = slot0._tf
-	slot0._homeBtn = slot1:Find("top/home")
-	slot1 = slot0._tf
-	slot0._helpBtn = slot1:Find("top/help")
-	slot1 = slot0.top
-	slot0.ticketTimes = slot1:Find("ticket/text")
-	slot1 = slot0.top
-	slot0.yinhuace = slot1:Find("yinhuace")
-	slot1 = slot0.yinhuace
-	slot0.yinhuaceTimes = slot1:Find("get")
-	slot1 = slot0.yinhuace
-	slot0.yinhuaceTips = slot1:Find("tip")
-	slot1 = slot0._tf
-	slot0.shouce = slot1:Find("yinhuashouceye")
-	slot1 = slot0.shouce
-	slot0.shouce_bg = slot1:Find("bg")
-	slot1 = slot0.shouce
-	slot0.layout_shouce = slot1:Find("yinhuace/go/layout")
+	slot0.top = slot0._tf:Find("top")
+	slot0._closeBtn = slot0._tf:Find("top/back")
+	slot0._homeBtn = slot0._tf:Find("top/home")
+	slot0._helpBtn = slot0._tf:Find("top/help")
+	slot0.ticketTimes = slot0.top:Find("ticket/text")
+	slot0.yinhuace = slot0.top:Find("yinhuace")
+	slot0.yinhuaceTimes = slot0.yinhuace:Find("get")
+	slot0.yinhuaceTips = slot0.yinhuace:Find("tip")
+	slot0.shouce = slot0._tf:Find("yinhuashouceye")
+	slot0.shouce_bg = slot0.shouce:Find("bg")
+	slot0.layout_shouce = slot0.shouce:Find("yinhuace/go/layout")
 	slot0.group_get = CustomIndexLayer.Clone2Full(slot0.layout_shouce, 14)
-	slot1 = slot0.shouce
-	slot0.btn_receive = slot1:Find("yinhuace/receive")
-	slot1 = slot0.shouce
-	slot0.btn_shouce_help = slot1:Find("yinhuace/help")
-	slot1 = slot0.shouce
-	slot0.img_get = slot1:Find("yinhuace/get")
+	slot0.btn_receive = slot0.shouce:Find("yinhuace/receive")
+	slot0.btn_shouce_help = slot0.shouce:Find("yinhuace/help")
+	slot0.img_get = slot0.shouce:Find("yinhuace/get")
 
 	setActive(slot0.shouce, false)
 
-	slot1 = slot0._tf
-	slot0.sakura = slot1:Find("effect")
-	slot1 = slot0._tf
-	slot0._map = slot1:Find("scrollRect/map")
-	slot1 = slot0._map
-	slot0.wave = slot1:Find("effect_wave")
-	slot1 = slot0._map
-	slot0.shrine = slot1:Find("shrine")
-	slot1 = slot0._map
-	slot0.snack_street = slot1:Find("snack_street")
-	slot1 = slot0._map
-	slot0.entertainment_street = slot1:Find("entertainment_street")
-	slot1 = slot0._map
-	slot0.firework_factory = slot1:Find("firework_factory")
-	slot1 = slot0.firework_factory
-	slot0.btn_fire = slot1:Find("fire")
-	slot1 = slot0._map
-	slot0.bottom = slot1:Find("bottom")
-	slot1 = slot0._map
-	slot0.middle = slot1:Find("middle")
-	slot1 = slot0._map
-	slot0.front = slot1:Find("front")
-	slot1 = slot0._map
-	slot0._shipTpl = slot1:Find("ship")
+	slot0.sakura = slot0._tf:Find("effect")
+	slot0._map = slot0._tf:Find("scrollRect/map")
+	slot0.wave = slot0._map:Find("effect_wave")
+	slot0.shrine = slot0._map:Find("shrine")
+	slot0.snack_street = slot0._map:Find("snack_street")
+	slot0.entertainment_street = slot0._map:Find("entertainment_street")
+	slot0.firework_factory = slot0._map:Find("firework_factory")
+	slot0.btn_fire = slot0.firework_factory:Find("fire")
+	slot0.bottom = slot0._map:Find("bottom")
+	slot0.middle = slot0._map:Find("middle")
+	slot0.front = slot0._map:Find("front")
+	slot0._shipTpl = slot0._map:Find("ship")
 	slot0.graphPath = GraphPath.New(import("GameCfg.BackHillGraphs.SummerFeastGraph"))
-	slot1 = pg.PoolMgr.GetInstance()
-
-	slot1:GetPrefab("ui/firework", "", true, function (slot0)
-		pg.PoolMgr.GetInstance():ReturnPrefab("ui/firework", "", slot0)
-	end)
-
 	slot0.workingEffect = {}
 end
 
@@ -277,7 +249,7 @@ slot0_0.InitFacility = function(slot0, slot1, slot2)
 end
 
 slot0_0.PlayFirework = function(slot0_1, slot1_1)
-	local slot9, slot3_1
+	local slot11, slot3_1
 	if #slot0_1.workingEffect > 0 then
 		return
 	end
@@ -292,9 +264,9 @@ slot0_0.PlayFirework = function(slot0_1, slot1_1)
 	for slot7, slot8_1 in pairs({
 		Vector2(215, 150)
 	}) do
-		slot9 = pg.PoolMgr.GetInstance()
+		slot11 = slot0_1._loader
 
-		slot9:GetPrefab("ui/firework", "", false, function (slot0)
+		table.insert(slot0_1.workingEffect, slot11:GetPrefab("ui/firework", "", false, function (slot0)
 			local slot1
 			slot1 = slot0_0.Elements
 			tf(slot0):Find("Fire"):GetComponent("ParticleSystem").main.startColor = slot3_1(slot0_1.TransformColor(slot1[slot1_1[1]].color))
@@ -305,23 +277,18 @@ slot0_0.PlayFirework = function(slot0_1, slot1_1)
 			setParent(slot0, slot0_1._map)
 
 			slot0.transform.localPosition = slot8_1
-		end)
+		end))
 	end
 
 	slot0_1:PlaySE()
 end
 
 slot0_0.ClearEffectFirework = function(slot0)
-	local slot1
 	slot0:StopSE()
 
-	slot1 = pg.PoolMgr.GetInstance()
-
-	for slot5, slot6 in pairs(slot0.workingEffect) do
-		slot1:ReturnPrefab("ui/firework", "", slot6)
+	for slot4, slot5 in pairs(slot0.workingEffect) do
+		slot0._loader:CancelRequest(slot5)
 	end
-
-	slot1:DestroyPrefab("ui/firework", "")
 
 	slot0.workingEffect = {}
 end

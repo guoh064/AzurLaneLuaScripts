@@ -54,7 +54,7 @@ slot0.Set = function(slot0_1, slot1, slot2_1)
 		setText(slot0_1._tf:Find("window/frame/content/preview/next"), slot17.desc)
 	end
 
-	slot0_1.loader:GetSprite(Item.getConfigData(slot7).icon, "", slot0_1._tf:Find("window/frame/costback/icon"))
+	slot0_1._loader:GetImageSprite(Item.getConfigData(slot7).icon, "", slot0_1._tf:Find("window/frame/costback/icon"))
 	setText(slot0_1._tf:Find("window/frame/costback/cost"), slot3.material[slot5] or 0)
 	onButton(slot0_1, slot0_1.btnUpgrade, function ()
 		local slot0

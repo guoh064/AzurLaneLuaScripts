@@ -53,7 +53,7 @@ slot0.SetClueGroup = function(slot0_1)
 	setText(slot3_1:Find("title/Text"), slot4.title)
 	setActive(slot3_1:Find("title/Text"), slot8[1] or slot8[2] or slot8[3])
 	setActive(slot3_1:Find("title/lock"), not slot8[1] and not slot8[2] and not slot8[3])
-	LoadImageSpriteAsync("cluepictures/" .. slot4.pic, slot3_1:Find("picture"), true)
+	LoadImageSpriteAsync("cluepictures/" .. slot4.pic, "", slot3_1:Find("picture"), true)
 
 	if slot4.type == 1 then
 		slot3_1:Find("picture").localScale = Vector3(1, 1, 1)

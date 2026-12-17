@@ -20,10 +20,9 @@ slot0_0.init = function(slot0)
 	slot0.moveLayer = slot0._tf:Find("adapt/moveLayer")
 	slot0.backBtn = slot0.top:Find("back_btn")
 	slot0.playerResOb = slot0.top:Find("playerRes")
-	slot0.resPanel = WorldResource.New()
-	slot4 = false
+	slot0.resPanel = WorldResource.New(tf(slot0.playerResOb), slot0.event)
 
-	tf(slot0.resPanel._go):SetParent(tf(slot0.playerResOb), slot4)
+	slot0.resPanel:ExecuteAction("Show")
 
 	slot0.strategyInfo = slot0.top:Find("strategy_info")
 
@@ -191,7 +190,7 @@ slot0_0.onBackPressed = function(slot0)
 end
 
 slot0_0.setPlayerInfo = function(slot0, slot1)
-	slot0.resPanel:setPlayer(slot1)
+	slot0.resPanel:ActionInvoke("setPlayer", slot1)
 	setActive(slot0.resPanel._tf, nowWorld():IsSystemOpen(WorldConst.SystemResource))
 end
 
@@ -462,7 +461,7 @@ slot0_0.loadAllCharacter = function(slot0_1, slot1_1)
 
 		if slot9 then
 			slot11, slot12 = slot1:getEnergyPrint()
-			slot13 = GetSpriteFromAtlas("energy", slot11)
+			slot13 = LoadSprite("energy", slot11)
 
 			if not slot13 then
 				warning("找不到疲劳")
@@ -479,7 +478,7 @@ slot0_0.loadAllCharacter = function(slot0_1, slot1_1)
 			cloneTplTo(slot0_1.starTpl, slot8)
 		end
 
-		slot12 = GetSpriteFromAtlas("shiptype", shipType2print(slot1:getShipType()))
+		slot12 = LoadSprite("shiptype", shipType2print(slot1:getShipType()))
 
 		if not slot12 then
 			warning("找不到船形, shipConfigId: " .. slot1.configId)
@@ -827,12 +826,9 @@ end
 
 slot0_0.willExit = function(slot0)
 	slot0:UnOverlayPanel(slot0._tf)
+	slot0.resPanel:Destroy()
 
-	if slot0.resPanel then
-		slot0.resPanel:exit()
-
-		slot0.resPanel = nil
-	end
+	slot0.resPanel = nil
 
 	if slot0.eventTriggers then
 		for slot4, slot5 in pairs(slot0.eventTriggers) do

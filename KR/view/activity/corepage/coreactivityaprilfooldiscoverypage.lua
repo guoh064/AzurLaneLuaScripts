@@ -13,7 +13,6 @@ slot0_0.OnInit = function(slot0)
 	slot0.tip = slot0.bg:Find("tip")
 	slot0.slider = slot0.bg:Find("slider")
 	slot0.leftTime = slot0.slider:Find("time")
-	slot0.loader = AutoLoader.New()
 end
 
 slot0_0.OnDataSetting = function(slot0)
@@ -154,7 +153,7 @@ slot0_0.OnUpdateFlush = function(slot0_1)
 				})
 			end
 		end)
-		slot0_1.loader:GetSprite("UI/AprilFoolDiscoveryPage_atlas", slot1_0[slot12_1], slot10:Find("state"))
+		slot0_1._loader:GetImageSprite("UI/AprilFoolDiscoveryPage_atlas", slot1_0[slot12_1], slot10:Find("state"))
 		setActive(slot10:Find("character"), slot12_1 == 3)
 	end
 
@@ -213,7 +212,6 @@ slot0_0.RemoveCDTimer = function(slot0)
 end
 
 slot0_0.OnDestroy = function(slot0)
-	slot0.loader:Clear()
 	slot0:RemoveCDTimer()
 	slot0_0.super.OnDestroy(slot0)
 end

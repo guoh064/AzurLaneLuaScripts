@@ -2,6 +2,7 @@ slot0 = class("WSMapArtifact", import("...BaseEntity"))
 slot0.Fields = {
 	theme = "table",
 	prefab = "string",
+	request = "table",
 	transform = "userdata",
 	attachment = "table",
 	moduleTF = "userdata",
@@ -30,30 +31,27 @@ slot0.Setup = function(slot0, slot1, slot2, slot3)
 end
 
 slot0.Load = function(slot0_1)
-	local slot1_1, slot2_1
-	slot1_1 = slot0_1.item_info[3]
-	slot0_1.prefab = slot1_1
-	slot2_1 = PoolMgr.GetInstance()
+	local slot1, slot2
+	slot1 = slot0_1.item_info[3]
+	slot0_1.prefab = slot1
+	slot2 = slot0_1:GetLoader()
+	slot0_1.request = slot2:GetPrefab(WorldConst.ResChapterPrefab .. slot1, slot1, true, function (slot0)
+		slot0_1.moduleTF = tf(slot0)
 
-	slot2_1:GetPrefab(WorldConst.ResChapterPrefab .. slot1_1, slot1_1, true, function (slot0)
-		if slot0_1.prefab then
-			slot0_1.moduleTF = tf(slot0)
-
-			slot0_1.moduleTF:SetParent(slot0_1.transform, false)
-			slot0_1:Init()
-		else
-			slot2_1:ReturnPrefab(WorldConst.ResChapterPrefab .. slot1_1, slot1_1, slot0)
-		end
+		slot0_1.moduleTF:SetParent(slot0_1.transform, false)
+		slot0_1:Init()
 	end)
 end
 
 slot0.Unload = function(slot0)
-	if slot0.prefab and slot0.moduleTF then
-		PoolMgr.GetInstance():ReturnPrefab(WorldConst.ResChapterPrefab .. slot0.prefab, slot0.prefab, slot0.moduleTF.gameObject, true)
-	end
-
 	slot0.prefab = nil
 	slot0.moduleTF = nil
+
+	if slot0.request then
+		slot0:GetLoader():CancelRequest(slot0.request)
+
+		slot0.request = nil
+	end
 end
 
 slot0.Init = function(slot0)

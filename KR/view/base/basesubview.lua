@@ -61,14 +61,7 @@ slot2_0 = function(slot0)
 	print(slot1_1)
 
 	slot2, slot3 = pcall(function ()
-		local slot1
-		slot1 = typeof(ResourceMgr)
-
-		ReflectionHelp.RefCallMethod(slot1, "WriteMarkedShortPathLog", ResourceMgr.Inst, {
-			typeof("System.String")
-		}, {
-			slot1_1
-		})
+		ResourceMgr.Inst:WriteMarkedShortPathLog(slot1_1)
 	end)
 
 	if not slot2 then
@@ -87,7 +80,7 @@ slot0_0.RegisterView = function(slot0, slot1)
 end
 
 slot0_0.Load = function(slot0_1, slot1_1)
-	local slot2_1
+	local slot2
 	if slot0_1._state ~= slot0_0.STATES.NONE then
 		return
 	end
@@ -97,33 +90,36 @@ slot0_0.Load = function(slot0_1, slot1_1)
 	end
 
 	slot0_1._state = slot0_0.STATES.LOADING
-	slot2_1 = pg.UIMgr.GetInstance()
 
-	slot2_1:LoadingOn()
+	slot0_1:setAutoLoaderRegister(true)
 
-	slot2_1 = PoolMgr.GetInstance()
+	slot2 = pg.UIMgr.GetInstance()
 
-	seriesAsync({
-		function (slot0)
-			SplitPackConst.DownloadByLuaArr(slot0_1:getResource(slot0_1.contextData), slot0)
-		end,
-		function (slot0)
-			if slot1_1 then
-				slot0_1.noReturnPrefab = true
+	slot2:LoadingOn()
 
-				slot0(slot1_1)
-			else
-				slot2_1:GetUI(slot0_1:getUIName(), true, slot0)
-			end
-		end
-	}, function (slot0)
-		if slot0_1._state == slot0_0.STATES.DESTROY and not slot0_1.noReturnPrefab then
-			pg.UIMgr.GetInstance():LoadingOff()
-			slot2_1:ReturnUI(slot0_1:getUIName(), slot0)
-		else
-			slot0_1:Loaded(slot0)
-			slot0_1:Init()
-		end
+	slot2 = {}
+
+	table.insert(slot2, function (slot0)
+		SplitPackConst.DownloadByLuaArr(slot0_1:getResource(slot0_1.contextData), slot0)
+	end)
+
+	if not slot1_1 then
+		table.insert(slot2, function (slot0_2)
+			local slot1, slot4
+			slot1 = slot0_1._loader
+			slot4 = slot0_1
+
+			slot1:GetPrefab("ui/" .. slot4:getUIName(), "", true, function (slot0)
+				slot1_1 = slot0
+
+				slot0_2()
+			end)
+		end)
+	end
+
+	seriesAsync(slot2, function ()
+		slot0_1:Loaded(slot1_1)
+		slot0_1:Init()
 	end)
 end
 
@@ -165,13 +161,15 @@ slot0_0.Destroy = function(slot0)
 		return
 	end
 
-	if not slot0:GetLoaded() then
-		slot0._state = slot0_0.STATES.DESTROY
-
-		return
+	if slot0._state == slot0_0.STATES.LOADING then
+		pg.UIMgr.GetInstance():LoadingOff()
 	end
 
 	slot0._state = slot0_0.STATES.DESTROY
+
+	if not slot0:GetLoaded() then
+		return
+	end
 
 	pg.DelegateInfo.Dispose(slot0)
 	slot0:OnDestroy()
@@ -180,14 +178,9 @@ slot0_0.Destroy = function(slot0)
 	slot0:cleanManagedTween()
 
 	slot0._tf = nil
+	slot0._go = nil
 
-	if slot0._go ~= nil and not slot0.noReturnPrefab then
-		PoolMgr.GetInstance():ReturnUI(slot0:getUIName(), slot0._go)
-
-		slot0._go = nil
-	end
-
-	slot0.noReturnPrefab = nil
+	slot0:setAutoLoaderRegister(false)
 end
 
 slot0_0.HandleFuncQueue = function(slot0)
@@ -198,6 +191,16 @@ slot0_0.HandleFuncQueue = function(slot0)
 
 			slot1.func(unpackEx(slot1.params))
 		end
+	end
+end
+
+slot0_0.setAutoLoaderRegister = function(slot0, slot1)
+	slot2, slot3 = slot0:loaderInfo()
+
+	if slot1 then
+		slot0._loader = pg.AutoLoaderMgr.GetInstance():GetAutoLoader(slot2, slot3)
+	else
+		pg.AutoLoaderMgr.GetInstance():ReleaseAutoLoader(slot2 or tostring(slot0._loader))
 	end
 end
 
@@ -300,6 +303,10 @@ slot0_0.getUIName = function(slot0)
 	return nil
 end
 
+slot0_0.loaderInfo = function(slot0)
+	return nil, AutoLoader
+end
+
 slot0_0.getResource = function(slot0)
 	return {
 		"ui/" .. slot0:getUIName()
@@ -345,10 +352,6 @@ slot0_0.ShowOrHideResUI = function(slot0, slot1)
 	else
 		pg.playerResUI:RemoveSettings(slot3)
 	end
-end
-
-slot0_0.getGroupName = function(slot0)
-	return slot0.contextData.groupName or slot0.__cname
 end
 
 return slot0_0

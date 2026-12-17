@@ -183,7 +183,7 @@ slot0_0.UpdateInfo = function(slot0)
 	slot2 = Commander.rarity2Print(slot1_1:getRarity())
 
 	if slot0.rarityPrint ~= slot2 then
-		LoadImageSpriteAsync("CommanderRarity/" .. slot2, slot0.rarityImg, true)
+		LoadImageSpriteAsync("CommanderRarity/" .. slot2, "", slot0.rarityImg, true)
 
 		slot0.rarityPrint = slot2
 	end

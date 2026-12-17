@@ -88,7 +88,7 @@ slot0_0.AdjustSpeed = function(slot0, slot1)
 end
 
 slot0_0.GetAnimationState = function(slot0)
-	return slot0.spineChar:GetSkeletonGraphic().AnimationState
+	return slot0.spineChar:GetAnimationState()
 end
 
 slot0_0.ReturnSpine = function(slot0)

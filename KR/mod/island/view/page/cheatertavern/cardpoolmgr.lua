@@ -8,7 +8,7 @@ slot0.Ctor = function(slot0)
 	slot0.poolDic = {}
 end
 
-slot0.GetCardGameObjectById = function(slot0, slot1, slot2_1, slot3)
+slot0.GetCardGameObjectById = function(slot0, slot1, slot2, slot3)
 	local slot4, slot5
 	slot0.poolDic[slot1] = slot0.poolDic[slot1] or {}
 
@@ -16,22 +16,20 @@ slot0.GetCardGameObjectById = function(slot0, slot1, slot2_1, slot3)
 		slot5 = pg.island_unit_item[pg.bar_card[slot1].unit_res].model
 
 		if slot3 then
-			slot2_1(Object.Instantiate(LoadAny(slot5, nil)))
+			slot2(LoadAny(slot5, nil))
 		else
-			LoadAnyAsync(slot5, "", nil, function (slot0)
-				slot2_1(Object.Instantiate(slot0))
-			end)
+			LoadAnyAsync(slot5, "", nil, slot2)
 		end
 	else
 		slot4 = slot0.poolDic[slot1][1]
 
 		if IsNil(slot4) then
 			table.remove(slot0.poolDic[slot1], 1)
-			slot0:GetCardGameObjectById(slot1, slot2_1, slot3)
+			slot0:GetCardGameObjectById(slot1, slot2, slot3)
 		else
 			setActive(slot4.transform, true)
 			table.remove(slot0.poolDic[slot1], 1)
-			slot2_1(slot4)
+			slot2(slot4)
 		end
 	end
 end

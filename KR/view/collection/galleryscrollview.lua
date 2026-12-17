@@ -89,7 +89,7 @@ slot0.refresh = function(slot0, slot1)
 	slot1 = slot1 or {}
 	slot0.cardTFList = {}
 
-	slot0.resLoader:Clear()
+	slot0.resLoader:ClearRequests()
 	setActive(slot0.progressText, true)
 
 	slot0.curMiddleDataIndex = math.clamp(slot0.curMiddleDataIndex, 1, #slot1)
@@ -110,6 +110,10 @@ slot0.openPicViewLayer = function(slot0_1, slot1)
 		return
 	end
 
+	if GalleryConst.CheckLockTip(slot2.id) then
+		return
+	end
+
 	LoadContextCommand.LoadLayerOnTopContext(Context.New({
 		mediator = AppreciatePicViewMediator,
 		viewComponent = AppreciatePicViewLayer,
@@ -122,13 +126,19 @@ slot0.openPicViewLayer = function(slot0_1, slot1)
 			end
 		},
 		onRemoved = function ()
+			local slot5
 			if slot0_1:isDestroyed() then
 				return
 			end
 
 			for slot3, slot4 in pairs(slot0_1.cardTFList) do
 				if slot4 then
-					slot0_1:updateCardUsedTag(slot0_1:getPicInfoForShowByIndex(slot3), slot4)
+					slot5 = slot0_1:getPicInfoForShowByIndex(slot3)
+
+					if slot5 then
+						slot0_1:updateCardUsedTag(slot5, slot4)
+						slot0_1:updateCardNewTag(slot5, slot4)
+					end
 				end
 			end
 		end
@@ -170,6 +180,17 @@ slot0.updateCard = function(slot0, slot1, slot2)
 	setText(slot8, "#" .. slot3)
 	slot0:updateCardImg(slot4, slot2)
 	slot0:updateCardUsedTag(slot4, slot2)
+	GalleryConst.UpdateCardLockState(slot2, slot4.id, "LockMask")
+	slot0:updateCardNewTag(slot4, slot2)
+end
+
+slot0.updateCardNewTag = function(slot0, slot1, slot2)
+	local slot3
+	slot3 = slot2:Find("NewTag")
+
+	if not IsNil(slot3) then
+		setActive(slot3, AppreciatePicConst.isNewPicInfo(slot1))
+	end
 end
 
 slot0.updateCardImg = function(slot0, slot1, slot2)
@@ -179,7 +200,7 @@ slot0.updateCardImg = function(slot0, slot1, slot2)
 	slot5 = GetFileName(slot4)
 
 	setActive(slot3, true)
-	slot0.resLoader:LoadSprite(slot4, slot5, slot3, false)
+	slot0.resLoader:GetImageSprite(slot4, slot5, slot3, false)
 end
 
 slot0.updateCardUsedTag = function(slot0, slot1, slot2)
@@ -187,7 +208,7 @@ slot0.updateCardUsedTag = function(slot0, slot1, slot2)
 end
 
 slot0.updateEmptyCard = function(slot0, slot1)
-	local slot2
+	local slot2, slot7
 	slot2 = nil
 
 	for slot6, slot7 in ipairs(slot0.owner.picInfoListForShow) do
@@ -206,6 +227,13 @@ slot0.updateEmptyCard = function(slot0, slot1)
 	setActive(slot1:Find("BlackMask"), true)
 	setActive(slot1:Find("CardNum"), false)
 	setActive(slot1:Find("UsedTag"), false)
+
+	slot7 = slot1:Find("LockMask")
+
+	if not IsNil(slot7) then
+		setActive(slot7, false)
+	end
+
 	slot0:updateCardImg(slot2, slot1)
 	slot0:updateEmptyCardDownloadState(slot1)
 end

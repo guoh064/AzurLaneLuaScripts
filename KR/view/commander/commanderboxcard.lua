@@ -13,6 +13,7 @@ slot0.Ctor = function(slot0, slot1, slot2)
 	slot0.titleStarting = slot0.startingTF:Find("title_starting")
 	slot0.titleFinish = slot0.startingTF:Find("title_finish")
 	slot0.quicklyTool = slot0.startingTF:Find("quickly_tool")
+	slot0._loader = pg.AutoLoaderMgr.GetInstance():GetAutoLoader(nil, AutoLoader)
 end
 
 slot0.Update = function(slot0_1, slot1_1)
@@ -105,7 +106,6 @@ slot0.loadBox = function(slot0_1, slot1, slot2_1, slot3_1)
 	if not slot1 then
 		slot0_1:returnChar()
 	else
-		local slot4_1
 		if slot0_1.prefabName == slot1 then
 			return
 		end
@@ -113,17 +113,9 @@ slot0.loadBox = function(slot0_1, slot1, slot2_1, slot3_1)
 		slot0_1:returnChar()
 
 		slot0_1.prefabName = slot1
-		slot4_1 = slot1
-		slot5 = PoolMgr.GetInstance()
-
-		slot5:GetSpineChar(slot4_1, true, function (slot0)
+		slot5 = slot0_1._loader
+		slot0_1.requestChar = slot5:GetSpineChar(slot1, true, function (slot0)
 			local slot1
-			if slot0_1.exited or slot4_1 ~= slot0_1.prefabName then
-				PoolMgr.GetInstance():ReturnSpineChar(slot4_1, slot0)
-
-				return
-			end
-
 			slot0_1.modelTf = tf(slot0)
 			slot0_1.modelTf.localScale = Vector3(0.7, 0.7, 1)
 			slot0_1.modelTf.localPosition = Vector3(0, -123, 0)
@@ -159,11 +151,10 @@ slot0.removeWaitingTimer = function(slot0)
 end
 
 slot0.returnChar = function(slot0)
-	if slot0.modelTf and slot0.prefabName then
-		PoolMgr.GetInstance():ReturnSpineChar(slot0.prefabName, slot0.modelTf.gameObject)
+	if slot0.requestChar then
+		slot0._loader:CancelRequest(slot0.requestChar)
 
-		slot0.modelTf = nil
-		slot0.prefabName = nil
+		slot0.requestChar = nil
 	end
 end
 
@@ -176,6 +167,12 @@ slot0.Clear = function(slot0)
 end
 
 slot0.Destroy = function(slot0)
+	if slot0._loader then
+		pg.AutoLoaderMgr.GetInstance():ReleaseAutoLoader(tostring(slot0._loader))
+
+		slot0._loader = nil
+	end
+
 	slot0:Clear()
 	slot0:returnChar()
 

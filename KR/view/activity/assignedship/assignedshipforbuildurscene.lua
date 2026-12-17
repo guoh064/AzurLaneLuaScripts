@@ -25,7 +25,7 @@ slot0_0.preload = function(slot0_1, slot1)
 
 	for slot6, slot7_1 in ipairs(slot0_1.ids) do
 		table.insert(slot2, function (slot0_2)
-			GetSpriteFromAtlasAsync("RegularExchangeIcon", tostring(slot7_1), function (slot0)
+			LoadSpriteAsync("RegularExchangeIcon", tostring(slot7_1), function (slot0)
 				slot0_1.iconSprites[slot7_1] = slot0
 
 				slot0_2()
@@ -120,16 +120,16 @@ slot0_0.init = function(slot0_1)
 end
 
 slot0_0.setSelectedShip = function(slot0, slot1)
-	if slot0.shipVO then
-		retPaintingPrefab(slot0.rtPaint, slot0.shipVO:getPainting())
-	end
-
 	slot0.shipVO = slot1
 
 	GetImageSpriteFromAtlasAsync("shiptype", ShipType.Type2BattlePrint(slot1:getShipType()), slot0.rtName:Find("shiptype/Image"), true)
 	setText(slot0.rtName:Find("name"), slot1:getName())
 	setText(slot0.rtName:Find("english"), string.upper(slot1:getConfig("english_name")))
-	setPaintingPrefabAsync(slot0.rtPaint, slot1:getPainting(), "huode")
+	slot0._loader:GetPaintingPrefab({
+		slot0.rtPaint,
+		slot1:getPainting(),
+		"huode"
+	}, true, nil)
 end
 
 slot0_0.flush = function(slot0)
@@ -143,9 +143,7 @@ end
 slot0_0.willExit = function(slot0)
 	slot0.iconSprites = nil
 
-	if slot0.shipVO then
-		retPaintingPrefab(slot0.rtPaint, slot0.shipVO:getPainting())
-	end
+	slot0._loader:RemoveInst(slot0.rtPaint)
 end
 
 return slot0_0

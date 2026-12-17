@@ -38,10 +38,16 @@ slot0_0.didEnter = function(slot0_1)
 	slot1 = getProxy(PlayerProxy)
 	slot2 = getProxy(PlayerProxy)
 	slot2 = slot2:getData()
+	slot3 = slot0_1._loader
 
-	setPaintingPrefabAsync(slot0_1.uiPaintingTf, pg.ship_skin_template[900284].painting, "chuanwu", nil, {
-		skinID = 900284
-	})
+	slot3:GetPaintingPrefab({
+		slot0_1.uiPaintingTf,
+		pg.ship_skin_template[900284].painting,
+		"chuanwu",
+		[6] = {
+			skinID = 900284
+		}
+	}, true, nil)
 	setText(slot0_1.uiStoreHouseText, 0)
 	setText(slot0_1.uiProceedsText, string.format("<color=#B13535>%s</color>", StringHelper.ForamtNumber(-1 * AuctionGameTools.GetPreorderCurrentyCnt())))
 	slot0_1:RefreshCurrency()
@@ -63,7 +69,7 @@ slot0_0.didEnter = function(slot0_1)
 		id = slot4:getConfig("config_client").itemID
 	})
 
-	LoadSpriteAsync(slot7:getIcon(), function (slot0)
+	LoadSpriteAsync(slot7:getIcon(), "", function (slot0)
 		if not IsNil(slot0_1.uiCurrencyIcon) then
 			slot0_1.uiCurrencyIcon.sprite = slot0
 		end
@@ -106,7 +112,7 @@ slot0_0.willExit = function(slot0)
 		slot0:disconnect(slot5)
 	end
 
-	retPaintingPrefab(slot0.uiPaintingTf, pg.ship_skin_template[900284].painting)
+	slot0._loader:RemoveInst(slot0.uiPaintingTf)
 	slot0.storeView:willExit()
 
 	slot0.storeView = nil

@@ -63,7 +63,7 @@ slot0.execute = function(slot0_1, slot1)
 	pg.BrightnessMgr.GetInstance():ExitManualMode()
 	pg.SeriesGuideMgr.GetInstance():dispose()
 	pg.NewGuideMgr.GetInstance():Exit()
-	PoolMgr.GetInstance():DestroyAllPrefab()
+	pg.PoolMgr.GetInstance():ClearAllHeaps()
 	pg.GuildMsgBoxMgr.GetInstance():Hide()
 
 	slot6 = getProxy(UserProxy)

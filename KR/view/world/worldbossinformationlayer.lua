@@ -14,9 +14,9 @@ slot0_0.init = function(slot0)
 	slot0.backBtn = slot0.top:Find("back_btn")
 	slot0.homeBtn = slot0.top:Find("option")
 	slot0.playerResOb = slot0.top:Find("playerRes")
-	slot0.resPanel = WorldResource.New()
+	slot0.resPanel = WorldResource.New(slot0.playerResOb, slot0.event)
 
-	tf(slot0.resPanel._go):SetParent(tf(slot0.playerResOb), false)
+	slot0.resPanel:ExecuteAction("Show")
 
 	slot0.startBtn = slot0.layer:Find("battle")
 	slot0.retreatBtn = slot0.layer:Find("retreat")
@@ -61,7 +61,6 @@ slot0_0.init = function(slot0)
 	slot0.saomiaoxian = slot0.layer:Find("saomiao")
 	slot0.bosssprite = slot0.saomiaoxian:Find("qimage")
 	slot0.dangerMark = slot0.layer:Find("danger_mark")
-	slot0.loader = AutoLoader.New()
 	slot0.dungeonDict = {}
 end
 
@@ -104,7 +103,7 @@ slot0_0.didEnter = function(slot0_1)
 		slot0_1:GetAwardPanel().buffer:UpdateView(slot0_1:GetCurrentAttachment())
 	end, SFX_PANEL)
 	slot0_1:updateStageView()
-	slot0_1.loader:LoadPrefab("ui/xuetiao01", "", nil, function (slot0)
+	slot0_1._loader:GetPrefab("ui/xuetiao01", "", true, function (slot0)
 		local slot1, slot2
 		setParent(slot0, slot0_1.layer)
 
@@ -144,7 +143,7 @@ slot0_0.didEnter = function(slot0_1)
 end
 
 slot0_0.setPlayerInfo = function(slot0, slot1)
-	slot0.resPanel:setPlayer(slot1)
+	slot0.resPanel:ActionInvoke("setPlayer", slot1)
 	setActive(slot0.resPanel._tf, nowWorld():IsSystemOpen(WorldConst.SystemResource))
 end
 
@@ -224,7 +223,7 @@ slot0_0.UpdateHpbar = function(slot0_1)
 		setAnchoredPosition(slot2, {
 			x = 0
 		})
-		slot0_1.loader:GetSprite("ui/worldbossinformationui_atlas", slot10_1 <= slot3[1] and "reward_empty" or "reward", slot2)
+		slot0_1._loader:GetImageSprite("ui/worldbossinformationui_atlas", slot10_1 <= slot3[1] and "reward_empty" or "reward", slot2, false)
 	end)
 
 	slot11 = slot0_1.hpbar:Find("kedu")
@@ -277,7 +276,7 @@ slot6_0 = "92fc63"
 slot7_0 = 70
 
 slot0_0.updateStageView = function(slot0_1)
-	local slot2, slot3, slot10, slot17, slot18, slot19, slot20, slot21, slot22, slot23, slot24, slot25, slot27, slot29, slot31, slot32, slot33, slot34, slot35, slot37, slot38, slot39, slot40, slot1_1, slot4_1, slot5_1, slot6_1, slot7_1, slot8_1, slot9_1, slot28_1
+	local slot2, slot3, slot10, slot17, slot18, slot19, slot20, slot21, slot22, slot23, slot24, slot25, slot27, slot29, slot31, slot32, slot33, slot34, slot35, slot36, slot37, slot38, slot39, slot40, slot1_1, slot4_1, slot5_1, slot6_1, slot7_1, slot8_1, slot9_1, slot28_1
 	slot1_1, slot2 = slot0_1:GetCurrentAttachment()
 	slot3 = slot1_1:GetBattleStageId()
 	slot4_1 = pg.expedition_data_template[slot3]
@@ -364,7 +363,7 @@ slot0_0.updateStageView = function(slot0_1)
 			setActive(slot2, slot3)
 
 			if slot3 then
-				slot0_1.loader:GetSprite("world/buff/" .. slot3.config.icon, "", slot2:Find("icon"))
+				slot0_1._loader:GetImageSprite("world/buff/" .. slot3.config.icon, "", slot2:Find("icon"), false)
 				setText(slot2:Find("desc"), slot3.config.desc)
 			end
 		end)
@@ -401,7 +400,7 @@ slot0_0.updateStageView = function(slot0_1)
 			setActive(slot2, slot3)
 
 			if slot3 then
-				slot0_1.loader:GetSprite("world/buff/" .. slot3.icon, "", slot2:Find("icon"))
+				slot0_1._loader:GetImageSprite("world/buff/" .. slot3.icon, "", slot2:Find("icon"), false)
 				setText(slot2:Find("desc"), slot3.desc)
 			end
 		end)
@@ -423,7 +422,7 @@ slot0_0.updateStageView = function(slot0_1)
 		slot20[3] * (1 + slot5_1.expedition_sairenvalueC / 10000)
 	}
 	slot22 = slot19:GetWorldMapBuffLevel()
-	slot23, slot24, slot25 = slot18.WorldMapRewardAttrEnhance(slot21, slot22)
+	slot23, slot24, slot25 = slot18.WorldMapRewardAttrEnhance(slot21, FleetMapRewaloaderrds)
 	slot27 = {
 		slot23,
 		slot24,
@@ -485,7 +484,7 @@ slot0_0.updateStageView = function(slot0_1)
 	slot29 = slot28_1 and slot29 or "world_boss_0"
 	slot0_1.bg:GetComponent(typeof(Image)).enabled = true
 
-	setImageSprite(slot0_1.bg, GetSpriteFromAtlas("commonbg/" .. slot29, slot29));
+	setImageSprite(slot0_1.bg, LoadSprite("commonbg/" .. slot29, slot29));
 	(function ()
 		local slot0, slot1, slot3
 		slot0 = slot4_1.name
@@ -507,7 +506,7 @@ slot0_0.updateStageView = function(slot0_1)
 
 		slot3 = ys.Battle.BattleDataFunction.GetMonsterTmpDataFromID(slot0_1:GetDungeonBossData(slot1_1).monsterTemplateID)
 
-		slot0_1.loader:GetSprite("shiptype", ShipType.Type2BattlePrint(slot3.type), slot0_1.bossTypeIcon, true)
+		slot0_1._loader:GetImageSprite("shiptype", ShipType.Type2BattlePrint(slot3.type), slot0_1.bossTypeIcon, true)
 		setText(slot0_1.bossArmorText, ArmorType.Type2Name(slot3.armor_type))
 	end)()
 
@@ -529,13 +528,18 @@ slot0_0.updateStageView = function(slot0_1)
 		slot32 = slot4_1.icon_type
 
 		if slot32 == 1 then
-			slot0_1.loader:GetSprite("enemies/" .. slot4_1.icon, nil, slot0_1.bosssprite)
+			slot0_1._loader:GetImageSprite("enemies/" .. slot4_1.icon, "", slot0_1.bosssprite)
 		elseif slot32 == 2 then
 			slot33 = slot0_1.bosssprite
 			slot33:GetComponent(typeof(Image)).enabled = false
-			slot33 = slot0_1.loader
+			slot33 = slot0_1._loader
 
-			slot33:GetSpine(slot4_1.icon, function (slot0)
+			slot33:RemoveInst(slot0_1.bosssprite)
+
+			slot33 = slot0_1._loader
+			slot36 = slot0_1._loader
+
+			slot33:RegisterInst(slot0_1.bosssprite, slot36:GetSpine(slot4_1.icon, function (slot0)
 				local slot1
 				slot1 = slot5_1.battle_spine_size * 0.01
 
@@ -546,7 +550,7 @@ slot0_0.updateStageView = function(slot0_1)
 				slot0:GetSkeletonGraphic().raycastTarget = false
 
 				slot0:SetParent(slot0_1.bosssprite)
-			end, slot0_1.bosssprite)
+			end))
 		end
 	end
 end
@@ -563,21 +567,20 @@ end
 
 slot0_0.willExit = function(slot0)
 	slot0:DestroyAwardPanel()
-	pg.UIMgr.GetInstance():UnOverlayPanel(slot0.layer, slot0._tf)
+
+	slot4 = slot0._tf
+
+	pg.UIMgr.GetInstance():UnOverlayPanel(slot0.layer, slot4)
 	pg.UIMgr.GetInstance():UnOverlayPanel(slot0._tf)
+	slot0.resPanel:Destroy()
 
-	if slot0.resPanel then
-		slot0.resPanel:exit()
-
-		slot0.resPanel = nil
-	end
+	slot0.resPanel = nil
 
 	for slot4, slot5 in pairs(slot0.dungeonDict) do
 		ys.Battle.BattleDataFunction.ClearDungeonCfg(slot4)
 	end
 
 	table.clear(slot0.dungeonDict)
-	slot0.loader:Clear()
 end
 
 slot0_0.GetAwardPanel = function(slot0)

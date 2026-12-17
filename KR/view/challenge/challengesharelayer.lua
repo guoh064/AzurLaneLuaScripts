@@ -38,7 +38,7 @@ slot0.didEnter = function(slot0_1)
 	slot0_1.itemList:make(function (slot0, slot1_2, slot2_2)
 		if slot0 == UIItemList.EventUpdate then
 			table.insert(slot0_1.funcs, function (slot0_3)
-				LoadSpriteAsync("shipYardIcon/" .. slot0_1.shipPaintList[slot1_2 + 1], function (slot0)
+				LoadSpriteAsync("shipYardIcon/" .. slot0_1.shipPaintList[slot1_2 + 1], "", function (slot0)
 					if not IsNil(slot2_2) then
 						setImageSprite(slot2_2:Find("back/Image"), slot0)
 					end
@@ -56,7 +56,11 @@ slot0.flush = function(slot0_1)
 
 	slot0_1.itemList:align(#slot0_1.shipPaintList)
 	table.insert(slot0_1.funcs, function (slot0)
-		setPaintingPrefabAsync(slot0_1.painting, slot0_1.flagShipPaint, "chuanwu", slot0)
+		slot0_1._loader:GetPaintingPrefab({
+			slot0_1.painting,
+			slot0_1.flagShipPaint,
+			"chuanwu"
+		}, true, slot0)
 	end)
 
 	slot0_1.isLoading = true

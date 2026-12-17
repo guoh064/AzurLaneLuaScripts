@@ -824,7 +824,7 @@ slot0_0.updateCommanders = function(slot0_1, slot1, slot2_1)
 		setActive(slot10, slot7)
 
 		if slot7 then
-			setImageSprite(slot10:Find("frame"), GetSpriteFromAtlas("weaponframes", "commander_" .. Commander.rarity2Frame(slot7:getRarity())))
+			setImageSprite(slot10:Find("frame"), LoadSprite("weaponframes", "commander_" .. Commander.rarity2Frame(slot7:getRarity())))
 			GetImageSpriteFromAtlasAsync("CommanderHrz/" .. slot7:getPainting(), "", slot10:Find("mask/icon"))
 		end
 
@@ -1453,9 +1453,9 @@ slot0_0.initAddButton = function(slot0_1, slot1_1, slot2_1, slot3, slot4_1)
 
 		if slot19_1 and slot19_1 ~= 0 then
 			if type(slot19_1) == "number" then
-				setImageSprite(slot21_1:Find("ship_type"), GetSpriteFromAtlas("shiptype", ShipType.Type2CNLabel(slot19_1)), true)
+				setImageSprite(slot21_1:Find("ship_type"), LoadSprite("shiptype", ShipType.Type2CNLabel(slot19_1)), true)
 			elseif type(slot19_1) == "string" then
-				setImageSprite(slot21_1:Find("ship_type"), GetSpriteFromAtlas("shiptype", ShipType.BundleType2CNLabel(slot19_1)), true)
+				setImageSprite(slot21_1:Find("ship_type"), LoadSprite("shiptype", ShipType.BundleType2CNLabel(slot19_1)), true)
 			end
 		end
 
@@ -1829,7 +1829,7 @@ slot0_0.initCommander = function(slot0_1, slot1_1, slot2, slot3_1)
 		setActive(slot14, slot11)
 
 		if slot11 then
-			setImageSprite(slot14:Find("frame"), GetSpriteFromAtlas("weaponframes", "commander_" .. Commander.rarity2Frame(slot11:getRarity())))
+			setImageSprite(slot14:Find("frame"), LoadSprite("weaponframes", "commander_" .. Commander.rarity2Frame(slot11:getRarity())))
 			GetImageSpriteFromAtlasAsync("CommanderHrz/" .. slot11:getPainting(), "", slot14:Find("mask/icon"))
 		end
 
@@ -1918,9 +1918,9 @@ slot0_0.initSupportAddButton = function(slot0_1, slot1, slot2, slot3, slot4)
 
 		if slot15_1 and slot15_1 ~= 0 then
 			if type(slot15_1) == "number" then
-				setImageSprite(slot17_1:Find("ship_type"), GetSpriteFromAtlas("shiptype", ShipType.Type2CNLabel(slot15_1)), true)
+				setImageSprite(slot17_1:Find("ship_type"), LoadSprite("shiptype", ShipType.Type2CNLabel(slot15_1)), true)
 			elseif type(slot15_1) == "string" then
-				setImageSprite(slot17_1:Find("ship_type"), GetSpriteFromAtlas("shiptype", ShipType.BundleType2CNLabel(slot15_1)), true)
+				setImageSprite(slot17_1:Find("ship_type"), LoadSprite("shiptype", ShipType.BundleType2CNLabel(slot15_1)), true)
 			end
 		end
 

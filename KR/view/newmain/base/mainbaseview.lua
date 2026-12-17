@@ -1,6 +1,10 @@
 local slot0_0
 slot0_0 = class("MainBaseView", import("view.base.BaseEventLogic"))
 
+slot0_0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
 slot0_0.Ctor = function(slot0, slot1, slot2)
 	slot0_0.super.Ctor(slot0, slot2)
 	pg.DelegateInfo.New(slot0)

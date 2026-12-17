@@ -9,34 +9,51 @@ slot0_0.HUB_ID = 2
 
 slot0_0.init = function(slot0_1)
 	local slot1
-	slot0_1.top = slot0_1._tf:Find("top")
-	slot0_1._closeBtn = slot0_1._tf:Find("top/back")
-	slot0_1._helpBtn = slot0_1._tf:Find("top/help")
-	slot0_1.btn_actskin = slot0_1.top:Find("idol_jump")
-	slot0_1.btn_ins = slot0_1.top:Find("ins_jump")
-	slot0_1._map = slot0_1._tf:Find("scrollRect/map")
-	slot0_1.stage = slot0_1._map:Find("stage")
-	slot0_1.screen = slot0_1._map:Find("screen")
-	slot0_1.shop = slot0_1._map:Find("shop")
-	slot0_1.painting = slot0_1._map:Find("painting")
-	slot0_1.cube = slot0_1._map:Find("cube")
-	slot0_1.foutain = slot0_1._map:Find("foutain")
-	slot0_1.door = slot0_1._map:Find("door")
-	slot0_1.bottom = slot0_1._map:Find("bottom")
-	slot0_1.front = slot0_1._map:Find("front")
-	slot0_1._shipTpl = slot0_1._map:Find("ship")
-	slot0_1._xiefei = slot0_1._map:Find("model/xiefei")
-	slot0_1._modeltip = slot0_1._xiefei:Find("tip")
-	slot0_1._stageShip = slot0_1._map:Find("stageship")
+	slot1 = slot0_1._tf
+	slot0_1.top = slot1:Find("top")
+	slot1 = slot0_1._tf
+	slot0_1._closeBtn = slot1:Find("top/back")
+	slot1 = slot0_1._tf
+	slot0_1._helpBtn = slot1:Find("top/help")
+	slot1 = slot0_1.top
+	slot0_1.btn_actskin = slot1:Find("idol_jump")
+	slot1 = slot0_1.top
+	slot0_1.btn_ins = slot1:Find("ins_jump")
+	slot1 = slot0_1._tf
+	slot0_1._map = slot1:Find("scrollRect/map")
+	slot1 = slot0_1._map
+	slot0_1.stage = slot1:Find("stage")
+	slot1 = slot0_1._map
+	slot0_1.screen = slot1:Find("screen")
+	slot1 = slot0_1._map
+	slot0_1.shop = slot1:Find("shop")
+	slot1 = slot0_1._map
+	slot0_1.painting = slot1:Find("painting")
+	slot1 = slot0_1._map
+	slot0_1.cube = slot1:Find("cube")
+	slot1 = slot0_1._map
+	slot0_1.foutain = slot1:Find("foutain")
+	slot1 = slot0_1._map
+	slot0_1.door = slot1:Find("door")
+	slot1 = slot0_1._map
+	slot0_1.bottom = slot1:Find("bottom")
+	slot1 = slot0_1._map
+	slot0_1.front = slot1:Find("front")
+	slot1 = slot0_1._map
+	slot0_1._shipTpl = slot1:Find("ship")
+	slot1 = slot0_1._map
+	slot0_1._xiefei = slot1:Find("model/xiefei")
+	slot1 = slot0_1._xiefei
+	slot0_1._modeltip = slot1:Find("tip")
+	slot1 = slot0_1._map
+	slot0_1._stageShip = slot1:Find("stageship")
 
 	setActive(slot0_1._modeltip, false)
 
 	slot0_1.graphPath = GraphPath.New(import("GameCfg/BackHillGraphs/MusicFestivalGraph"))
-	slot0_1._loadingRequest = {}
-	slot0_1._ReturnRequest = {}
-	slot1 = "ouxiangxiaoditu"
+	slot1 = slot0_1._loader
 
-	table.insert(slot0_1._loadingRequest, LoadPrefabRequestPackage.New("ui/" .. slot1, slot1, function (slot0)
+	slot1:GetPrefab("ui/ouxiangxiaoditu", "", true, function (slot0)
 		local slot2
 		setParent(slot0, slot0_1._map)
 
@@ -45,7 +62,7 @@ slot0_0.init = function(slot0_1)
 		for slot7, slot8 in ipairs(slot0:GetComponentsInChildren(typeof(Renderer)):ToTable()) do
 			slot8.sortingOrder = slot2 + 1
 		end
-	end):Start())
+	end)
 end
 
 slot0_0.didEnter = function(slot0_1)
@@ -250,21 +267,20 @@ slot0_0.getStageShip = function(slot0)
 end
 
 slot0_0.updateStageShip = function(slot0_1)
-	local slot1_1, slot2_1
-	slot1_1, slot2_1 = slot0_1:getStageShip()
+	local slot1, slot3, slot2_1
+	slot1, slot2_1 = slot0_1:getStageShip()
 
-	if slot1_1 then
-		slot0_1._loadingRequest[slot1_1] = GetSpineRequestPackage.New(slot1_1, function (slot0)
+	if slot1 then
+		slot3 = slot0_1._loader
+
+		slot3:GetSpine(slot1, function (slot0)
 			slot0:SetLocalScale(Vector3(0.5, 0.5, 1))
 			slot0:SetLocalPosition(Vector3.zero)
 			slot0:SetParent(slot0_1._stageShip)
 			slot0:SetSiblingIndex(1)
 			setActive(slot0_1._stageShip, true)
 			slot0:SetAction(slot2_1, 0)
-
-			slot0_1._loadingRequest[slot1_1] = nil
-			slot0_1._ReturnRequest[slot1_1] = ReturnSpineRequestPackage.New(slot1_1, slot0)
-		end):Start()
+		end)
 	end
 end
 
@@ -333,18 +349,6 @@ end
 
 slot0_0.willExit = function(slot0)
 	slot0:clearStudents()
-
-	for slot4, slot5 in pairs(slot0._loadingRequest) do
-		slot5:Stop()
-	end
-
-	table.clear(slot0._loadingRequest)
-
-	for slot4, slot5 in pairs(slot0._ReturnRequest) do
-		slot5()
-	end
-
-	table.clear(slot0._ReturnRequest)
 end
 
 return slot0_0

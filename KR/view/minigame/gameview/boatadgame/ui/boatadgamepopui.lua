@@ -138,7 +138,7 @@ slot0.clearMovie = function(slot0)
 end
 
 slot0.loadMv = function(slot0_1)
-	local slot2, slot1_1
+	local slot1_1
 	slot0_1:clearMovie()
 
 	if slot0_1.isLoading then
@@ -152,10 +152,7 @@ slot0.loadMv = function(slot0_1)
 	setActive(slot0_1.btnPlay, false)
 	setActive(slot0_1.btnStop, false)
 	setActive(slot0_1.btnRepeat, false)
-
-	slot2 = PoolMgr.GetInstance()
-
-	slot2:GetUI(slot1_1, true, function (slot0)
+	LoadAnyAsync("ui/" .. slot1_1, "", typeof(GameObject), function (slot0)
 		slot0_1.mvGo = slot0
 		slot0_1.mvName = slot1_1
 		slot0_1.mvManaCpkUI = GetComponent(findTF(slot0_1.mvGo, "video/cpk"), typeof(CriManaCpkUI))

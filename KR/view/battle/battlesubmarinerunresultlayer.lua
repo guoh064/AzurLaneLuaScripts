@@ -58,8 +58,8 @@ slot0_0.init = function(slot0_1)
 		slot5 = "battlescore/battle_score_" .. slot6 .. "/label_" .. slot6
 	end
 
-	LoadImageSpriteAsync(slot4, slot2, false)
-	LoadImageSpriteAsync(slot5, slot3, false)
+	LoadImageSpriteAsync(slot4, "", slot2, false)
+	LoadImageSpriteAsync(slot5, "", slot3, false)
 	SetActive(slot0_1._levelText, false)
 
 	slot10 = slot0_1._tf
@@ -112,8 +112,13 @@ slot0_0.showPainting = function(slot0_1)
 	SetActive(slot0_1._painting, true)
 
 	slot0_1.paintingName = "u556"
+	slot4 = slot0_1._loader
 
-	setPaintingPrefabAsync(slot0_1._painting, slot0_1.paintingName, "jiesuan", function ()
+	slot4:GetPaintingPrefab({
+		slot0_1._painting,
+		slot0_1.paintingName,
+		"jiesuan"
+	}, true, function ()
 		if findTF(slot0_1._painting, "fitter").childCount > 0 then
 			ShipExpressionHelper.SetExpression(findTF(slot0_1._painting, "fitter"):GetChild(0), slot0_1.paintingName, "win_mvp")
 		end

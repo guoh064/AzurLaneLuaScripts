@@ -1,5 +1,9 @@
 slot0 = class("ChatBubble")
 
+slot0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
 slot0.Ctor = function(slot0, slot1)
 	slot0.tf = tf(slot1)
 	slot0.isLoadChatBg = false
@@ -27,7 +31,7 @@ slot0.init = function(slot0)
 end
 
 slot0.update = function(slot0_1, slot1_1)
-	local slot3, slot4, slot5, slot6, slot7, slot9, slot13, slot2_1, slot11_1, slot12_1
+	local slot3, slot4, slot5, slot6, slot7, slot9, slot13, slot15, slot16, slot2_1, slot11_1, slot12_1
 	if slot0_1.data == slot1_1 then
 		return
 	end
@@ -82,7 +86,7 @@ slot0.update = function(slot0_1, slot1_1)
 
 	slot0_1.headTF.color = Color.New(1, 1, 1, 0)
 
-	LoadSpriteAsync("qicon/" .. slot3:getPainting(), function (slot0)
+	LoadSpriteAsync("qicon/" .. slot3:getPainting(), "", function (slot0)
 		if not IsNil(slot0_1.headTF) then
 			slot0_1.headTF.color = Color.white
 			slot0_1.headTF.sprite = slot0 or LoadSprite("heroicon/unknown")
@@ -90,121 +94,97 @@ slot0.update = function(slot0_1, slot1_1)
 	end)
 
 	slot11_1 = AttireFrame.attireFrameRes(slot3, slot2_1, AttireConst.TYPE_ICON_FRAME, slot5)
-	slot12_1 = PoolMgr.GetInstance()
+	slot12_1 = slot0_1:GetLoader()
+	slot15 = slot0_1:GetLoader()
 
-	slot12_1:GetPrefab("IconFrame/" .. slot11_1, slot11_1, true, function (slot0)
-		if IsNil(slot0_1.tf) then
-			return
-		end
+	slot12_1:RegisterInst(slot0_1.circle, slot15:GetPrefab("IconFrame/" .. slot11_1, "", true, function (slot0)
+		slot0.name = slot11_1
+		findTF(slot0.transform, "icon"):GetComponent(typeof(Image)).raycastTarget = false
 
-		if slot0_1.circle and slot0_1.data then
-			slot0.name = slot11_1
-			findTF(slot0.transform, "icon"):GetComponent(typeof(Image)).raycastTarget = false
-
-			setParent(slot0, slot0_1.circle, false)
-		else
-			PoolMgr.GetInstance():ReturnPrefab("IconFrame/" .. slot11_1, slot11_1, slot0)
-		end
-	end)
+		setParent(slot0, slot0_1.circle, false)
+	end))
 
 	if slot1_1.emojiId then
 		slot12_1 = pg.emoji_template[slot1_1.emojiId]
-		slot13 = PoolMgr.GetInstance()
+		slot13 = slot0_1:GetLoader()
+		slot16 = slot0_1:GetLoader()
 
-		slot13:GetPrefab("emoji/" .. slot12_1.pic, slot12_1.pic, true, function (slot0)
+		slot13:RegisterInst(slot0_1.face, slot16:GetPrefab("emoji/" .. slot12_1.pic, "", true, function (slot0)
 			local slot1
-			if IsNil(slot0_1.tf) then
-				return
+			slot0.name = slot12_1.pic
+			slot1 = slot0:GetComponent("Animator")
+
+			if slot1 then
+				slot1.enabled = true
 			end
 
-			if slot0_1.face and slot0_1.data then
-				slot0.name = slot12_1.pic
-				slot1 = slot0:GetComponent("Animator")
+			setParent(slot0, slot0_1.face, false)
 
-				if slot1 then
-					slot1.enabled = true
-				end
-
-				setParent(slot0, slot0_1.face, false)
-
-				rtf(slot0).sizeDelta = Vector2.New(180, 180)
-				rtf(slot0).localPosition = slot2_1 and Vector3(-50, 0, 0) or Vector3(50, 0, 0)
-			else
-				PoolMgr.GetInstance():ReturnPrefab("emoji/" .. slot12_1.pic, slot12_1.pic, slot0)
-			end
-		end)
+			rtf(slot0).sizeDelta = Vector2.New(180, 180)
+			rtf(slot0).localPosition = slot2_1 and Vector3(-50, 0, 0) or Vector3(50, 0, 0)
+		end))
 	else
 		local slot12_1_1
 		slot12_1_1 = slot0_1:GetAttireFrameRes(slot3, slot2_1, slot5)
-		slot13 = PoolMgr.GetInstance()
+		slot13 = slot0_1:GetLoader()
+		slot16 = slot0_1:GetLoader()
 
-		slot13:GetPrefab("ChatFrame/" .. slot12_1_1, slot12_1_1, true, function (slot0)
-			local slot1, slot2, slot3, slot5, slot6
-			if IsNil(slot0_1.tf) then
-				return
+		slot13:RegisterInst(slot0_1.chatFrameTr, slot16:GetPrefab("ChatFrame/" .. slot12_1_1, "", true, function (slot0)
+			local slot1, slot2, slot3, slot5, slot6, slot4_2
+			slot1 = tf(slot0):Find("Text"):GetComponent("RichText")
+			slot1.supportRichText = false
+
+			eachChild(tf(slot0):Find("Text"), function (slot0)
+				Destroy(slot0)
+			end)
+
+			slot2 = string.gmatch(slot1_1.content or "", ChatConst.EmojiIconCodeMatch)
+			slot3 = false
+
+			for slot7 in slot2, nil, nil do
+				if table.contains(pg.emoji_small_template.all, tonumber(slot7)) then
+					slot3 = true
+
+					slot1:AddSprite(slot7, LoadSprite("emoji/" .. pg.emoji_small_template[tonumber(slot7)].pic .. "_small", nil))
+				end
 			end
 
-			if slot0_1.tf and slot0_1.data then
-				local slot4_2
-				slot1 = tf(slot0):Find("Text"):GetComponent("RichText")
-				slot1.supportRichText = false
+			slot4_2 = GetComponent(slot0, "VerticalLayoutGroup")
 
-				eachChild(tf(slot0):Find("Text"), function (slot0)
-					Destroy(slot0)
+			if slot3 then
+				onNextTick(function ()
+					slot4_2.padding.bottom = 30
+
+					Canvas.ForceUpdateCanvases()
 				end)
-
-				slot2 = string.gmatch(slot1_1.content or "", ChatConst.EmojiIconCodeMatch)
-				slot3 = false
-
-				for slot7 in slot2, nil, nil do
-					if table.contains(pg.emoji_small_template.all, tonumber(slot7)) then
-						slot3 = true
-
-						slot1:AddSprite(slot7, LoadSprite("emoji/" .. pg.emoji_small_template[tonumber(slot7)].pic .. "_small", nil))
-					end
-				end
-
-				slot4_2 = GetComponent(slot0, "VerticalLayoutGroup")
-
-				if slot3 then
-					onNextTick(function ()
-						slot4_2.padding.bottom = 30
-
-						Canvas.ForceUpdateCanvases()
-					end)
-				else
-					slot4_2.padding.bottom = slot4_2.padding.top
-				end
-
-				slot5 = slot1_1.content
-
-				if slot1_1.needBanRichText then
-					slot5 = SwitchSpecialChar(slot1_1.content)
-				end
-
-				slot6 = string.gsub(slot5, ChatConst.EmojiIconCodeMatch, function (slot0)
-					if table.contains(pg.emoji_small_template.all, tonumber(slot0)) then
-						return string.format("<icon name=%s w=1 h=1/>", slot0)
-					end
-				end)
-				slot1.text = slot6
-
-				slot0_1:UpdateContent(slot1, slot6)
-
-				slot0_1.isLoadChatBg = true
-				slot0:GetComponent(typeof(LayoutElement)).preferredWidth = slot0_1.chatBgWidth
-				slot0.name = slot12_1_1
-
-				setParent(slot0, slot0_1.chatFrameTr, false)
-				tf(slot0):SetAsFirstSibling()
-				Canvas.ForceUpdateCanvases()
-				slot0_1:OnChatFrameLoaded(slot0)
-
-				return
+			else
+				slot4_2.padding.bottom = slot4_2.padding.top
 			end
 
-			PoolMgr.GetInstance():ReturnPrefab("ChatFrame/" .. slot12_1_1, slot12_1_1, slot0)
-		end)
+			slot5 = slot1_1.content
+
+			if slot1_1.needBanRichText then
+				slot5 = SwitchSpecialChar(slot1_1.content)
+			end
+
+			slot6 = string.gsub(slot5, ChatConst.EmojiIconCodeMatch, function (slot0)
+				if table.contains(pg.emoji_small_template.all, tonumber(slot0)) then
+					return string.format("<icon name=%s w=1 h=1/>", slot0)
+				end
+			end)
+			slot1.text = slot6
+
+			slot0_1:UpdateContent(slot1, slot6)
+
+			slot0_1.isLoadChatBg = true
+			slot0:GetComponent(typeof(LayoutElement)).preferredWidth = slot0_1.chatBgWidth
+			slot0.name = slot12_1_1
+
+			setParent(slot0, slot0_1.chatFrameTr, false)
+			tf(slot0):SetAsFirstSibling()
+			Canvas.ForceUpdateCanvases()
+			slot0_1:OnChatFrameLoaded(slot0)
+		end))
 	end
 
 	setActive(slot0_1.face.parent, slot1_1.emojiId)
@@ -222,32 +202,20 @@ slot0.UpdateDuty = function(slot0, slot1)
 	setActive(slot0.dutyTF, slot1.duty)
 
 	if slot1.duty then
-		setImageSprite(slot0.dutyTF, GetSpriteFromAtlas("dutyicon", slot1.duty), true)
+		setImageSprite(slot0.dutyTF, LoadSprite("dutyicon", slot1.duty), true)
 	end
 end
 
 slot0.UpdateChannel = function(slot0, slot1)
-	setImageSprite(slot0.channel, GetSpriteFromAtlas("channel", ChatConst.GetChannelSprite(slot1.type) .. "_1920"), true)
+	setImageSprite(slot0.channel, LoadSprite("channel", ChatConst.GetChannelSprite(slot1.type) .. "_1920"), true)
 end
 
 slot0.dispose = function(slot0)
-	if slot0.face.childCount > 0 then
-		slot1 = slot0.face:GetChild(0).gameObject
-
-		PoolMgr.GetInstance():ReturnPrefab("emoji/" .. slot1.name, slot1.name, slot1)
-	end
-
-	if slot0.circle.childCount > 0 then
-		slot1 = slot0.circle:GetChild(0).gameObject
-
-		PoolMgr.GetInstance():ReturnPrefab("IconFrame/" .. slot1.name, slot1.name, slot1)
-	end
+	slot0:GetLoader():RemoveInst(slot0.face)
+	slot0:GetLoader():RemoveInst(slot0.circle)
+	slot0:GetLoader():RemoveInst(slot0.chatFrameTr)
 
 	if slot0.isLoadChatBg then
-		slot1 = slot0.chatFrameTr:GetChild(0).gameObject
-
-		PoolMgr.GetInstance():ReturnPrefab("ChatFrame/" .. slot1.name, slot1.name, slot1)
-
 		slot0.isLoadChatBg = false
 	end
 

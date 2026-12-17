@@ -74,7 +74,7 @@ slot0_0.FlushExpression = function(slot0_1, slot1)
 	slot2 = slot0_1.dorm:GetComfortableLevel(slot1)
 	slot0_1.expressionTxt.text = i18n("backyard_backyardScene_expression_label_" .. slot2)
 
-	LoadSpriteAtlasAsync("ui/CourtyardUI_atlas", "express_" .. slot2, function (slot0)
+	LoadSpriteAsync("ui/CourtyardUI_atlas", "express_" .. slot2, function (slot0)
 		if slot0_1.exited then
 			return
 		end
@@ -106,7 +106,7 @@ slot0_0.FlushList = function(slot0_1)
 		if slot0 == UIItemList.EventUpdate then
 			slot3 = slot1 + 1
 
-			LoadSpriteAtlasAsync("ui/CourtyardUI_atlas", "icon_" .. slot3, function (slot0)
+			LoadSpriteAsync("ui/CourtyardUI_atlas", "icon_" .. slot3, function (slot0)
 				local slot1
 				if slot0_1.exited then
 					return

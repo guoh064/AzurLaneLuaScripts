@@ -107,7 +107,7 @@ slot0.FlushComfortable = function(slot0_1)
 	slot2 = slot1:getComfortable()
 	slot0_1.comfortableTxt.text = slot2
 
-	LoadSpriteAtlasAsync("ui/CourtyardUI_atlas", "express_" .. slot1:GetComfortableLevel(slot2), function (slot0)
+	LoadSpriteAsync("ui/CourtyardUI_atlas", "express_" .. slot1:GetComfortableLevel(slot2), function (slot0)
 		if slot0_1.exited then
 			return
 		end

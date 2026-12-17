@@ -118,7 +118,6 @@ slot0_0.InitSubFleetShips = function(slot0_1, slot1_1)
 	for slot7 = 1, slot3 do
 		if slot0_1.slots[slot7] then
 			slot0_1:RevertPainting(slot0_1.slots[slot7])
-			retPaintingPrefab(slot0_1.slots[slot7]:Find("mask/painting"), slot2[slot7]:getPainting())
 		end
 	end
 
@@ -135,7 +134,11 @@ slot0_0.InitSubFleetShips = function(slot0_1, slot1_1)
 		slot9_1.localPosition = slot0_1:GetExpandPosition(#slot2, slot8)
 
 		table.insert(slot4, function (slot0)
-			setPaintingPrefabAsync(slot9_1:Find("mask/painting"), slot10_1:getPainting(), "biandui", slot0)
+			slot0_1._loader:GetPaintingPrefab({
+				slot9_1:Find("mask/painting"),
+				slot10_1:getPainting(),
+				"biandui"
+			}, true, slot0)
 			slot0_1:AdjustPainting(slot9_1, slot10_1)
 		end)
 	end
@@ -344,7 +347,11 @@ slot0_0.InitMainFleetShips = function(slot0_1, slot1)
 				return
 			end
 
-			setPaintingPrefabAsync(slot11_1:Find("mask/painting"), slot10_1:getPainting(), "biandui", slot0)
+			slot0_1._loader:GetPaintingPrefab({
+				slot11_1:Find("mask/painting"),
+				slot10_1:getPainting(),
+				"biandui"
+			}, true, slot0)
 			slot0_1:AdjustPainting(slot11_1, slot10_1)
 		end)
 	end
@@ -376,15 +383,14 @@ slot0_0.RevertPainting = function(slot0, slot1)
 end
 
 slot0_0.OnDestroy = function(slot0)
-	local slot1, slot7
+	local slot7
 	slot0.exited = true
 
 	if slot0:isShowing() then
 		slot0:Hide()
 	end
 
-	slot1 = slot0.displayShips
-	slot1 = slot1 or {}
+	slot1 = slot0.displayShips or {}
 	slot2 = ipairs
 	slot3 = slot0.slots or {}
 
@@ -394,7 +400,6 @@ slot0_0.OnDestroy = function(slot0)
 
 			if slot7 and slot1[slot5] and slot7:Find("fitter").childCount > 0 then
 				slot0:RevertPainting(slot6)
-				retPaintingPrefab(slot7, slot1[slot5]:getPainting())
 			end
 		end
 

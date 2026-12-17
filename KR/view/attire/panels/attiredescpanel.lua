@@ -1,5 +1,9 @@
 slot0 = class("AttireDescPanel")
 
+slot0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
 slot0.Ctor = function(slot0, slot1)
 	slot0._go = slot1
 	slot0._tf = tf(slot1)
@@ -55,8 +59,12 @@ slot0.UpdateIconDesc = function(slot0_1, slot1_1, slot2)
 		if slot4 then
 			slot0_1.loadedIconTF.transform:Find("Text"):GetComponent(typeof(Text)).supportRichText = false
 		end
+	end
 
-		PoolMgr.GetInstance():ReturnPrefab(slot5, slot0_1.loadedIcon.id, slot0_1.loadedIconTF)
+	if slot0_1.prefabRequest then
+		slot0_1:GetLoader():CancelRequest(slot0_1.prefabRequest)
+
+		slot0_1.prefabRequest = nil
 	end
 
 	if slot3 then
@@ -64,36 +72,27 @@ slot0.UpdateIconDesc = function(slot0_1, slot1_1, slot2)
 			slot0_1.startList = UIItemList.New(findTF(slot0_1._tf, "stars"), findTF(slot0_1._tf, "stars/tpl"))
 		end
 
-		PoolMgr.GetInstance():GetPrefab(slot1_1:getIcon(), slot1_1:getConfig("id"), true, function (slot0)
+		slot0_1.prefabRequest = slot0_1:GetLoader():GetPrefab(slot1_1:getIcon(), slot1_1:getConfig("id"), true, function (slot0)
 			slot0_1.loadedIcon = slot1_1
 			slot0_1.loadedIconTF = slot0
 
 			setParent(slot0, slot0_1.frame, false)
 		end)
-
 		slot6 = slot2:GetFlagShip()
 
-		LoadSpriteAsync("qicon/" .. slot6:getPrefab(), function (slot0)
+		LoadSpriteAsync("qicon/" .. slot6:getPrefab(), "", function (slot0)
 			slot0_1.icon:GetComponent(typeof(Image)).sprite = slot0
 		end)
 		slot0_1.startList:align(slot6:getStar())
 	elseif slot4 then
-		slot6 = PoolMgr.GetInstance()
+		LoadSpriteAsync("ChatFrame4Display/" .. slot1_1:getConfig("id"), "", function (slot0)
+			local slot1
+			slot1 = slot0_1.icon:GetComponent(typeof(Image))
+			slot1.sprite = slot0
 
-		slot6:GetPrefab(slot1_1:getIcon(), slot1_1:getConfig("id") .. "_self", true, function (slot0)
-			slot0_1.loadedIcon = slot1_1
-			slot0_1.loadedIconTF = slot0
-
-			setParent(slot0, slot0_1.chatContainer, false)
-
-			tf(slot0).localPosition = Vector3(0, 0, 0)
-			findTF(slot0, "Text"):GetComponent(typeof(Text)).supportRichText = true
-
-			setText(findTF(slot0, "Text"), slot1_1:getConfig("desc"))
+			slot1:SetNativeSize()
 		end)
 	end
-
-	setActive(slot0_1.conditionTF, not slot4)
 end
 
 slot0.AddTimer = function(slot0_1, slot1_1, slot2_1)

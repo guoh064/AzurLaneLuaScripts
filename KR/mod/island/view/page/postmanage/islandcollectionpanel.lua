@@ -154,7 +154,7 @@ slot0_0.UpdateShipItem = function(slot0, slot1, slot2)
 		return
 	end
 
-	LoadImageSpriteAsync("squareicon/" .. IslandShip.StaticGetPrefab(slot5), slot2:Find("unlock/ship/mask/icon"))
+	LoadImageSpriteAsync("squareicon/" .. IslandShip.StaticGetPrefab(slot5), "", slot2:Find("unlock/ship/mask/icon"))
 
 	slot8 = slot0.expAddlist[slot4]
 

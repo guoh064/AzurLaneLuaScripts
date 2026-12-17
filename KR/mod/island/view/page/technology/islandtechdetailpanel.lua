@@ -118,7 +118,7 @@ slot0_0.Flush = function(slot0_1)
 	slot0_1.inventoryAgency = slot1:GetInventoryAgency()
 	slot0_1.showTechVO = slot0_1.techAgency:GetTechnology(slot0_1.configId)
 
-	LoadImageSpriteAsync("island/IslandTechnology/" .. slot0_1.showTechVO:getConfig("tech_icon"), slot0_1.iconTF, true)
+	LoadImageSpriteAsync("island/IslandTechnology/" .. slot0_1.showTechVO:getConfig("tech_icon"), "", slot0_1.iconTF, true)
 	setText(slot0_1.nameTF, slot0_1.showTechVO:getConfig("tech_name"))
 	setText(slot0_1.descTF, slot0_1.showTechVO:getConfig("tech_desc"))
 	setText(slot0_1.normalTimeTextTF, slot0_1.timeMgr:DescCDTime(math.floor(pg.island_formula[slot0_1.showTechVO:GetFormulaId()].workload / slot0_1.baseEffectSpeed)))
@@ -211,7 +211,7 @@ slot0_0.Flush = function(slot0_1)
 
 			slot1 = slot0
 
-			LoadImageSpriteAtlasAsync("island/IslandMapIcon/" .. slot1, "", slot0_1.mapFinshIcon)
+			LoadImageSpriteAsync("island/IslandMapIcon/" .. slot1, "", slot0_1.mapFinshIcon)
 			setText(slot0_1.mapFinshName, pg.island_map[slot1].name)
 
 			slot2 = slot0_1.showTechVO:getConfig("complete_character_id")
@@ -261,7 +261,7 @@ slot0_0.FlushSelectedItem = function(slot0)
 
 	setTextColor(slot0.selectedTF:Find("name/Text"), Color.NewHex(slot3 and "1b3650" or "ffffff"))
 	setTextColor(slot0.selectedTF:Find("name/ScrollText"), Color.NewHex(slot3 and "1b3650" or "ffffff"))
-	LoadImageSpriteAsync("island/IslandTechnology/" .. slot1:getConfig("tech_icon"), slot0.selectedTF:Find("icon"), true)
+	LoadImageSpriteAsync("island/IslandTechnology/" .. slot1:getConfig("tech_icon"), "", slot0.selectedTF:Find("icon"), true)
 	setActive(slot0.selectedTF:Find("icon"), slot2_1 ~= IslandTechnology.STATUS.STUDYING and slot2_1 ~= IslandTechnology.STATUS.RECEIVE)
 	setImageColor(slot0.selectedTF:Find("icon"), Color.NewHex(slot3 and "455a81" or "ffffff"))
 	eachChild(slot0.selectedTF:Find("back"), function (slot0)

@@ -129,15 +129,15 @@ slot0_0.SetSpine = function(slot0_1)
 	slot4 = Vector3(0, -328, 0)
 	slot5 = Vector3(-600, -328, 0)
 	slot0_1.aliveEnemy = 1
-	slot6 = PoolMgr.GetInstance()
 
-	slot6:GetSpineChar(slot1_1, true, function (slot0)
-		if slot1_1 ~= slot0_1.prefab or slot1_1 == slot0_1.loadedPrefab then
-			PoolMgr.GetInstance():ReturnSpineChar(slot1_1, slot0)
+	if slot0_1.requestModel then
+		slot0_1._loader:CancelRequest(slot0_1.requestModel)
 
-			return
-		end
+		slot0_1.requestModel = nil
+	end
 
+	slot6 = slot0_1._loader
+	slot0_1.requestModel = slot6:GetSpineChar(slot1_1, true, function (slot0)
 		slot0_1.loadedPrefab = slot1_1
 		slot0_1.model = slot0
 		slot0_1.model.transform.localScale = Vector3.one
@@ -151,15 +151,14 @@ slot0_0.SetSpine = function(slot0_1)
 		slot0_1:WalkSpine(slot0_1.model, slot0_1.anim, slot0_1._ship)
 	end)
 
-	slot6 = PoolMgr.GetInstance()
+	if slot0_1.requestModel2 then
+		slot0_1._loader:CancelRequest(slot0_1.requestModel2)
 
-	slot6:GetSpineChar(slot1_1, true, function (slot0)
-		if slot1_1 ~= slot0_1.prefab or slot1_1 == slot0_1.loadedPrefab2 then
-			PoolMgr.GetInstance():ReturnSpineChar(slot1_1, slot0)
+		slot0_1.requestModel2 = nil
+	end
 
-			return
-		end
-
+	slot6 = slot0_1._loader
+	slot0_1.requestModel2 = slot6:GetSpineChar(slot1_1, true, function (slot0)
 		slot0_1.loadedPrefab2 = slot1_1
 		slot0_1.model2 = slot0
 		slot0_1.model2.transform.localScale = Vector3.one
@@ -170,6 +169,7 @@ slot0_0.SetSpine = function(slot0_1)
 		slot0_1._ship2.localScale = slot3_1
 		slot0_1.anim2 = slot0_1.model2:GetComponent(typeof(SpineAnimUI))
 	end)
+
 	setActive(slot0_1._ship, true)
 	setActive(slot0_1._ship2, false)
 end
@@ -213,16 +213,16 @@ slot0_0.DeadSpine = function(slot0_1, slot1, slot2, slot3)
 end
 
 slot0_0.ClearSpine = function(slot0)
-	if not IsNil(slot0.model) then
-		PoolMgr.GetInstance():ReturnSpineChar(slot0.prefab, slot0.model)
+	if slot0.requestModel then
+		slot0._loader:CancelRequest(slot0.requestModel)
 
-		slot0.loadedPrefab = nil
+		slot0.requestModel = nil
 	end
 
-	if not IsNil(slot0.model2) then
-		PoolMgr.GetInstance():ReturnSpineChar(slot0.prefab, slot0.model2)
+	if slot0.requestModel2 then
+		slot0._loader:CancelRequest(slot0.requestModel2)
 
-		slot0.loadedPrefab2 = nil
+		slot0.requestModel2 = nil
 	end
 end
 

@@ -332,7 +332,7 @@ slot0_0.updateData = function(slot0)
 end
 
 slot0_0.updatePaintingList = function(slot0_1, slot1, slot2)
-	local slot3, slot4_1, slot5_1, slot6_1
+	local slot3, slot7, slot4_1, slot5_1, slot6_1
 	slot3 = slot1 or slot0_1.nameList
 	slot4_1 = slot2 or slot0_1.showingIndex
 	slot5_1 = slot0_1.curLevel
@@ -380,7 +380,13 @@ slot0_0.updatePaintingList = function(slot0_1, slot1, slot2)
 		end))
 	end
 
-	setPaintingPrefabAsync(slot0_1.painting, slot3[slot4_1], "chuanwu", function ()
+	slot7 = slot0_1._loader
+
+	slot7:GetPaintingPrefab({
+		slot0_1.painting,
+		slot3[slot4_1],
+		"chuanwu"
+	}, true, function ()
 		local slot0, slot1, slot2
 		slot0 = slot0_1.painting:Find("fitter"):GetChild(0)
 
@@ -403,7 +409,14 @@ slot0_0.updatePaintingList = function(slot0_1, slot1, slot2)
 			end
 		end
 	end)
-	setPaintingPrefabAsync(slot0_1.paintingShadow1, slot3[slot4_1], "chuanwu", function ()
+
+	slot7 = slot0_1._loader
+
+	slot7:GetPaintingPrefab({
+		slot0_1.paintingShadow1,
+		slot3[slot4_1],
+		"chuanwu"
+	}, true, function ()
 		local slot0
 		slot0 = slot0_1.paintingShadow1:Find("fitter"):GetChild(0)
 
@@ -411,7 +424,14 @@ slot0_0.updatePaintingList = function(slot0_1, slot1, slot2)
 			slot0:GetComponent("Image").color = Color.New(0, 0, 0, 0.44)
 		end
 	end)
-	setPaintingPrefabAsync(slot0_1.paintingShadow2, slot3[slot4_1], "chuanwu", function ()
+
+	slot7 = slot0_1._loader
+
+	slot7:GetPaintingPrefab({
+		slot0_1.paintingShadow2,
+		slot3[slot4_1],
+		"chuanwu"
+	}, true, function ()
 		local slot0
 		slot0 = slot0_1.paintingShadow2:Find("fitter"):GetChild(0)
 
@@ -419,7 +439,7 @@ slot0_0.updatePaintingList = function(slot0_1, slot1, slot2)
 			slot0:GetComponent("Image").color = Color.New(1, 1, 1, 0.15)
 		end
 	end)
-	LoadSpriteAsync("ChallengeBossInfo/" .. slot0_1.infoNameList[slot4_1], function (slot0)
+	LoadSpriteAsync("ChallengeBossInfo/" .. slot0_1.infoNameList[slot4_1], "", function (slot0)
 		setImageSprite(slot0_1.bossInfoImg, slot0, true)
 	end)
 
@@ -428,10 +448,10 @@ slot0_0.updatePaintingList = function(slot0_1, slot1, slot2)
 		setActive(slot0_1.roundTF_2, true)
 		setActive(slot0_1.mask_1, true)
 		setActive(slot0_1.mask_2, true)
-		LoadSpriteAsync("shipYardIcon/" .. slot3[slot4_1 + 1], function (slot0)
+		LoadSpriteAsync("shipYardIcon/" .. slot3[slot4_1 + 1], "", function (slot0)
 			setImageSprite(slot0_1.shipPaintImg_1, slot0)
 		end)
-		LoadSpriteAsync("shipYardIcon/" .. slot3[slot4_1 + 2], function (slot0)
+		LoadSpriteAsync("shipYardIcon/" .. slot3[slot4_1 + 2], "", function (slot0)
 			setImageSprite(slot0_1.shipPaintImg_2, slot0)
 		end)
 	elseif slot0_0.BOSS_NUM - slot4_1 == 1 then
@@ -439,12 +459,12 @@ slot0_0.updatePaintingList = function(slot0_1, slot1, slot2)
 		setActive(slot0_1.roundTF_2, false)
 		setActive(slot0_1.mask_1, true)
 		setActive(slot0_1.mask_2, false)
-		LoadSpriteAsync("shipYardIcon/" .. slot3[slot4_1 + 1], function (slot0)
+		LoadSpriteAsync("shipYardIcon/" .. slot3[slot4_1 + 1], "", function (slot0)
 			setImageSprite(slot0_1.shipPaintImg_1, slot0)
 		end)
 
 		if slot0_1.curMode == ChallengeProxy.MODE_INFINITE then
-			LoadSpriteAsync("shipYardIcon/" .. slot0_1.nextNameList[slot4_1 + 2], function (slot0)
+			LoadSpriteAsync("shipYardIcon/" .. slot0_1.nextNameList[slot4_1 + 2], "", function (slot0)
 				setImageSprite(slot0_1.shipPaintImg_2, slot0)
 				setActive(slot0_1.mask_2, true)
 				setActive(slot0_1.roundTF_2, true)
@@ -457,12 +477,12 @@ slot0_0.updatePaintingList = function(slot0_1, slot1, slot2)
 		setActive(slot0_1.mask_2, false)
 
 		if slot0_1.curMode == ChallengeProxy.MODE_INFINITE then
-			LoadSpriteAsync("shipYardIcon/" .. slot0_1.nextNameList[slot4_1 + 1], function (slot0)
+			LoadSpriteAsync("shipYardIcon/" .. slot0_1.nextNameList[slot4_1 + 1], "", function (slot0)
 				setImageSprite(slot0_1.shipPaintImg_1, slot0)
 				setActive(slot0_1.mask_1, true)
 				setActive(slot0_1.roundTF_1, true)
 			end)
-			LoadSpriteAsync("shipYardIcon/" .. slot0_1.nextNameList[slot4_1 + 2], function (slot0)
+			LoadSpriteAsync("shipYardIcon/" .. slot0_1.nextNameList[slot4_1 + 2], "", function (slot0)
 				setImageSprite(slot0_1.shipPaintImg_2, slot0)
 				setActive(slot0_1.mask_2, true)
 				setActive(slot0_1.roundTF_2, true)

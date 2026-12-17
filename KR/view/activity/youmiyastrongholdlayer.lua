@@ -463,7 +463,7 @@ slot0_0.ShowMakePanel = function(slot0_1, slot1_1)
 	slot6, slot7 = HXSet.autoHxShiftPath("furnitures/" .. slot3.picture, "")
 	slot8_1 = slot0_1.makeFurniturePanel:Find("panel/icon"):GetComponent(typeof(Image))
 
-	GetSpriteFromAtlasAsync(slot6, slot7, function (slot0)
+	LoadSpriteAsync(slot6, slot7, function (slot0)
 		local slot1, slot2, slot3
 		slot8_1.sprite = slot0
 

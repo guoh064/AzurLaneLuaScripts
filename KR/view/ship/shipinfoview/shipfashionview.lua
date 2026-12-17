@@ -265,7 +265,7 @@ slot0.ResetFashion = function(slot0)
 end
 
 slot0.UpdateFashionDetail = function(slot0_1, slot1_1)
-	local slot3, slot4, slot5, slot6, slot10, slot2_1, slot7_1, slot6_1, slot8_1, slot9_1, slot11_1
+	local slot3, slot4, slot5, slot8, slot10, slot2_1, slot7_1, slot6_1, slot8_1, slot9_1, slot11_1
 	slot2_1 = slot0_1.fashionDetailWrapper
 
 	if not slot2_1 then
@@ -299,33 +299,23 @@ slot0.UpdateFashionDetail = function(slot0_1, slot1_1)
 	end
 
 	if slot2_1.prefab ~= slot1_1.prefab then
-		local slot5_1
-		slot4 = slot2_1.character:Find(slot2_1.prefab)
-
-		if not IsNil(slot4) then
-			PoolMgr.GetInstance():ReturnSpineChar(slot2_1.prefab, slot4.gameObject)
-		end
-
+		local slot4_1
 		slot2_1.prefab = slot1_1.prefab
-		slot5_1 = slot2_1.prefab
-		slot0_1.spineChar = SpineAnimChar.New()
-		slot6 = slot0_1.spineChar
+		slot4_1 = slot2_1.prefab
+		slot5 = slot0_1._loader
 
-		slot6:SetPaint(slot5_1)
+		slot5:RemoveInst(slot2_1.character)
 
-		slot6 = slot0_1.spineChar
+		slot5 = slot0_1._loader
+		slot8 = slot0_1._loader
 
-		slot6:Load(true, function (slot0)
-			if slot2_1.prefab ~= slot5_1 then
-				slot0:Dispose()
-			else
-				slot0:SetName(slot5_1)
-				slot0:SetLocalPosition(Vector3.zero)
-				slot0:SetLocalScale(Vector3(0.5, 0.5, 1))
-				slot0:SetParent(slot2_1.character)
-				slot0:SetAction(slot1_1.show_skin or "stand", 0)
-			end
-		end)
+		slot5:RegisterInst(slot2_1.character, slot8:GetSpine(slot4_1, function (slot0)
+			slot0:SetName(slot4_1)
+			slot0:SetLocalPosition(Vector3.zero)
+			slot0:SetLocalScale(Vector3(0.5, 0.5, 1))
+			slot0:SetParent(slot2_1.character)
+			slot0:SetAction(slot1_1.show_skin or "stand", 0)
+		end))
 	end
 
 	slot4 = slot0_1:GetShipVO():getRemouldSkinId() == slot1_1.id and slot0_1:GetShipVO():isRemoulded()
@@ -454,13 +444,7 @@ slot0.OnDestroy = function(slot0)
 	setParent(slot0.phantomBtn, slot0._tf)
 
 	if slot0.fashionDetailWrapper then
-		slot1 = slot0.fashionDetailWrapper
-
-		if slot1.character:Find(slot1.prefab) and slot0.spineChar then
-			slot0.spineChar:Dispose()
-
-			slot0.spineChar = nil
-		end
+		slot0._loader:RemoveInst(slot0.fashionDetailWrapper.character)
 	end
 
 	slot0.fashionDetailWrapper = nil

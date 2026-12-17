@@ -79,7 +79,6 @@ slot0_0.OnInit = function(slot0)
 		end
 	end
 
-	slot0.loader = AutoLoader.New()
 	slot0.animations = AsyncExcutionRequestPackage.New({})
 	slot0.PanelAnimations = AsyncExcutionRequestPackage.New({})
 	slot0.cleanActions = {}
@@ -169,7 +168,7 @@ slot0_0.UpdateKaijuBar = function(slot0_1, slot1)
 		setText(slot8_1, string.format("%02d%%", math.floor(slot5_1 * 100)))
 
 		if slot5_1 >= 1 then
-			slot0_1.loader:GetSpriteQuiet("ui/LevelStageSSSSFeverPanel_atlas", "icon_" .. slot9_1, slot0_1.barGroup1.iconImg, true)
+			slot0_1._loader:GetImageSprite("ui/LevelStageSSSSFeverPanel_atlas", "icon_" .. slot9_1, slot0_1.barGroup1.iconImg, true)
 		end
 
 		slot0()
@@ -220,7 +219,7 @@ slot0_0.UpdateSyberSquadBar = function(slot0_1, slot1)
 		setText(slot8_1, string.format("%02d%%", math.floor(slot5_1 * 100)))
 
 		if slot5_1 >= 1 then
-			slot0_1.loader:GetSpriteQuiet("ui/LevelStageSSSSFeverPanel_atlas", "icon_" .. slot9_1, slot0_1.barGroup2.iconImg, true)
+			slot0_1._loader:GetImageSprite("ui/LevelStageSSSSFeverPanel_atlas", "icon_" .. slot9_1, slot0_1.barGroup2.iconImg, true)
 		end
 
 		slot0()
@@ -244,7 +243,7 @@ slot0_0.ShowPanel = function(slot0_1, slot1, slot2, slot3_1, slot4)
 	slot6 = slot5_1:Find("Character")
 	slot7_1 = slot6:GetComponent(typeof(Image))
 
-	slot0_1.loader:GetSpriteQuiet("ui/LevelStageSSSSFeverPanel_atlas", slot1, slot6, true)
+	slot0_1._loader:GetImageSprite("ui/LevelStageSSSSFeverPanel_atlas", slot1, slot6, true)
 	setActive(slot0_1.banner, true)
 	setAnchoredPosition(slot5_1, {
 		x = 2436
@@ -306,7 +305,7 @@ slot0_0.CloseActions = function(slot0)
 
 	slot0.cleanActions = nil
 
-	slot0.loader:ClearRequests()
+	slot0._loader:ClearRequests()
 end
 
 slot0_0.OnHide = function(slot0)

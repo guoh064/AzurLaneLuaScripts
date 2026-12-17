@@ -30,7 +30,7 @@ slot1_0 = function(slot0_1, slot1_1, slot2_1, slot3_1)
 
 			if slot2:Find("target/icon") and slot0_1.resIcon and slot0_1.resIcon ~= "" then
 				setActive(slot2:Find("target/icon"), true)
-				LoadImageSpriteAsync(slot0_1.resIcon, slot2:Find("target/icon"), false)
+				LoadImageSpriteAsync(slot0_1.resIcon, "", slot2:Find("target/icon"), false)
 			else
 				setActive(slot2:Find("target/icon"), false)
 			end

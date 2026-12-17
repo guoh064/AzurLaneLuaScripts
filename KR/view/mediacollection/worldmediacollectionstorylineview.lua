@@ -382,13 +382,13 @@ slot0_0.ShowNodeDetail = function(slot0_1, slot1)
 
 	setText(slot4_1:Find("info/desc/content"), slot2:GetDesc())
 
-	slot5 = slot0_1.detailView
+	slot6 = slot0_1.detailView
 
-	LoadImageSpriteAsync("memorystoryline/" .. slot2:GetIcon(), slot5:Find("info/icon"), true)
+	LoadImageSpriteAsync("memorystoryline/" .. slot2:GetIcon(), "", slot6:Find("info/icon"), true)
 
 	slot6 = slot0_1.detailView
 
-	LoadImageSpriteAtlasAsync("ui/worldmediacollectionmemoryui_atlas", slot2:GetMark(), slot6:Find("info/icon/mark"), true)
+	LoadImageSpriteAsync("ui/worldmediacollectionmemoryui_atlas", slot2:GetMark(), slot6:Find("info/icon/mark"), true)
 
 	slot3 = slot0_1.detailView
 	slot4_1 = slot2:GetNations()
@@ -622,14 +622,14 @@ slot0_0.updateNodeTree = function(slot0_1)
 			setActive(slot15, true)
 
 			if slot13_1:IsMemoryBlock() then
-				LoadImageSpriteAtlasAsync("ui/worldmediacollectionmemoryui_atlas", "node_tail", slot15:Find("info/icon"))
+				LoadImageSpriteAsync("ui/worldmediacollectionmemoryui_atlas", "node_tail", slot15:Find("info/icon"))
 				setText(slot15:Find("info/name"), slot13_1:GetName())
 				setActive(slot15:Find("info/name"), false)
 				setActive(slot15:Find("info/mark"), false)
 			else
-				LoadImageSpriteAsync("memorystoryline/" .. slot13_1:GetIcon(), slot15:Find("info/icon"), true)
+				LoadImageSpriteAsync("memorystoryline/" .. slot13_1:GetIcon(), "", slot15:Find("info/icon"), true)
 				setText(slot15:Find("info/name"), slot13_1:GetName())
-				LoadImageSpriteAtlasAsync("ui/worldmediacollectionmemoryui_atlas", slot13_1:GetMark(), slot15:Find("info/mark"))
+				LoadImageSpriteAsync("ui/worldmediacollectionmemoryui_atlas", slot13_1:GetMark(), slot15:Find("info/mark"))
 				onButton(slot0_1, slot15, function ()
 					slot0_1:ShowNodeDetail(slot13_1:GetConfigID())
 				end)

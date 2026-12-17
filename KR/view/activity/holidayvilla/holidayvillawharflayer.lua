@@ -112,7 +112,7 @@ end
 slot0.SetTransport = function(slot0_1, slot1, slot2_1)
 	local slot5, slot4_1
 	setText(slot1:Find("name"), slot2_1.name)
-	LoadImageSpriteAsync(slot2_1.icon, slot1:Find("picture"))
+	LoadImageSpriteAsync(slot2_1.icon, "", slot1:Find("picture"))
 
 	slot4_1 = slot0_1.taskProxy:getTaskById(slot2_1.cost_task_id):getConfig("target_id_2")[1][2]
 

@@ -134,7 +134,7 @@ slot0_0.updateMedalView = function(slot0, slot1, slot2_1)
 	setActive(slot10, slot6)
 
 	if slot8 then
-		setImageSprite(slot8, GetSpriteFromAtlas("ui/musicfestivalmedalcollectionui_atlas", tostring(slot2_1)))
+		setImageSprite(slot8, LoadSprite("ui/musicfestivalmedalcollectionui_atlas", tostring(slot2_1)))
 	end
 
 	if slot5 then

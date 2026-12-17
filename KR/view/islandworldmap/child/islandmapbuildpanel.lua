@@ -7,7 +7,7 @@ slot0.Ctor = function(slot0_1, slot1, slot2)
 	onButton(slot0_1._event, findTF(slot0_1._tf, "ad/go"), function ()
 		slot0_1:onClickGo()
 	end, SFX_CONFIRM)
-	LoadImageSpriteAtlasAsync(IslandWorldMapConst.build_panel_pic_path, "build_1", findTF(slot0_1._tf, "ad/buildPic"), false)
+	LoadImageSpriteAsync(IslandWorldMapConst.build_panel_pic_path, "build_1", findTF(slot0_1._tf, "ad/buildPic"), false)
 end
 
 slot0.setData = function(slot0, slot1)

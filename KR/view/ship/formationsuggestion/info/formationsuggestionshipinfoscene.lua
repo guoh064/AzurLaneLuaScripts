@@ -133,7 +133,7 @@ slot0.didEnter = function(slot0_1)
 
 			slot6 = getSkillConfig(slot4)
 
-			LoadImageSpriteAsync("skillicon/" .. slot6.icon, findTF(slot2, "icon"))
+			LoadImageSpriteAsync("skillicon/" .. slot6.icon, "", findTF(slot2, "icon"))
 			setScrollText(findTF(slot2, "mask/name"), getSkillName(slot6.id))
 		end
 	end)

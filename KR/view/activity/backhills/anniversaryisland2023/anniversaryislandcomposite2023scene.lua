@@ -2,12 +2,6 @@ local slot0_0, slot1_0, slot2_0, slot3_0
 slot0_0 = class("AnniversaryIslandComposite2023Scene", import("view.base.BaseUI"))
 slot0_0.FilterAll = bit.bor(1, 2)
 
-slot0_0.Ctor = function(slot0)
-	slot0_0.super.Ctor(slot0)
-
-	slot0.loader = AutoLoader.New()
-end
-
 slot0_0.getUIName = function(slot0)
 	return "AnniversaryIslandComposite2023UI"
 end
@@ -30,7 +24,7 @@ slot0_0.preload = function(slot0_1, slot1)
 		slot1_0,
 		slot2_0
 	}, function (slot0, slot1, slot2)
-		slot0_1.loader:LoadBundle(slot1, slot2)
+		slot0_1._loader:StoreBundle(slot1, slot2)
 	end, slot1)
 end
 
@@ -141,7 +135,7 @@ slot0_0.didEnter = function(slot0_1)
 	slot0_1:BindEnv({
 		"BuildingLv"
 	}, function (slot0)
-		slot0_1.loader:GetSpriteQuiet("ui/AnniversaryIslandComposite2023UI_atlas", "title_" .. slot0[1], slot0_1.top:Find("Title/Number"))
+		slot0_1._loader:GetImageSprite("ui/AnniversaryIslandComposite2023UI_atlas", "title_" .. slot0[1], slot0_1.top:Find("Title/Number"))
 	end)
 	slot0_1:BindEnv({
 		"tip"
@@ -599,11 +593,10 @@ slot0_0.UpdateActivityDrop = function(slot0, slot1, slot2, slot3)
 		slot5 = slot5 .. "_small"
 	end
 
-	slot0.loader:GetSpriteQuiet(slot2_0, slot5, slot1)
+	slot0._loader:GetImageSprite(slot2_0, slot5, slot1)
 end
 
 slot0_0.willExit = function(slot0)
-	slot0.loader:Clear()
 end
 
 return slot0_0

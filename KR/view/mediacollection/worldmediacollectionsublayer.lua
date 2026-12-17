@@ -26,11 +26,6 @@ slot0_0.SetActive = function(slot0, slot1)
 end
 
 slot0_0.OnDestroy = function(slot0)
-	if slot0.loader then
-		slot0.loader:Clear()
-
-		slot0.loader = nil
-	end
 end
 
 return slot0_0

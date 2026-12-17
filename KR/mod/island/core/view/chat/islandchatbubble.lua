@@ -24,7 +24,7 @@ slot0_0.GetAttireFrameRes = function(slot0, slot1, slot2, slot3)
 end
 
 slot0_0.UpdateChannel = function(slot0, slot1)
-	setImageSprite(slot0.channel, GetSpriteFromAtlas("channel", ChatConst.GetChannelSprite(slot1.type) .. "_mel"), true)
+	setImageSprite(slot0.channel, LoadSprite("channel", ChatConst.GetChannelSprite(slot1.type) .. "_mel"), true)
 end
 
 slot0_0.UpdateContent = function(slot0, slot1, slot2)

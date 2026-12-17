@@ -277,7 +277,7 @@ slot0_0.initUI = function(slot0_1)
 		slot7_1.name = "battleItem_" .. slot6
 
 		setParent(slot7_1, findTF(slot0_1.menuUI, "battList/Viewport/Content"))
-		GetSpriteFromAtlasAsync("ui/minigameui/" .. slot5_0, "battleDesc" .. slot6, function (slot0)
+		LoadSpriteAsync("ui/minigameui/" .. slot5_0, "battleDesc" .. slot6, function (slot0)
 			if slot0 then
 				setImageSprite(findTF(slot7_1, "state_open/desc"), slot0, true)
 				setImageSprite(findTF(slot7_1, "state_clear/desc"), slot0, true)
@@ -378,7 +378,7 @@ slot0_0.initUI = function(slot0_1)
 				end)
 			end
 
-			GetSpriteFromAtlasAsync("ui/minigameui/" .. slot5_0, slot12, function (slot0)
+			LoadSpriteAsync("ui/minigameui/" .. slot5_0, slot12, function (slot0)
 				local slot1
 				slot1 = findTF(slot11_1, "icon/img")
 
@@ -622,7 +622,7 @@ slot0_0.updateSelectUI = function(slot0)
 		slot2_1 = findTF(slot0.selectUI, "ad/player/icon/img")
 		slot4_1 = slot0:getCharData(slot1, "pos")
 
-		GetSpriteFromAtlasAsync("ui/minigameui/" .. slot5_0, slot0:getCharData(slot1, "icon"), function (slot0)
+		LoadSpriteAsync("ui/minigameui/" .. slot5_0, slot0:getCharData(slot1, "icon"), function (slot0)
 			slot2_1.anchoredPosition = slot4_1
 
 			setActive(slot2_1, true)
@@ -639,7 +639,7 @@ slot0_0.updateSelectUI = function(slot0)
 		slot3_1 = findTF(slot0.selectUI, "ad/partner/icon/img")
 		slot5_1 = slot0:getCharData(slot2, "pos")
 
-		GetSpriteFromAtlasAsync("ui/minigameui/" .. slot5_0, slot0:getCharData(slot2, "icon"), function (slot0)
+		LoadSpriteAsync("ui/minigameui/" .. slot5_0, slot0:getCharData(slot2, "icon"), function (slot0)
 			slot3_1.anchoredPosition = slot5_1
 
 			setActive(slot3_1, true)
@@ -840,7 +840,7 @@ slot0_0.gameStart = function(slot0_1)
 		local slot3
 		slot3 = slot0_1:getCharData(slot0, "pos")
 
-		GetSpriteFromAtlasAsync("ui/minigameui/" .. slot5_0, slot0_1:getCharData(slot0, "icon"), function (slot0)
+		LoadSpriteAsync("ui/minigameui/" .. slot5_0, slot0_1:getCharData(slot0, "icon"), function (slot0)
 			setActive(slot1_2, true)
 			setImageSprite(slot1_2, slot0, true)
 		end)
@@ -1085,7 +1085,7 @@ slot0_0.showSettlement = function(slot0)
 		slot15_1 = findTF(slot0.settlementUI, "ad/" .. slot9[slot13].name)
 		slot17_1 = slot0:getCharData(slot14, "pos")
 
-		GetSpriteFromAtlasAsync("ui/minigameui/" .. slot5_0, slot0:getCharData(slot14, "icon"), function (slot0)
+		LoadSpriteAsync("ui/minigameui/" .. slot5_0, slot0:getCharData(slot14, "icon"), function (slot0)
 			local slot1
 			slot1 = findTF(slot15_1, "mask/img")
 

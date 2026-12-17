@@ -269,7 +269,7 @@ slot0_0.initUI = function(slot0_1)
 		slot7_1.name = "battleItem_" .. slot6
 
 		setParent(slot7_1, findTF(slot0_1.menuUI, "battList/Viewport/Content"))
-		GetSpriteFromAtlasAsync("ui/minigameui/fushun3gameui_atlas", "battleDesc" .. slot6, function (slot0)
+		LoadSpriteAsync("ui/minigameui/fushun3gameui_atlas", "battleDesc" .. slot6, function (slot0)
 			setImageSprite(findTF(slot7_1, "state_open/buttomDesc"), slot0, true)
 			setImageSprite(findTF(slot7_1, "state_clear/buttomDesc"), slot0, true)
 			setImageSprite(findTF(slot7_1, "state_current/buttomDesc"), slot0, true)

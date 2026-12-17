@@ -40,35 +40,29 @@ slot0.GenPool = function(slot0_1, slot1_1)
 		"CourtYardWallGrid"
 	}) do
 		table.insert(slot5, function (slot0_2)
-			local slot1
-			slot1 = ResourceMgr.Inst
-
-			slot1:getAssetAsync("ui/" .. slot10_1, "", typeof(Object), UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+			LoadAnyAsync("ui/" .. slot10_1, "", typeof(Object), function (slot0)
 				if slot0_1.exited then
 					return
 				end
 
-				slot0_1.pools[slot10_1] = CourtYardPool.New(slot1_1, Object.Instantiate(slot0), unpack(slot3_1[slot9_1]))
+				slot0_1.pools[slot10_1] = CourtYardPool.New(slot1_1, slot0, unpack(slot3_1[slot9_1]))
 
 				slot0_2()
-			end), true, true)
+			end)
 		end)
 	end
 
 	for slot9, slot10_1_1 in ipairs(slot4) do
 		table.insert(slot5, function (slot0_2)
-			local slot1
-			slot1 = ResourceMgr.Inst
-
-			slot1:getAssetAsync("Effect/" .. slot10_1_1, "", typeof(Object), UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+			LoadAnyAsync("Effect/" .. slot10_1_1, "", typeof(Object), function (slot0)
 				if slot0_1.exited then
 					return
 				end
 
-				slot0_1.pools[slot10_1_1] = CourtYardEffectPool.New(slot1_1, Object.Instantiate(slot0), 0, 3)
+				slot0_1.pools[slot10_1_1] = CourtYardEffectPool.New(slot1_1, slot0, 0, 3)
 
 				slot0_2()
-			end), true, true)
+			end)
 		end)
 	end
 

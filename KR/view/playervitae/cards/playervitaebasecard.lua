@@ -3,6 +3,10 @@ slot0 = class("PlayerVitaeBaseCard")
 slot1_0 = 160
 slot2_0 = 25
 
+slot0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
 slot0.Ctor = function(slot0, slot1, slot2)
 	slot0.event = slot2
 

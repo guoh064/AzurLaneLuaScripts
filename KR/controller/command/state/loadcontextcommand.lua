@@ -106,7 +106,7 @@ slot0_0.loadScene = function(slot0_1, slot1_1, slot2_1, slot3, slot4_1)
 
 				parallelAsync(underscore.map(slot1, function (slot0_4)
 					return function (slot0)
-						PoolMgr.GetInstance():PreloadUI(slot0_4, slot0)
+						pg.PoolMgr.GetInstance():PreloadAsset("ui/" .. slot0_4, "", nil, true, slot0)
 					end
 				end), slot0)
 			end,

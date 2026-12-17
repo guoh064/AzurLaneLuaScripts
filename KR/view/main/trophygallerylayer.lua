@@ -127,8 +127,6 @@ slot0_0.init = function(slot0_1)
 	slot0_1.cardList.onReturnItem = function(slot0, slot1)
 		slot0_1:onReturnCard(slot0, slot1)
 	end
-
-	slot0_1._loader = AutoLoader.New()
 end
 
 slot0_0.checkTrophyVisible = function(slot0, slot1, slot2, slot3)
@@ -226,12 +224,10 @@ slot0_0.updateTrophyReminderMaterial = function(slot0_1, slot1_1)
 	if checkABExist(slot4) then
 		slot5 = slot0_1._loader
 
-		slot5:LoadBundle(slot4, function (slot0)
-			local slot1
-			slot1 = slot0:LoadAssetSync(slot2_1, typeof(Material), false, false)
-			slot0_1._trophyMatCache[slot2_1] = slot1
+		slot5:GetAsset(slot4, tostring(slot2_1), typeof(Material), true, function (slot0)
+			slot0_1._trophyMatCache[slot2_1] = slot0
 
-			slot1_1:SetTrophyReminderMaterial(slot1)
+			slot1_1:SetTrophyReminderMaterial(slot0)
 		end)
 	end
 end
@@ -555,7 +551,6 @@ end
 
 slot0_0.willExit = function(slot0)
 	local slot3
-	slot0._loader:Clear()
 	pg.EasyRedDotMgr.GetInstance():UnRegisterRedDot(slot0.toggleLoveLetter:Find("tip"))
 
 	slot3 = slot0.rtCountLevelPanel

@@ -242,8 +242,8 @@ slot0_0.setGradeLabel = function(slot0)
 		slot5 = "battlescore/battle_score_" .. slot6 .. "/label_" .. (slot8 or slot6)
 	end
 
-	LoadImageSpriteAsync(slot4, slot2, false)
-	LoadImageSpriteAsync(slot5, slot3, false)
+	LoadImageSpriteAsync(slot4, "", slot2, false)
+	LoadImageSpriteAsync(slot5, "", slot3, false)
 
 	slot10 = slot0.contextData.system
 
@@ -542,7 +542,7 @@ slot0_0.showRewardInfo = function(slot0_1)
 			end) + 1), #slot10 do
 				slot15 = slot10[slot14]
 
-				if PlayerPrefs.GetInt(DISPLAY_SHIP_GET_EFFECT) == 1 or slot15.virgin or ShipRarity.Purple <= slot15:getRarity() then
+				if SettingsConst.GetConfigSettingsActivate(SettingsConst.ShowOnRepeatShip) or slot15.virgin or ShipRarity.Purple <= slot15:getRarity() then
 					slot0_1:emit(BattleResultMediator.GET_NEW_SHIP, slot15, slot2_1, slot7 and not slot15.virgin and 3 or nil)
 					coroutine.yield()
 				end
@@ -727,7 +727,7 @@ slot0_0.displayShips = function(slot0_1)
 			slot28 = slot19:Find("result/type")
 			slot19:Find("result/mask/icon"):GetComponent(typeof(Image)).sprite = LoadSprite("herohrzicon/" .. slot15:getPainting())
 
-			setImageSprite(slot28, GetSpriteFromAtlas("shiptype", shipType2print(slot15:getShipType())), true)
+			setImageSprite(slot28, LoadSprite("shiptype", shipType2print(slot15:getShipType())), true)
 			slot0_1:setAtkAnima(slot19, slot20, slot3[slot15.id].output / slot5, slot5, slot4 and slot15.id == slot4.id, slot3[slot15.id].output, slot3[slot15.id].kill_count)
 
 			slot31 = nil
@@ -935,7 +935,11 @@ slot0_0.showPainting = function(slot0_1)
 		slot0_1.paintingName = slot4:getPainting()
 		slot5_1 = slot4:getCVIntimacy()
 
-		setPaintingPrefabAsync(slot0_1._painting, slot0_1.paintingName, "jiesuan", function ()
+		slot0_1._loader:GetPaintingPrefab({
+			slot0_1._painting,
+			slot0_1.paintingName,
+			"jiesuan"
+		}, true, function ()
 			if findTF(slot0_1._painting, "fitter").childCount > 0 then
 				ShipExpressionHelper.SetExpression(findTF(slot0_1._painting, "fitter"):GetChild(0), slot0_1.paintingName, "win_mvp", slot5_1)
 			end
@@ -1225,10 +1229,6 @@ slot0_0.willExit = function(slot0)
 	slot0._atkFuncs = nil
 
 	LeanTween.cancel(go(slot0._tf))
-
-	if slot0.paintingName then
-		retPaintingPrefab(slot0._painting, slot0.paintingName)
-	end
 
 	if slot0._rightTimer then
 		slot0._rightTimer:Stop()

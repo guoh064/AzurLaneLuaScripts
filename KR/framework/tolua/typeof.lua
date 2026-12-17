@@ -6,30 +6,22 @@ slot3_0 = tolua.findtype
 
 typeof = function(slot0)
 	local slot1, slot2
-	slot1 = slot0_0(slot0)
-	slot2 = nil
+	if slot1_0[slot0] then
+		return slot1_0[slot0]
+	end
 
-	if slot1 == "table" then
-		slot2 = slot1_0[slot0]
+	slot1 = nil
+	slot2 = slot0_0(slot0)
 
-		if slot2 == nil then
-			slot2 = slot2_0(slot0)
-			slot1_0[slot0] = slot2
-		end
-	elseif slot1 == "string" then
-		slot2 = slot1_0[slot0]
-
-		if slot2 == nil then
-			slot2 = slot3_0(slot0)
-			slot1_0[slot0] = slot2
-		end
+	if slot2 == "table" then
+		slot1 = slot2_0(slot0)
+		slot1_0[slot0] = slot1
+	elseif slot2 == "string" then
+		slot1 = slot3_0(slot0)
+		slot1_0[slot0] = slot1
 	else
-		error(debug.traceback("attemp to call typeof on type " .. slot1))
+		error(debug.traceback("attemp to call typeof on type " .. slot2))
 	end
 
-	if slot2 == nil then
-		warning(slot2)
-	end
-
-	return slot2
+	return slot1
 end

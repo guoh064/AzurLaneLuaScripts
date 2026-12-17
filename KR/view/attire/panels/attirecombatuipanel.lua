@@ -26,7 +26,7 @@ slot2_0 = function(slot0_1, slot1_1)
 				setActive(slot0.empty, false)
 			end
 
-			LoadImageSpriteAsync("combatuistyle/" .. slot1:getConfig("icon"), slot0.icon, true)
+			LoadImageSpriteAsync("combatuistyle/" .. slot1:getConfig("icon"), "", slot0.icon, true)
 			setScrollText(slot0.nameTxt, slot1:getConfig("name"))
 			setText(slot0.descTxt, slot1:getConfig("desc"))
 			setText(slot0.conditionTxt, slot1:getConfig("unlock"))
@@ -37,7 +37,7 @@ slot2_0 = function(slot0_1, slot1_1)
 			setActive(slot0.tags[1], slot1:isNew())
 			setActive(slot0.crossPrint, not slot3 and math.fmod(slot4 + 1, slot5) ~= 0)
 			setActive(slot0.notOwn, not slot1:isOwned())
-			slot1_1:GetSpriteQuiet("ui/combatskinrare", string.format("rare_%s", slot1:getConfig("rare")), findTF(slot0._go, "info/rareImage"))
+			slot1_1:GetImageSprite("ui/combatskinrare", string.format("rare_%s", slot1:getConfig("rare")), findTF(slot0._go, "info/rareImage"))
 			slot0.toggleList:align(#slot1:getConfig("rare_display"))
 		end,
 		UpdateClick = function (slot0)
@@ -90,8 +90,8 @@ slot2_0 = function(slot0_1, slot1_1)
 				slot3_3 = slot0_2.uiStyle:getConfig("rare_display")
 				slot4 = slot3_3[slot1_3 + 1]
 
-				slot1_1:GetSpriteQuiet("ui/combatskinrare", CombatSkinConst.TYPE_ICON_NAME[slot4], findTF(slot2_3, "on"))
-				slot1_1:GetSpriteQuiet("ui/combatskinrare", string.format("%s_unselected", CombatSkinConst.TYPE_ICON_NAME[slot4]), findTF(slot2_3, "off"))
+				slot1_1:GetImageSprite("ui/combatskinrare", CombatSkinConst.TYPE_ICON_NAME[slot4], findTF(slot2_3, "on"))
+				slot1_1:GetImageSprite("ui/combatskinrare", string.format("%s_unselected", CombatSkinConst.TYPE_ICON_NAME[slot4]), findTF(slot2_3, "off"))
 				onToggle(slot0_2, slot2_3, function (slot0)
 					setText(slot0_2.tipsText, i18n("battleui_display" .. slot3_3[slot1_3 + 1]))
 					setLocalPosition(slot0_2.tipsGo, findTF(slot0_2._go, "info"):InverseTransformPoint(slot2_3.transform.position) + Vector3(24, 46, 0))
@@ -181,8 +181,6 @@ slot0_0.OnInit = function(slot0_1)
 	onButton(slot0_1, slot0_1.preview, function ()
 		slot0_1:onBackPressed()
 	end)
-
-	slot0_1.loader = AutoLoader.New()
 end
 
 slot0_0.getUIName = function(slot0)
@@ -195,7 +193,7 @@ end
 
 slot0_0.OnInitItem = function(slot0_1, slot1)
 	local slot2_1
-	slot2_1 = slot2_0(slot1, slot0_1.loader)
+	slot2_1 = slot2_0(slot1, slot0_1._loader)
 	slot0_1.cards[slot1] = slot2_1
 
 	onButton(slot0_1, slot2_1._go, function ()
@@ -312,7 +310,6 @@ slot0_0.onBackPressed = function(slot0)
 end
 
 slot0_0.OnDestroy = function(slot0)
-	slot0.loader:Clear()
 end
 
 return slot0_0

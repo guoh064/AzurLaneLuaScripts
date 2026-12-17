@@ -304,7 +304,7 @@ slot0_0.UpdatePlace = function(slot0_1, slot1, slot2_1)
 	slot3_1 = slot0_1.placeList[slot1 + 1]
 	slot2_1.name = slot1 + 1
 
-	setImageSprite(slot2_1:Find("info/icon"), GetSpriteFromAtlas("ui/townui_atlas", slot3_1:GetIcon()), true)
+	setImageSprite(slot2_1:Find("info/icon"), LoadSprite("ui/townui_atlas", slot3_1:GetIcon()), true)
 	setText(slot2_1:Find("info/name"), slot3_1:GetName())
 	setText(slot2_1:Find("info/gold/Text"), slot3_1:GetEffectStr())
 	seriesAsync({

@@ -127,8 +127,7 @@ slot39_0 = function(slot0_1, slot1_1, slot2_1)
 			slot0_2._workerTf = slot1_1
 			slot1_2 = "jiu-work"
 			slot5 = true
-
-			PoolMgr.GetInstance():GetSpineChar(slot1_2, slot5, function (slot0)
+			slot0_2.requestGift = slot0_2._loader:GetSpineChar(slot1_2, slot5, function (slot0)
 				local slot1
 				slot0.transform.localScale = Vector3.one
 				slot0.transform.localPosition = Vector3.zero
@@ -144,7 +143,6 @@ slot39_0 = function(slot0_1, slot1_1, slot2_1)
 
 				slot0_2:changeWorkerAction(slot20_0, 0, nil)
 			end)
-
 			slot0_2.selectedGifts = {}
 			slot0_2.gifts = {}
 			slot0_2.delegateGifts = {}
@@ -290,7 +288,11 @@ slot39_0 = function(slot0_1, slot1_1, slot2_1)
 				slot0.delegateGifts = {}
 			end
 
-			PoolMgr.GetInstance():ReturnSpineChar(slot0.wokerSpine.name, slot0.wokerSpine.model)
+			if slot0.requestGift then
+				slot0._loader:CancelRequest(slot0.requestGift)
+
+				slot0.requestGift = nil
+			end
 		end
 	}
 
@@ -315,11 +317,13 @@ slot40_0 = function(slot0_1, slot1_1, slot2_1)
 			slot0.wantedData = {}
 		end,
 		createIdol = function (slot0_2, slot1_2, slot2_2)
-			if slot0_2.modelData.model then
-				PoolMgr.GetInstance():ReturnSpineChar(slot0_2.modelData.id, slot0_2.modelData.model)
+			if slot0_2.requestIdol then
+				slot0_2._loader:CancelRequest(slot0_2.requestIdol)
+
+				slot0_2.requestIdol = nil
 			end
 
-			PoolMgr.GetInstance():GetSpineChar(Ship.New({
+			slot0_2.requestIdol = slot0_2._loader:GetSpineChar(Ship.New({
 				configId = slot1_2,
 				skin_id = slot2_2
 			}):getPrefab(), true, function (slot0)
@@ -390,8 +394,7 @@ slot40_0 = function(slot0_1, slot1_1, slot2_1)
 
 			slot2_2 = slot0.fans[#slot0.fans]
 			slot3_2 = "jiu-fan" .. math.random(1, 4)
-
-			PoolMgr.GetInstance():GetSpineChar(slot3_2, true, function (slot0)
+			slot2_2.request = slot0._loader:GetSpineChar(slot3_2, true, function (slot0)
 				local slot1
 				slot0.transform.localScale = Vector3.one
 				slot0.transform.localPosition = Vector3.zero
@@ -440,9 +443,14 @@ slot40_0 = function(slot0_1, slot1_1, slot2_1)
 			return nil
 		end,
 		clearFans = function (slot0)
-			for slot4 = 1, #slot0.fans do
-				PoolMgr.GetInstance():ReturnSpineChar(slot0.fans[slot4].modelData.modelName, slot0.fans[slot4].modelData.model)
-				Destroy(slot0.fans[slot4].tf)
+			for slot4, slot5 in ipairs(slot0.fans) do
+				if slot5.request then
+					slot0._loader:CancelRequest(slot5.request)
+
+					slot5.request = nil
+				end
+
+				Destroy(slot5.tf)
 			end
 
 			slot0.fans = {}
@@ -600,7 +608,12 @@ slot40_0 = function(slot0_1, slot1_1, slot2_1)
 			end
 
 			slot0_2:changeFansAction(slot1_2, slot4, 1, function ()
-				PoolMgr.GetInstance():ReturnSpineChar(slot1_2.modelData.modelName, slot1_2.modelData.model)
+				if slot1_2.request then
+					slot0_2._loader:CancelRequest(slot1_2.request)
+
+					slot1_2.request = nil
+				end
+
 				slot0_2._event:emit(slot12_0, slot2_2)
 				Destroy(slot1_2.tf)
 				slot3_2()
@@ -612,8 +625,10 @@ slot40_0 = function(slot0_1, slot1_1, slot2_1)
 			slot0.wantedData = {}
 		end,
 		destroy = function (slot0)
-			if slot0.modelData then
-				PoolMgr.GetInstance():ReturnSpineChar(slot0.modelData.id, slot0.modelData.model)
+			if slot0.requestIdol then
+				slot0._loader:CancelRequest(slot0.requestIdol)
+
+				slot0.requestIdol = nil
 			end
 		end
 	}
@@ -908,12 +923,12 @@ slot0_0.initUI = function(slot0_1)
 
 		slot8 = slot6
 
-		GetSpriteFromAtlasAsync("ui/minigameui/idolmasterui_atlas", "tx_" .. slot8, function (slot0)
+		LoadSpriteAsync("ui/minigameui/idolmasterui_atlas", "tx_" .. slot8, function (slot0)
 			setImageSprite(findTF(slot7_1, "state_open/icon"), slot0, true)
 			setImageSprite(findTF(slot7_1, "state_clear/icon"), slot0, true)
 			setImageSprite(findTF(slot7_1, "state_current/icon"), slot0, true)
 		end)
-		GetSpriteFromAtlasAsync("ui/minigameui/idolmasterui_atlas", "battleDesc" .. slot8, function (slot0)
+		LoadSpriteAsync("ui/minigameui/idolmasterui_atlas", "battleDesc" .. slot8, function (slot0)
 			setImageSprite(findTF(slot7_1, "state_open/buttomDesc"), slot0, true)
 			setImageSprite(findTF(slot7_1, "state_clear/buttomDesc"), slot0, true)
 			setImageSprite(findTF(slot7_1, "state_current/buttomDesc"), slot0, true)

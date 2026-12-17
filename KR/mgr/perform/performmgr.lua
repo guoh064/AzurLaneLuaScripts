@@ -33,36 +33,42 @@ slot0_0.Init = function(slot0, slot1)
 	end
 end
 
-slot0_0.CheckLoad = function(slot0_1, slot1_1)
-	seriesAsync({
-		function (slot0_2)
-			if not slot0_1._go then
-				PoolMgr.GetInstance():GetUI("PerformUI", true, function (slot0)
-					slot0_1._go = slot0
-					slot0_1._tf = tf(slot0_1._go)
-					slot0_1.UIOverlay = GameObject.Find("Overlay/UIOverlay")
+slot0_0.CheckLoad = function(slot0_1, slot1)
+	local slot2
+	slot2 = {}
+	slot0_1.callbacks = slot0_1.callbacks or {}
 
-					slot0_1._go.transform:SetParent(slot0_1.UIOverlay.transform, false)
+	table.insert(slot0_1.callbacks, slot1)
 
-					slot0_1.cpkPlayer = CpkPerformPlayer.New(findTF(slot0_1._tf, "window_cpk"))
-					slot0_1.dialoguePlayer = DialoguePerformPlayer.New(findTF(slot0_1._tf, "window_dialogue"))
-					slot0_1.picturePlayer = PictruePerformPlayer.New(findTF(slot0_1._tf, "window_picture"))
-					slot0_1.storyPlayer = StoryPerformPlayer.New(findTF(slot0_1._tf, "window_story"))
+	if not slot0_1.request then
+		table.insert(slot2, function (slot0_2)
+			slot0_1.request = pg.AutoLoaderMgr.GetInstance():GetBaseLoader():GetPrefab("ui/PerformUI", "", true, function (slot0)
+				slot0_1._go = slot0
+				slot0_1._tf = tf(slot0_1._go)
+				slot0_1.UIOverlay = GameObject.Find("Overlay/UIOverlay")
 
-					setActive(slot0_1._go, false)
+				slot0_1._go.transform:SetParent(slot0_1.UIOverlay.transform, false)
 
-					slot0_1.status = slot2_0
+				slot0_1.cpkPlayer = CpkPerformPlayer.New(findTF(slot0_1._tf, "window_cpk"))
+				slot0_1.dialoguePlayer = DialoguePerformPlayer.New(findTF(slot0_1._tf, "window_dialogue"))
+				slot0_1.picturePlayer = PictruePerformPlayer.New(findTF(slot0_1._tf, "window_picture"))
+				slot0_1.storyPlayer = StoryPerformPlayer.New(findTF(slot0_1._tf, "window_story"))
 
-					slot0_2()
-				end)
-			else
+				setActive(slot0_1._go, false)
+
+				slot0_1.status = slot2_0
+
 				slot0_2()
-			end
+			end)
+		end)
+	end
+
+	seriesAsync(slot2, function ()
+		for slot3, slot4 in ipairs(slot0_1.callbacks) do
+			existCall(slot4)
 		end
-	}, function ()
-		if slot1_1 then
-			slot1_1()
-		end
+
+		slot0_1.callbacks = {}
 	end)
 end
 
@@ -271,8 +277,16 @@ slot0_0.Hide = function(slot0)
 	slot0.status = slot6_0
 end
 
+slot0_0.ClearRequest = function(slot0)
+	if slot0.request then
+		pg.AutoLoaderMgr.GetInstance():GetBaseLoader():CancelRequest(slot0.request)
+
+		slot0.request = nil
+	end
+end
+
 slot0_0.Quit = function(slot0)
-	Object.Destroy(slot0._go)
+	slot0:ClearRequest()
 
 	slot0._go = nil
 	slot0._tf = nil

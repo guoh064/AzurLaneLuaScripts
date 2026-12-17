@@ -177,7 +177,7 @@ slot0_0.showCountStart = function(slot0_1, slot1_1)
 		seriesAsync({
 			function (slot0_3)
 				local slot1
-				GetSpriteFromAtlasAsync(RollingBallConst.ui_atlas, "count_" .. slot1_2, function (slot0)
+				LoadSpriteAsync(RollingBallConst.ui_atlas, "count_" .. slot1_2, function (slot0)
 					setImageSprite(slot2_2, slot0, true)
 				end)
 

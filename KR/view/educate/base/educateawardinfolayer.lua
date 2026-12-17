@@ -189,7 +189,7 @@ slot0_0.showPolaroidAnim = function(slot0_1)
 
 	slot2 = pg.child_polaroid[slot0_1.showPolaroidDrops[slot0_1.polaroidIndex].id]
 
-	LoadImageSpriteAsync("educatepolaroid/" .. slot2.pic, slot0_1.polaroidIconTF)
+	LoadImageSpriteAsync("educatepolaroid/" .. slot2.pic, "", slot0_1.polaroidIconTF)
 	setText(slot0_1.polaroidDescTF, slot2.title)
 
 	slot3 = {}

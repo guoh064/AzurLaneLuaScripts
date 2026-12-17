@@ -162,7 +162,7 @@ end
 slot0_0.InitDevingItem = function(slot0)
 	local slot1, slot3, slot4, slot5, slot6, slot7, slot8, slot9, slot10, slot11
 	slot1 = slot0.activityGroup
-	slot0.inDevelopmentIcon.sprite = GetSpriteFromAtlas("GuildTechnology", slot1.id)
+	slot0.inDevelopmentIcon.sprite = LoadSprite("GuildTechnology", slot1.id)
 	slot0.inDevelopmentName.text = slot1:getConfig("name")
 	slot3 = slot1:bindConfigTable()
 	slot4 = slot3[slot1.pid].next_tech

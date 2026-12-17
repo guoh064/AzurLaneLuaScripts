@@ -24,10 +24,6 @@ slot0_0.PrepareBase = function(slot0, slot1)
 end
 
 slot0_0.DestroyGO = function(slot0)
-	if slot0.loader then
-		slot0.loader:ClearRequests()
-	end
-
 	if not IsNil(slot0.go) then
 		Destroy(slot0.go)
 
@@ -41,6 +37,8 @@ slot0_0.Update = function(slot0)
 end
 
 slot0_0.Clear = function(slot0)
+	slot0:ClearLoader()
+
 	slot0.parent = nil
 	slot0.info = nil
 

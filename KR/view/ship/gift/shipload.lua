@@ -1,5 +1,9 @@
 slot0 = class("ShipLoad")
 
+slot0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
 slot0.Ctor = function(slot0, slot1, slot2, slot3)
 	slot0.meshImageList = {}
 	slot0.meshCallback = slot1
@@ -33,7 +37,7 @@ slot0.LoadShip = function(slot0_1, slot1, slot2, slot3)
 		end
 
 		slot0_1.spinePaintingClass = SpinePainting.New(SpinePainting.GenerateData(slot3), function (slot0)
-			if slot0_1.exit == ture then
+			if slot0_1.exit == true then
 				return
 			end
 
@@ -44,29 +48,20 @@ slot0.LoadShip = function(slot0_1, slot1, slot2, slot3)
 	end
 end
 
-slot0.LoadMeshShip = function(slot0_1, slot1_1, slot2_1)
-	local slot4, slot3_1
-	slot3_1 = slot0_1:GetShipPaintingName(slot1_1)
-	slot4 = PoolMgr
-	slot4 = slot4:GetInstance()
-
-	slot4:GetPainting(slot3_1, true, function (slot0)
-		if slot0_1.exit then
-			slot0_1:ReturnPainting(slot1_1)
-
-			return
-		end
-
-		slot0_1.meshImageList[slot3_1] = slot0
-
-		slot2_1(slot0)
-	end)
+slot0.LoadMeshShip = function(slot0, slot1, slot2)
+	slot3 = slot0:GetShipPaintingName(slot1)
+	slot0.meshImageList[slot3] = slot0:GetLoader():GetPainting(slot3, true, slot2)
 end
 
 slot0.ReturnPainting = function(slot0, slot1)
+	local slot2
 	slot2 = slot0:GetShipPaintingName(slot1)
 
-	PoolMgr.GetInstance():ReturnPainting(slot0.paintingName, slot0.actorPainting)
+	if slot0.meshImageList[slot2] then
+		slot0:GetLoader():CancelRequest(slot0.meshImageList[slot2])
+
+		slot0.meshImageList[slot2] = nil
+	end
 end
 
 slot0.GetLive2dClass = function(slot0)
@@ -97,7 +92,7 @@ end
 
 slot0.ClearShip = function(slot0)
 	for slot4, slot5 in pairs(slot0.meshImageList) do
-		PoolMgr.GetInstance():ReturnPainting(slot4, slot5)
+		slot0:GetLoader():CancelRequest(slot5)
 	end
 
 	slot0.meshImageList = {}

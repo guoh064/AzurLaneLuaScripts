@@ -16,9 +16,8 @@ end
 
 slot0_0.Init = function(slot0_1, ...)
 	local slot1
-	slot1 = PoolMgr.GetInstance()
-
-	slot1:GetUI(slot0_1:GetUIName(), true, function (slot0)
+	slot1 = slot0_1:GetLoader()
+	slot0_1.requestUI = slot1:GetPrefab("ui/" .. slot0_1:GetUIName(), "", true, function (slot0)
 		slot0_1._go = slot0
 		slot0_1._tf = slot0.transform
 
@@ -67,7 +66,11 @@ slot0_0.Hide = function(slot0)
 end
 
 slot0_0.OnDispose = function(slot0)
-	PoolMgr.GetInstance():ReturnUI(slot0:GetUIName(), slot0._go)
+	if slot0.requestUI then
+		slot0:GetLoader():CancelRequest(slot0.requestUI)
+
+		slot0.requestUI = nil
+	end
 end
 
 return slot0_0

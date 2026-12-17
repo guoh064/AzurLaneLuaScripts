@@ -154,7 +154,7 @@ slot0.OnInit = function(slot0_1)
 		skin_id = 502010,
 		configId = 502011
 	})
-	slot3 = PoolMgr.GetInstance()
+	slot3 = slot0_1._loader
 
 	slot3:GetSpineChar(slot1:getPrefab(), true, function (slot0)
 		slot0_1.model = slot0
@@ -410,7 +410,7 @@ end
 
 slot0.updateCoupletWord = function(slot0)
 	local slot2, slot7, slot8, slot9, slot11, slot16
-	setImageSprite(slot0.coupletUpImg, GetSpriteFromAtlas(slot7_0, "couplet_" .. slot0.coupletIndex .. "_list"))
+	setImageSprite(slot0.coupletUpImg, LoadSprite(slot7_0, "couplet_" .. slot0.coupletIndex .. "_list"))
 	setActive(slot0.coupletUpContents, slot0.coupletUnLock)
 	setActive(slot0.coupletUpLock, not slot0.coupletUnLock)
 
@@ -429,7 +429,7 @@ slot0.updateCoupletWord = function(slot0)
 		slot7.swapIndex = slot8
 		slot7.tf.anchoredPosition = slot0:getWordPosition(slot8)
 
-		setImageSprite(findTF(slot7.tf, "img"), GetSpriteFromAtlas(slot7_0, "couplet_" .. slot0.coupletIndex .. "_" .. slot7.index), true)
+		setImageSprite(findTF(slot7.tf, "img"), LoadSprite(slot7_0, "couplet_" .. slot0.coupletIndex .. "_" .. slot7.index), true)
 
 		slot9 = false
 		slot11 = slot0.coupletDatas[slot0.coupletIndex].repeated_jp
@@ -595,10 +595,6 @@ slot0.OnDestroy = function(slot0)
 		slot0.timer:Stop()
 
 		slot0.timer = nil
-	end
-
-	if slot0.model then
-		PoolMgr.GetInstance():ReturnSpineChar(502011, slot0.model)
 	end
 
 	slot0:clearTween()

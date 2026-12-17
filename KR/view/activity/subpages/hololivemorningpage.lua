@@ -136,7 +136,7 @@ slot0.updateTaskPanel = function(slot0_1)
 	slot0_1.countText = slot0_1.backBtn:Find("RedPoint/Text")
 	slot0_1.helpBtn2 = slot0_1.taskPanel:Find("HelpBtn")
 
-	LoadSpriteAtlasAsync("ui/activityuipage/hololivemorningpage", "img_char_" .. slot0_1.curShipGroupID, function (slot0)
+	LoadSpriteAsync("ui/activityuipage/hololivemorningpage", "img_char_" .. slot0_1.curShipGroupID, function (slot0)
 		if slot0_1.curShipGroupID == 1050001 then
 			rtf(slot0_1.charImg).sizeDelta = Vector2(1058, 714)
 
@@ -153,7 +153,7 @@ slot0.updateTaskPanel = function(slot0_1)
 			setImageSprite(slot0_1.charImg, slot0, true)
 		end
 	end)
-	LoadSpriteAtlasAsync("ui/activityuipage/hololivemorningpage", "img_name_" .. slot0_1.curShipGroupID, function (slot0)
+	LoadSpriteAsync("ui/activityuipage/hololivemorningpage", "img_name_" .. slot0_1.curShipGroupID, function (slot0)
 		setImageSprite(slot0_1.nameImg, slot0, true)
 	end)
 

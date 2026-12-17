@@ -137,9 +137,8 @@ slot0_0.init = function(slot0_1)
 	slot0_1.cPos = slot0_1._tf:Find("content/pos/c_pos").anchoredPosition
 	slot0_1.missPos = slot0_1._tf:Find("content/pos/miss_pos").anchoredPosition
 	slot0_1.backBtn = slot0_1.content:Find("back_btn")
-	slot0_1.autoLoader = AutoLoader.New()
 
-	slot0_1.autoLoader:LoadSprite("ui/minigameui/qtegameuiasync_atlas", "background", slot0_1.gameBg, false)
+	slot0_1._loader:GetImageSprite("ui/minigameui/qtegameuiasync_atlas", "background", slot0_1.gameBg, false)
 end
 
 slot0_0.didEnter = function(slot0_1)
@@ -627,9 +626,9 @@ slot0_0.loadXGM = function(slot0_1, slot1_1)
 	if slot0_1.xgm then
 		slot1_1()
 	else
-		slot2 = slot0_1.autoLoader
+		slot2 = slot0_1._loader
 
-		slot2:LoadPrefab("ui/minigameui/qtegameuiasync_atlas", "xiongguimao", function (slot0)
+		slot2:GetPrefab("ui/minigameui/qtegameuiasync_atlas", "xiongguimao", true, function (slot0)
 			slot0_1.xgm = tf(slot0)
 			slot0_1.xgmSpine = slot0_1.xgm:GetComponent("SpineAnimUI")
 			slot0_1.xgmSklGraphic = slot0_1.xgm:GetComponent("SkeletonGraphic")
@@ -666,7 +665,7 @@ slot0_0.loadGuinu = function(slot0_1, slot1_1)
 	if slot0_1.guinuChar then
 		slot1_1()
 	else
-		slot2 = slot0_1.autoLoader
+		slot2 = slot0_1._loader
 
 		slot2:GetSpine("guinu_2", function (slot0)
 			slot0_1.guinuChar = slot0
@@ -700,7 +699,7 @@ slot0_0.setXgmAction = function(slot0, slot1)
 		return
 	end
 
-	slot0.xgmSklGraphic.timeScale = slot0.xgmAnimLength[slot1] / slot0.xgmAnimTargetLength[slot1]
+	slot0.xgmSklGraphic.skeletonAnimation.timeScale = slot0.xgmAnimLength[slot1] / slot0.xgmAnimTargetLength[slot1]
 
 	slot0.xgmSpine:SetAction(slot1, 0)
 end
@@ -710,19 +709,19 @@ slot0_0.setGuinuAction = function(slot0, slot1)
 		return
 	end
 
-	slot0.guinuSklGraphic.timeScale = slot0.guinuAnimLength[slot1] / slot0.guinuAnimTargetLength[slot1]
+	slot0.guinuSklGraphic.skeletonAnimation.timeScale = slot0.guinuAnimLength[slot1] / slot0.guinuAnimTargetLength[slot1]
 
 	slot0.guinuChar:SetAction(slot1, 0)
 end
 
 slot0_0.setBucketAAction = function(slot0, slot1)
-	slot0.bucketAGraphic.timeScale = slot0.bucketAAnimLength[slot1] / slot0.bucketAAnimTargetLength[slot1]
+	slot0.bucketAGraphic.skeletonAnimation.timeScale = slot0.bucketAAnimLength[slot1] / slot0.bucketAAnimTargetLength[slot1]
 
 	slot0.bucketASpine:SetAction(slot1, 0)
 end
 
 slot0_0.setBucketBAction = function(slot0, slot1)
-	slot0.bucketBGraphic.timeScale = slot0.bucketBAnimLength[slot1] / slot0.bucketBAnimTargetLength[slot1]
+	slot0.bucketBGraphic.skeletonAnimation.timeScale = slot0.bucketBAnimLength[slot1] / slot0.bucketBAnimTargetLength[slot1]
 
 	slot0.bucketBSpine:SetAction(slot1, 0)
 end
@@ -748,9 +747,9 @@ slot0_0.showBucketAEffect = function(slot0_1)
 	end
 
 	if #slot0_1.aEffectList == 0 then
-		slot2 = slot0_1.autoLoader
+		slot2 = slot0_1._loader
 
-		slot2:LoadPrefab("effect/xinnianyouxi_baozha", nil, function (slot0)
+		slot2:GetPrefab("effect/xinnianyouxi_baozha", "", true, function (slot0)
 			slot0_1.aEffectList[#slot0_1.aEffectList + 1] = tf(slot0)
 
 			slot1_1()
@@ -1006,8 +1005,6 @@ slot0_0.willExit = function(slot0)
 	slot0.xgmSklGraphic = nil
 	slot0.guinuChar = nil
 	slot0.guinuSklGraphic = nil
-
-	slot0.autoLoader:Clear()
 end
 
 return slot0_0

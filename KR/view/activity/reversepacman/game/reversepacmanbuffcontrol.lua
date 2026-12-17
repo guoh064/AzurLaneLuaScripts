@@ -112,7 +112,7 @@ slot0.UpdataBuffTpl = function(slot0_1, slot1_1, slot2_1)
 	slot3 = pg.activity_chasing_skill[slot1_1]
 
 	setText(slot2_1:Find("name"), slot3.name)
-	LoadImageSpriteAsync(slot3.icon, slot2_1:Find("icon"))
+	LoadImageSpriteAsync(slot3.icon, "", slot2_1:Find("icon"))
 
 	slot4_1 = slot0_1.buffCntDic[slot1_1]
 

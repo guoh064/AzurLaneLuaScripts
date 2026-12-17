@@ -249,9 +249,9 @@ slot0.updateCharge = function(slot0_1, slot1_1, slot2_1, slot3)
 		setActive(slot0_1.rmb, false)
 	end
 
-	slot0_1.iconTF.sprite = GetSpriteFromAtlas("chargeicon/1", "")
+	slot0_1.iconTF.sprite = LoadSprite("chargeicon/1", "")
 
-	LoadSpriteAsync("chargeicon/" .. slot1_1:getConfig("picture"), function (slot0)
+	LoadSpriteAsync("chargeicon/" .. slot1_1:getConfig("picture"), "", function (slot0)
 		if slot0 and not IsNil(slot0_1.iconTF) then
 			slot0_1.iconTF.sprite = slot0
 
@@ -279,7 +279,7 @@ slot0.UpdateShipIcon = function(slot0_1, slot1)
 	slot5 = ShopConst.GetShopConfig(slot3).effect_args[1]
 
 	assert(slot5)
-	LoadSpriteAsync("qicon/" .. pg.ship_skin_template[slot5].prefab, function (slot0)
+	LoadSpriteAsync("qicon/" .. pg.ship_skin_template[slot5].prefab, "", function (slot0)
 		if slot0 and not IsNil(slot0_1.shipIcon) then
 			slot2_1.sprite = slot0
 		end
@@ -413,9 +413,9 @@ slot0.updateGemItem = function(slot0_1, slot1_1, slot2_1)
 			end
 		end
 
-		slot0_1.iconTF.sprite = GetSpriteFromAtlas("chargeicon/1", "")
+		slot0_1.iconTF.sprite = LoadSprite("chargeicon/1", "")
 
-		LoadSpriteAsync(slot10.icon, function (slot0)
+		LoadSpriteAsync(slot10.icon, "", function (slot0)
 			if slot0 and not IsNil(slot0_1.iconTF) then
 				slot0_1.iconTF.sprite = slot0
 

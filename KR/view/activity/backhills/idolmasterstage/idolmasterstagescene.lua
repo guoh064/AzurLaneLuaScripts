@@ -30,7 +30,6 @@ slot0_0.init = function(slot0)
 		slot0.map_middle
 	}
 	slot0.graphPath = GraphPath.New(import("GameCfg.BackHillGraphs.IdolMasterStageGraph"))
-	slot0.loader = AutoLoader.New()
 end
 
 slot0_0.didEnter = function(slot0_1)

@@ -41,14 +41,14 @@ slot0_0.preload = function(slot0_1, slot1)
 
 	parallelAsync({
 		function (slot0)
-			GetSpriteFromAtlasAsync("bg/star_level_bg_" .. slot2_1:rarity2bgPrintForGet(), "", slot0)
+			LoadSpriteAsync("bg/star_level_bg_" .. slot2_1:rarity2bgPrintForGet(), "", slot0)
 		end,
 		function (slot0)
 			if slot0_1.exited then
 				return
 			end
 
-			PoolMgr.GetInstance():PreloadUI("ShipDetailView", slot0)
+			pg.PoolMgr.GetInstance():PreloadAsset("ui/ShipDetailView", "", nil, true, slot0)
 		end
 	}, slot1)
 end
@@ -339,7 +339,7 @@ slot0_0.initPages = function(slot0_1)
 	onButton(slot0_1, slot0_1.shipName, function ()
 		local slot0, slot1
 		if slot0_1.shipVO.propose and not slot0_1.shipVO:IsXIdol() then
-			if not pg.PushNotificationMgr.GetInstance():isEnableShipName() then
+			if not SettingsConst.GetConfigSettingsActivate(SettingsConst.DisplayCustomShipName) then
 				pg.TipsMgr.GetInstance():ShowTips(i18n("word_rename_switch_tip"))
 
 				return
@@ -547,10 +547,39 @@ slot0_0.openHelpPage = function(slot0, slot1)
 end
 
 slot0_0.showAwakenCompleteAni = function(slot0_1, slot1_1)
-	local slot3, slot4, slot2_1
-	slot2_1 = function()
-		local slot0_2
-		slot0_1.awakenAni:SetActive(true)
+	local slot2, slot3
+	slot2 = {}
+	slot3 = slot0_1._tf:Find("AwakenCompleteWindows(Clone)")
+
+	if slot3 then
+		slot0_1.awakenAni = go(slot3)
+	end
+
+	if not slot0_1.awakenAni then
+		table.insert(slot2, function (slot0_2)
+			local slot2
+			if slot0_1.requestAwaken then
+				slot0_1._loader:CancelRequest(slot0_1.requestAwaken)
+
+				slot0_1.requestAwaken = nil
+			end
+
+			slot2 = slot0_1._loader
+			slot0_1.requestAwaken = slot2:GetPrefab("ui/AwakenCompleteWindows", "", true, function (slot0)
+				slot0:SetActive(true)
+
+				slot0_1.awakenAni = slot0
+
+				slot0_2()
+			end)
+		end)
+	end
+
+	seriesAsync(slot2, function ()
+		local slot1, slot0_2
+		slot0_2 = slot0_1.awakenAni
+
+		slot0_2:SetActive(true)
 
 		slot0_1.awakenPlay = true
 
@@ -559,37 +588,21 @@ slot0_0.showAwakenCompleteAni = function(slot0_1, slot1_1)
 		end)
 
 		slot0_2 = tf(slot0_1.awakenAni)
+		slot1 = pg.UIMgr.GetInstance()
 
-		pg.UIMgr.GetInstance():BlurPanel(slot0_2)
+		slot1:BlurPanel(slot0_2)
 		setText(slot0_2:Find("window/desc"), slot1_1)
-		slot0_2:GetComponent("DftAniEvent"):SetEndEvent(function (slot0)
+
+		slot1 = slot0_2:GetComponent("DftAniEvent")
+
+		slot1:SetEndEvent(function (slot0)
 			slot0_1.awakenAni:GetComponent("Animator"):SetBool("endFlag", false)
 			pg.UIMgr.GetInstance():UnOverlayPanel(slot0_2, slot0_1.common)
 			slot0_1.awakenAni:SetActive(false)
 
 			slot0_1.awakenPlay = false
 		end)
-	end
-
-	slot3 = slot0_1._tf:Find("AwakenCompleteWindows(Clone)")
-
-	if slot3 then
-		slot0_1.awakenAni = go(slot3)
-	end
-
-	if not slot0_1.awakenAni then
-		slot4 = PoolMgr.GetInstance()
-
-		slot4:GetUI("AwakenCompleteWindows", true, function (slot0)
-			slot0:SetActive(true)
-
-			slot0_1.awakenAni = slot0
-
-			slot2_1()
-		end)
-	else
-		slot2_1()
-	end
+	end)
 end
 
 slot0_0.updatePreference = function(slot0, slot1)
@@ -600,7 +613,7 @@ slot0_0.updatePreference = function(slot0, slot1)
 	setText(slot0.shipName:Find("english_name"), slot2.english_name)
 	setActive(slot0.nameEditFlag, slot1.propose and not slot1:IsXIdol())
 
-	slot4 = GetSpriteFromAtlas("energy", slot1:getEnergyPrint())
+	slot4 = LoadSprite("energy", slot1:getEnergyPrint())
 
 	if not slot4 then
 		warning("找不到疲劳")
@@ -628,7 +641,7 @@ slot0_0.updatePreference = function(slot0, slot1)
 		slot0:loadSkinBg(slot0.shipVO:rarity2bgPrintForGet(), slot0.shipVO:isBluePrintShip(), slot0.shipVO:isMetaShip(), slot0.isSpBg)
 	end
 
-	slot8 = GetSpriteFromAtlas("shiptype", slot1:getShipType())
+	slot8 = LoadSprite("shiptype", slot1:getShipType())
 
 	if not slot8 then
 		warning("找不到船形, shipConfigId: " .. slot1.configId)
@@ -1044,18 +1057,11 @@ slot0_0.setPreOrNext = function(slot0, slot1, slot2)
 	if slot0.shipVO:getGroupId() ~= slot2:getGroupId() then
 		slot0.switchCnt = (slot0.switchCnt or 0) + 1
 	end
-
-	if slot0.switchCnt and slot0.switchCnt >= 10 then
-		gcAll()
-
-		slot0.switchCnt = 0
-	end
 end
 
 slot0_0.loadPainting = function(slot0_1, slot1_1, slot2)
-	local slot7, slot3_1, slot4_1, slot5_1, slot6_1, slot8_1
-	slot3_1 = slot1_1
-	slot1_1 = MainMeshImagePainting.StaticGetPaintingName(slot3_1)
+	local slot6, slot7, slot4_1, slot5_1, slot8_1
+	slot1_1 = MainMeshImagePainting.StaticGetPaintingName(slot1_1)
 
 	if slot0_1.isLoading == true then
 		return
@@ -1073,7 +1079,7 @@ slot0_0.loadPainting = function(slot0_1, slot1_1, slot2)
 	slot4_1 = slot0_1.isRight and 1800 or -1800
 	slot5_1 = slot0_1:getPaintingFromTable(false)
 	slot0_1.isLoading = true
-	slot6_1 = slot0_1.paintingCode
+	slot6 = slot0_1.paintingCode
 	slot7 = {}
 
 	if slot5_1 then
@@ -1095,7 +1101,7 @@ slot0_0.loadPainting = function(slot0_1, slot1_1, slot2)
 			slot3 = slot3:setFrom(0)
 
 			slot3:setOnComplete(System.Action(function ()
-				retPaintingPrefab(slot5_1, slot6_1)
+				slot0_1._loader:RemoveInst(slot5_1)
 				slot0_2()
 			end))
 		end)
@@ -1109,9 +1115,15 @@ slot0_0.loadPainting = function(slot0_1, slot1_1, slot2)
 		slot9_1 = slot8_1:GetComponent(typeof(RectTransform))
 
 		table.insert(slot7, function (slot0_2)
+			local slot1
 			slot0_1.nowPainting = slot8_1
+			slot1 = slot0_1._loader
 
-			LoadPaintingPrefabAsync(slot8_1, slot3_1, slot0_1.paintingCode, slot0_1.paintingFrameName or "chuanwu", function ()
+			slot1:GetPaintingPrefab({
+				slot8_1,
+				slot0_1.paintingCode,
+				slot0_1.paintingFrameName or "chuanwu"
+			}, true, function ()
 				ShipExpressionHelper.SetExpression(findTF(slot8_1, "fitter"):GetChild(0), slot0_1.paintingCode, slot0_1:getInitmacyWords(), slot0_1.shipVO:getCVIntimacy())
 				slot0_2()
 			end)
@@ -1149,13 +1161,12 @@ slot0_0.getPaintingFromTable = function(slot0, slot1)
 end
 
 slot0_0.loadSkinBg = function(slot0_1, slot1_1, slot2, slot3, slot4)
-	local slot5, slot9, slot10
+	local slot5, slot6, slot9, slot10
 	if not slot0_1.bgEffect then
 		slot0_1.bgEffect = {}
 	end
 
 	if slot0_1.shipSkinBg ~= slot1_1 or slot0_1.isDesign ~= slot2 or slot0_1.isMeta ~= slot3 then
-		local slot8_1
 		slot0_1.shipSkinBg = slot1_1
 		slot0_1.isDesign = slot2
 		slot0_1.isMeta = slot3
@@ -1171,19 +1182,18 @@ slot0_0.loadSkinBg = function(slot0_1, slot1_1, slot2, slot3, slot4)
 				end
 			end
 
-			if slot0_1.designBg and slot0_1.designName ~= "raritydesign" .. slot0_1.shipVO:getRarity() then
-				PoolMgr.GetInstance():ReturnUI(slot0_1.designName, slot0_1.designBg)
+			if not slot0_1.requestDesign or slot0_1.designName ~= "raritydesign" .. slot0_1.shipVO:getRarity() then
+				if slot0_1.requestDesign then
+					slot0_1._loader:CancelRequest(slot0_1.requestDesign)
 
-				slot0_1.designBg = nil
-			end
+					slot0_1.requestDesign = nil
+				end
 
-			if not slot0_1.designBg then
-				slot5 = PoolMgr.GetInstance()
-				slot8_1 = slot0_1.shipVO
-
-				slot5:GetUI("raritydesign" .. slot8_1:getRarity(), true, function (slot0)
+				slot6 = slot0_1.shipVO
+				slot0_1.designName = "raritydesign" .. slot6:getRarity()
+				slot5 = slot0_1._loader
+				slot0_1.requestDesign = slot5:GetPrefab("ui/" .. slot0_1.designName, "", true, function (slot0)
 					slot0_1.designBg = slot0
-					slot0_1.designName = "raritydesign" .. slot0_1.shipVO:getRarity()
 
 					slot0.transform:SetParent(slot0_1._tf, false)
 
@@ -1193,7 +1203,7 @@ slot0_0.loadSkinBg = function(slot0_1, slot1_1, slot2, slot3, slot4)
 					slot0.transform:SetSiblingIndex(1)
 					setActive(slot0, true)
 				end)
-			else
+			elseif slot0_1.designBg then
 				setActive(slot0_1.designBg, true)
 			end
 		elseif slot0_1.isMeta then
@@ -1201,20 +1211,20 @@ slot0_0.loadSkinBg = function(slot0_1, slot1_1, slot2, slot3, slot4)
 				setActive(slot0_1.designBg, false)
 			end
 
-			if slot0_1.metaBg and slot0_1.metaName ~= "raritymeta" .. slot0_1.shipVO:getRarity() then
-				PoolMgr.GetInstance():ReturnUI(slot0_1.metaName, slot0_1.metaBg)
+			if not slot0_1.requestMeta or slot0_1.metaName ~= "raritymeta" .. slot0_1.shipVO:getRarity() then
+				local slot8_1
+				if slot0_1.requestMeta then
+					slot0_1._loader:CancelRequest(slot0_1.requestMeta)
 
-				slot0_1.metaBg = nil
-			end
+					slot0_1.requestMeta = nil
+				end
 
-			if not slot0_1.metaBg then
-				slot5 = PoolMgr.GetInstance()
-				slot8_1 = slot0_1.shipVO
-				slot8_1 = true
-
-				slot5:GetUI("raritymeta" .. slot8_1:getRarity(), slot8_1, function (slot0)
+				slot6 = slot0_1.shipVO
+				slot0_1.metaName = "raritymeta" .. slot6:getRarity()
+				slot5 = slot0_1._loader
+				slot8_1 = ""
+				slot0_1.requestMeta = slot5:GetPrefab("ui/" .. slot0_1.metaName, slot8_1, true, function (slot0)
 					slot0_1.metaBg = slot0
-					slot0_1.metaName = "raritymeta" .. slot0_1.shipVO:getRarity()
 
 					slot0.transform:SetParent(slot0_1._tf, false)
 
@@ -1224,7 +1234,7 @@ slot0_0.loadSkinBg = function(slot0_1, slot1_1, slot2, slot3, slot4)
 					slot0.transform:SetSiblingIndex(1)
 					setActive(slot0, true)
 				end)
-			else
+			elseif slot0_1.metaBg then
 				setActive(slot0_1.metaBg, true)
 			end
 		else
@@ -1242,9 +1252,9 @@ slot0_0.loadSkinBg = function(slot0_1, slot1_1, slot2, slot3, slot4)
 				if slot0_1.bgEffect[slot8_1] then
 					setActive(slot0_1.bgEffect[slot8_1], slot8_1 == slot9 and ShipViewConst.currentPage ~= ShipViewConst.PAGE.REMOULD and not slot4)
 				elseif slot9 > 2 and slot9 == slot8_1 and not slot4 then
-					slot10 = PoolMgr.GetInstance()
+					slot10 = slot0_1._loader
 
-					slot10:GetUI("al_bg02_" .. slot9 - 1, true, function (slot0)
+					slot10:GetPrefab("ui/al_bg02_" .. slot9 - 1, "", true, function (slot0)
 						slot0_1.bgEffect[slot8_1] = slot0
 
 						slot0.transform:SetParent(slot0_1._tf, false)
@@ -1261,7 +1271,7 @@ slot0_0.loadSkinBg = function(slot0_1, slot1_1, slot2, slot3, slot4)
 			end
 		end
 
-		GetSpriteFromAtlasAsync("bg/star_level_bg_" .. slot1_1, "", function (slot0)
+		LoadSpriteAsync("bg/star_level_bg_" .. slot1_1, "", function (slot0)
 			if not slot0_1.exited and slot0_1.shipSkinBg == slot1_1 then
 				setImageSprite(slot0_1.background, slot0)
 			end
@@ -1514,15 +1524,6 @@ slot0_0.willExit = function(slot0)
 	slot0:UnOverlayPanel(slot0.chat, slot0.character)
 	slot0:blurPage(ShipViewConst.currentPage)
 	setActive(slot0.background, false)
-
-	if slot0.designBg then
-		PoolMgr.GetInstance():ReturnUI(slot0.designName, slot0.designBg)
-	end
-
-	if slot0.metaBg then
-		PoolMgr.GetInstance():ReturnUI(slot0.metaName, slot0.metaBg)
-	end
-
 	slot0.intensifyToggle:GetComponent("Toggle").onValueChanged:RemoveAllListeners()
 	slot0.upgradeToggle:GetComponent("Toggle").onValueChanged:RemoveAllListeners()
 	LeanTween.cancel(slot0.chat.gameObject)
@@ -1536,7 +1537,7 @@ slot0_0.willExit = function(slot0)
 			end
 		end
 
-		retPaintingPrefab(slot0.nowPainting, slot0.paintingCode)
+		slot0._loader:RemoveInst(slot0.nowPainting)
 	end
 
 	slot0.shipDetailView:Destroy()

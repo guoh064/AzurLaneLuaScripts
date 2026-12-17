@@ -127,13 +127,13 @@ slot0_0.DoEnterAnimation = function(slot0)
 	end
 end
 
-slot0_0.UpdateMedals = function(slot0)
+slot0_0.UpdateMedals = function(slot0_1)
 	local slot1_1, slot3_1, slot4_1
-	slot1_1 = slot0.player.displayTrophyList
+	slot1_1 = slot0_1.player.displayTrophyList
 	slot3_1 = 353
 	slot4_1 = 30
 
-	UIItemList.StaticAlign(slot0.medalTpl.parent, slot0.medalTpl, math.min(5, #slot1_1), function (slot0, slot1, slot2)
+	UIItemList.StaticAlign(slot0_1.medalTpl.parent, slot0_1.medalTpl, math.min(5, #slot1_1), function (slot0, slot1, slot2)
 		local slot3, slot4, slot5, slot6, slot7
 		slot1 = slot1 + 1
 
@@ -153,11 +153,11 @@ slot0_0.UpdateMedals = function(slot0)
 			setActive(slot6, slot7)
 
 			if slot7 then
-				setLoveLetterMedal(slot6:Find("medal"), slot4, {
+				slot0_1._loader:GetLoveLetterMedal(slot6:Find("medal"), slot4, {
 					hideMark = true
 				})
 			else
-				LoadImageSpriteAsync("medal/s_" .. slot4:getConfig("icon"), slot5, true)
+				slot0_1._loader:GetImageSprite("medal/s_" .. slot4:getConfig("icon"), "", slot5, true)
 			end
 
 			slot2.anchoredPosition = Vector2(slot3_1 - (slot1 - 1) * (slot4_1 + slot2.sizeDelta.x), slot2.anchoredPosition.y)
@@ -170,12 +170,12 @@ slot0_0.UpdatePower = function(slot0_1)
 	slot1 = getProxy(MilitaryExerciseProxy):RawGetSeasonInfo()
 	slot2 = SeasonInfo.getEmblem(slot1.score, slot1.rank)
 
-	LoadSpriteAsync("emblem/" .. slot2, function (slot0)
+	LoadSpriteAsync("emblem/" .. slot2, "", function (slot0)
 		slot0_1.emblemIcon.sprite = slot0
 
 		slot0_1.emblemIcon:SetNativeSize()
 	end)
-	LoadSpriteAsync("emblem/n_" .. slot2, function (slot0)
+	LoadSpriteAsync("emblem/n_" .. slot2, "", function (slot0)
 		if slot0_1.exited then
 			return
 		end
@@ -274,12 +274,6 @@ slot0_0.OnDestroy = function(slot0)
 			LeanTween.cancel(slot5.gameObject)
 		end
 	end
-
-	eachChild(slot0.medalTpl.parent, function (slot0, slot1)
-		if slot0:Find("now/medal").childCount > 0 then
-			returnLoveLetterMedal(slot0:Find("now/medal"):GetChild(0))
-		end
-	end)
 
 	slot0.exited = true
 end

@@ -1,6 +1,5 @@
-local slot1, slot0_0
+local slot0_0
 slot0_0 = class("ANTTFFScenarioPage", import("view.activity.CorePage.CoreScenarioTemplatePage"))
-slot1 = import("Mgr/Pool/PoolPlural")
 slot0_0.LINE_COLOR = {
 	"75828c",
 	"23343f",

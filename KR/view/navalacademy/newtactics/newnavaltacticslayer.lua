@@ -214,14 +214,11 @@ slot0_0.OnUpdateQuickFinishPanel = function(slot0)
 end
 
 slot0_0.SetPainting = function(slot0_1)
-	local slot1
-	slot1 = ResourceMgr.Inst
-
-	slot1:getAssetAsync("Clutter/class_painting", "", typeof(Sprite), UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+	LoadAnyAsync("Clutter/class_painting", "", typeof(Sprite), function (slot0)
 		slot0_1.painting.sprite = slot0
 
 		slot0_1.painting:SetNativeSize()
-	end), true, true)
+	end)
 end
 
 slot0_0.ShowMetaShipSkill = function(slot0_1, slot1)

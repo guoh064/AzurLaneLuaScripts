@@ -809,7 +809,7 @@ slot0_0.updateTechnologyTF = function(slot0_1, slot1_1, slot2_1, slot3)
 		desc = function ()
 			local slot1, slot2, slot4, slot5, slot6, slot7, slot8, slot0_2, slot3_2
 			slot0_1.descTxt.text = slot4_1:getConfig("desc")
-			slot0_1.descBG.sprite = GetSpriteFromAtlas("ui/TechnologyUI_atlas", slot4_1:getConfig("rarity"))
+			slot0_1.descBG.sprite = LoadSprite("ui/TechnologyUI_atlas", slot4_1:getConfig("rarity"))
 			slot0_2 = slot4_1:getConfig("consume")
 			slot1 = UIItemList.New(slot0_1.itemContainer, slot0_1.itemTpl)
 
@@ -1003,11 +1003,11 @@ slot1_0 = {
 
 slot0_0.updateInfo = function(slot0_1, slot1, slot2_1, slot3)
 	local slot4_1, slot5_1, slot6_1
-	setImageSprite(slot1:Find("frame"), GetSpriteFromAtlas("technologycard", slot2_1:getConfig("bg") .. (slot3 == "desc" and "_l" or "")))
-	setImageSprite(slot1:Find("frame/icon_mask/icon"), GetSpriteFromAtlas("technologyshipicon/" .. slot2_1:getConfig("bg_icon"), slot2_1:getConfig("bg_icon")), true)
-	setImageSprite(slot1:Find("frame/top/label"), GetSpriteFromAtlas("technologycard", slot2_1:getConfig("label")))
-	setImageSprite(slot1:Find("frame/top/label/text"), GetSpriteFromAtlas("technologycard", slot2_1:getConfig("label_color")), true)
-	setImageSprite(slot1:Find("frame/top/label/version"), GetSpriteFromAtlas("technologycard", "version_" .. slot2_1:getConfig("blueprint_version")), true)
+	setImageSprite(slot1:Find("frame"), LoadSprite("technologycard", slot2_1:getConfig("bg") .. (slot3 == "desc" and "_l" or "")))
+	setImageSprite(slot1:Find("frame/icon_mask/icon"), LoadSprite("technologyshipicon/" .. slot2_1:getConfig("bg_icon"), slot2_1:getConfig("bg_icon")), true)
+	setImageSprite(slot1:Find("frame/top/label"), LoadSprite("technologycard", slot2_1:getConfig("label")))
+	setImageSprite(slot1:Find("frame/top/label/text"), LoadSprite("technologycard", slot2_1:getConfig("label_color")), true)
+	setImageSprite(slot1:Find("frame/top/label/version"), LoadSprite("technologycard", "version_" .. slot2_1:getConfig("blueprint_version")), true)
 	setImageColor(slot1:Find("frame/top/pick_up"), Color.NewHex(slot1_0[slot2_1:getConfig("label")]))
 	setText(slot1:Find("frame/name_bg/Text"), slot2_1:getConfig("name"))
 	setText(slot1:Find("frame/sub_name"), slot2_1:getConfig("sub_name") or "")

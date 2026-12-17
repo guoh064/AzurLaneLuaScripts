@@ -14,12 +14,12 @@ slot1.InstantiateBullet = function(slot0_1, slot1_1, slot2_1)
 	if slot0_1._bulletResCache[slot1_1] ~= nil then
 		slot2_1(slot0_1._bulletResCache[slot1_1])
 	else
-		ResourceMgr.Inst:getAssetAsync("Item/" .. slot1_1, "", UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+		LoadAnyAsync("Item/" .. slot1_1, "", nil, function (slot0)
 			assert(slot0, "子弹资源加载失败：" .. slot1_1)
 			slot2_1(slot0)
 
 			slot0_1._bulletResCache[slot1_1] = slot0
-		end), true, true)
+		end)
 	end
 end
 

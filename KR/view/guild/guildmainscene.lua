@@ -81,6 +81,9 @@ slot0_0.init = function(slot0)
 
 	slot0._playerResOb = slot0._tf:Find("blur_panel/adapt/top/res")
 	slot0.guildRes = GuildResPage.New(slot0._playerResOb, slot0.event)
+
+	slot0.guildRes:RegisterView(slot0)
+
 	slot0.toggleRoot = slot0._tf:Find("blur_panel/adapt/left_length/frame/scroll_rect/tagRoot")
 	slot0.mainTip = slot0.toggleRoot:Find("main/tip")
 	slot0.applyTip = slot0.toggleRoot:Find("apply/tip")
@@ -313,7 +316,7 @@ slot0_0.UpdateBg = function(slot0_1)
 	slot1 = slot0_1.guildVO:getBgName()
 
 	if slot0_1.bgName ~= slot1 then
-		GetSpriteFromAtlasAsync(slot1, "", function (slot0)
+		LoadSpriteAsync(slot1, "", function (slot0)
 			if not IsNil(slot0_1._tf) then
 				setImageSprite(slot0_1._bg, slot0, false)
 			end
@@ -360,6 +363,7 @@ slot0_0.initTheme = function(slot0)
 
 		slot0.themePage = GuildThemePage.New(slot0.mainTF, slot0.event, slot0.contextData)
 
+		slot0.themePage:RegisterView(slot0)
 		slot0.themePage:ExecuteAction("Update", slot0.guildVO, slot0.playerVO, slot0.chatMsgs)
 
 		slot0.faction = slot1

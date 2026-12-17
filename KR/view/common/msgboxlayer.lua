@@ -100,7 +100,6 @@ slot0_0.init = function(slot0)
 	slot0._defaultSize = Vector2(930, 620)
 	slot0._defaultHelpSize = Vector2(870, 480)
 	slot0._defaultHelpPos = Vector2(0, -40)
-	slot0.pools = {}
 	slot0.panelDict = {}
 	slot0.timers = {}
 end
@@ -246,7 +245,7 @@ slot0_0.showHelpWindow = function(slot0_1, slot1_1)
 		if slot7.rawIcon then
 			slot11 = slot7.rawIcon.name
 
-			slot10:AddSprite(slot11, GetSpriteFromAtlas(slot7.rawIcon.atlas, slot11))
+			slot10:AddSprite(slot11, LoadSprite(slot7.rawIcon.atlas, slot11))
 
 			slot12 = HXSet.hxLan(slot7.info or "")
 
@@ -579,14 +578,6 @@ slot0_0.Clear = function(slot0)
 	for slot6 = 0, slot0._helpList.childCount - 1 do
 		slot0._helpList:GetChild(slot6):Find("icon"):GetComponent(typeof(Image)).sprite = nil
 	end
-
-	for slot6, slot7 in pairs(slot0.pools) do
-		if slot7 then
-			PoolMgr.GetInstance():ReturnUI(slot7.name, slot7)
-		end
-	end
-
-	slot0.pools = {}
 
 	for slot6, slot7 in pairs(slot0.timers) do
 		slot7:Stop()

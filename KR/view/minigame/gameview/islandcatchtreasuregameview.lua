@@ -2298,7 +2298,7 @@ slot0_0.initUI = function(slot0_1)
 	slot1 = ActivityConst.ISLAND_GAME_ID
 	slot0_1.itemConfig = Item.getConfigData(pg.activity_template[slot1].config_client.item_id)
 
-	LoadImageSpriteAsync(slot0_1.itemConfig.icon, findTF(slot0_1.menuUI, "item/img"), true)
+	LoadImageSpriteAsync(slot0_1.itemConfig.icon, "", findTF(slot0_1.menuUI, "item/img"), true)
 
 	slot0_1.hub_id = pg.activity_template[slot1].config_id
 

@@ -31,7 +31,7 @@ slot0_0.didEnter = function(slot0_1, slot1_1, slot2)
 		configId = slot1_1.displayicon
 	})
 
-	LoadSpriteAsync("qicon/" .. slot3:getPrefab(), function (slot0)
+	LoadSpriteAsync("qicon/" .. slot3:getPrefab(), "", function (slot0)
 		slot0_1.uiIcon.sprite = slot0
 	end)
 end

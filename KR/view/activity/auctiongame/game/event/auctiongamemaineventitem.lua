@@ -30,7 +30,7 @@ slot0_0.didEnter = function(slot0_1, slot1)
 
 	setText(slot0_1.uiNameText, shortenString(slot2.name, 9))
 	setText(slot0_1.uiDescText, slot2.describe)
-	LoadSpriteAsync(slot2.icon, function (slot0)
+	LoadSpriteAsync(slot2.icon, "", function (slot0)
 		if IsNil(slot0_1.uiIconImage) then
 			return
 		end

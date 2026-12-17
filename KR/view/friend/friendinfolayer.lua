@@ -225,10 +225,10 @@ slot0_0.initInfo = function(slot0_1)
 	slot2 = pg.ship_skin_template[slot1.skin_id]
 
 	assert(slot2, "skinCfg is nil >> id ==" .. slot1.skin_id)
-	LoadSpriteAsync("qicon/" .. slot2.painting, function (slot0)
+	LoadSpriteAsync("qicon/" .. slot2.painting, "", function (slot0)
 		if not IsNil(slot0_1.iconTF) then
 			if not slot0 then
-				slot0_1.iconTF.sprite = GetSpriteFromAtlas("heroicon/unknown", "")
+				slot0_1.iconTF.sprite = LoadSprite("heroicon/unknown", "")
 			else
 				slot0_1.iconTF.sprite = slot0
 			end
@@ -249,7 +249,7 @@ slot0_0.initInfo = function(slot0_1)
 	slot0_1.levelTF.text = slot0_1.friend.level
 	slot4 = SeasonInfo.getMilitaryRank(slot0_1.friend.score, slot0_1.friend.rank)
 
-	LoadImageSpriteAsync("emblem/" .. SeasonInfo.getEmblem(slot0_1.friend.score, slot0_1.friend.rank), slot0_1.resumeEmblem)
+	LoadImageSpriteAsync("emblem/" .. SeasonInfo.getEmblem(slot0_1.friend.score, slot0_1.friend.rank), "", slot0_1.resumeEmblem)
 end
 
 slot0_0.updateBlack = function(slot0)

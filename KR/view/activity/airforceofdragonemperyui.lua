@@ -39,7 +39,6 @@ slot0.init = function(slot0)
 	setImageAlpha(slot0.currentFighterImage, 0)
 
 	slot0.BattleTimes = slot0._tf:Find("BattleTimes")
-	slot0.loader = AutoLoader.New()
 end
 
 slot0.SetActivityData = function(slot0, slot1)
@@ -137,7 +136,6 @@ slot0.willExit = function(slot0)
 	LeanTween.cancel(go(slot0.currentFighterImage))
 	LeanTween.cancel(go(slot0.currentFighterDesc:Find("Desc/Text")))
 	LeanTween.cancel(go(slot0.currentFighterDesc:Find("Progress")))
-	slot0.loader:Clear()
 end
 
 slot0.UpdateView = function(slot0)
@@ -214,18 +212,20 @@ slot0.SwitchIndex = function(slot0_1, slot1_1)
 				LeanTween.alpha(slot5_2, 0, slot1 * 0.2):setOnComplete(System.Action(slot0))
 			end,
 			function (slot0_3)
-				slot0_1.loader:GetSpriteDirect("ui/AirForceOfDragonEmperyUI_atlas", slot1_0[slot1_1], function (slot0)
+				slot0_1._loader:RemoveInst(slot0_1.currentFighterImage)
+				slot0_1._loader:RegisterInst(slot0_1.currentFighterImage, slot0_1._loader:GetAsset("ui/AirForceOfDragonEmperyUI_atlas", slot1_0[slot1_1], typeof(Sprite), true, function (slot0)
 					slot0_2 = slot0
 
 					slot0_3()
-				end, slot0_1.currentFighterImage)
+				end))
 			end,
 			function (slot0_3)
-				slot0_1.loader:GetSpriteDirect("ui/AirForceOfDragonEmperyUI_atlas", slot1_0[slot1_1] .. "_BG", function (slot0)
+				slot0_1._loader:RemoveInst(slot0_1.currentNameImage)
+				slot0_1._loader:RegisterInst(slot0_1.currentNameImage, slot0_1._loader:GetAsset("ui/AirForceOfDragonEmperyUI_atlas", slot1_0[slot1_1] .. "_BG", typeof(Sprite), true, function (slot0)
 					slot3_2 = slot0
 
 					slot0_3()
-				end, slot0_1.currentNameImage)
+				end))
 			end
 		}, function ()
 			slot1_2.enabled = true
@@ -267,7 +267,7 @@ slot0.SwitchIndex = function(slot0_1, slot1_1)
 			slot7_1:GetChild(slot4):GetChild(0).localScale = Vector3(math.clamp(slot8_1 * slot0 - slot4, 0, 1), 1, 1)
 		end
 	end))
-	slot0_1.loader:GetSprite("ui/AirForceOfDragonEmperyUI_atlas", slot1_0[slot1_1] .. "_Text", slot0_1.currentFighterDesc:Find("Name"), true)
+	slot0_1._loader:GetImageSprite("ui/AirForceOfDragonEmperyUI_atlas", slot1_0[slot1_1] .. "_Text", slot0_1.currentFighterDesc:Find("Name"), true)
 end
 
 slot0.UpdateFighter = function(slot0_1, slot1)

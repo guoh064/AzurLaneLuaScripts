@@ -30,13 +30,13 @@ slot0_0.preload = function(slot0_1, slot1)
 			slot0_1.isCriBg, slot0_1.bgPath, slot0_1.bgmName, slot0_1.isOpPlay, slot0_1.opVersion = getLoginConfig()
 
 			if slot0_1.isCriBg then
-				LoadAndInstantiateAsync("effect", slot0_1.bgPath, function (slot0)
+				LoadAnyAsync("effect/" .. slot0_1.bgPath, "", typeof(GameObject), function (slot0)
 					slot0_1.criBgGo = slot0
 
 					slot0_2()
 				end)
 			else
-				LoadSpriteAsync((slot2_1 and "loadingbg_hx/" or "loadingbg/") .. slot0_1.bgPath, function (slot0)
+				LoadSpriteAsync((slot2_1 and "loadingbg_hx/" or "loadingbg/") .. slot0_1.bgPath, "", function (slot0)
 					slot0_1.staticBgSprite = slot0
 
 					slot0_2()
@@ -501,10 +501,8 @@ slot0_0.didEnter = function(slot0_1)
 		local slot0
 		slot0 = pg.SdkMgr.GetInstance():GetLoginType()
 
-		if slot0 == LoginType.PLATFORM then
+		if slot0 == LoginType.PLATFORM or slot0 == LoginType.PLATFORM_TENCENT then
 			pg.SdkMgr.GetInstance():LoginSdk()
-		elseif slot0 == LoginType.PLATFORM_TENCENT then
-			slot0_1:switchToTencentLogin()
 		elseif slot0 == LoginType.PLATFORM_INNER then
 			slot0_1:switchToLogin()
 		end

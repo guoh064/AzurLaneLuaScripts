@@ -79,9 +79,8 @@ slot0_0.LoadMiniGameMainPage = function(slot0_1)
 	local slot1
 	slot0_1.miniGameUI = nil
 	slot0_1.miniGameUILoaded = false
-	slot1 = PoolMgr.GetInstance()
-
-	slot1:GetUI(slot0_1:GetMiniGameUI(), true, function (slot0)
+	slot1 = slot0_1:GetLoader()
+	slot0_1.requestUI = slot1:GetPrefab("ui/" .. slot0_1:GetMiniGameUI(), "", true, function (slot0)
 		slot0_1.miniGameUILoaded = true
 		slot0_1.miniGameUI = slot0
 
@@ -96,7 +95,12 @@ end
 
 slot0_0.Dispose = function(slot0, slot1)
 	slot0_0.super.Dispose(slot0, slot1)
-	GameObject.Destroy(slot0.miniGameUI)
+
+	if slot0.requestUI then
+		slot0:GetLoader():CancelRequest(slot0.requestUI)
+
+		slot0.requestUI = nil
+	end
 end
 
 return slot0_0

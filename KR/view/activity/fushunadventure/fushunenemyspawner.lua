@@ -3,7 +3,7 @@ slot0 = class("FuShunEnemySpawner")
 slot1_0 = 1
 slot2_0 = 2
 
-slot0.Ctor = function(slot0, slot1, slot2, slot3)
+slot0.Ctor = function(slot0, slot1, slot2)
 	slot0.parent = slot1
 	slot0.index = 0
 	slot0.score = 0
@@ -57,17 +57,14 @@ slot0.CarzyMode = function(slot0)
 end
 
 slot0.Spawn = function(slot0_1)
-	local slot4, slot1_1, slot2_1, slot3_1
+	local slot1_1, slot2_1, slot3_1
 	slot1_1 = slot0_1.mode
 	slot0_1.index = slot0_1.index + 1
 	slot2_1 = slot0_1.index
 	slot3_1 = slot0_1:GetConfigByScore(slot0_1.score)
 
 	assert(slot3_1)
-
-	slot4 = ResourceMgr.Inst
-
-	slot4:getAssetAsync("ui/fa_" .. slot3_1.name, "", function (slot0)
+	LoadAnyAsync("ui/fa_" .. slot3_1.name, "", nil, function (slot0)
 		local slot1
 		slot1 = instantiate(slot0)
 
@@ -81,7 +78,7 @@ slot0.Spawn = function(slot0_1)
 				index = slot2_1
 			})
 		end
-	end, true, true)
+	end)
 end
 
 slot0.GetConfigByScore = function(slot0, slot1)

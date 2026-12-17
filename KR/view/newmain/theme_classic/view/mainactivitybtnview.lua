@@ -51,7 +51,8 @@ slot0_0.GetSpecailBtns = function()
 		MainActDelegationBtn,
 		MainIslandActDelegationBtn,
 		MainVoteEntranceBtn,
-		MainActCompensatBtn
+		MainActCompensatBtn,
+		MainManualsBtn
 	}
 end
 
@@ -228,7 +229,7 @@ slot0_0.Flush = function(slot0_1)
 	slot7, slot8 = slot0_1:FilterSpActivityBtns()
 
 	for slot12, slot13 in pairs(slot7) do
-		slot13:Init(not slot4, slot3 >= 5)
+		slot13:Init(not slot4, math.max(slot3 - 4, 0))
 	end
 
 	for slot12, slot13 in pairs(slot8) do

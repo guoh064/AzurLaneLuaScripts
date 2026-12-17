@@ -12,7 +12,7 @@ slot0_0.GetOrder = function(slot0)
 end
 
 slot0_0.Update = function(slot0_1)
-	local slot1, slot4, slot8
+	local slot1, slot4, slot8, slot11
 	slot1 = slot0_1.info
 
 	if IsNil(slot0_1.go) then
@@ -27,9 +27,10 @@ slot0_0.Update = function(slot0_1)
 		slot8 = slot8:setEase(LeanTweenType.easeInOutSine)
 		slot0_1.attachTw = slot8:setLoopPingPong()
 		slot8 = slot0_1:GetLoader()
+		slot11 = slot0_1:GetLoader()
 
-		slot8:GetPrefab("leveluiview/tpl_box", "tpl_box", function (slot0_2)
-			local slot1
+		slot8:RegisterInst(slot0_1.tf, slot11:GetPrefab("leveluiview/tpl_box", "", true, function (slot0_2)
+			local slot1, slot4
 			slot0_2.name = slot6_1
 
 			setParent(slot0_2, slot0_1.tf)
@@ -37,11 +38,13 @@ slot0_0.Update = function(slot0_1)
 
 			slot1 = slot0_1
 			slot1 = slot1:GetLoader()
+			slot4 = slot0_1
+			slot4 = slot4:GetLoader()
 
-			slot1:GetPrefab("boxprefab/" .. slot6_1, slot6_1, function (slot0)
+			slot1:RegisterInst(slot0_1.tf, slot4:GetPrefab("boxprefab/" .. slot6_1, slot6_1, true, function (slot0)
 				setParent(slot0, tf(slot0_2):Find("icon"))
-			end)
-		end)
+			end))
+		end))
 	end
 
 	setActive(slot0_1.tf, slot1.flag == ChapterConst.CellFlagActive)

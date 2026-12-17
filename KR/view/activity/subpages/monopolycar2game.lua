@@ -92,6 +92,7 @@ slot0.Ctor = function(slot0, slot1, slot2, slot3)
 	slot0._binder = slot1
 	slot0._tf = slot2
 	slot0._event = slot3
+	slot0._loader = pg.AutoLoaderMgr.GetInstance():GetAutoLoader(nil, AutoLoader)
 
 	slot0:initData()
 	slot0:initUI()
@@ -288,7 +289,7 @@ slot0.showRollAnimated = function(slot0_1, slot1_1)
 		slot0_1.step = slot1_1
 
 		if slot0_1.step > 0 then
-			slot0 = GetSpriteFromAtlas(slot9_0, slot0_1.step)
+			slot0 = LoadSprite(slot9_0, slot0_1.step)
 		end
 
 		slot0_1:updataUI()
@@ -348,7 +349,7 @@ slot0.initMap = function(slot0)
 				slot16 = Vector2(slot1_0 * slot13 + slot7.x, -slot2_0 * slot13 + slot7.y)
 				slot15.localPosition = slot16
 				slot17 = pg.activity_event_monopoly_map[slot14].icon
-				findTF(slot15, "image"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas(slot9_0, slot17)
+				findTF(slot15, "image"):GetComponent(typeof(Image)).sprite = LoadSprite(slot9_0, slot17)
 				slot19 = findTF(slot15, "image"):GetComponent(typeof(Image))
 
 				slot19:SetNativeSize()
@@ -371,7 +372,7 @@ end
 
 slot0.initChar = function(slot0_1)
 	local slot1, slot6, slot4_1
-	slot1 = PoolMgr.GetInstance()
+	slot1 = slot0_1._loader
 	slot4_1 = true
 
 	slot1:GetSpineChar(slot3_0, slot4_1, function (slot0)
@@ -395,7 +396,7 @@ slot0.initChar = function(slot0_1)
 	for slot4_1 = 1, #slot0_1.showCharNames do
 		local slot5_1
 		slot5_1 = slot0_1.showCharNames[slot4_1]
-		slot6 = PoolMgr.GetInstance()
+		slot6 = slot0_1._loader
 
 		slot6:GetSpineChar(slot5_1, true, function (slot0)
 			local slot1
@@ -800,16 +801,7 @@ slot0.moveCharWithPaths = function(slot0_1, slot1_1, slot2, slot3)
 end
 
 slot0.dispose = function(slot0)
-	local slot4
-	slot4 = slot0.showModel
-
-	PoolMgr.GetInstance():ReturnSpineChar(slot3_0, slot4)
-
-	for slot4 = 1, 3 do
-		if slot0.showCharNames[slot4] then
-			PoolMgr.GetInstance():ReturnSpineChar(slot0.showCharNames[slot4], slot0.showCharMods[slot4])
-		end
-	end
+	pg.AutoLoaderMgr.GetInstance():ReleaseAutoLoader(tostring(slot0._loader))
 end
 
 return slot0

@@ -154,6 +154,10 @@ slot0_0.Ctor = function(slot0, slot1)
 	slot0.tr = slot1
 end
 
+slot0_0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
 slot0_0.Init = function(slot0_1, slot1, slot2_1)
 	local slot3
 	slot0_0.bgMaps = slot1_0[slot1]
@@ -282,13 +286,13 @@ slot0_0.GetBg = function(slot0, slot1)
 end
 
 slot0_0.LoadImage = function(slot0, slot1, slot2_1)
-	LoadSpriteAtlasAsync("clutter/towerclimbing_bg" .. slot1, nil, function (slot0)
+	LoadSpriteAsync("clutter/towerclimbing_bg" .. slot1, nil, function (slot0)
 		slot2_1(slot0)
 	end)
 end
 
-slot0_0.LoadEffect = function(slot0_1, slot1, slot2_1)
-	local slot3, slot11
+slot0_0.LoadEffect = function(slot0, slot1, slot2_1)
+	local slot3, slot11, slot14
 	slot3 = slot0_0.effects[tonumber(slot1)]
 
 	if slot3 then
@@ -296,36 +300,28 @@ slot0_0.LoadEffect = function(slot0_1, slot1, slot2_1)
 			local slot9_1, slot10_1
 			slot9_1 = slot8[1]
 			slot10_1 = slot8[2]
-			slot11 = PoolMgr.GetInstance()
+			slot11 = slot0:GetLoader()
 
-			slot11:GetUI(slot9_1, true, function (slot0)
-				if not slot0_1.list then
-					PoolMgr.GetInstance():ReturnUI(slot9_1, slot0)
-				else
-					slot0.name = slot9_1
+			slot11:RemoveInst(slot2_1)
 
-					SetParent(slot0, slot2_1)
+			slot11 = slot0:GetLoader()
+			slot14 = slot0:GetLoader()
 
-					slot0.transform.anchoredPosition3D = Vector3(slot10_1[1], slot10_1[2], -200)
+			slot11:RegisterInst(slot2_1, slot14:GetPrefab("ui/" .. slot9_1, "", true, function (slot0)
+				slot0.name = slot9_1
 
-					setActive(slot0, true)
-				end
-			end)
+				SetParent(slot0, slot2_1)
+
+				slot0.transform.anchoredPosition3D = Vector3(slot10_1[1], slot10_1[2], -200)
+
+				setActive(slot0, true)
+			end))
 		end
 	end
 end
 
 slot0_0.ReturnEffect = function(slot0, slot1)
-	local slot2
-	slot2 = slot1.childCount
-
-	if slot2 > 0 then
-		for slot6 = 1, slot2 do
-			slot7 = slot1:GetChild(slot6 - 1)
-
-			PoolMgr.GetInstance():ReturnUI(slot7.name, slot7.gameObject)
-		end
-	end
+	slot0:GetLoader():RemoveInst(slot1)
 end
 
 slot0_0.Clear = function(slot0_1)

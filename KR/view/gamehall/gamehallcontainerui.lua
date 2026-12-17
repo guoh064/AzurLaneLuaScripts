@@ -70,7 +70,7 @@ slot0.Ctor = function(slot0)
 end
 
 slot0.InitUI = function(slot0_1, slot1)
-	local slot5, slot9, slot10, slot11, slot12, slot13, slot14, slot9_1
+	local slot5, slot8, slot9, slot10, slot11, slot12, slot13, slot14, slot9_1
 	slot0_1.container = slot1
 	slot7_0 = {
 		slot10_0 - slot9_0 + pg.UIMgr.GetInstance().uiCamera.gameObject.transform:Find("Canvas").sizeDelta.x - slot10_0,
@@ -86,6 +86,8 @@ slot0.InitUI = function(slot0_1, slot1)
 	slot0_1.boundContainer = findTF(slot0_1.content, "bound")
 	slot0_1.charContentEvents = {}
 	slot0_1.charContentCollider = {}
+	slot8 = AutoLoader
+	slot0_1._loader = pg.AutoLoaderMgr.GetInstance():GetAutoLoader(nil, slot8)
 	slot0_1.items = {}
 
 	for slot8 = 0, slot0_1.pos.childCount - 1 do
@@ -149,7 +151,7 @@ slot0.InitUI = function(slot0_1, slot1)
 
 	slot0_1.bataiTf = findTF(slot0_1.pos, "batai")
 	slot0_1.coinChar = nil
-	slot5 = PoolMgr.GetInstance()
+	slot5 = slot0_1._loader
 
 	slot9 = function(slot0)
 		slot0_1.coinChar = tf(slot0)
@@ -445,10 +447,10 @@ slot0.isPointInMatrix = function(slot0, slot1, slot2, slot3, slot4, slot5)
 end
 
 slot0.Dispose = function(slot0)
-	if slot0.coinChar then
-		PoolMgr.GetInstance():ReturnSpineChar(slot3_0, go(slot0.coinChar))
+	if slot0._loader then
+		pg.AutoLoaderMgr.GetInstance():ReleaseAutoLoader(tostring(slot0._loader))
 
-		slot0.coinChar = nil
+		slot0._loader = nil
 	end
 
 	if slot0.chars and #slot0.chars > 0 then

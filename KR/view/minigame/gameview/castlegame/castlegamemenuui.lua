@@ -49,7 +49,7 @@ slot0.Ctor = function(slot0_1, slot1, slot2)
 		slot9_1.name = "battleItem_" .. slot8
 
 		setParent(slot9_1, findTF(slot0_1.menuUI, "battList/Viewport/Content"))
-		GetSpriteFromAtlasAsync(CastleGameVo.ui_atlas, "battleDesc" .. slot8, function (slot0)
+		LoadSpriteAsync(CastleGameVo.ui_atlas, "battleDesc" .. slot8, function (slot0)
 			if slot0 then
 				setImageSprite(findTF(slot9_1, "state_open/desc"), slot0, true)
 				setImageSprite(findTF(slot9_1, "state_clear/desc"), slot0, true)

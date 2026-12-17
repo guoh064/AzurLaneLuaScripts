@@ -23,7 +23,6 @@ slot0_0.Ctor = function(slot0_1, ...)
 		slot0_1.isFrozen = nil
 	end)
 
-	slot0_1.loader = AutoLoader.New()
 	slot0_1.isCO = false
 end
 
@@ -89,7 +88,7 @@ slot0_0.UpdateContinuousOperation = function(slot0)
 		setActive(slot0.restTime, true)
 
 		if not slot0.isCO then
-			slot0.loader:GetSprite("ui/levelstageview_atlas", "continuous_operation_on", slot0.btnOn)
+			slot0._loader:GetImageSprite("ui/levelstageview_atlas", "continuous_operation_on", slot0.btnOn)
 
 			slot0.isCO = true
 		end
@@ -97,7 +96,7 @@ slot0_0.UpdateContinuousOperation = function(slot0)
 		setActive(slot0.restTime, false)
 
 		if slot0.isCO then
-			slot0.loader:GetSprite("ui/levelstageview_atlas", "continuous_operation_on", slot0.btnOn)
+			slot0._loader:GetImageSprite("ui/levelstageview_atlas", "continuous_operation_on", slot0.btnOn)
 
 			slot0.isCO = false
 		end
@@ -105,7 +104,6 @@ slot0_0.UpdateContinuousOperation = function(slot0)
 end
 
 slot0_0.OnDestroy = function(slot0)
-	slot0.loader:Clear()
 	slot0_0.super.OnDestroy(slot0)
 end
 

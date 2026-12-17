@@ -11,7 +11,7 @@ slot2_0.Ctor = function(slot0, slot1)
 	slot0.tfAmmo = slot0.tf:Find("ammo")
 	slot0.tfAmmoText = slot0.tfAmmo:Find("text")
 	slot0.showFlag = true
-	slot0.shuihuaLoader = AutoLoader.New()
+	slot0.shuihuaLoader = pg.AutoLoaderMgr.GetInstance():GetAutoLoader(nil, AutoLoader)
 
 	slot0:LoadEffectShuihua()
 end
@@ -40,9 +40,15 @@ end
 slot2_0.LoadEffectShuihua = function(slot0_1)
 	local slot1, slot2
 	slot1 = "qianting_01"
-	slot2 = slot0_1.shuihuaLoader
 
-	slot2:GetPrefab("Effect/" .. slot1, slot1, function (slot0)
+	if slot0_1.requestShuihua then
+		slot0_1.shuihuaLoader:CancelRequest(slot0_1.requestShuihua)
+
+		slot0_1.requestShuihua = nil
+	end
+
+	slot2 = slot0_1.shuihuaLoader
+	slot0_1.requestShuihua = slot2:GetPrefab("Effect/" .. slot1, slot1, true, function (slot0)
 		slot0_1.effect_shuihua = slot0
 
 		tf(slot0):SetParent(slot0_1.tf)
@@ -50,7 +56,7 @@ slot2_0.LoadEffectShuihua = function(slot0_1)
 		tf(slot0).localPosition = Vector3.zero
 
 		setActive(slot0, false)
-	end, "Shuihua")
+	end)
 end
 
 slot2_0.PlayShuiHua = function(slot0)
@@ -74,7 +80,12 @@ end
 slot2_0.Clear = function(slot0)
 	slot0.showFlag = nil
 
-	slot0.shuihuaLoader:Clear()
+	if slot0.shuihuaLoader then
+		pg.AutoLoaderMgr.GetInstance():ReleaseAutoLoader(slot0.shuihuaLoader)
+
+		slot0.shuihuaLoader = nil
+	end
+
 	slot1_0.ClearSpine(slot0)
 	slot0_0.Clear(slot0)
 end

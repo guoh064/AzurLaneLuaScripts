@@ -70,12 +70,12 @@ slot0_0.findUI = function(slot0)
 		local slot7_1
 		slot7_1 = tf(instantiate(go(slot0.tplButtom)))
 
-		LoadSpriteAtlasAsync("ui/doamedalcollectionui_atlas", "ship" .. slot6 .. "Icon", function (slot0)
+		LoadSpriteAsync("ui/doamedalcollectionui_atlas", "ship" .. slot6 .. "Icon", function (slot0)
 			if slot7_1 then
 				setImageSprite(findTF(slot7_1, "icon"), slot0, true)
 			end
 		end)
-		LoadSpriteAtlasAsync("ui/doamedalcollectionui_atlas", "ship" .. slot6 .. "Name", function (slot0)
+		LoadSpriteAsync("ui/doamedalcollectionui_atlas", "ship" .. slot6 .. "Name", function (slot0)
 			if slot7_1 then
 				setImageSprite(findTF(slot7_1, "name"), slot0, true)
 			end
@@ -87,7 +87,7 @@ slot0_0.findUI = function(slot0)
 			end
 		end
 
-		LoadSpriteAtlasAsync("ui/doamedalcollectionui_atlas", "ship" .. slot6 .. "NameSelect", slot11)
+		LoadSpriteAsync("ui/doamedalcollectionui_atlas", "ship" .. slot6 .. "NameSelect", slot11)
 		setParent(slot7_1, slot2)
 		setActive(slot7_1, true)
 		table.insert(slot0.switchBtnList, slot7_1)
@@ -150,7 +150,7 @@ slot0_0.updateMedalContainerView = function(slot0_1, slot1, slot2)
 
 	if slot2 then
 		setActive(slot0_1.picture, false)
-		LoadSpriteAtlasAsync("ui/doamedalcollectionui_atlas", "pictureImage" .. slot1, function (slot0)
+		LoadSpriteAsync("ui/doamedalcollectionui_atlas", "pictureImage" .. slot1, function (slot0)
 			local slot1
 			setImageSprite(slot0_1.picture, slot0, true)
 
@@ -167,7 +167,7 @@ slot0_0.updateMedalContainerView = function(slot0_1, slot1, slot2)
 		end)
 	else
 		setActive(slot0_1.picture, true)
-		LoadSpriteAtlasAsync("ui/doamedalcollectionui_atlas", "pictureImage" .. slot1, function (slot0)
+		LoadSpriteAsync("ui/doamedalcollectionui_atlas", "pictureImage" .. slot1, function (slot0)
 			setImageSprite(slot0_1.picture, slot0, true)
 		end)
 	end
@@ -176,7 +176,7 @@ slot0_0.updateMedalContainerView = function(slot0_1, slot1, slot2)
 		setImageSprite(slot0_1.pictureName, slot0, true)
 	end
 
-	LoadSpriteAtlasAsync("ui/doamedalcollectionui_atlas", "pictureName" .. slot1, slot7)
+	LoadSpriteAsync("ui/doamedalcollectionui_atlas", "pictureName" .. slot1, slot7)
 
 	for slot7 = 1, #slot0_1.medalTfList do
 		slot9 = (slot1 - 1) * slot0_0.MEDAL_NUM_PER_PAGE + slot0_0.MEDAL_NUM_PER_PAGE

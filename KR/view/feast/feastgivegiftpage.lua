@@ -115,15 +115,8 @@ end
 slot0_0.LoadChar = function(slot0_1, slot1, slot2_1)
 	local slot4, slot3_1
 	slot3_1 = slot1:GetPrefab()
-	slot4 = PoolMgr.GetInstance()
-
-	slot4:GetPrefab("feastChar/" .. slot3_1, slot3_1, true, function (slot0)
-		if slot0_1.exited then
-			PoolMgr.GetInstance():ReturnPrefab("feastChar/" .. slot3_1, slot3_1, slot0)
-
-			return
-		end
-
+	slot4 = slot0_1._loader
+	slot0_1.charRequest = slot4:GetPrefab("feastChar/" .. slot3_1, slot3_1, true, function (slot0)
 		slot0.transform:SetParent(slot0_1.charContainer)
 
 		slot0.transform.localScale = Vector3(1, 1, 0)
@@ -140,7 +133,7 @@ slot0_0.LoadChar = function(slot0_1, slot1, slot2_1)
 end
 
 slot0_0.LoadItem = function(slot0_1, slot1, slot2_1)
-	LoadSpriteAsync("FeastCharGift/" .. slot1:GetPrefab(), function (slot0)
+	LoadSpriteAsync("FeastCharGift/" .. slot1:GetPrefab(), "", function (slot0)
 		local slot1
 		slot1 = slot0_1.giftTr:GetComponent(typeof(Image))
 		slot1.sprite = slot0
@@ -247,9 +240,14 @@ slot0_0.Hide = function(slot0)
 
 	if slot0.loadedChar then
 		slot0.loadedChar.spineAnimUI:SetActionCallBack(nil)
-		PoolMgr.GetInstance():ReturnPrefab("feastChar/" .. slot0.loadedChar.name, slot0.loadedChar.name, slot0.loadedChar.spineAnimUI.gameObject)
 
 		slot0.loadedChar = nil
+	end
+
+	if slot0.charRequest then
+		slot0._loader:CancelRequest(slot0.charRequest)
+
+		slot0.charRequest = nil
 	end
 
 	slot0:ClearGiftEvent()

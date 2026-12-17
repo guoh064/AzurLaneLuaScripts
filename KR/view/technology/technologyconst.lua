@@ -66,7 +66,7 @@ slot0_0.TECH_NATION_ATTRS = {
 }
 
 slot0_0.GetNationSpriteByIndex = function(slot0)
-	return GetSpriteFromAtlas(slot0_0.AtlasName, slot0_0.NationResName[slot0] .. "01"), GetSpriteFromAtlas(slot0_0.AtlasName, slot0_0.NationResName[slot0] .. "02")
+	return LoadSprite(slot0_0.AtlasName, slot0_0.NationResName[slot0] .. "01"), LoadSprite(slot0_0.AtlasName, slot0_0.NationResName[slot0] .. "02")
 end
 
 slot0_0.TypeOrder = {
@@ -114,7 +114,7 @@ slot0_0.TypeResName = {
 }
 
 slot0_0.GetTypeSpriteByIndex = function(slot0)
-	return GetSpriteFromAtlas(slot0_0.AtlasName, slot0_0.TypeResName[slot0] .. "01"), GetSpriteFromAtlas(slot0_0.AtlasName, slot0_0.TypeResName[slot0] .. "02")
+	return LoadSprite(slot0_0.AtlasName, slot0_0.TypeResName[slot0] .. "01"), LoadSprite(slot0_0.AtlasName, slot0_0.TypeResName[slot0] .. "02")
 end
 
 slot0_0.ClassToGroupIDList = function()

@@ -59,12 +59,6 @@ end
 
 slot9 = nil
 
-slot0_0.Ctor = function(slot0, ...)
-	slot0_0.super.Ctor(slot0, ...)
-
-	slot0.loader = AutoLoader.New()
-end
-
 slot0_0.preload = function(slot0_1, slot1)
 	local slot2, slot5
 	slot2 = slot0_1.contextData.groupId
@@ -640,8 +634,6 @@ slot0_0.ShowResultUI = function(slot0_1, slot1_1)
 		else
 			setActive(slot0_1.resultUI:Find("Panel/Award"), false)
 		end
-
-		gcAll()
 	end)
 end
 
@@ -935,8 +927,6 @@ slot0_0.onBackPressed = function(slot0_1)
 end
 
 slot0_0.willExit = function(slot0)
-	slot0.loader:Clear()
-
 	if slot0.ballTimer then
 		slot0.ballTimer:Stop()
 

@@ -42,7 +42,7 @@ slot0_0.initUI = function(slot0_1)
 			local slot3_2
 			slot3_2 = slot1 + 1
 
-			setImageSprite(slot2:Find("PoolImg"), GetSpriteFromAtlas("ui/prayselectpoolpage_atlas", "pool" .. slot3_2))
+			setImageSprite(slot2:Find("PoolImg"), LoadSprite("ui/prayselectpoolpage_atlas", "pool" .. slot3_2))
 			onToggle(slot0_1, slot2, function (slot0)
 				if slot0 then
 					slot0_1.nextBtnCom.interactable = true

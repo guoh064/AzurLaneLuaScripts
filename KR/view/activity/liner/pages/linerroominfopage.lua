@@ -142,7 +142,7 @@ slot0_0.ShowInfo = function(slot0_1, slot1, slot2, slot3)
 		})
 	end
 
-	setImageSprite(slot0_1.iconTF, GetSpriteFromAtlas("ui/linermainui_atlas", slot4), true)
+	setImageSprite(slot0_1.iconTF, LoadSprite("ui/linermainui_atlas", slot4), true)
 
 	slot6 = slot0_1.curTime:GetType()
 

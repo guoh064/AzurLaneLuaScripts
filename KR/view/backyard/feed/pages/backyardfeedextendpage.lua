@@ -40,7 +40,7 @@ slot0_0.Show = function(slot0_1, slot1_1, slot2)
 	slot4_1 = slot3.resource_type
 	slot5_1 = slot3.resource_num
 
-	LoadSpriteAtlasAsync("props/" .. id2res(slot4_1), "", function (slot0)
+	LoadSpriteAsync("props/" .. id2res(slot4_1), "", function (slot0)
 		slot0_1.icon.sprite = slot0
 		tf(slot0_1.icon.gameObject).sizeDelta = Vector2(50, 50)
 	end)

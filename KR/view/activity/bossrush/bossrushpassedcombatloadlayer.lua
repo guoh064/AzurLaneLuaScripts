@@ -36,8 +36,6 @@ end
 
 slot0.combatPreload = function(slot0_1)
 	local slot1, slot2, slot3, slot7, slot5_1
-	PoolMgr.GetInstance():DestroyAllSprite()
-
 	slot0_1._loadObs = {}
 
 	ys.Battle.BattleFXPool.GetInstance():Init()

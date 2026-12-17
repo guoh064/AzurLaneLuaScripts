@@ -118,7 +118,7 @@ slot0_0.UpdateSchedule = function(slot0)
 		slot2 = "schedule_bg_kid"
 	end
 
-	slot0.scheduleImg.sprite = GetSpriteFromAtlas("ui/Vote2023MainUI_atlas", slot2)
+	slot0.scheduleImg.sprite = LoadSprite("ui/Vote2023MainUI_atlas", slot2)
 end
 
 slot0_0.UpdateVotes = function(slot0)
@@ -145,7 +145,7 @@ end
 
 slot0_0.UpdateMainEntrance = function(slot0_1)
 	local slot3
-	slot0_1.mainTr.sprite = GetSpriteFromAtlas("ui/Vote2023MainUI_atlas", "icon_main_" .. slot0_1:GetMainStageState())
+	slot0_1.mainTr.sprite = LoadSprite("ui/Vote2023MainUI_atlas", "icon_main_" .. slot0_1:GetMainStageState())
 
 	onButton(slot0_1, slot0_1.mainTr.gameObject, function ()
 		VoteStoryUtil.Notify(VoteStoryUtil.ENTER_MAIN_STAGE)
@@ -210,7 +210,7 @@ end
 
 slot0_0.UpdateSubEntrance = function(slot0_1)
 	local slot3
-	slot0_1.subTr.sprite = GetSpriteFromAtlas("ui/Vote2023MainUI_atlas", "icon_sub_" .. slot0_1:GetSubStageState())
+	slot0_1.subTr.sprite = LoadSprite("ui/Vote2023MainUI_atlas", "icon_sub_" .. slot0_1:GetSubStageState())
 
 	slot0_1:UpdateSubStageTip()
 	onButton(slot0_1, slot0_1.subTr.gameObject, function ()
@@ -239,7 +239,7 @@ end
 
 slot0_0.UpdateExchangeEntrance = function(slot0_1)
 	local slot3
-	slot0_1.exchangeTr.sprite = GetSpriteFromAtlas("ui/Vote2023MainUI_atlas", "icon_exchange_" .. slot0_1:GetExchangeState())
+	slot0_1.exchangeTr.sprite = LoadSprite("ui/Vote2023MainUI_atlas", "icon_exchange_" .. slot0_1:GetExchangeState())
 
 	slot0_1:UpdateExchangeTip()
 	onButton(slot0_1, slot0_1.exchangeTr.gameObject, function ()
@@ -272,7 +272,7 @@ slot0_0.UpdateExchangeTip = function(slot0)
 end
 
 slot0_0.UpdateBillboardEntrance = function(slot0_1)
-	slot0_1.billboardTr.sprite = GetSpriteFromAtlas("ui/Vote2023MainUI_atlas", "icon_billboard_" .. slot0_1:GetBillboardState())
+	slot0_1.billboardTr.sprite = LoadSprite("ui/Vote2023MainUI_atlas", "icon_billboard_" .. slot0_1:GetBillboardState())
 
 	slot0_1:UpdateBillboardTip()
 	onButton(slot0_1, slot0_1.billboardTr.gameObject, function ()

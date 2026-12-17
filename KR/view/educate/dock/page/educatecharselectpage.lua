@@ -79,14 +79,17 @@ slot0_0.UpdateTitle = function(slot0)
 end
 
 slot0_0.InitLabel = function(slot0)
-	slot0.labelTxt.sprite = GetSpriteFromAtlas("ui/EducateDockUI_atlas", slot0.group:GetSpriteName())
+	slot0.labelTxt.sprite = LoadSprite("ui/EducateDockUI_atlas", slot0.group:GetSpriteName())
 
 	slot0.labelTxt:SetNativeSize()
 end
 
 slot0_0.FlushPainting = function(slot0, slot1)
-	slot0:ReturnPainting()
-	setPaintingPrefabAsync(slot0.paintingTr, slot1, "tb1")
+	slot0._loader:GetPaintingPrefab({
+		slot0.paintingTr,
+		slot1,
+		"tb1"
+	}, true, nil)
 
 	slot0.paintingName = slot1
 end
@@ -141,8 +144,13 @@ slot0_0.UpdateCard = function(slot0_1, slot1, slot2_1, slot3)
 	local slot4_1, slot5_1, slot6_1, slot7_1
 	slot4_1 = slot1:Find("anim_root")
 	slot5_1 = pg.secretary_special_ship[slot2_1]
+	slot6_1 = slot0_1._loader
 
-	setPaintingPrefab(slot4_1:Find("mask/painting"), slot5_1.prefab, "tb")
+	slot6_1:GetPaintingPrefab({
+		slot4_1:Find("mask/painting"),
+		slot5_1.prefab,
+		"tb"
+	}, false, nil)
 	setActive(slot4_1:Find("lock"), slot0_1:IsLockCard(slot5_1.id))
 	setScrollText(slot4_1:Find("lock/desc/Text"), slot5_1.unlock_desc)
 
@@ -222,20 +230,14 @@ slot0_0.ClearPrevSelected = function(slot0)
 	end
 end
 
-slot0_0.ReturnPainting = function(slot0)
-	if slot0.paintingName then
-		retPaintingPrefab(slot0.paintingTr, slot0.paintingName)
-
-		slot0.paintingName = nil
-	end
-end
-
 slot0_0.ReturnCardList = function(slot0)
 	slot1 = pairs
 	slot2 = slot0.cards or {}
 
 	for slot4, slot5 in slot1(slot2) do
-		retPaintingPrefab(slot5:Find("mask/painting"), pg.secretary_special_ship[slot4].prefab)
+		slot6 = pg.secretary_special_ship[slot4]
+
+		slot0._loader:RemoveInst(slot5:Find("mask/painting"))
 	end
 
 	slot0.cards = {}
@@ -253,7 +255,6 @@ end
 
 slot0_0.OnDestroy = function(slot0)
 	slot0:RemoveAllTimer()
-	slot0:ReturnPainting()
 	slot0:ReturnCardList()
 	slot0.dftAniEvent:SetEndEvent(nil)
 end

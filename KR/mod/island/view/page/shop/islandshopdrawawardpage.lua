@@ -111,7 +111,7 @@ slot0_0.TryDraw = function(slot0_1, slot1_1)
 			id = slot0_1.activity:GetDrawConfig("shop")
 		}, Goods.TYPE_SHOPSTREET)
 		slot4_1 = slot3_1:GetConsume()
-		slot0_1.rawIconDic.diamond = slot0_1.rawIconDic.diamond or GetSpriteFromAtlas(slot4_1:getIcon(), "")
+		slot0_1.rawIconDic.diamond = slot0_1.rawIconDic.diamond or LoadSprite(slot4_1:getIcon(), "")
 
 		slot0_1.viewComponent:ShowMsgBox({
 			type = IslandMsgBox.TYPE_COMMON,
@@ -283,7 +283,7 @@ slot0_0.UpdateActivity = function(slot0_1, slot1)
 		id = slot0_1.activity:GetDrawConfig("cost_free")
 	})
 	slot0_1.rawIconDic = {
-		ticket = GetSpriteFromAtlas(slot6:getIcon(), "")
+		ticket = LoadSprite(slot6:getIcon(), "")
 	}
 
 	GetImageSpriteFromAtlasAsync(slot6:getIcon(), "", slot0_1.btnDraw:Find("cost/icon"))

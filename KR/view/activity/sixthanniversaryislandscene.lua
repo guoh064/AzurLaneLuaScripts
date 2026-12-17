@@ -440,7 +440,7 @@ slot0_0.refreshNode = function(slot0_1, slot1)
 			SetCompomentEnabled(slot2_1:Find("main"), typeof(Image), false)
 			SetCompomentEnabled(slot2_1:Find("selected_back/light"), typeof(Image), false)
 		else
-			GetSpriteFromAtlasAsync("ui/sixthanniversaryislandui_atlas", slot6, function (slot0)
+			LoadSpriteAsync("ui/sixthanniversaryislandui_atlas", slot6, function (slot0)
 				setImageSprite(slot2_1:Find("main"), slot0)
 				setImageSprite(slot2_1:Find("main/mask"), slot0)
 			end)
@@ -454,9 +454,9 @@ slot0_0.refreshNode = function(slot0_1, slot1)
 		slot7_1 = slot3:GetEffectName()
 
 		if slot7_1 ~= "" then
-			slot8 = pg.PoolMgr.GetInstance()
+			slot8 = slot0_1._loader
 
-			slot8:GetUI(slot7_1, true, function (slot0)
+			slot8:GetPrefab("ui/" .. slot7_1, "", true, function (slot0)
 				table.insert(slot0_1.effectObjs, {
 					name = slot7_1,
 					go = slot0
@@ -477,8 +477,8 @@ slot0_0.refreshNode = function(slot0_1, slot1)
 	setActive(slot2_1:Find("main/new"), slot3:IsNew())
 
 	slot7 = GetOrAddComponent(slot2_1:Find("main"), typeof("LOutLine"))
+	slot7.OutlineWidth = slot6 and 0 or 3
 
-	ReflectionHelp.RefSetField(typeof("LOutLine"), "OutlineWidth", slot7, slot6 and 0 or 3)
 	ReflectionHelp.RefCallMethod(typeof("LOutLine"), "_Refresh", slot7)
 	triggerToggle(slot2_1, slot0_1.selectId == slot1 and slot3:CanToggleOn())
 end
@@ -603,12 +603,6 @@ end
 slot0_0.willExit = function(slot0)
 	pg.UIMgr.GetInstance():UnOverlayPanel(slot0.rtTop, slot0._tf)
 	slot0.rtMap:GetComponent(typeof(ScrollRect)).onValueChanged:RemoveAllListeners()
-
-	slot1 = pg.PoolMgr.GetInstance()
-
-	for slot5, slot6 in ipairs(slot0.effectObjs) do
-		slot1:ReturnUI(slot6.name, slot6.go)
-	end
 end
 
 return slot0_0

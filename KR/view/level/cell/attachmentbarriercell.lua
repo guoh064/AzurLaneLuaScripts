@@ -13,7 +13,7 @@ slot0.Update = function(slot0_1)
 
 		slot2 = slot0_1:GetLoader()
 
-		slot2:GetPrefab("chapter/zulanwangheng", "zulanwangheng", function (slot0)
+		slot2:GetPrefab("chapter/zulanwangheng", "zulanwangheng", true, function (slot0)
 			setParent(slot0, slot0_1.tf)
 			setActive(slot0, true)
 

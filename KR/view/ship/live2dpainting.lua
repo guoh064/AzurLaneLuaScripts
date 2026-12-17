@@ -1,4 +1,4 @@
-local slot7, slot0_0, slot1_0, slot2_0, slot3_0, slot4_0, slot5_0, slot6_0, slot8_0, slot9_0, slot10_0, slot11_0, slot12_0, slot13_0, slot14_0, slot15_0, slot16_0, slot17_0, slot18_0, slot19_0
+local slot7, slot0_0, slot1_0, slot2_0, slot3_0, slot4_0, slot5_0, slot6_0, slot8_0, slot9_0, slot10_0, slot11_0, slot12_0, slot13_0, slot14_0, slot15_0, slot16_0, slot17_0, slot18_0, slot19_0, slot20_0, slot21_0, slot22_0, slot23_0, slot24_0
 slot0_0 = class("Live2DPainting")
 slot0_0.STATE_LOADING = 0
 slot0_0.STATE_INITED = 1
@@ -451,9 +451,6 @@ slot0_0.setDragCommonData = function(slot0, slot1, slot2)
 	slot0.dragCommonData[slot1] = slot2
 end
 
-slot0_0.getDragCommonData = function(slot0, slot1)
-end
-
 slot17_0 = function(slot0, slot1)
 	local slot2, slot12, slot14
 	if not slot0._l2dCharEnable then
@@ -528,23 +525,34 @@ slot17_0 = function(slot0, slot1)
 			slot0:setReactPos(slot2)
 		end
 	end
+end
 
-	if slot0.foldAble and slot0.foldAble > 0 then
-		slot0.foldAble = slot0.foldAble - Time.deltaTime
+slot18_0 = function(slot0)
+	local slot1, slot8
+	slot1 = {}
 
-		if slot0.foldAble <= 0 then
-			slot0.foldAble = nil
+	for slot6, slot7 in ipairs(slot0.cubismModelCom.Parameters:ToTable()) do
+		slot8 = slot7.name
 
-			pg.m02:sendNotification(NewMainMediator.HIDE_PANEL, {
-				flag = false,
-				content = {}
-			})
+		if slot1[slot8] == nil then
+			slot1[slot8] = slot7
 		end
+	end
+
+	return slot1
+end
+
+slot19_0 = function(slot0, slot1, slot2, slot3, slot4)
+	local slot5
+	slot5 = slot1[slot2]
+
+	if slot5 then
+		slot0.liveCom:AddParameterValue(slot5, slot3, slot4)
 	end
 end
 
-slot18_0 = function(slot0_1)
-	local slot1, slot7, slot9, slot10, slot17
+slot20_0 = function(slot0_1)
+	local slot1, slot2, slot8, slot10, slot11, slot18
 	slot0_1.drags = {}
 	slot0_1.dragParts = {}
 	slot0_1.dragCommonData = {}
@@ -557,47 +565,47 @@ slot18_0 = function(slot0_1)
 	slot0_1._shopPreView = slot0_1.live2dData.shopPreView
 	slot0_1._listenerParameters = {}
 	slot0_1._listenerStepIndex = 0
-	slot1 = "live2D初始化id列表："
+	slot1 = slot18_0(slot0_1)
+	slot2 = "live2D初始化id列表："
 
-	for slot5, slot6 in ipairs(slot0_1.live2dData.shipL2dId) do
-		slot7 = pg.ship_l2d[slot6]
+	for slot6, slot7 in ipairs(slot0_1.live2dData.shipL2dId) do
+		slot8 = pg.ship_l2d[slot7]
 
-		if slot7 and slot0_1:getDragEnable(slot7) then
-			slot1 = slot1 .. slot7.id .. ","
-			slot9 = Live2dDrag.New(slot7, slot0_1.live2dData, slot0_1.dragCommonData)
-			slot10 = slot0_1.liveCom:GetCubismParameter(slot7.parameter)
+		if slot8 and slot0_1:getDragEnable(slot8) then
+			slot2 = slot2 .. slot8.id .. ","
+			slot10 = Live2dDrag.New(slot8, slot0_1.live2dData, slot0_1.dragCommonData)
+			slot11 = slot1[slot8.parameter]
 
-			slot9:setParameterCom(slot10)
-			slot9:setEventCallback(function (slot0, slot1)
+			slot10:setParameterCom(slot11)
+			slot10:setEventCallback(function (slot0, slot1)
 				slot16_0(slot0_1, slot0, slot1)
 				slot15_0(slot0_1, slot0, slot1)
 			end)
-			slot0_1.liveCom:AddParameterValue(slot9.parameterName, slot9.startValue, slot8_0[slot9.mode])
+			slot19_0(slot0_1, slot1, slot10.parameterName, slot10.startValue, slot8_0[slot10.mode])
 
-			if slot7.relation_parameter and slot7.relation_parameter.list then
-				for slot15, slot16 in ipairs(slot7.relation_parameter.list) do
-					slot17 = slot0_1.liveCom:GetCubismParameter(slot16.name)
+			if slot8.relation_parameter and slot8.relation_parameter.list then
+				for slot16, slot17 in ipairs(slot8.relation_parameter.list) do
+					slot18 = slot1[slot17.name]
 
-					if slot17 then
-						slot9:addRelationComData(slot17, slot16)
-						slot0_1.liveCom:AddParameterValue(slot16.name, slot16.start or slot9.startValue or 0, slot8_0[slot16.mode or slot7.mode])
+					if slot18 then
+						slot10:addRelationComData(slot18, slot17)
+						slot0_1.liveCom:AddParameterValue(slot18, slot17.start or slot10.startValue or 0, slot8_0[slot17.mode or slot8.mode])
 					end
 				end
 			end
 
-			table.insert(slot0_1.drags, slot9)
+			table.insert(slot0_1.drags, slot10)
 
-			if not table.contains(slot0_1._listenerParameters, slot10) then
-				table.insert(slot0_1._listenerParameters, slot10)
+			if not table.contains(slot0_1._listenerParameters, slot11) then
+				table.insert(slot0_1._listenerParameters, slot11)
 			end
 
-			if slot9.drawAbleName and slot9.drawAbleName ~= "" and not table.contains(slot0_1.dragParts, slot9.drawAbleName) then
-				table.insert(slot0_1.dragParts, slot9.drawAbleName)
+			if slot10.drawAbleName and slot10.drawAbleName ~= "" and not table.contains(slot0_1.dragParts, slot10.drawAbleName) then
+				table.insert(slot0_1.dragParts, slot10.drawAbleName)
 			end
 		end
 	end
 
-	print(slot1)
 	slot0_1.liveCom:SetDragParts(slot0_1.dragParts)
 
 	slot0_1.eventTrigger = GetOrAddComponent(slot0_1.liveCom.transform.parent, typeof(EventTriggerListener))
@@ -715,7 +723,7 @@ slot0_0.changeTriggerFlag = function(slot0, slot1)
 	slot0.useEventTriggerFlag = slot1
 end
 
-slot19_0 = function(slot0_1, slot1)
+slot21_0 = function(slot0_1, slot1)
 	local slot6
 	slot0_1._go = slot1
 	slot0_1._tf = tf(slot1)
@@ -841,7 +849,7 @@ slot19_0 = function(slot0_1, slot1)
 	slot0_1:changeIdleIndex(0)
 
 	if slot0_1.live2dData.shipL2dId and #slot0_1.live2dData.shipL2dId > 0 then
-		slot18_0(slot0_1)
+		slot20_0(slot0_1)
 		slot0_1:loadLive2dData()
 
 		slot0_1.timer = Timer.New(function ()
@@ -905,24 +913,17 @@ slot0_0.Ctor = function(slot0_1, slot1, slot2_1)
 	Input.gyro.enabled = slot0_1.live2dData.gyro == 1 and PlayerPrefs.GetInt(GYRO_ENABLE, 1) == 1
 	slot0_1.useEventTriggerFlag = true
 	slot0_1.live2dRequestId = pg.Live2DMgr.GetInstance():GetLive2DModelAsync(slot0_1.modelName, function (slot0)
-		if slot0 then
-			print("live2D Init " .. slot0_1.live2dData:GetShipName())
+		if slot0 and slot0_1.state == slot0_0.STATE_LOADING then
+			if slot0_1._isDispose then
+				return
+			end
 
-			if slot0_1.state == slot0_0.STATE_LOADING then
-				if slot0_1._isDispose then
-					return
-				end
+			slot21_0(slot0_1, slot0)
 
-				slot19_0(slot0_1, slot0)
+			if slot2_1 then
+				slot2_1(slot0_1)
 
-				if slot2_1 then
-					slot2_1(slot0_1)
-
-					slot2_1 = nil
-				end
-			else
-				slot0_1:clearMaskTexture(slot0)
-				pg.Live2DMgr.GetInstance():ReturnLive2DModel(slot0_1.modelName, slot0)
+				slot2_1 = nil
 			end
 		end
 	end)
@@ -982,7 +983,7 @@ slot0_0.loadLive2dData = function(slot0)
 		return
 	end
 
-	if PlayerPrefs.GetInt(LIVE2D_STATUS_SAVE, 1) ~= 1 and not slot0.live2dData.spineUseLive2d then
+	if not SettingsConst.GetConfigSettingsActivate(SettingsConst.SaveL2dState) and not slot0.live2dData.spineUseLive2d then
 		if slot0.drags then
 			for slot4 = 1, #slot0.drags do
 				slot0.drags[slot4]:clearData()
@@ -1056,7 +1057,7 @@ slot0_0.saveLive2dData = function(slot0)
 		return
 	end
 
-	if PlayerPrefs.GetInt(LIVE2D_STATUS_SAVE, 1) ~= 1 and not slot0.live2dData.spineUseLive2d then
+	if not SettingsConst.GetConfigSettingsActivate(SettingsConst.SaveL2dState) and not slot0.live2dData.spineUseLive2d then
 		return
 	end
 
@@ -1235,25 +1236,59 @@ slot0_0.setPurchaseOffset = function(slot0, slot1)
 	end
 end
 
-slot0_0.offsetL2dPositonDelay = function(slot0_1, slot1, slot2, slot3_1)
-	if slot0_1._tf and LeanTween.isTweening(go(slot0_1._tf)) then
-		LeanTween.cancel(go(slot0_1._tf))
-	end
+slot22_0 = 0.2
+slot23_0 = 2
+slot24_0 = 1.2
+
+slot0_0.offsetL2dPositonDelay = function(slot0_1, slot1_1, slot2, slot3_1)
+	local slot4_1, slot5_1, slot6_1, slot7_1
+	slot0_1:stopL2dOffsetTimer()
 
 	slot0_1._tf.localPosition = Vector3(60000, 0, 0)
 	slot0_1._animator.speed = slot2
+	slot4_1 = 0
+	slot5_1 = 0
+	slot6_1 = Time.realtimeSinceStartup
+	slot7_1 = slot6_1
+	slot0_1.l2dOffsetTimer = FrameTimer.New(function ()
+		local slot0, slot2, slot3
+		slot0 = Time.realtimeSinceStartup
+		slot7_1 = slot0
+		slot4_1 = slot4_1 + Time.deltaTime
 
-	LeanTween.delayedCall(go(slot0_1._tf), slot1, System.Action(function ()
-		if slot0_1._tf then
-			slot0_1:resetPosition()
-
-			slot0_1._animator.speed = 1
+		if slot0 - slot7_1 < slot22_0 then
+			slot5_1 = slot5_1 + 1
+		else
+			slot5_1 = 0
 		end
 
-		if slot3_1 then
-			slot3_1()
+		slot2 = slot1_1 <= slot4_1 and slot23_0 <= slot5_1
+		slot3 = slot0 - slot6_1 >= slot1_1 + slot24_0
+
+		if not slot0_1._tf or slot2 or slot3 then
+			slot0_1:stopL2dOffsetTimer()
+
+			if slot0_1._tf then
+				slot0_1:resetPosition()
+
+				slot0_1._animator.speed = 1
+			end
+
+			if slot3_1 then
+				slot3_1()
+			end
 		end
-	end))
+	end, 1, -1)
+
+	slot0_1.l2dOffsetTimer:Start()
+end
+
+slot0_0.stopL2dOffsetTimer = function(slot0)
+	if slot0.l2dOffsetTimer then
+		slot0.l2dOffsetTimer:Stop()
+
+		slot0.l2dOffsetTimer = nil
+	end
 end
 
 slot0_0.resumeSpeed = function(slot0)
@@ -1267,7 +1302,7 @@ slot0_0.resetL2dData = function(slot0)
 		return
 	end
 
-	if LeanTween.isTweening(go(slot0._tf)) then
+	if slot0.l2dOffsetTimer then
 		return
 	end
 
@@ -1326,7 +1361,7 @@ slot0_0.applyActiveData = function(slot0, slot1)
 		end
 	end
 
-	if slot7 and slot7 ~= slot0.indexIndex then
+	if slot7 and slot7 ~= slot0.idleIndex then
 		slot0.saveActionAbleId = slot1.id
 	end
 
@@ -1574,10 +1609,7 @@ slot0_0.Dispose = function(slot0)
 
 	pg.CriMgr.GetInstance():DisposePaintingBgm()
 	slot0:unloadCueSheet()
-
-	if slot0._tf and LeanTween.isTweening(go(slot0._tf)) then
-		LeanTween.cancel(go(slot0._tf))
-	end
+	slot0:stopL2dOffsetTimer()
 
 	if slot0.changeBgmVolume then
 		pg.CriMgr.GetInstance():changeBGMVolume(pg.CriMgr.GetInstance():getBGMVolume())
@@ -1586,6 +1618,13 @@ slot0_0.Dispose = function(slot0)
 	slot0:saveLive2dData()
 
 	slot0._readlyToStop = false
+
+	if slot0._go and slot0.state == slot0_0.STATE_INITED then
+		slot0:clearMaskTexture(slot0._go)
+
+		slot0.modelName = nil
+		slot0._go = nil
+	end
 
 	if slot0.live2dRequestId then
 		pg.Live2DMgr.GetInstance():StopLoadingLive2d(slot0.live2dRequestId)
@@ -1615,14 +1654,6 @@ slot0_0.Dispose = function(slot0)
 		slot0.timer:Stop()
 
 		slot0.timer = nil
-	end
-
-	if slot0._go and slot0.state == slot0_0.STATE_INITED then
-		slot0:clearMaskTexture(slot0._go)
-		pg.Live2DMgr.GetInstance():ReturnLive2DModel(slot0.modelName, slot0._go)
-
-		slot0.modelName = nil
-		slot0._go = nil
 	end
 
 	slot0.live2dPlayingCallback = nil

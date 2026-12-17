@@ -191,7 +191,7 @@ end
 slot0_0.InitCharacterEffects = function(slot0_1)
 	local slot1
 	slot1 = function(slot0, slot1, slot2_2)
-		slot0_1:Get("loader"):GetPrefab(slot0, slot1, function (slot0)
+		slot0_1:Get("_loader"):GetPrefab(slot0, slot1, true, function (slot0)
 			slot0.name = slot2_2
 			slot0_1[slot2_2] = tf(slot0)
 
@@ -365,13 +365,22 @@ slot0_0.PlaySingleAction = function(slot0_1, slot1_1, slot2, slot3_1)
 
 	seriesAsync({
 		function (slot0_2)
+			local slot1
 			if not slot8_1 or slot8_1.item_prefab == "" then
 				slot0_2()
 
 				return
 			end
 
-			slot0_1:Get("loader"):GetPrefab(string.lower("dorm3d/furniture/item/" .. slot8_1.item_prefab), "", function (slot0)
+			slot1 = string.lower("dorm3d/furniture/item/" .. slot8_1.item_prefab)
+
+			if slot0_1.requestAnimExtraItem then
+				slot0_1:Get("_loader"):CancelRequest(slot0_1.requestAnimExtraItem)
+
+				slot0_1.requestAnimExtraItem = nil
+			end
+
+			slot0_1.requestAnimExtraItem = slot0_1:Get("_loader"):GetPrefab(slot1, "", true, function (slot0)
 				local slot6
 				setParent(slot0, slot0_1.lady)
 
@@ -392,7 +401,11 @@ slot0_0.PlaySingleAction = function(slot0_1, slot1_1, slot2, slot3_1)
 				end
 
 				slot0_1.animExtraItemCallback = function()
-					slot0_1:Get("loader"):ClearRequest("AnimExtraItem")
+					if slot0_1.requestAnimExtraItem then
+						slot0_1:Get("_loader"):CancelRequest(slot0_1.requestAnimExtraItem)
+
+						slot0_1.requestAnimExtraItem = nil
+					end
 
 					if slot9_1 then
 						for slot3, slot4 in pairs(slot9_1) do
@@ -402,7 +415,7 @@ slot0_0.PlaySingleAction = function(slot0_1, slot1_1, slot2, slot3_1)
 				end
 
 				slot0_2()
-			end, "AnimExtraItem")
+			end)
 		end,
 		function (slot0)
 			slot0_1.nowState = slot1_1

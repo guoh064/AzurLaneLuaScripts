@@ -11,18 +11,17 @@ slot0.OnInit = function(slot0_1)
 	slot0_1.taskDesc = slot0_1.leftStage:Find("task")
 	slot0_1.signDesc = slot0_1.leftStage:Find("signin")
 	slot0_1.spine = nil
-	slot0_1.spineLRQ = GetSpineRequestPackage.New("beierfasite_4", function (slot0)
+
+	slot0_1._loader:GetSpine("beierfasite_4", function (slot0)
 		SetParent(slot0, slot0_1.leftStage:Find("ship"))
 
 		slot0_1.spine = slot0
 		slot0_1.spine.transform.localScale = Vector3.one
 
 		slot0_1:SetAction("stand")
+	end)
 
-		slot0_1.spineLRQ = nil
-	end):Start()
 	slot0_1.startDay = PlayerPrefs.GetInt("PockySkinSignDay" .. (getProxy(PlayerProxy):getRawData().id or "-1"), 0)
-	slot0_1.usmLRQ = nil
 end
 
 slot0.OnDataSetting = function(slot0)
@@ -129,21 +128,22 @@ slot0.SetAction = function(slot0, slot1)
 end
 
 slot0.OnUpdateFlush = function(slot0_1)
-	local slot2, slot3
+	local slot2, slot3, slot4
 	slot0_1:UpdateTaskList()
 	slot0_1:UpdatePTList()
 
 	slot2 = "ui"
 	slot3 = slot0_1.startDay < slot0_1.GetCurrentDay() and "juu_factory_rest" or "juu_factory"
 
-	if slot0_1.usmLRQ and slot0_1.usmLRQ.name ~= slot3 then
-		slot0_1.usmLRQ:Stop()
-
-		slot0_1.usmLRQ = nil
-	end
-
 	if slot0_1.usmName ~= slot3 then
-		slot0_1.usmLRQ = LoadPrefabRequestPackage.New(slot2 .. "/" .. slot3, slot3, function (slot0)
+		if slot0_1.usmRequest then
+			slot0_1._loader:CancelRequest(slot0_1.usmRequest)
+
+			slot0_1.usmRequest = nil
+		end
+
+		slot4 = slot0_1._loader
+		slot0_1.usmRequest = slot4:GetPrefab(slot2 .. "/" .. slot3, "", true, function (slot0)
 			if not IsNil(slot0_1.usm) then
 				Destroy(slot0_1.usm)
 			end
@@ -151,7 +151,7 @@ slot0.OnUpdateFlush = function(slot0_1)
 			slot0_1.usm = slot0
 
 			setParent(slot0, slot0_1.bg:Find("usm"))
-		end):Start()
+		end)
 		slot0_1.usmName = slot3
 	end
 end
@@ -332,19 +332,12 @@ slot0.UpdatePTList = function(slot0)
 end
 
 slot0.OnDestroy = function(slot0)
-	if slot0.spineLRQ then
-		slot0.spineLRQ:Stop()
-
-		slot0.spineLRQ = nil
-	end
-
 	if slot0.spine then
 		slot0.spine.transform.localScale = Vector3.one
-
-		pg.PoolMgr.GetInstance():ReturnSpineChar("beierfasite_4", slot0.spine)
-
 		slot0.spine = nil
 	end
+
+	slot0.usmRequest = nil
 end
 
 return slot0

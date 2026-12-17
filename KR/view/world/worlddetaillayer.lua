@@ -48,9 +48,9 @@ slot0_0.init = function(slot0)
 	slot0.top = slot0.blurLayer:Find("top")
 	slot0.backBtn = slot0.top:Find("back_btn")
 	slot0.playerResOb = slot0.top:Find("res")
-	slot0.resPanel = WorldResource.New()
+	slot0.resPanel = WorldResource.New(tf(slot0.playerResOb), slot0.event)
 
-	tf(slot0.resPanel._go):SetParent(tf(slot0.playerResOb), false)
+	slot0.resPanel:ExecuteAction("Show")
 
 	slot0.fleetToggleList = slot0.blurLayer:Find("bottom/fleet_select/panel")
 	slot0.detailToggle = slot0.blurLayer:Find("bottom/toggle_list/detail_toggle")
@@ -108,7 +108,7 @@ slot0_0.Register = function(slot0_1)
 
 		if slot10 then
 			slot12, slot13 = slot1:getEnergyPrint()
-			slot14 = GetSpriteFromAtlas("energy", slot12)
+			slot14 = LoadSprite("energy", slot12)
 
 			if not slot14 then
 				warning("找不到疲劳")
@@ -135,7 +135,7 @@ slot0_0.Register = function(slot0_1)
 			setText(slot13:Find("text"), string.format("EXP +%s%%", slot16))
 		end
 
-		slot14 = GetSpriteFromAtlas("shiptype", shipType2print(slot1:getShipType()))
+		slot14 = LoadSprite("shiptype", shipType2print(slot1:getShipType()))
 
 		if not slot14 then
 			warning("找不到船形, shipConfigId: " .. slot1.configId)
@@ -307,7 +307,7 @@ slot0_0.updateToggleList = function(slot0_1)
 end
 
 slot0_0.setPlayerInfo = function(slot0, slot1)
-	slot0.resPanel:setPlayer(slot1)
+	slot0.resPanel:ActionInvoke("setPlayer", slot1)
 	setActive(slot0.resPanel._tf, nowWorld():IsSystemOpen(WorldConst.SystemResource))
 end
 
@@ -706,12 +706,9 @@ slot0_0.willExit = function(slot0)
 	end
 
 	slot0:UnOverlayPanel(slot0._tf)
+	slot0.resPanel:Destroy()
 
-	if slot0.resPanel then
-		slot0.resPanel:exit()
-
-		slot0.resPanel = nil
-	end
+	slot0.resPanel = nil
 
 	if slot0.eventTriggers then
 		for slot4, slot5 in pairs(slot0.eventTriggers) do

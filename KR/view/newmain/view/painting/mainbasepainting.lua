@@ -6,6 +6,10 @@ slot3_0 = 3
 slot4_0 = 4
 slot5_0 = nil
 
+slot0_0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
 slot0_0.Ctor = function(slot0, slot1, slot2)
 	slot0_0.super.Ctor(slot0, slot2)
 	pg.DelegateInfo.New(slot0)
@@ -647,17 +651,20 @@ slot0_0.InitScalePart = function(slot0_1)
 				slot8_1 = findTF(slot2, slot7_1)
 
 				if slot8_1 then
+					local slot10_1
 					slot9 = GetOrAddComponent(slot8_1, typeof(PinchZoom))
 					slot9.enabled = false
-
-					PoolMgr.GetInstance():GetUI("mainuiscalepart", false, function (slot0)
+					slot10_1 = nil
+					slot10_1 = slot0_1:GetLoader():GetPrefab("ui/mainuiscalepart", "", false, function (slot0)
 						SetParent(slot0, slot8_1)
 						setActive(slot0, false)
 						table.insert(slot0_1.partScaleSelectList, {
 							tf = tf(slot0),
 							name = slot7_1
 						})
+						slot0_1:GetLoader():RegisterInst(slot0, slot10_1)
 					end)
+
 					onButton(slot0_1._event, slot8_1, function ()
 						if slot0_1.partScaleFlag then
 							slot0_1.selectPartName = slot7_1
@@ -711,7 +718,7 @@ slot0_0.ClearScalePart = function(slot0)
 	if slot0.partScaleSelectList and #slot0.partScaleSelectList > 0 then
 		for slot4 = 1, #slot0.partScaleSelectList do
 			if slot0.partScaleSelectList[slot4].tf then
-				PoolMgr.GetInstance():ReturnUI("mainuiscalepart", go(slot0.partScaleSelectList[slot4].tf))
+				slot0:GetLoader():RemoveInst(go(slot0.partScaleSelectList[slot4].tf))
 			end
 		end
 

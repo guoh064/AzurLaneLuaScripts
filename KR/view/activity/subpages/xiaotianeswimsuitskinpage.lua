@@ -15,7 +15,7 @@ slot0_0.OnUpdateFlush = function(slot0_1)
 	GetImageSpriteFromAtlasAsync("ui/activityuipage/xiaotianeswimsuitskinpage_atlas", tostring(slot0_1.nday), slot0_1.rtDayImage, true)
 
 	if not slot0_1.model then
-		slot1 = PoolMgr.GetInstance()
+		slot1 = slot0_1._loader
 
 		slot1:GetSpineChar("xiaotiane_2", true, function (slot0)
 			if slot0_1.model then
@@ -33,8 +33,6 @@ end
 
 slot0_0.OnDestroy = function(slot0)
 	if slot0.model then
-		PoolMgr.GetInstance():ReturnSpineChar("xiaotiane_2", slot0.model)
-
 		slot0.prefab1 = nil
 		slot0.model1 = nil
 	end

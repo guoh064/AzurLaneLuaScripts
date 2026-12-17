@@ -204,7 +204,7 @@ slot0_0.initTags = function(slot0_1)
 		slot6 = slot6 or cloneTplTo(slot0_1.tagTpl, slot0_1.tagContainer)
 
 		setActive(slot6, true)
-		setImageSprite(findTF(slot6, "Image"), GetSpriteFromAtlas("ui/equipmentdesignui_atlas", slot5))
+		setImageSprite(findTF(slot6, "Image"), LoadSprite("ui/equipmentdesignui_atlas", slot5))
 		onToggle(slot0_1, slot6, function (slot0)
 			if slot0 then
 				slot0_1.contextData.index = slot4_1
@@ -286,7 +286,7 @@ slot2_0 = require("view.equipment.SpWeaponSortCfg")
 
 slot0_0.filter = function(slot0_1)
 	local slot2
-	GetSpriteFromAtlasAsync("ui/share/index_atlas", slot0_1:isDefaultStatus() and "shaixuan_off" or "shaixuan_on", function (slot0)
+	LoadSpriteAsync("ui/share/index_atlas", slot0_1:isDefaultStatus() and "shaixuan_off" or "shaixuan_on", function (slot0)
 		setImageSprite(slot0_1.indexBtn, slot0, true)
 	end)
 
@@ -303,7 +303,7 @@ slot0_0.filter = function(slot0_1)
 	slot0_1.filterCraftList = slot2
 
 	slot0_1:UpdateCraftList()
-	setImageSprite(slot0_1.sortBtn:Find("Image"), GetSpriteFromAtlas("ui/equipmentdesignui_atlas", slot1_0[slot0_1.contextData.index or 1]))
+	setImageSprite(slot0_1.sortBtn:Find("Image"), LoadSprite("ui/equipmentdesignui_atlas", slot1_0[slot0_1.contextData.index or 1]))
 	setActive(slot0_1.sortImgAsc, slot0_1.contextData.asc)
 	setActive(slot0_1.sortImgDec, not slot0_1.contextData.asc)
 end

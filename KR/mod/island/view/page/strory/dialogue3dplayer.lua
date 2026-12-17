@@ -282,7 +282,7 @@ slot0_0.ShowOptions = function(slot0_1, slot1, slot2_1)
 			setText(slot2.transform:Find("main/content/Text"), HXSet.hxLan(slot3_2.content))
 
 			slot5 = slot2.transform:Find("main/icon"):GetComponent(typeof(Image))
-			slot5.sprite = GetSpriteFromAtlas("ui/story_atlas", slot3_2.icon)
+			slot5.sprite = LoadSprite("ui/story_atlas", slot3_2.icon)
 
 			slot5:SetNativeSize()
 			onButton(slot0_1, slot2, function ()
@@ -437,10 +437,7 @@ slot0_0.ShakeCamera = function(slot0_1, slot1_1, slot2)
 end
 
 slot0_0.LoadShakeSrc = function(slot0_1, slot1, slot2_1)
-	local slot4
-	slot4 = PoolMgr.GetInstance()
-
-	slot4:GetUI(slot1:GetCameraShakeSrc(), true, function (slot0)
+	LoadAnyAsync("ui/" .. slot1:GetCameraShakeSrc(), "", typeof(GameObject), function (slot0)
 		slot0_1.shakeCameraSrc = slot0
 
 		slot2_1()

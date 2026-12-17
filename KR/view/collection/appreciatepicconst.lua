@@ -22,6 +22,10 @@ slot0_0.filterExistGalleryPicIDList = function(slot0)
 	return slot1
 end
 
+slot0_0.filterUnlockedGalleryPicIDList = function(slot0)
+	return GalleryConst.filterUnlockedPicIDList(slot0)
+end
+
 slot0_0.filterExistMangaPicIDList = function(slot0)
 	local slot1, slot7
 	slot1 = {}
@@ -111,14 +115,19 @@ slot0_0.getRandomLoadingPic = function()
 
 	slot4 = AppreciatePicConst.filterExistMangaPicIDList(slot0:getMangaPicIDList())
 
-	if #AppreciatePicConst.filterExistGalleryPicIDList(slot0:getGalleryPicIDList()) + #slot4 == 0 then
-		slot3 = slot0_0.getDefaultGalleryPicIDList()
+	if #AppreciatePicConst.filterExistGalleryPicIDList(slot0_0.filterUnlockedGalleryPicIDList(slot0:getGalleryPicIDList())) + #slot4 == 0 then
+		slot3 = slot0_0.filterUnlockedGalleryPicIDList(slot0_0.getDefaultGalleryPicIDList())
 		slot4 = {}
 	end
 
 	slot5 = #slot3 + #slot4
 
-	assert(slot5 > 0, "loading pic count should be greater than 0")
+	if slot5 == 0 then
+		return {
+			type = slot0_0.TYPE_GALLERY,
+			path = "loadingbg/bg_" .. math.random(1, slot0_0.MAX_COUNT)
+		}
+	end
 
 	slot6 = nil
 	slot7 = math.random(1, slot5)
@@ -127,14 +136,15 @@ slot0_0.getRandomLoadingPic = function()
 end
 
 slot0_0.checkDownloadMissingPic = function(slot0)
-	local slot5, slot11
+	local slot1, slot2, slot3, slot4, slot5, slot11
 	slot1 = AppreciatePicConst.getDefaultGalleryPicIDList()
 	slot2 = {}
 	slot3 = {}
+	slot4 = getProxy(LoadingPicProxy)
 
-	if getProxy(LoadingPicProxy) then
-		slot2 = getProxy(LoadingPicProxy):getGalleryPicIDList()
-		slot3 = getProxy(LoadingPicProxy):getMangaPicIDList()
+	if slot4 then
+		slot2 = slot0_0.filterUnlockedGalleryPicIDList(slot4:getGalleryPicIDList())
+		slot3 = slot4:getMangaPicIDList()
 	end
 
 	slot5 = {}
@@ -200,7 +210,9 @@ slot0_0.isNewPicInfo = function(slot0)
 	slot2 = slot0_0.getMangaConfigNewIDList()
 
 	if slot0.type == slot0_0.TYPE_GALLERY then
-		if not table.contains(slot1, slot0.id) then
+		slot4 = getProxy(LoadingPicProxy):isGalleryDropNew(slot0.id)
+
+		if not table.contains(slot1, slot0.id) and not slot4 then
 			return false
 		end
 	elseif slot0.type == slot0_0.TYPE_MANGA and not table.contains(slot2, slot0.id) then

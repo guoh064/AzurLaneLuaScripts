@@ -65,7 +65,7 @@ slot0_0.OnInit = function(slot0_1)
 			setActive(slot2:Find("icon"), slot3)
 
 			if slot3 then
-				LoadImageSpriteAtlasAsync("ui/neweducatecommonui_atlas", "plan_type" .. pg.child2_plan[slot3].replace_type_show, slot2:Find("icon"))
+				LoadImageSpriteAsync("ui/neweducatecommonui_atlas", "plan_type" .. pg.child2_plan[slot3].replace_type_show, slot2:Find("icon"))
 			end
 		elseif slot0 == UIItemList.EventUpdate then
 			slot1 = slot1 + 1

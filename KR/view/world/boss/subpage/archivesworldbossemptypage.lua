@@ -71,7 +71,7 @@ slot0_0.OnUpdate = function(slot0)
 		local slot3_1
 		slot3_1 = slot0.noItem:GetComponent(typeof(Image))
 
-		GetSpriteFromAtlasAsync("ui/WorldBossUI_atlas", slot2, function (slot0)
+		LoadSpriteAsync("ui/WorldBossUI_atlas", slot2, function (slot0)
 			slot3_1.sprite = slot0
 		end)
 		slot3_1:SetNativeSize()

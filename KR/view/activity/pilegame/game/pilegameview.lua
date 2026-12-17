@@ -1,5 +1,9 @@
 slot0 = class("PileGameView")
 
+slot0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
 slot0.Ctor = function(slot0, slot1)
 	slot0.controller = slot1
 end
@@ -42,6 +46,7 @@ slot0.SetUI = function(slot0, slot1)
 	slot0.safeLine = slot0._tf:Find("safe_line")
 	slot0.itemCollider = slot0._tf:Find("item_collider")
 	slot0.items = {}
+	slot0.itemRequests = {}
 	slot0.bgMgr = PileGameBgMgr.New(slot0._tf:Find("AD/bgs"))
 end
 
@@ -164,9 +169,8 @@ end
 
 slot0.AddPile = function(slot0_1, slot1_1, slot2_1, slot3_1)
 	local slot5
-	slot5 = PoolMgr.GetInstance()
-
-	slot5:GetPrefab("Stacks/" .. slot1_1.gname, slot1_1.gname, true, function (slot0)
+	slot5 = slot0_1:GetLoader()
+	slot0_1.itemRequests[slot1_1] = slot5:GetPrefab("Stacks/" .. slot1_1.gname, "", true, function (slot0)
 		local slot1
 		slot1 = tf(slot0)
 
@@ -269,10 +273,13 @@ slot0.OnRemovePile = function(slot0, slot1)
 		slot2:Find("anim"):GetComponent(typeof(Animator)):SetTrigger("exit")
 
 		slot2.eulerAngles = Vector3(0, 0, 0)
-
-		PoolMgr.GetInstance():ReturnPrefab("Stacks/" .. slot1.gname, slot1.gname, slot2.gameObject)
-
 		slot0.items[slot1] = nil
+	end
+
+	if slot0.itemRequests[slot1] then
+		slot0:GetLoader():CancelRequest(slot0.itemRequests[slot1])
+
+		slot0.itemRequests[slot1] = nil
 	end
 end
 

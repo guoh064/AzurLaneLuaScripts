@@ -266,7 +266,7 @@ slot0_0.UpdateTaskTF = function(slot0_1, slot1_1)
 end
 
 slot1_0 = function(slot0_1, slot1)
-	LoadSpriteAsync("qicon/" .. slot1:getPainting(), function (slot0)
+	LoadSpriteAsync("qicon/" .. slot1:getPainting(), "", function (slot0)
 		if not IsNil(slot0_1) then
 			slot0_1:GetComponent(typeof(Image)).sprite = slot0
 		end

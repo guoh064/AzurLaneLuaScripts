@@ -125,10 +125,10 @@ slot0.Update = function(slot0)
 end
 
 slot0.UpdatePlayer = function(slot0_1, slot1)
-	LoadSpriteAtlasAsync("qicon/" .. slot1, nil, function (slot0)
+	LoadSpriteAsync("qicon/" .. slot1, nil, function (slot0)
 		setImageSprite(slot0_1._wantedPlayerIcon, slot0, true)
 	end)
-	LoadSpriteAtlasAsync("qicon/" .. slot1, nil, function (slot0)
+	LoadSpriteAsync("qicon/" .. slot1, nil, function (slot0)
 		setImageSprite(slot0_1._playerSpeakIcon, slot0, true)
 	end)
 end
@@ -268,7 +268,7 @@ end
 slot0.RefreshWantedItem = function(slot0_1, slot1, slot2)
 	if slot1 then
 		setActive(slot0_1._wantedTF, true)
-		GetSpriteFromAtlasAsync(SortGameConst.ui_atlas, "item_" .. slot1, function (slot0)
+		LoadSpriteAsync(SortGameConst.ui_atlas, "item_" .. slot1, function (slot0)
 			if slot0 then
 				slot0_1._wantedStepTime = SortGameConst.wanted_step_time
 

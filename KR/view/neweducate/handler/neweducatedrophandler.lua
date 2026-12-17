@@ -14,7 +14,7 @@ slot0.Ctor = function(slot0_1, slot1)
 			slot3 = slot0_1.drops[slot1 + 1]
 			slot4 = NewEducateHelper.GetDropConfig(slot3)
 
-			LoadImageSpriteAsync("neweducateicon/" .. (slot4.icon or slot4.item_icon), slot2:Find("icon"))
+			LoadImageSpriteAsync("neweducateicon/" .. (slot4.icon or slot4.item_icon), "", slot2:Find("icon"))
 			setText(slot2:Find("name"), slot4.name)
 
 			if slot3.number > 0 then
@@ -62,11 +62,11 @@ slot0.PlayPolaroid = function(slot0_1, slot1_1, slot2_1)
 	setActive(slot0_1.polaroidTF, true)
 	seriesAsync({
 		function (slot0_2)
-			local slot1, slot3, slot4
+			local slot1, slot3, slot5
 			slot1 = pg.child2_polaroid[slot1_1.id]
-			slot4 = slot0_1.polaroidTF
+			slot5 = slot0_1.polaroidTF
 
-			LoadImageSpriteAsync("neweducateicon/" .. slot1.pic, slot4:Find("content/mask/icon"), true)
+			LoadImageSpriteAsync("neweducateicon/" .. slot1.pic, "", slot5:Find("content/mask/icon"), true)
 
 			slot3 = slot0_1.polaroidTF
 

@@ -1,6 +1,5 @@
 local slot0_0
 slot0_0 = class("SettingsOtherPanel", import(".SettingsBasePanel"))
-slot0_0.GRAPHI_API_SWITCH_OPTION_TYPE = 3
 
 slot0_0.GetUIName = function(slot0)
 	return "SettingsOther"
@@ -15,21 +14,17 @@ slot0_0.GetTitleEn = function(slot0)
 end
 
 slot0_0.OnInit = function(slot0_1, ...)
-	local slot2
-	slot0_1.uilist = UIItemList.New(slot0_1._tf:Find("options"), slot0_1._tf:Find("options/notify_tpl"))
+	local slot1, slot2, slot3
+	slot2 = slot0_1._tf
+	slot3 = slot0_1._tf
+	slot0_1.uilist = UIItemList.New(slot2:Find("options"), slot3:Find("options/notify_tpl"))
+	slot1 = slot0_1.uilist
 
-	slot0_1.uilist:make(function (slot0, slot1, slot2)
+	slot1:make(function (slot0, slot1, slot2)
 		if slot0 == UIItemList.EventUpdate then
 			slot0_1:UpdateItem(slot1 + 1, slot2)
 		end
 	end)
-
-	slot2 = pg.BrightnessMgr.GetInstance():IsPermissionGranted()
-
-	if PlayerPrefs.GetInt("AUTOFIGHT_BATTERY_SAVEMODE", 0) > 0 and not slot2 then
-		PlayerPrefs.SetInt("AUTOFIGHT_BATTERY_SAVEMODE", 0)
-		PlayerPrefs.Save()
-	end
 end
 
 slot0_0.OnUpdate = function(slot0)
@@ -39,142 +34,99 @@ slot0_0.OnUpdate = function(slot0)
 end
 
 slot0_0.UpdateItem = function(slot0_1, slot1, slot2)
-	local slot3_1
+	local slot4, slot3_1
 	slot3_1 = slot0_1.list[slot1]
+	slot4 = slot2:Find("mask/Text")
+	slot4 = slot4:GetComponent("ScrollText")
 
-	slot2:Find("mask/Text"):GetComponent("ScrollText"):SetText(slot3_1.title)
+	slot4:SetText(slot3_1.title)
 	onButton(slot0_1, slot2:Find("mask/Text"), function ()
 		pg.m02:sendNotification(NewSettingsMediator.SHOW_DESC, slot3_1)
 	end, SFX_PANEL)
-	removeOnToggle(slot2:Find("on"))
+	onToggle(slot0_1, slot2:Find("on"), function (slot0)
+		slot0_1:OnItemSwitch(slot3_1, slot0)
+		slot0_1:OnUpdateItem(slot3_1)
+	end, SFX_UI_TAG, SFX_UI_CANCEL)
 
-	if slot0_1:GetDefaultValue(slot3_1) then
+	if SettingsConst.GetConfigSettingsActivate(slot3_1.id) then
 		triggerToggle(slot2:Find("on"), true)
 	else
 		triggerToggle(slot2:Find("off"), true)
 	end
 
-	onToggle(slot0_1, slot2:Find("on"), function (slot0)
-		slot0_1:OnItemSwitch(slot3_1, slot0)
-	end, SFX_UI_TAG, SFX_UI_CANCEL)
-	slot0_1:OnUpdateItem(slot3_1)
 	slot0_1:OnUpdateItemWithTr(slot3_1, slot2)
 end
 
-slot0_0.OnItemSwitch = function(slot0, slot1, slot2)
-	local slot4
-	if slot1.id == 1 then
-		pg.PushNotificationMgr.GetInstance():setSwitchShipName(slot2)
-	elseif slot1.id == 5 then
-		slot0:OnClickEffectItemSwitch(slot1, slot2)
-	elseif slot1.id == 9 then
-		slot0:OnAutoFightBatterySaveModeItemSwitch(slot1, slot2)
-	elseif slot1.id == 10 then
-		slot0:OnAutoFightDownFrameItemSwitch(slot1, slot2)
-	elseif slot1.type == 0 then
-		slot0:OnCommonLocalItemSwitch(slot1, slot2)
-	elseif slot1.type == 1 then
-		slot0:OnCommonServerItemSwitch(slot1, slot2)
-	elseif slot1.type == slot0_0.GRAPHI_API_SWITCH_OPTION_TYPE then
-		slot0:OnGraphApiItemSwitch(slot1, slot2)
-	end
-
-	if slot1.id == 19 then
-		slot4 = pg.GameTrackerMgr.GetInstance()
-
-		slot4:Record(GameTrackerBuilder.BuildNewMainUI({
-			isLogin = 0,
-			isNewMainUI = slot2 and 1 or 0
-		}))
-	end
-end
-
-slot0_0.OnClickEffectItemSwitch = function(slot0, slot1, slot2)
-	local slot3
-	slot3 = pg.UIMgr.GetInstance().OverlayEffect
-
-	if slot3 then
-		setActive(slot3, slot2)
-	end
-
-	slot0:OnCommonLocalItemSwitch(slot1, slot2)
-end
-
-slot0_0.OnCommonServerItemSwitch = function(slot0, slot1, slot2)
-	local slot3
-	slot3 = _G[slot1.name]
-	slot4 = getProxy(PlayerProxy):getRawData():GetCommonFlag(slot3)
-	slot5 = not slot2
-
-	if slot1.default == 1 then
-		slot5 = slot2
-	end
-
-	if slot5 then
-		pg.m02:sendNotification(GAME.CANCEL_COMMON_FLAG, {
-			flagID = slot3
-		})
-	else
-		pg.m02:sendNotification(GAME.COMMON_FLAG, {
-			flagID = slot3
-		})
-	end
-end
-
-slot0_0.OnAutoFightBatterySaveModeItemSwitch = function(slot0_1, slot1_1, slot2_1)
-	local slot3_1, slot4_1
-	slot3_1 = function()
-		triggerToggle(slot0_1.uilist.container:GetChild(slot1_1.id - 1):Find("off"), true)
-	end
-
-	slot4_1 = pg.BrightnessMgr.GetInstance()
-
-	seriesAsync({
-		function (slot0_2)
-			local slot1
-			if not slot2_1 or slot4_1:IsPermissionGranted() then
-				return slot0_2()
-			end
-
-			slot1 = pg.MsgboxMgr.GetInstance()
-
-			slot1:ShowMsgBox({
-				content = i18n("words_autoFight_right"),
-				onYes = function ()
-					slot4_1:RequestPremission(function (slot0)
-						if slot0 then
-							slot0_2()
-						else
-							slot3_1()
-						end
-					end)
-				end,
-				onNo = slot3_1
-			})
-		end,
-		function (slot0)
-			local slot2
-			PlayerPrefs.SetInt(_G[slot1_1.name], slot2_1 and 1 or 0)
-			PlayerPrefs.Save()
-
-			slot2 = slot0_1.uilist.container:GetChild(slot1_1.id)
-
-			triggerToggle(slot2:Find(slot2_1 and "on" or "off"), true)
-			slot0_0.SetGrayOption(slot2, slot2_1)
-		end
-	})
-end
-
-slot0_0.OnAutoFightDownFrameItemSwitch = function(slot0, slot1, slot2)
-	if not slot0:GetDefaultValue(slot0.list[9]) and slot2 then
-		pg.TipsMgr.GetInstance():ShowTips(i18n("words_autoFight_tips"))
-		triggerToggle(slot0.uilist.container:GetChild(slot1.id - 1):Find("off"), true)
-
+slot0_0.OnItemSwitch = function(slot0_1, slot1_1, slot2_1)
+	local slot3_1
+	if slot2_1 == SettingsConst.GetConfigSettingsActivate(slot1_1.id) then
 		return
 	end
 
-	PlayerPrefs.SetInt(_G[slot1.name], slot2 and 1 or 0)
-	PlayerPrefs.Save()
+	slot3_1 = {}
+
+	switch(slot1_1.id, {
+		[SettingsConst.AutoFightBatterySaveMode] = function ()
+			if slot2_1 and not pg.BrightnessMgr.GetInstance():IsPermissionGranted() then
+				table.insert(slot3_1, function (slot0_3)
+					local slot1
+					slot1 = pg.MsgboxMgr.GetInstance()
+
+					slot1:ShowMsgBox({
+						content = i18n("words_autoFight_right"),
+						onYes = function ()
+							pg.BrightnessMgr.GetInstance():RequestPremission(function (slot0)
+								if slot0 then
+									slot0_3()
+								else
+									triggerToggle(slot0_1.uilist.container:GetChild(table.indexof(slot0_1.list, slot1_1) - 1):Find("off"), true)
+								end
+							end)
+						end,
+						onNo = function ()
+							triggerToggle(slot0_1.uilist.container:GetChild(table.indexof(slot0_1.list, slot1_1) - 1):Find("off"), true)
+						end
+					})
+				end)
+			end
+		end,
+		[SettingsConst.AutoFightDownFrame] = function ()
+			table.insert(slot3_1, function (slot0)
+				if slot2_1 and not SettingsConst.GetConfigSettingsActivate(SettingsConst.AutoFightBatterySaveMode) then
+					pg.TipsMgr.GetInstance():ShowTips(i18n("words_autoFight_tips"))
+					triggerToggle(slot0_1.uilist.container:GetChild(table.indexof(slot0_1.list, slot1_1) - 1):Find("off"), true)
+
+					return
+				end
+
+				slot0()
+			end)
+		end,
+		[SettingsConst.SwitchGraphicApi] = function ()
+			table.insert(slot3_1, function (slot0)
+				local slot1
+				slot1 = pg.MsgboxMgr.GetInstance()
+
+				slot1:ShowMsgBox({
+					content = i18n(slot2_1 and "graphi_api_switch_vulkan" or "graphi_api_switch_opengl"),
+					onYes = slot0
+				})
+			end)
+		end
+	})
+	seriesAsync(slot3_1, function ()
+		local slot1
+		if slot1_1.id == SettingsConst.UseNewMainUI then
+			slot1 = pg.GameTrackerMgr.GetInstance()
+
+			slot1:Record(GameTrackerBuilder.BuildNewMainUI({
+				isLogin = 0,
+				isNewMainUI = slot2_1 and 1 or 0
+			}))
+		end
+
+		SettingsConst.SetConfigSettingsActivate(slot1_1.id, slot2_1)
+	end)
 end
 
 slot0_0.SetGrayOption = function(slot0, slot1)
@@ -182,60 +134,14 @@ slot0_0.SetGrayOption = function(slot0, slot1)
 	setGray(slot0:Find("off"), not slot1)
 end
 
-slot0_0.OnCommonLocalItemSwitch = function(slot0, slot1, slot2)
-	PlayerPrefs.SetInt(_G[slot1.name], slot2 and 1 or 0)
-	PlayerPrefs.Save()
-end
-
-slot0_0.OnCommonSwitchByKey = function(slot0, slot1)
-	PlayerPrefs.SetInt(slot0, slot1 and 1 or 0)
-	PlayerPrefs.Save()
-end
-
-slot0_0.OnGraphApiItemSwitch = function(slot0_1, slot1, slot2)
-	local slot5, slot3_1, slot4_1
-	slot3_1 = function()
-		triggerToggle(slot0_1.uilist.container:GetChild(#slot0_1.list - 1):Find("off"), true)
-		GraphApiHelper.SetForceGraphApi(GraphApiHelper.Api.Force_OpenGLES)
-	end
-
-	slot4_1 = function()
-		triggerToggle(slot0_1.uilist.container:GetChild(#slot0_1.list - 1):Find("on"), true)
-		GraphApiHelper.SetForceGraphApi(GraphApiHelper.Api.Force_Vulkan)
-	end
-
-	if slot2 == false and not GraphApiHelper.IsUsingVulkan() or slot2 == true and GraphApiHelper.IsUsingVulkan() then
-		return
-	end
-
-	if slot2 then
-		slot5 = pg.MsgboxMgr.GetInstance()
-
-		slot5:ShowMsgBox({
-			content = i18n("graphi_api_switch_vulkan"),
-			onYes = function ()
-				slot4_1()
-				Application.Quit()
-			end,
-			onNo = slot3_1
-		})
-	else
-		slot5 = pg.MsgboxMgr.GetInstance()
-
-		slot5:ShowMsgBox({
-			content = i18n("graphi_api_switch_opengl"),
-			onYes = function ()
-				slot3_1()
-				Application.Quit()
-			end,
-			onNo = slot4_1
-		})
-	end
-end
-
 slot0_0.OnUpdateItem = function(slot0, slot1)
-	if slot1.id == 10 then
-		slot0_0.SetGrayOption(slot0.uilist.container:GetChild(slot1.id - 1), slot0:GetDefaultValue(slot0.list[9]))
+	local slot3
+	if slot1.id == SettingsConst.AutoFightBatterySaveMode then
+		slot3 = slot0.uilist.container
+
+		slot0_0.SetGrayOption(slot3:GetChild(table.getIndex(slot0.list, function (slot0)
+			return slot0.id == SettingsConst.AutoFightDownFrame
+		end) - 1), SettingsConst.GetConfigSettingsActivate(SettingsConst.AutoFightBatterySaveMode))
 	end
 end
 
@@ -243,63 +149,31 @@ slot0_0.OnUpdateItemWithTr = function(slot0, slot1_1, slot2)
 	local slot3
 	slot3 = findTF(slot2, "mask/tip")
 
-	setActive(slot3, false)
-
-	if slot1_1.id == 18 then
-		onButton(slot0, slot3, function ()
-			pg.m02:sendNotification(NewSettingsMediator.SHOW_DESC, slot1_1)
-		end, SFX_PANEL)
-		setActive(slot3, true)
-	end
-end
-
-slot0_0.GetDefaultValue = function(slot0, slot1)
-	local slot2
-	if slot1.id == 1 then
-		return pg.PushNotificationMgr.GetInstance():isEnableShipName()
-	elseif slot1.id == 17 then
-		return getProxy(SettingsProxy):IsDisplayResultPainting()
-	elseif slot1.type == 0 then
-		return PlayerPrefs.GetInt(_G[slot1.name], slot1.default or 0) > 0
-	elseif slot1.type == 1 then
-		slot2 = getProxy(PlayerProxy):getRawData():GetCommonFlag(_G[slot1.name])
-
-		if slot1.default == 1 then
-			return not slot2
-		else
-			return slot2
-		end
-	elseif slot1.type == slot0_0.GRAPHI_API_SWITCH_OPTION_TYPE then
-		return GraphApiHelper.IsUsingVulkan()
-	end
+	onButton(slot0, slot3, function ()
+		assert(slot1_1.id == SettingsConst.SaveL2dState, "helpTip only support SaveL2dState")
+		pg.m02:sendNotification(NewSettingsMediator.SHOW_DESC, slot1_1)
+	end, SFX_PANEL)
+	setActive(slot3, slot1_1.id == SettingsConst.SaveL2dState)
 end
 
 slot0_0.GetList = function(slot0)
-	local slot1, slot2
+	local slot1
 	slot1 = {}
-	slot2 = nil
 
-	for slot6, slot7 in ipairs(pg.settings_other_template.all) do
-		if LOCK_BATTERY_SAVEMODE then
-			if slot7 ~= 9 then
-				if slot7 == 10 then
-					-- Nothing
-				end
-			end
-		elseif LOCK_L2D_GYRO and slot7 == 15 then
-			-- Nothing
-		elseif pg.settings_other_template[slot7].type == slot0_0.GRAPHI_API_SWITCH_OPTION_TYPE then
-			if PermissionHelper.IsAndroid() then
-				slot2 = pg.settings_other_template[slot7]
-			end
-		else
-			table.insert(slot1, pg.settings_other_template[slot7])
+	for slot5, slot6 in ipairs(pg.settings_other_template.all) do
+		if SettingsConst.GetConfigSettingsEnable(slot6) then
+			table.insert(slot1, pg.settings_other_template[slot6])
 		end
 	end
 
-	if slot2 then
-		table.insert(slot1, slot2)
-	end
+	table.sort(slot1, CompareFuncs({
+		function (slot0)
+			return slot0.type == SettingsConst.TypeGraphicApi and 1 or 0
+		end,
+		function (slot0)
+			return slot0.id
+		end
+	}))
 
 	return slot1
 end

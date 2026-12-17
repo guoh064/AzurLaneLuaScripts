@@ -50,7 +50,7 @@ slot2_0 = require("Mgr.const.MsgboxBtnNameMap")
 
 slot1_0.Init = function(slot0_1, slot1_1)
 	print("initializing msgbox manager...")
-	LoadAndInstantiateAsync("ui", "MsgBox", function (slot0)
+	LoadAnyAsync("ui/MsgBox", "", typeof(GameObject), function (slot0)
 		local slot1
 		slot0_1._go = slot0
 
@@ -144,6 +144,10 @@ slot1_0.Init = function(slot0_1, slot1_1)
 
 		slot1_1()
 	end, true, true)
+end
+
+slot1_0.GetLoader = function(slot0)
+	return slot0_0.AutoLoaderMgr.GetInstance():GetBaseLoader()
 end
 
 slot1_0.getMsgBoxOb = function(slot0)
@@ -340,7 +344,7 @@ slot8_0 = function(slot0, slot1)
 end
 
 slot9_0 = function(slot0_1, slot1_1)
-	local slot2, slot3, slot4, slot5, slot6, slot7, slot8, slot9, slot11
+	local slot2, slot3, slot4, slot5, slot6, slot7, slot8, slot9, slot10, slot11, slot12
 	slot0_1:commonSetting(slot1_1)
 	SetActive(slot0_1._sigleItemPanel, true)
 
@@ -442,7 +446,17 @@ slot9_0 = function(slot0_1, slot1_1)
 
 	setActive(slot0_1._countDescTxt, slot9 ~= nil)
 	SetActive(slot7, slot9 == nil)
-	setText(slot0_1._sigleItemPanel:Find("display_panel/name_container/name/Text"), slot1_1.name or slot2:getConfig("name") or "")
+
+	slot10 = slot1_1.name or slot2:getConfig("name") or ""
+	slot11 = ""
+
+	if slot2.type == DROP_TYPE_ICON_FRAME then
+		slot11 = i18n("icon_frame_prefix") .. "-"
+	elseif slot2.type == DROP_TYPE_CHAT_FRAME then
+		slot11 = i18n("chat_frame_prefix") .. "-"
+	end
+
+	setText(slot0_1._sigleItemPanel:Find("display_panel/name_container/name/Text"), slot11 .. slot10)
 	UpdateOwnDisplay(slot0_1._sigleItemPanel:Find("left/own"), slot2)
 	RegisterDetailButton(slot0_1, slot0_1._sigleItemPanel:Find("left/detail"), slot2)
 
@@ -461,10 +475,10 @@ slot9_0 = function(slot0_1, slot1_1)
 	setText(slot8, slot1_1.subIntro or slot1_1.extendDesc or "")
 
 	if slot1_1.enabelYesBtn ~= nil then
-		slot11 = slot0_1._btnContainer:GetChild(1)
+		slot12 = slot0_1._btnContainer:GetChild(1)
 
-		setButtonEnabled(slot11, slot1_1.enabelYesBtn)
-		eachChild(slot11, function (slot0)
+		setButtonEnabled(slot12, slot1_1.enabelYesBtn)
+		eachChild(slot12, function (slot0)
 			GetOrAddComponent(slot0, typeof(CanvasGroup)).alpha = slot1_1.enabelYesBtn and 1 or 0.3
 		end)
 	end
@@ -597,7 +611,7 @@ slot10_0 = function(slot0_1, slot1_1)
 		if slot7.rawIcon then
 			slot11 = slot7.rawIcon.name
 
-			slot10:AddSprite(slot11, GetSpriteFromAtlas(slot7.rawIcon.atlas, slot11))
+			slot10:AddSprite(slot11, LoadSprite(slot7.rawIcon.atlas, slot11))
 
 			slot12 = HXSet.hxLan(slot7.info or "")
 
@@ -1287,7 +1301,7 @@ slot1_0.Loaded = function(slot0, slot1)
 end
 
 slot1_0.Clear = function(slot0)
-	local slot1, slot5
+	local slot1, slot2, slot5
 	for slot4, slot5 in pairs(slot0.panelDict) do
 		slot5:Destroy()
 	end
@@ -1328,16 +1342,16 @@ slot1_0.Clear = function(slot0)
 		slot0._helpList:GetChild(slot5):Find("icon"):GetComponent(typeof(Image)).sprite = nil
 	end
 
-	for slot5, slot6 in pairs(slot0.pools) do
-		if slot6 then
-			PoolMgr.GetInstance():ReturnUI(slot6.name, slot6)
-		end
+	slot2 = slot0:GetLoader()
+
+	for slot6, slot7 in pairs(slot0.pools) do
+		slot2:CancelRequest(slot7)
 	end
 
 	slot0.pools = {}
 
-	for slot5, slot6 in pairs(slot0.timers) do
-		slot6:Stop()
+	for slot6, slot7 in pairs(slot0.timers) do
+		slot7:Stop()
 	end
 
 	slot0.timers = {}
@@ -1386,9 +1400,7 @@ slot1_0.ShowMsgBox = function(slot0_1, slot1_1)
 			slot10_0(slot0_1, slot1_1)
 		end,
 		[MSGBOX_TYPE_SECONDPWD] = function ()
-			PoolMgr.GetInstance():GetUI("Msgbox4SECPWD", true, function (slot0)
-				slot0_1.pools.SedondaryUI = slot0
-
+			slot0_1.pools.SedondaryUI = slot0_1:GetLoader():GetPrefab("ui/Msgbox4SECPWD", "", true, function (slot0)
 				if slot1_1.onPreShow then
 					slot1_1.onPreShow()
 				end

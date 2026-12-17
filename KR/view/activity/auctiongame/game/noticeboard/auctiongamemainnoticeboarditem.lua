@@ -37,7 +37,7 @@ slot0_0.didEnter = function(slot0_1, slot1)
 	slot2 = slot1.eventID
 
 	if slot2 ~= nil then
-		LoadSpriteAsync(pg.auction_event[slot2].icon, function (slot0)
+		LoadSpriteAsync(pg.auction_event[slot2].icon, "", function (slot0)
 			if not IsNil(slot0_1.uiEventImage) then
 				slot0_1.uiEventImage.sprite = slot0
 			end

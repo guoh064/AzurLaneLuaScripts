@@ -36,7 +36,7 @@ slot0.Load = function(slot0_1, slot1_1)
 	local slot2
 	slot0_1.isLoading = true
 	slot2 = IslandAssetLoadDispatcher.Instance
-	slot0_1.loadingId = slot2:Enqueue(slot0_1.assetPath, "", slot0_1.assetType, UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+	slot0_1.loadingId = slot2:Enqueue(slot0_1.assetPath, "", slot0_1.assetType, function (slot0)
 		assert(slot0, "asset is nil >>>" .. slot0_1.assetPath)
 
 		slot0_1.asset = slot0
@@ -46,7 +46,7 @@ slot0.Load = function(slot0_1, slot1_1)
 		end
 
 		slot0_1.isLoading = false
-	end), true, true)
+	end)
 end
 
 slot0.NewItem = function(slot0)

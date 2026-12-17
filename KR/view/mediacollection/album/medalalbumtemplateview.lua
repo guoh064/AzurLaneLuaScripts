@@ -92,8 +92,8 @@ slot0_0.SetMedalGroupData = function(slot0, slot1)
 	for slot6 = 1, slot0.MEDAL_COUNT do
 		slot7 = slot2[slot6]
 
-		LoadImageSpriteAsync("activitymedal/" .. slot7 .. "_l", slot0.slots[slot6].slot, true)
-		LoadImageSpriteAsync("activitymedal/" .. slot7, slot0.slots[slot6].active, true)
+		LoadImageSpriteAsync("activitymedal/" .. slot7 .. "_l", "", slot0.slots[slot6].slot, true)
+		LoadImageSpriteAsync("activitymedal/" .. slot7, "", slot0.slots[slot6].active, true)
 	end
 end
 
@@ -107,8 +107,6 @@ end
 
 slot0_0.init = function(slot0)
 	slot0:FindUI()
-
-	slot0.loader = AutoLoader.New()
 end
 
 slot0_0.FindUI = function(slot0)
@@ -147,7 +145,7 @@ slot0_0.didEnter = function(slot0)
 end
 
 slot0_0.AddListener = function(slot0_1)
-	local slot4_1
+	local slot4_1, slot1_1
 	slot4_1 = function()
 		slot0_1:closeView()
 	end
@@ -181,27 +179,28 @@ slot0_0.AddListener = function(slot0_1)
 			helps = slot0
 		})
 	end)
-	onButton(slot0_1, slot0_1.medalLock, function ()
-		local slot0
-		slot0 = slot0_1.currentMedalGroup:getConfig("item_show")[2]
 
-		slot0_1:emit(BaseUI.ON_DROP, {
-			type = slot0[1],
-			id = slot0[2],
-			count = slot0[3]
-		})
+	slot1_1 = function(slot0)
+		local slot1, slot2
+		slot1 = slot0_1.currentMedalGroup
+		slot2 = slot1
+		slot1 = slot1.getConfig(slot2, "item_show")
+		slot2 = slot1 and slot1[slot0]
+
+		if not slot2 or not slot2[1] then
+			return
+		end
+
+		slot0_1:emit(BaseUI.ON_DROP, Drop.Create(slot2))
+	end
+
+	onButton(slot0_1, slot0_1.medalLock, function ()
+		slot1_1(2)
 	end, SFX_PANEL)
 
 	if slot0_1.trophyLock then
 		onButton(slot0_1, slot0_1.trophyLock, function ()
-			local slot0
-			slot0 = slot0_1.currentMedalGroup:getConfig("item_show")[1]
-
-			slot0_1:emit(BaseUI.ON_DROP, {
-				type = slot0[1],
-				id = slot0[2],
-				count = slot0[3]
-			})
+			slot1_1(1)
 		end, SFX_PANEL)
 	end
 end
@@ -286,7 +285,6 @@ slot0_0.willExit = function(slot0)
 	slot0.medalDetailView:Dispose()
 	slot0.medalTaskView:Dispose()
 	pg.UIMgr.GetInstance():UnOverlayPanel(slot0._tf)
-	slot0.loader:Clear()
 end
 
 return slot0_0

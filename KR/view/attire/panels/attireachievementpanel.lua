@@ -4,6 +4,9 @@ slot0 = class("AttireAchievementPanel", import("...base.BaseSubView"))
 slot1_0 = function(slot0_1)
 	local slot1
 	slot1 = {
+		GetLoader = function (slot0)
+			return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+		end,
 		Update = function (slot0, slot1, slot2, slot3)
 			slot0.trophy = slot1
 
@@ -14,12 +17,12 @@ slot1_0 = function(slot0_1)
 				setActive(slot0.now, slot4)
 
 				if slot4 then
-					setLoveLetterMedal(slot0.now:Find("medal"), slot0.trophy, {
+					slot0.GetLoader():GetLoveLetterMedal(slot0.now:Find("medal"), slot0.trophy, {
 						hideMark = true
 					})
 					setText(slot0.nameTxt, slot1:getName())
 				else
-					LoadImageSpriteAsync("medal/" .. slot1:getConfig("icon"), slot0.icon, true)
+					slot0.GetLoader():GetImageSprite("medal/" .. slot1:getConfig("icon"), "", slot0.icon, true)
 					setText(slot0.nameTxt, slot1:getConfig("name"))
 				end
 
@@ -38,7 +41,8 @@ slot1_0 = function(slot0_1)
 		end,
 		Dispose = function (slot0)
 			if slot0.now:Find("medal").childCount > 0 then
-				returnLoveLetterMedal(slot0.now:Find("medal"):GetChild(0))
+				slot0.GetLoader():RemoveInst(slot0.now:Find("medal"))
+				slot0.GetLoader():RemoveInst(slot0.icon)
 			end
 		end
 	}
@@ -68,8 +72,11 @@ end
 slot2_0 = function(slot0_1)
 	local slot1
 	slot1 = {
-		Update = function (slot0, slot1_2)
-			slot0.uiList:make(function (slot0, slot1, slot2)
+		GetLoader = function (slot0)
+			return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+		end,
+		Update = function (slot0_2, slot1_2)
+			slot0_2.uiList:make(function (slot0, slot1, slot2)
 				local slot3, slot4, slot5, slot6, slot7
 				if slot0 == UIItemList.EventUpdate then
 					slot3 = slot1_2[slot1 + 1]
@@ -79,7 +86,7 @@ slot2_0 = function(slot0_1)
 					slot4 = slot4 or Trophy.New({
 						id = slot3
 					})
-					slot5 = findTF(slot2, "icon")
+					slot5 = slot2:Find("icon")
 					slot6 = slot2:Find("now")
 					slot7 = slot4:isLoverLetter()
 
@@ -87,23 +94,23 @@ slot2_0 = function(slot0_1)
 					setActive(slot6, slot7)
 
 					if slot7 then
-						setLoveLetterMedal(slot6:Find("medal"), slot4, {
+						slot0_2.GetLoader():GetLoveLetterMedal(slot6:Find("medal"), slot4, {
 							hideMark = true
 						})
 					else
-						LoadImageSpriteAsync("medal/s_" .. slot4:getConfig("icon"), slot5, true)
+						slot0_2.GetLoader():GetImageSprite("medal/s_" .. slot4:getConfig("icon"), "", slot5, true)
 					end
 				end
 			end)
-			slot0.uiList:align(#slot1_2)
+			slot0_2.uiList:align(#slot1_2)
 		end,
-		Dispose = function (slot0)
-			slot1 = slot0.uiList
+		Dispose = function (slot0_2)
+			local slot1
+			slot1 = slot0_2.uiList
 
 			slot1:each(function (slot0, slot1)
-				if slot1:Find("now/medal").childCount > 0 then
-					returnLoveLetterMedal(slot1:Find("now/medal"):GetChild(0))
-				end
+				slot0_2.GetLoader():RemoveInst(slot1:Find("now/medal"))
+				slot0_2.GetLoader():RemoveInst(slot1:Find("icon"))
 			end)
 		end
 	}

@@ -16,6 +16,8 @@ slot0_0.OnInit = function(slot0)
 	slot0.slotDict = {}
 	slot0.displaySlots = nil
 	slot0.slotTriggers = {}
+	slot0.slotLoadingRequests = {}
+	slot0.slotLoadedRequests = {}
 	slot0.artSceneChanging = false
 
 	slot0:InitSlots()
@@ -129,7 +131,7 @@ slot0_0.RefreshSlots = function(slot0_1, slot1, slot2_1)
 
 	slot0_1:Emit(Dorm3dRoomTemplateScene.SHOW_BLOCK)
 	table.ParallelIpairsAsync(slot3, function (slot0, slot1, slot2_2)
-		local slot3_2, slot4_2, slot5_2, slot6_2, slot7_2, slot8_2, slot9_2
+		local slot11, slot3_2, slot4_2, slot5_2, slot6_2, slot7_2, slot8_2, slot9_2, slot10_2
 		slot3_2 = slot1:GetConfigID()
 		slot4_2 = slot0_1.slotDict[slot3_2]
 
@@ -188,7 +190,8 @@ slot0_0.RefreshSlots = function(slot0_1, slot1, slot2_1)
 		end
 
 		if slot6_2 == false or slot6_2 == "" then
-			slot6_1:ClearRequest("slot_" .. slot3_2)
+			slot0_1:CancelSlotRequest(slot0_1.slotLoadingRequests, slot3_2)
+			slot0_1:CancelSlotRequest(slot0_1.slotLoadedRequests, slot3_2)
 			slot8_2()
 
 			return slot2_2()
@@ -196,22 +199,47 @@ slot0_0.RefreshSlots = function(slot0_1, slot1, slot2_1)
 
 		slot9_2 = slot4_2.trans
 
-		if slot6_1:GetLoadingRP("slot_" .. slot3_2) then
+		if slot0_1.slotLoadingRequests[slot3_2] then
+			slot0_1:CancelSlotRequest(slot0_1.slotLoadingRequests, slot3_2)
 			slot0_1:Emit(Dorm3dRoomTemplateScene.HIDE_BLOCK)
 		end
 
-		slot6_1:GetPrefabBYStopLoading("dorm3d/furniture/prefabs/" .. slot6_2, "", function (slot0)
-			assert(slot0)
+		slot10_2 = false
+		slot11 = slot6_1:GetPrefab("dorm3d/furniture/prefabs/" .. slot6_2, "", true, function (slot0, slot1)
+			slot10_2 = true
+			slot0_1.slotLoadingRequests[slot3_2] = nil
+
+			slot0_1:CancelSlotRequest(slot0_1.slotLoadedRequests, slot3_2)
+
+			slot0_1.slotLoadedRequests[slot3_2] = slot1
+
 			setParent(slot0, slot9_2)
 			slot8_2(slot5_2)
 			slot2_2()
-		end, "slot_" .. slot3_2)
+		end)
+
+		if not slot10_2 then
+			slot0_1.slotLoadingRequests[slot3_2] = slot11
+		end
 	end, function ()
 		slot0_1:Emit(Dorm3dRoomTemplateScene.HIDE_BLOCK)
 		existCall(slot2_1)
 		warning("RefreshSlots", "Done")
 		slot0_1:Emit(slot0_0.REFRESH_DONE)
 	end)
+end
+
+slot0_0.CancelSlotRequest = function(slot0, slot1, slot2)
+	local slot3
+	slot3 = slot1[slot2]
+
+	if not slot3 then
+		return
+	end
+
+	slot1[slot2] = nil
+
+	slot0:GetLoader():CancelRequest(slot3)
 end
 
 slot0_0.RefreshSlotsDefault = function(slot0, slot1)

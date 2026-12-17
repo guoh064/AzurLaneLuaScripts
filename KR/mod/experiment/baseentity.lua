@@ -42,6 +42,10 @@ slot1_0.__newindex = function(slot0, slot1, slot2)
 	assert(false, "Field miss: " .. rawget(slot0, "class").__cname .. "." .. slot1)
 end
 
+slot0_0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetAutoLoader("world", AutoLoader)
+end
+
 slot0_0.Ctor = function(slot0_1, ...)
 	local slot1, slot2
 	slot0_0.super.Ctor(slot0_1)

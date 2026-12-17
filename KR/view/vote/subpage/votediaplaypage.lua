@@ -78,7 +78,7 @@ slot0.Update = function(slot0_1, slot1)
 	slot0_1.shiptypeTxt.text = slot1:getShipTypeName()
 	slot2 = slot1:getNationality()
 	slot3 = nil
-	slot0_1.nationImg.sprite = (not slot2 or LoadSprite("prints/" .. nation2print(slot2) .. "_0")) and GetSpriteFromAtlas("ui/VoteUI_atlas", "nation")
+	slot0_1.nationImg.sprite = (not slot2 or LoadSprite("prints/" .. nation2print(slot2) .. "_0")) and LoadSprite("ui/VoteUI_atlas", "nation")
 
 	slot0_1:UpdateCnt()
 	onButton(slot0_1, slot0_1._tf, function ()
@@ -118,13 +118,17 @@ slot0.Update = function(slot0_1, slot1)
 
 	slot0_1.paintingName = slot1:getPainting()
 
-	LoadPaintingPrefabAsync(slot0_1.paitingTF, slot0_1.paintingName, slot0_1.paintingName, "jiesuan")
+	slot0_1._loader:GetPaintingPrefab({
+		slot0_1.paitingTF,
+		slot0_1.paintingName,
+		"jiesuan"
+	}, true, nil)
 end
 
 slot0.Close = function(slot0)
 	pg.UIMgr.GetInstance():UnOverlayPanel(slot0._tf, slot0._parent)
 	setActive(slot0._tf, false)
-	retPaintingPrefab(slot0.paitingTF, slot0.paintingName)
+	slot0._loader:RemoveInst(slot0.paitingTF)
 
 	slot0.callback = nil
 	slot0.maxValue = 0

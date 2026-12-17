@@ -15,7 +15,7 @@ slot0.Ctor = function(slot0_1)
 end
 
 slot0.InitUI = function(slot0_1, slot1, slot2_1)
-	PoolMgr.GetInstance():GetUI(slot1 or "l2dboundsui", true, function (slot0)
+	LoadAnyAsync("ui/" .. (slot1 or "l2dboundsui"), "", typeof(GameObject), function (slot0)
 		if slot0_1._isDispose then
 			Destroy(slot0)
 
@@ -233,8 +233,8 @@ slot0.GetOffset = function(slot0, slot1)
 	return slot2
 end
 
-slot0.getDragBoundUI = function(slot0, slot1, slot2_1)
-	local slot3, slot4, slot5, slot11
+slot0.getDragBoundUI = function(slot0, slot1, slot2)
+	local slot3, slot4, slot11
 	slot3 = slot0._tipConfig.tips_icon
 	slot4 = slot1_0
 
@@ -248,13 +248,7 @@ slot0.getDragBoundUI = function(slot0, slot1, slot2_1)
 		end
 	end
 
-	slot5 = PoolMgr.GetInstance()
-
-	slot5:GetPrefab("ui/" .. slot4, nil, true, function (slot0)
-		if slot2_1 then
-			slot2_1(slot0)
-		end
-	end)
+	LoadAnyAsync("ui/" .. slot4, "", typeof(GameObject), slot2)
 end
 
 slot0.GetDragsCount = function(slot0)

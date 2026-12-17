@@ -131,8 +131,8 @@ end
 slot0_0.updateBottomTaskGroup = function(slot0_1, slot1)
 	local slot2, slot3, slot5
 	slot2 = slot0_1.bottomTaskGroupTFs[slot1]
-	slot3 = GetSpriteFromAtlas("ui/anniversaryui_atlas", "h_part" .. slot1)
-	slot2:GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/anniversaryui_atlas", "part" .. slot1)
+	slot3 = LoadSprite("ui/anniversaryui_atlas", "h_part" .. slot1)
+	slot2:GetComponent(typeof(Image)).sprite = LoadSprite("ui/anniversaryui_atlas", "part" .. slot1)
 	slot5 = slot2:Find("Image")
 	slot5:GetComponent(typeof(Image)).sprite = slot3
 
@@ -161,7 +161,7 @@ slot0_0.updateTaskGroup = function(slot0_1, slot1, slot2, slot3)
 	local slot4, slot5, slot7, slot8, slot9, slot11, slot12
 	slot4 = slot1:Find("mask_lock")
 	slot5 = slot1:Find("mask_prev_unfinish")
-	slot1:Find("icon"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/anniversaryui_atlas", "lihui" .. slot2)
+	slot1:Find("icon"):GetComponent(typeof(Image)).sprite = LoadSprite("ui/anniversaryui_atlas", "lihui" .. slot2)
 	slot7 = slot0_1.date < slot2
 	slot8 = false
 	slot9 = false
@@ -194,7 +194,7 @@ slot0_0.updateTaskGroupDesc = function(slot0_1, slot1)
 	slot2_1 = slot0_1.configData[slot1]
 	slot3 = slot0_1.taskGroupDesc:Find("main/desc")
 	slot5 = nil
-	slot3:Find("Image"):GetComponent(typeof(Image)).sprite = (not slot0_1.titles[slot1] or slot0_1.titles[slot1]) and GetSpriteFromAtlas("ui/anniversaryui_atlas", "title" .. slot1)
+	slot3:Find("Image"):GetComponent(typeof(Image)).sprite = (not slot0_1.titles[slot1] or slot0_1.titles[slot1]) and LoadSprite("ui/anniversaryui_atlas", "title" .. slot1)
 	slot6 = slot0_1.taskGroupDesc:Find("main/task_list")
 	slot7 = slot6:Find("task_tpl")
 

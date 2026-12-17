@@ -2,11 +2,16 @@ pg = pg or {}
 pg.GuildPaintingMgr = singletonClass("GuildPaintingMgr")
 slot0 = pg.GuildPaintingMgr
 
+slot0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
 slot0.Enter = function(slot0, slot1)
 	slot0._tf = slot1
 end
 
 slot0.Update = function(slot0, slot1, slot2, slot3)
+	local slot4
 	if HXSet.isHx() and CUSTOM_HX then
 		slot1 = pg.ship_skin_template[107030].painting
 		slot3 = true
@@ -23,9 +28,23 @@ slot0.Update = function(slot0, slot1, slot2, slot3)
 	slot0:Clear()
 
 	if slot0.isShipPainting then
-		setPaintingPrefabAsync(slot0._tf, slot1, "chuanwu")
+		slot4 = slot0:GetLoader()
+
+		slot4:GetPaintingPrefab({
+			slot0._tf,
+			slot1,
+			"chuanwu"
+		}, true, nil)
 	else
-		setGuildPaintingPrefabAsync(slot0._tf, slot1, "chuanwu")
+		slot4 = slot0:GetLoader()
+
+		slot4:GetPaintingPrefab({
+			slot0._tf,
+			slot1,
+			"chuanwu",
+			nil,
+			"guildpainting/"
+		}, true, nil)
 	end
 
 	slot0.name = slot1
@@ -49,11 +68,7 @@ end
 
 slot0.Clear = function(slot0)
 	if slot0.name then
-		if slot0.isShipPainting then
-			retPaintingPrefab(slot0._tf, slot0.name)
-		else
-			retGuildPaintingPrefab(slot0._tf, slot0.name)
-		end
+		slot0:GetLoader():RemoveInst(slot0._tf)
 
 		slot0.name = nil
 	end

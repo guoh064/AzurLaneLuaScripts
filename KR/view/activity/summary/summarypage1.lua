@@ -1,7 +1,7 @@
 slot0 = class("SummaryPage1", import(".SummaryAnimationPage"))
 
 slot0.OnInit = function(slot0)
-	local slot5, slot11, slot12, slot17, slot18, slot19, slot20
+	local slot5, slot7, slot8, slot11, slot12, slot17, slot18, slot19, slot20
 	slot4 = findTF(findTF(slot0._go, "painting"), "mask/painting")
 
 	setText(findTF(findTF(slot0._go, "name"), "Text"), slot0.summaryInfoVO.name)
@@ -37,9 +37,16 @@ slot0.OnInit = function(slot0)
 		table.insert(slot6, slot11)
 	end
 
-	setPaintingPrefabAsync(slot4, Ship.New({
+	slot7 = Ship.New({
 		configId = slot0.summaryInfoVO.flagShipId
-	}):getPainting(), "chuanwu")
+	}):getPainting()
+	slot8 = slot0:GetLoader()
+
+	slot8:GetPaintingPrefab({
+		slot4,
+		slot7,
+		"chuanwu"
+	}, true, nil)
 	setActive(slot0._go, false)
 end
 

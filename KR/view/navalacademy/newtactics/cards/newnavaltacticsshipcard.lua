@@ -37,18 +37,15 @@ slot0.OnInit = function(slot0_1)
 end
 
 slot0.LoadShipCard = function(slot0_1)
-	local slot1
-	slot1 = ResourceMgr.Inst
+	LoadAnyAsync("template/shipcardtpl", "", nil, function (slot0)
+		setParent(slot0, slot0_1._tf)
 
-	slot1:getAssetAsync("template/shipcardtpl", "", UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
-		local slot1
-		slot1 = Object.Instantiate(slot0, slot0_1._tf)
-		slot1.transform.localScale = Vector3(1.28, 1.28, 1)
-		slot1.transform.localPosition = Vector3(0, 251, 0)
-		slot0_1.shipCard = DockyardShipItem.New(slot1, ShipStatus.TAG_HIDE_ALL)
+		slot0.transform.localScale = Vector3(1.28, 1.28, 1)
+		slot0.transform.localPosition = Vector3(0, 251, 0)
+		slot0_1.shipCard = DockyardShipItem.New(slot0, ShipStatus.TAG_HIDE_ALL)
 
 		slot0_1:UpdateShipCard()
-	end), true, true)
+	end)
 end
 
 slot0.OnUpdate = function(slot0, slot1)
@@ -76,7 +73,7 @@ slot0.UpdateSkill = function(slot0_1)
 	slot0_1.skillNameTxt.text = shortenString(slot3:GetName(), 8)
 	slot0_1.skillLevelTxt.text = slot3.level
 
-	LoadSpriteAsync("skillicon/" .. slot3:GetIcon(), function (slot0)
+	LoadSpriteAsync("skillicon/" .. slot3:GetIcon(), "", function (slot0)
 		slot0_1.skillIcon.sprite = slot0
 	end)
 

@@ -26,11 +26,12 @@ slot0_0.Fields = {
 	rtCells = "userdata",
 	displayRangeLines = "table",
 	wsTimer = "table",
-	displayRangeTimer = "table",
+	panelRequest = "table",
 	transportDisplay = "number",
 	wsMapItems = "table",
 	rangeVisible = "boolean",
 	wsMapTransports = "table",
+	displayRangeTimer = "table",
 	rtEffectC = "userdata"
 }
 slot0_0.Listeners = {
@@ -100,17 +101,22 @@ slot0_0.Unload = function(slot0)
 	slot0.wsMapResource:Unload()
 
 	if slot0.transform then
-		PoolMgr.GetInstance():ReturnPrefab("world/object/world_plane", "world_plane", slot0.transform.gameObject, true)
-
 		slot0.transform = nil
+	end
+
+	if slot0.panelRequest then
+		slot0:GetLoader():CancelRequest(slot0.panelRequest)
+
+		slot0.panelRequest = nil
 	end
 end
 
 slot0_0.InitPlane = function(slot0_1, slot1_1)
 	local slot2
-	slot2 = PoolMgr.GetInstance()
+	assert(not slot0_1.panelRequest)
 
-	slot2:GetPrefab("world/object/world_plane", "world_plane", true, function (slot0)
+	slot2 = slot0_1:GetLoader()
+	slot0_1.panelRequest = slot2:GetPrefab("world/object/world_plane", "world_plane", true, function (slot0)
 		local slot1, slot2, slot3, slot4, slot6, slot7, slot8, slot9, slot10, slot11, slot12, slot13, slot14, slot15, slot16, slot17, slot18, slot21, slot5_2
 		slot0_1.transform = slot0.transform
 
@@ -137,7 +143,7 @@ slot0_0.InitPlane = function(slot0_1, slot1_1)
 		slot5_2 = slot4:Find("mask/sea")
 
 		setImageAlpha(slot5_2, 0)
-		GetSpriteFromAtlasAsync("chapter/pic/" .. slot2.assetSea, slot2.assetSea, function (slot0)
+		LoadSpriteAsync("chapter/pic/" .. slot2.assetSea, slot2.assetSea, function (slot0)
 			if slot5_2 then
 				setImageSprite(slot5_2, slot0, false)
 				setImageAlpha(slot5_2, 1)

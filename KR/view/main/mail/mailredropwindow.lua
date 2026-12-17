@@ -109,7 +109,7 @@ slot0_0.refrshContent = function(slot0, slot1, slot2)
 
 		if slot13 and not slot0.imgCache[slot13] then
 			slot14 = Item.getConfigData(slot13).icon
-			slot15 = GetSpriteFromAtlas(slot14, "")
+			slot15 = LoadSprite(slot14, "")
 			slot0.imgCache[slot13] = slot14
 
 			slot0._itemConfireText:AddSprite(slot14, slot15)

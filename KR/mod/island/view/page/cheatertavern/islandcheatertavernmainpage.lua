@@ -61,7 +61,7 @@ slot0_0.Preload = function(slot0_1, slot1_1)
 		local slot7_1
 		slot7_1 = slot6 % 10
 
-		GetSpriteFromAtlasAsync("Island/IslandCheaterTavernIcon/" .. slot7_1, "", function (slot0)
+		LoadSpriteAsync("Island/IslandCheaterTavernIcon/" .. slot7_1, "", function (slot0)
 			slot0_1.numDicCache[slot7_1] = slot0
 			slot2_1 = slot2_1 + 1
 
@@ -264,7 +264,7 @@ slot0_0.RefreshMessage = function(slot0)
 	end
 
 	slot2 = slot1[#slot1]
-	slot0.uiChannelImage.sprite = GetSpriteFromAtlas("channel", ChatConst.GetChannelSprite(slot2.type) .. "_mel")
+	slot0.uiChannelImage.sprite = LoadSprite("channel", ChatConst.GetChannelSprite(slot2.type) .. "_mel")
 	slot3 = slot0.uiChatText:GetComponent("RichText")
 
 	if slot2.type == ChatConst.ChannelPublic then

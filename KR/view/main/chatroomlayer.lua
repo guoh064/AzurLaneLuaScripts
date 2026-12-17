@@ -33,6 +33,7 @@ slot0_0.init = function(slot0)
 	slot0.closeBtn = slot0._tf:Find("frame/notification_panel/frame/top/close_btn")
 	slot0.otherPopTpl = slot0:getTpl("frame/list/popo_other", slot0.chatPanel)
 	slot0.selfPopTpl = slot0:getTpl("frame/list/popo_self", slot0.chatPanel)
+	slot0.chatsBubbles = {}
 
 	slot0:BlurPanel(slot0.frame)
 end
@@ -114,9 +115,9 @@ slot0_0.createFriendItem = function(slot0, slot1)
 		})
 
 		assert(pg.ship_data_statistics[slot1.icon], "shipCfg is nil >> id ==" .. slot1.icon)
-		LoadSpriteAsync("qicon/" .. slot4:getPainting(), function (slot0)
+		LoadSpriteAsync("qicon/" .. slot4:getPainting(), "", function (slot0)
 			if not slot0 then
-				slot2_1.iconTF.sprite = GetSpriteFromAtlas("heroicon/unknown", "")
+				slot2_1.iconTF.sprite = LoadSprite("heroicon/unknown", "")
 			else
 				slot2_1.iconTF.sprite = slot0
 			end
@@ -124,16 +125,12 @@ slot0_0.createFriendItem = function(slot0, slot1)
 
 		slot5_2 = AttireFrame.attireFrameRes(slot1, slot1.id == getProxy(PlayerProxy):getRawData().id, AttireConst.TYPE_ICON_FRAME, slot1.propose)
 
-		PoolMgr.GetInstance():GetPrefab("IconFrame/" .. slot5_2, slot5_2, true, function (slot0)
-			if slot0_2.circle then
-				slot0.name = slot5_2
-				findTF(slot0.transform, "icon"):GetComponent(typeof(Image)).raycastTarget = false
+		slot0_2:GetLoader():RegisterInst(slot0_2.circle, slot0_2:GetLoader():GetPrefab("IconFrame/" .. slot5_2, "", true, function (slot0)
+			slot0.name = slot5_2
+			findTF(slot0.transform, "icon"):GetComponent(typeof(Image)).raycastTarget = false
 
-				setParent(slot0, slot0_2.circle, false)
-			else
-				PoolMgr.GetInstance():ReturnPrefab("IconFrame/" .. slot5_2, slot5_2, slot0)
-			end
-		end)
+			setParent(slot0, slot0_2.circle, false)
+		end))
 
 		if slot3_1.id == slot1.id and slot2_1.toggle.isOn == false then
 			triggerToggle(slot2_1.tf, true)
@@ -146,11 +143,7 @@ slot0_0.createFriendItem = function(slot0, slot1)
 	end
 
 	slot2_1.clear = function(slot0)
-		if slot0.circle.childCount > 0 then
-			slot1 = slot0.circle:GetChild(0).gameObject
-
-			PoolMgr.GetInstance():ReturnPrefab("IconFrame/" .. slot1.name, slot1.name, slot1)
-		end
+		slot0:GetLoader():RemoveInst(slot0.circle)
 	end
 
 	slot2_1.dispose = function(slot0)
@@ -234,6 +227,12 @@ slot0_0.openChatPanel = function(slot0_1, slot1)
 	local slot3, slot4
 	slot0_1.friendVO = slot1
 
+	for slot5, slot6 in ipairs(slot0_1.chatsBubbles) do
+		slot6:dispose()
+	end
+
+	slot0_1.chatsBubbles = {}
+
 	removeAllChildren(slot0_1.chatsContainer)
 
 	slot3 = pairs
@@ -296,7 +295,10 @@ slot0_0.appendMsg = function(slot0, slot1)
 		slot1.isSelf = true
 	end
 
-	ChatRoomBubble.New(cloneTplTo(slot2, slot0.chatsContainer)):update(slot1)
+	slot5 = ChatRoomBubble.New(cloneTplTo(slot2, slot0.chatsContainer))
+
+	slot5:update(slot1)
+	table.insert(slot0.chatsBubbles, slot5)
 	scrollToBottom(slot0.chatsRect)
 end
 
@@ -308,16 +310,12 @@ slot0_0.willExit = function(slot0)
 	slot4 = slot0._tf
 
 	slot0:UnOverlayPanel(slot0.frame, slot4)
-	eachChild(slot0.chatsContainer, function (slot0)
-		local slot1
-		slot1 = slot0:Find("face")
 
-		if slot1.childCount > 0 then
-			slot2 = slot1:GetChild(0).gameObject
+	for slot4, slot5 in ipairs(slot0.chatsBubbles) do
+		slot5:dispose()
+	end
 
-			PoolMgr.GetInstance():ReturnPrefab("emoji/" .. slot2.name, slot2.name, slot2)
-		end
-	end)
+	slot0.chatsBubbles = nil
 
 	for slot4, slot5 in pairs(slot0.friendItems) do
 		slot5:dispose()

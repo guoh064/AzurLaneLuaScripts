@@ -267,7 +267,7 @@ end
 
 slot0_0.InitBanner = function(slot0)
 	for slot4 = 1, #slot0.unlockBanners do
-		LoadImageSpriteAsync("dorm3dbanner/" .. slot0.unlockBanners[slot4], slot0.scrollSnap:AddChild())
+		LoadImageSpriteAsync("dorm3dbanner/" .. slot0.unlockBanners[slot4], "", slot0.scrollSnap:AddChild())
 	end
 
 	slot0.scrollSnap:SetUp()
@@ -279,7 +279,7 @@ slot0_0.InitUIList = function(slot0_1)
 		if slot0 == UIItemList.EventInit then
 			slot4 = slot0_1.unlockTips[slot1 + 1]
 
-			LoadImageSpriteAtlasAsync("ui/shoptip_atlas", "icon_" .. slot4, slot2_2:Find("icon/icon"), true)
+			LoadImageSpriteAsync("ui/shoptip_atlas", "icon_" .. slot4, slot2_2:Find("icon/icon"), true)
 			setText(slot2_2:Find("bubble/Text"), i18n("dorm3d_shop_tag" .. slot4))
 			setActive(slot2_2:Find("bubble"), false)
 			onToggle(slot0_1, slot2_2, function (slot0)
@@ -293,7 +293,7 @@ slot0_0.InitUIList = function(slot0_1)
 end
 
 slot0_0.InitDropIcon = function(slot0)
-	LoadImageSpriteAtlasAsync(Drop.New({
+	LoadImageSpriteAsync(Drop.New({
 		type = DROP_TYPE_DORM3D_GIFT,
 		id = slot0.shopCfg.item_id,
 		count = getProxy(ApartmentProxy):getGiftCount(slot0.shopCfg.item_id)

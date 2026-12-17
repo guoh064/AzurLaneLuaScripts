@@ -26,9 +26,6 @@ slot0_0.init = function(slot0)
 	setActive(slot0.animBar, false)
 	setActive(slot0.document, false)
 	setActive(slot0.tipTF, false)
-
-	slot0.loader = AutoLoader.New()
-
 	setText(slot0.animBar:Find("Text"), i18n("world_collection_back"))
 end
 
@@ -95,7 +92,6 @@ end
 slot0_0.willExit = function(slot0)
 	local slot1
 	pg.UIMgr.GetInstance():UnOverlayPanel(slot0._tf)
-	slot0.loader:Clear()
 
 	slot1 = slot0.contextData.callback
 

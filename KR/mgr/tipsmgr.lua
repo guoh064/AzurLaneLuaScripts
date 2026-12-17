@@ -14,7 +14,7 @@ slot1.Init = function(slot0_1, slot1_1)
 	slot0_1._count = 0
 	slot0_1._tipTable = {}
 
-	LoadAndInstantiateAsync("ui", "TipPanel", function (slot0)
+	LoadAnyAsync("ui/TipPanel", "", typeof(GameObject), function (slot0)
 		slot0_1._go = slot0
 
 		slot0_1._go:SetActive(false)

@@ -187,7 +187,7 @@ slot0_0.AddConditions = function(slot0, slot1_1, slot2)
 				slot5 = pg.child2_attr[slot4]
 				slot6 = slot3[4]
 
-				LoadImageSpriteAsync("neweducateicon/" .. slot5.icon, slot2:Find("icon_bg/icon"))
+				LoadImageSpriteAsync("neweducateicon/" .. slot5.icon, "", slot2:Find("icon_bg/icon"))
 				setText(slot2:Find("name"), slot5.name)
 
 				slot7 = slot1_1:GetAttr(slot4)
@@ -267,9 +267,9 @@ slot0_0.UpdateOption = function(slot0_1, slot1, slot2)
 
 	if slot6 ~= "" then
 		if slot6 == 3 then
-			LoadImageSpriteAtlasAsync("ui/neweducatenodeui_atlas", "option_bg" .. slot6, slot2:Find("bg"))
+			LoadImageSpriteAsync("ui/neweducatenodeui_atlas", "option_bg" .. slot6, slot2:Find("bg"))
 		else
-			LoadImageSpriteAsync("neweducateicon/" .. slot5:GetPersonalityTagOptionBg(slot6), slot2:Find("bg"))
+			LoadImageSpriteAsync("neweducateicon/" .. slot5:GetPersonalityTagOptionBg(slot6), "", slot2:Find("bg"))
 		end
 	end
 
@@ -291,7 +291,7 @@ slot0_0.UpdateOption = function(slot0_1, slot1, slot2)
 			if slot0 == UIItemList.EventUpdate then
 				slot3 = slot8_1[slot1 + 1]
 
-				LoadImageSpriteAsync("neweducateicon/" .. NewEducateHelper.GetDropConfig(slot3).icon, slot2:Find("Image"))
+				LoadImageSpriteAsync("neweducateicon/" .. NewEducateHelper.GetDropConfig(slot3).icon, "", slot2:Find("Image"))
 				setText(slot2:Find("Text"), "-" .. slot3.number)
 			end
 		end)
@@ -642,7 +642,7 @@ slot0_0.UpdateAgainBtn = function(slot0_1)
 		slot5_1 = slot3_1:GetNormalIdByType(slot1 == NewEducateConst.SITE_TYPE.WORK and NewEducateConst.SITE_NORMAL_TYPE.WORK or NewEducateConst.SITE_NORMAL_TYPE.TRAVEL)
 		slot6 = NewEducateHelper.Config2Drop(pg.child2_site_normal[slot5_1].cost)
 
-		LoadImageSpriteAsync("neweducateicon/" .. NewEducateHelper.GetDropConfig(slot6).icon, slot0_1.againBtn:Find("cost/Image"))
+		LoadImageSpriteAsync("neweducateicon/" .. NewEducateHelper.GetDropConfig(slot6).icon, "", slot0_1.againBtn:Find("cost/Image"))
 		setText(slot0_1.againBtn:Find("cost/Text"), "-" .. slot6.number)
 
 		slot6.operator = ">="

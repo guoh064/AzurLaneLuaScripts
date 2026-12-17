@@ -78,7 +78,7 @@ slot0.refresh = function(slot0, slot1)
 
 	slot0.cardTFList = {}
 
-	slot0.resLoader:Clear()
+	slot0.resLoader:ClearRequests()
 	slot0.scrollRect:SetTotalCount(#(slot1 or {}), -1)
 end
 
@@ -87,6 +87,10 @@ slot0.openPicViewLayer = function(slot0_1, slot1)
 	slot2 = slot0_1:getPicInfoForShowByIndex(slot1)
 
 	if not slot2 then
+		return
+	end
+
+	if GalleryConst.CheckLockTip(slot2.id) then
 		return
 	end
 
@@ -125,6 +129,7 @@ slot0.updateCard = function(slot0_1, slot1_1, slot2)
 	setActive(slot7, true)
 	setText(slot7, string.format("%d", slot1_1))
 	setActive(slot8, slot0_1:isPicNew(slot3))
+	GalleryConst.UpdateCardLockState(slot2, slot3.id, "Lock")
 	onButton(slot0_1.owner, slot2, function ()
 		slot0_1:openPicViewLayer(slot1_1)
 	end, SFX_PANEL)
@@ -138,15 +143,15 @@ slot0.updateCardImg = function(slot0, slot1, slot2)
 
 	if not IsNil(slot5) then
 		if string.lower(slot5.name) ~= string.lower(slot4) then
-			slot0.resLoader:LoadSprite(slot3, slot4, slot2, false)
+			slot0.resLoader:GetImageSprite(slot3, slot4, slot2, false)
 		end
 	else
-		slot0.resLoader:LoadSprite(slot3, slot4, slot2, false)
+		slot0.resLoader:GetImageSprite(slot3, slot4, slot2, false)
 	end
 end
 
 slot0.updateEmptyCard = function(slot0, slot1)
-	local slot2, slot4, slot5
+	local slot2, slot4, slot5, slot6
 	setActive(slot1, true)
 
 	slot2 = nil
@@ -169,6 +174,13 @@ slot0.updateEmptyCard = function(slot0, slot1)
 	slot0:updateCardImg(slot2, slot1:Find("Image"))
 	setActive(slot4, false)
 	setActive(slot5, false)
+
+	slot6 = slot1:Find("Lock")
+
+	if not IsNil(slot6) then
+		setActive(slot6, false)
+	end
+
 	slot0:updateEmptyCardDownloadState(slot1)
 end
 

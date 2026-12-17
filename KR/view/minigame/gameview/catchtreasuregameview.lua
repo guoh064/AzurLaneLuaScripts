@@ -2355,7 +2355,7 @@ slot0_0.initUI = function(slot0_1)
 		slot9_1.name = "battleItem_" .. slot7
 
 		setParent(slot9_1, findTF(slot0_1.menuUI, "battList/Viewport/Content"))
-		GetSpriteFromAtlasAsync(slot8_0, "buttomDesc" .. slot7, function (slot0)
+		LoadSpriteAsync(slot8_0, "buttomDesc" .. slot7, function (slot0)
 			if slot0 then
 				setImageSprite(findTF(slot9_1, "state_open/bg"), slot0, true)
 				setImageSprite(findTF(slot9_1, "state_clear/bg"), slot0, true)

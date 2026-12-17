@@ -102,15 +102,14 @@ slot0_0.OnShipSkinChanged = function(slot0, slot1)
 end
 
 slot0_0.ReloadPanting = function(slot0, slot1)
-	local slot2
 	if slot0.displaySkinID and slot0.displaySkinID == slot1 then
-		slot2 = slot0:GetFlagShip()
+		slot3 = slot0:GetFlagShip():getPainting()
 
-		slot0:ReturnPainting()
-
-		slot3 = slot2:getPainting()
-
-		setPaintingPrefabAsync(slot0.painting, slot3, "kanban")
+		slot0._loader:GetPaintingPrefab({
+			slot0.painting,
+			slot3,
+			"kanban"
+		}, true, nil)
 
 		slot0.paintingName = slot3
 	end
@@ -190,7 +189,7 @@ slot0_0.init = function(slot0_1)
 	slot0_1.topFrame = slot3:Find("top/frame")
 	slot0_1.detailPosx = slot0_1._tf.rect.width * 0.5 - 937 * PlayerVitaeDetailPage.PreCalcAspect(slot1, 1080)
 
-	LoadSpriteAsync("CommonBG/bg_admiral", function (slot0)
+	LoadSpriteAsync("CommonBG/bg_admiral", "", function (slot0)
 		local slot1
 		if IsNil(slot0_1.bg) then
 			return
@@ -316,11 +315,13 @@ slot0_0.UpdatePainting = function(slot0, slot1)
 	end
 
 	if not slot0.displaySkinID or slot0.displaySkinID ~= slot2:getSkinId() or slot1 then
-		slot0:ReturnPainting()
-
 		slot5 = slot2:getPainting()
 
-		setPaintingPrefabAsync(slot0.painting, slot5, "kanban")
+		slot0._loader:GetPaintingPrefab({
+			slot0.painting,
+			slot5,
+			"kanban"
+		}, true, nil)
 
 		slot0.paintingName = slot5
 
@@ -332,14 +333,6 @@ slot0_0.UpdatePainting = function(slot0, slot1)
 	setActive(slot0.cryptolaliaBtn, getProxy(PlayerProxy):getRawData():ExistCryptolalia(slot2:getGroupId()))
 	slot0:updateSwitchSkinBtnTag()
 	slot0:checkShowResetL2dBtn()
-end
-
-slot0_0.ReturnPainting = function(slot0)
-	if slot0.paintingName then
-		retPaintingPrefab(slot0.painting, slot0.paintingName)
-	end
-
-	slot0.paintingName = nil
 end
 
 slot0_0.updateSwitchSkinBtnTag = function(slot0)
@@ -391,8 +384,6 @@ slot0_0.checkShowResetL2dBtn = function(slot0_1)
 end
 
 slot0_0.willExit = function(slot0)
-	slot0:ReturnPainting()
-
 	if LeanTween.isTweening(slot0.painting.gameObject) then
 		LeanTween.cancel(slot0.painting.gameObject)
 	end

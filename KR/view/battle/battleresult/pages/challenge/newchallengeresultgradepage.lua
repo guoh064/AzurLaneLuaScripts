@@ -67,7 +67,7 @@ slot0_0.LoadChallengeRes = function(slot0_1, slot1_1)
 
 	setActive(slot3:Find("ResultEffect/Tips"), false)
 	LoadAnyAsync("BattleResultItems/Challenge", "", nil, function (slot0)
-		if slot0_1.exited or IsNil(slot0) then
+		if slot0_1.exited or IsNil(obj) then
 			if slot1_1 then
 				slot1_1()
 			end
@@ -75,7 +75,8 @@ slot0_0.LoadChallengeRes = function(slot0_1, slot1_1)
 			return
 		end
 
-		slot0_1:UpdateChallengeInfo(Object.Instantiate(slot0, slot0_1._tf).transform)
+		setParent(slot0, slot0_1._tf)
+		slot0_1:UpdateChallengeInfo(slot0.transform)
 
 		if slot1_1 then
 			slot1_1()

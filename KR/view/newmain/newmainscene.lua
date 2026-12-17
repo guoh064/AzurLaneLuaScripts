@@ -168,10 +168,6 @@ slot0_0.needCache = function(slot0)
 	return true
 end
 
-slot0_0.forceGC = function(slot0)
-	return true
-end
-
 slot0_0.GetThemeStyle = function(slot0)
 	return getProxy(SettingsProxy):GetMainSceneThemeStyle()
 end
@@ -330,15 +326,15 @@ slot0_0.didEnter = function(slot0_1)
 	slot0_1:bind(NewMainScene.L2D_BOUND_CHANGE, function (slot0)
 		slot0_1.paintingView:OnBoundChange()
 	end)
-	slot0_1:SetUp(false, true)
+	slot0_1:SetUp(false)
 end
 
-slot0_0.SetUp = function(slot0_1, slot1_1, slot2_1)
-	local slot3_1
+slot0_0.SetUp = function(slot0_1, slot1_1)
+	local slot2_1
 	slot0_1.mainCG.blocksRaycasts = false
 	slot0_1.isInit = false
 	slot0_1.resAnimFlag = false
-	slot3_1 = nil
+	slot2_1 = nil
 
 	seriesAsync({
 		function (slot0)
@@ -352,9 +348,9 @@ slot0_0.SetUp = function(slot0_1, slot1_1, slot2_1)
 			slot0_1.awakeSequenceView:Execute(slot0)
 		end,
 		function (slot0)
-			slot3_1 = slot0_1:GetFlagShip()
+			slot2_1 = slot0_1:GetFlagShip()
 
-			slot0_1.bgView:Init(slot3_1)
+			slot0_1.bgView:Init(slot2_1)
 			onNextTick(slot0)
 		end,
 		function (slot0)
@@ -368,15 +364,15 @@ slot0_0.SetUp = function(slot0_1, slot1_1, slot2_1)
 		function (slot0)
 			slot0_1.isInit = true
 
-			slot0_1.theme:PlayEnterAnimation(slot3_1, slot0)
-			slot0_1.paintingView:Init(slot3_1, slot0_1.theme:GetPaintingOffset(slot3_1), slot1_1)
+			slot0_1.theme:PlayEnterAnimation(slot2_1, slot0)
+			slot0_1.paintingView:Init(slot2_1, slot0_1.theme:GetPaintingOffset(slot2_1), slot1_1)
 
 			slot0_1.resAnimFlag = true
 		end,
 		function (slot0)
-			slot0_1:PlayBgm(slot3_1)
-			slot0_1.effectView:Init(slot3_1)
-			slot0_1.theme:init(slot3_1)
+			slot0_1:PlayBgm(slot2_1)
+			slot0_1.effectView:Init(slot2_1)
+			slot0_1.theme:init(slot2_1)
 			onNextTick(slot0)
 		end,
 		function (slot0)
@@ -388,10 +384,6 @@ slot0_0.SetUp = function(slot0_1, slot1_1, slot2_1)
 		slot0_1:emit(NewMainScene.ON_ENTER_DONE)
 
 		slot0_1.mainCG.blocksRaycasts = true
-
-		if slot2_1 then
-			gcAll()
-		end
 	end)
 end
 

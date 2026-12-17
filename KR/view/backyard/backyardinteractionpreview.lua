@@ -304,12 +304,9 @@ slot0.Dispose = function(slot0)
 end
 
 slot0.LoadRes = function(slot0, slot1, slot2_1)
-	local slot3
-	slot3 = ResourceMgr.Inst
-
-	slot3:getAssetAsync(slot1, "", UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+	LoadAnyAsync(slot1, "", nil, function (slot0)
 		slot2_1(Instantiate(slot0))
-	end), true, true)
+	end)
 end
 
 return slot0

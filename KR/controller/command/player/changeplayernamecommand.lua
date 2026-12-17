@@ -138,7 +138,7 @@ slot0.ForceModifyName = function(slot0_1, slot1_1, slot2_1, slot3_1)
 		if slot0.result == 0 then
 			slot1_1.name = slot2_1
 
-			slot1_1:CancelCommonFlag(ILLEGALITY_PLAYER_NAME)
+			slot1_1:UpdateCommonFlag(ILLEGALITY_PLAYER_NAME, false)
 			slot4_1:updatePlayer(slot1_1)
 
 			if slot3_1 then

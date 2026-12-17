@@ -109,7 +109,6 @@ slot0_0.OnInit = function(slot0_1)
 		overlayType = LayerWeightConst.OVERLAY_UI_ADAPT
 	})
 
-	slot0_1.loader = AutoLoader.New()
 	slot0_1.searchBtn = slot0_1._tf:Find("ActivityToggle/search_btn/btn")
 	slot0_1.nameSearchInput = slot0_1._tf:Find("ActivityToggle/search_btn/search")
 	slot0_1.closeSearch = slot0_1._tf:Find("ActivityToggle/search_btn/icon")
@@ -308,7 +307,7 @@ slot0_0.onUpdateMemoryGroup = function(slot0, slot1, slot2)
 	slot0.memoryGroupInfos[slot2] = slot3
 
 	setText(tf(slot2):Find("title"), slot3.title)
-	slot0.loader:GetSpriteQuiet("memoryicon/" .. slot3.icon, "", tf(slot2):Find("BG"))
+	slot0._loader:GetImageSprite("memoryicon/" .. slot3.icon, "", tf(slot2):Find("BG"))
 	setActive(tf(slot2):Find("Tip"), PlayerPrefs.GetInt("MEMORY_GROUP_NOTIFICATION" .. getProxy(PlayerProxy):getRawData().id .. " " .. slot3.id, 0) == 1)
 	setText(tf(slot2):Find("count"), _.reduce(slot3.memories, 0, function (slot0, slot1)
 		local slot2

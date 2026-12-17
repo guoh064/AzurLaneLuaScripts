@@ -74,7 +74,7 @@ slot0.SetInteractionText = function(slot0, slot1, slot2)
 	end
 
 	setText(slot1:Find("bg/Text"), HXSet.hxLan(slot2.text))
-	setImageSprite(slot1:Find("icon_type"), GetSpriteFromAtlas("island/IslandInteractionBtns", tostring(slot2.icon)), true)
+	setImageSprite(slot1:Find("icon_type"), LoadSprite("island/IslandInteractionBtns", tostring(slot2.icon)), true)
 end
 
 slot0.AddTimer = function(slot0_1, slot1_1, slot2)

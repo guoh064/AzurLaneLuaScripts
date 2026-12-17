@@ -22,7 +22,7 @@ slot0_0.UpdateList = function(slot0_1, slot1_1, slot2_1, slot3_1)
 				end
 
 				if slot0_1.resIcon then
-					LoadImageSpriteAsync(slot0_1.resIcon, slot2:Find("target/icon"), false)
+					LoadImageSpriteAsync(slot0_1.resIcon, "", slot2:Find("target/icon"), false)
 				end
 
 				setActive(slot2:Find("target/icon"), slot0_1.resIcon)

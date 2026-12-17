@@ -97,7 +97,7 @@ end
 slot0.UpdateTitle = function(slot0, slot1)
 	slot0.titleTxt.text = slot0.config.name
 	slot0.descTxt.text = string.gsub(slot0.config.desc, "$1", slot1:getConfig("name"))
-	slot0.icon.sprite = GetSpriteFromAtlas("ui/islandpostmsgboxui_atlas", "icon" .. slot0.config.id)
+	slot0.icon.sprite = LoadSprite("ui/islandpostmsgboxui_atlas", "icon" .. slot0.config.id)
 end
 
 slot0.UpdateMainView = function(slot0_1, slot1)
@@ -124,7 +124,7 @@ slot0.UpdateMainView = function(slot0_1, slot1)
 		end
 	end)
 	slot0_1.additionList:align(#slot3_1)
-	LoadSpriteAsync("island/islandrestevent/" .. ((slot1:getConfig("aera_group") or 1) .. slot0_1.config.id), function (slot0)
+	LoadSpriteAsync("island/islandrestevent/" .. ((slot1:getConfig("aera_group") or 1) .. slot0_1.config.id), "", function (slot0)
 		if IsNil(slot0_1.bigIcon) then
 			return
 		end

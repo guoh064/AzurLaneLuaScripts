@@ -250,12 +250,12 @@ slot0_0.initAddButton = function(slot0_1, slot1, slot2_1, slot3, slot4_1)
 
 		if type(slot19_1) == "number" then
 			if slot19_1 ~= 0 then
-				setImageSprite(slot21:Find("ship_type"), GetSpriteFromAtlas("shiptype", ShipType.Type2CNLabel(slot19_1)), true)
+				setImageSprite(slot21:Find("ship_type"), LoadSprite("shiptype", ShipType.Type2CNLabel(slot19_1)), true)
 			else
 				setActive(slot21:Find("ship_type"), false)
 			end
 		elseif type(slot19_1) == "string" then
-			setImageSprite(slot21:Find("ship_type"), GetSpriteFromAtlas("shiptype", ShipType.BundleType2CNLabel(slot19_1)), true)
+			setImageSprite(slot21:Find("ship_type"), LoadSprite("shiptype", ShipType.BundleType2CNLabel(slot19_1)), true)
 		end
 
 		setActive(slot21:Find("ship_type"), not slot18_1 and slot19_1 ~= 0)
@@ -334,7 +334,7 @@ slot0_0.initCommander = function(slot0_1, slot1_1, slot2, slot3_1)
 		setActive(slot14, slot11)
 
 		if slot11 then
-			setImageSprite(slot14:Find("frame"), GetSpriteFromAtlas("weaponframes", "commander_" .. Commander.rarity2Frame(slot11:getRarity())))
+			setImageSprite(slot14:Find("frame"), LoadSprite("weaponframes", "commander_" .. Commander.rarity2Frame(slot11:getRarity())))
 			GetImageSpriteFromAtlasAsync("CommanderHrz/" .. slot11:getPainting(), "", slot14:Find("mask/icon"))
 		end
 

@@ -16,6 +16,7 @@ slot0_0.Load = function(slot0)
 
 	slot0._state = slot0_0.STATES.LOADING
 
+	slot0:setAutoLoaderRegister(true)
 	pg.UIMgr.GetInstance():LoadingOn()
 	slot0:Loaded(slot0.float:Find("levels").gameObject)
 	slot0:Init()
@@ -26,9 +27,13 @@ slot0_0.Destroy = function(slot0)
 		return
 	end
 
-	if not slot0:GetLoaded() then
-		slot0._state = slot0_0.STATES.DESTROY
+	if slot0._state == slot0_0.STATES.LOADING then
+		pg.UIMgr.GetInstance():LoadingOff()
+	end
 
+	slot0._state = slot0_0.STATES.DESTROY
+
+	if not slot0:GetLoaded() then
 		return
 	end
 
@@ -40,8 +45,7 @@ slot0_0.Destroy = function(slot0)
 
 	slot0:disposeEvent()
 	slot0:cleanManagedTween()
-
-	slot0._state = slot0_0.STATES.DESTROY
+	slot0:setAutoLoaderRegister(false)
 end
 
 slot0_0.OnInit = function(slot0)
@@ -85,7 +89,7 @@ end
 
 slot0_0.UpdateView = function(slot0)
 	setText(slot0.sceneParent.chapterName, string.split(slot0.contextData.map:getConfig("name"), "||")[1])
-	slot0.sceneParent.loader:GetSpriteQuiet("chapterno", "chapter" .. slot0.contextData.map:getMapTitleNumber(), slot0.sceneParent.chapterNoTitle, true)
+	slot0._loader:GetImageSprite("chapterno", "chapter" .. slot0.contextData.map:getMapTitleNumber(), slot0.sceneParent.chapterNoTitle, true)
 	slot0_0.super.UpdateView(slot0)
 end
 
@@ -370,7 +374,7 @@ slot0_0.UpdateMapItem = function(slot0_1, slot1_1, slot2)
 		local slot27_1
 		slot27_1 = slot23_1:GetComponent(typeof(CanvasGroup))
 
-		slot0_1.sceneParent.loader:GetSprite("ui/levelmainscene_atlas", slot2:GetDailyBonusIconName(), slot24)
+		slot0_1._loader:GetImageSprite("ui/levelmainscene_atlas", slot2:GetDailyBonusIconName(), slot24)
 
 		if slot25 and slot0_1.bonusPtIconPath then
 			if slot26 then
@@ -527,7 +531,7 @@ slot0_0.UpdateMapStory = function(slot0_1, slot1, slot2)
 
 	slot4, slot5 = slot2:GetIcon()
 
-	slot0_1.sceneParent.loader:GetSpriteQuiet(slot4, slot5, slot1:Find("Icon"), true)
+	slot0_1._loader:GetImageSprite(slot4, slot5, slot1:Find("Icon"), true)
 
 	slot6_1 = slot2:GetStoryName()
 

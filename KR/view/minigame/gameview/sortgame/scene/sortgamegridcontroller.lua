@@ -141,7 +141,7 @@ slot0.onGridDrag = function(slot0_1, slot1, slot2, slot3)
 		slot4:SetItemAlpha(slot2, true)
 
 		if slot5 and slot5 > 0 then
-			GetSpriteFromAtlasAsync(SortGameConst.ui_atlas, "item_" .. slot5, function (slot0)
+			LoadSpriteAsync(SortGameConst.ui_atlas, "item_" .. slot5, function (slot0)
 				setImageSprite(slot0_1._dragGridTF, slot0, true)
 			end)
 		end

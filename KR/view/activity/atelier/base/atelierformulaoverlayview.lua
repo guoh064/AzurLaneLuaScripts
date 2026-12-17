@@ -45,9 +45,9 @@ slot1_0 = {
 slot0.RefreshFormulaInfo = function(slot0, slot1)
 	local slot2, slot3
 	slot0.contextData.formulaId = slot1:GetConfigID()
-	slot2 = slot0._parentClass.loader
+	slot2 = slot0._parentClass._loader
 
-	slot2:GetSpriteQuiet(slot0.bundleName, slot1_0[slot1:GetType()], description:Find("Type"))
+	slot2:GetImageSprite(slot0.bundleName, slot1_0[slot1:GetType()], description:Find("Type"))
 	slot0._parentClass:UpdateRyzaDrop(slot0._tf:Find("Icon"), {
 		type = slot1:GetProduction()[1],
 		id = slot1:GetProduction()[2]

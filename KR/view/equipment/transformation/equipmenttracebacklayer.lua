@@ -32,8 +32,6 @@ slot0_0.init = function(slot0)
 
 	setText(slot1:Find("Field/Text"), i18n("equipment_upgrade_quick_interface_source_chosen"))
 	setText(slot3:Find("Text"), i18n("equipment_upgrade_quick_interface_materials_consume"))
-
-	slot0.loader = AutoLoader.New()
 end
 
 slot0_0.SortType = {
@@ -163,7 +161,7 @@ slot0_0.UpdateSort = function(slot0_1)
 		return (slot8 ~= 0 and slot8 or slot0.source.template.id - slot1.source.template.id) * slot3 > 0
 	end)
 	setText(slot0_1.orderText, i18n(slot3_0[slot0_1.contextData.sortOrder]))
-	slot0_1.loader:GetSprite("ui/equipmenttracebackui_atlas", slot2_0[slot0_1.contextData.sortType], slot0_1.sortImg)
+	slot0_1._loader:GetImageSprite("ui/equipmenttracebackui_atlas", slot2_0[slot0_1.contextData.sortType], slot0_1.sortImg)
 end
 
 slot0_0.didEnter = function(slot0_1)
@@ -273,7 +271,7 @@ slot0_0.UpdateSourceListItem = function(slot0_1, slot1_1, slot2_1)
 	end
 
 	if slot4.shipId then
-		slot0_1.loader:GetSprite("qicon/" .. getProxy(BayProxy):getShipById(slot4.shipId):getPainting(), "", slot2_1:Find("EquipShip/Image"))
+		slot0_1._loader:GetImageSprite("qicon/" .. getProxy(BayProxy):getShipById(slot4.shipId):getPainting(), "", slot2_1:Find("EquipShip/Image"))
 	end
 
 	slot5 = slot2_1:Find("Mask/NameText")
@@ -349,7 +347,7 @@ slot0_0.UpdateFormula = function(slot0)
 
 		slot4 = slot0.contextData.sourceEquipmentFormulaList
 
-		slot0.loader:GetSprite("ui/equipmenttracebackui_atlas", (not slot4 or #slot4 <= 1) and "wire" or "wire2", slot0.formulaWire)
+		slot0._loader:GetImageSprite("ui/equipmenttracebackui_atlas", (not slot4 or #slot4 <= 1) and "wire" or "wire2", slot0.formulaWire)
 		slot0:UpdateFormulaMaterials()
 	else
 		slot0:UpdateConsumeComparer()
@@ -428,7 +426,6 @@ slot0_0.UpdateFormulaMaterialItem = function(slot0_1, slot1, slot2)
 end
 
 slot0_0.willExit = function(slot0)
-	slot0.loader:Clear()
 	pg.UIMgr.GetInstance():UnOverlayPanel(slot0._tf)
 end
 

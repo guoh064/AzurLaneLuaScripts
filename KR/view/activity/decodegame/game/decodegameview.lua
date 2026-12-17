@@ -246,7 +246,7 @@ slot0.UpdateMap = function(slot0_1, slot1_1)
 			slot8 = slot2[slot6]
 		end
 
-		slot7:GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/DecodeGameNumber_atlas", slot8 .. "-1")
+		slot7:GetComponent(typeof(Image)).sprite = LoadSprite("ui/DecodeGameNumber_atlas", slot8 .. "-1")
 	end
 
 	setActive(slot0_1.mosaic, not slot1_1.isUnlock)
@@ -259,7 +259,7 @@ slot0.UpdateMapItem = function(slot0_1, slot1, slot2, slot3_1, slot4)
 	go(slot1).name = slot3_1.index
 	slot6 = slot1:Find("rect/icon")
 	slot7 = slot6:GetComponent(typeof(Image))
-	slot7.sprite = GetSpriteFromAtlas("puzzla/bg_" .. slot5 + DecodeGameConst.MAP_NAME_OFFSET, slot5 .. "-" .. (slot2.isUnlock and slot4 or DecodeGameConst.DISORDER[slot4]))
+	slot7.sprite = LoadSprite("puzzla/bg_" .. slot5 + DecodeGameConst.MAP_NAME_OFFSET, slot5 .. "-" .. (slot2.isUnlock and slot4 or DecodeGameConst.DISORDER[slot4]))
 
 	slot7:SetNativeSize()
 
@@ -375,8 +375,8 @@ slot0.UpdateCanUseCnt = function(slot0, slot1)
 	local slot3
 	slot2 = math.floor(slot1 / 10)
 	slot3 = slot1 % 10
-	slot0.number1.sprite = GetSpriteFromAtlas("ui/DecodeGameNumber_atlas", slot2)
-	slot0.number2.sprite = GetSpriteFromAtlas("ui/DecodeGameNumber_atlas", slot3)
+	slot0.number1.sprite = LoadSprite("ui/DecodeGameNumber_atlas", slot2)
+	slot0.number2.sprite = LoadSprite("ui/DecodeGameNumber_atlas", slot3)
 	tf(slot0.number1).localPosition = slot2 == 1 and Vector3(-625, -17) or Vector3(-660, -17)
 	tf(slot0.number2).localPosition = slot3 == 1 and Vector3(-516.8, -17) or Vector3(-546.3, -17)
 end
@@ -565,7 +565,7 @@ slot0.UpdatePassWord = function(slot0, slot1, slot2)
 	end
 
 	slot3 = slot0.code2[slot2]
-	slot3:GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/DecodeGameNumber_atlas", slot1 .. "-1")
+	slot3:GetComponent(typeof(Image)).sprite = LoadSprite("ui/DecodeGameNumber_atlas", slot1 .. "-1")
 
 	setActive(slot3, true)
 end

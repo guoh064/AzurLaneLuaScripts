@@ -19,7 +19,7 @@ slot0.Update = function(slot0, slot1)
 		configId = slot1.icon
 	})
 
-	LoadSpriteAsync("qicon/" .. slot4:getPrefab(), function (slot0)
+	LoadSpriteAsync("qicon/" .. slot4:getPrefab(), "", function (slot0)
 		slot2_1.sprite = slot0
 	end)
 

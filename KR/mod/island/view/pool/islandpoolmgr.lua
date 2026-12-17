@@ -375,7 +375,7 @@ slot0.LoadAnimator = function(slot0_1, slot1_1, slot2_1, slot3, slot4_1, slot5_1
 	local slot6
 	slot6 = IslandAssetLoadDispatcher.Instance
 
-	table.insert(slot0_1.loadingIdList, slot6:Enqueue(slot3, "", typeof(RuntimeAnimatorController), UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+	table.insert(slot0_1.loadingIdList, slot6:Enqueue(slot3, "", typeof(RuntimeAnimatorController), function (slot0)
 		local slot2, slot3, slot4, slot1_2
 		slot1_2 = GetOrAddComponent(slot1_1.transform, typeof(Animator))
 		slot1_2.runtimeAnimatorController = slot0
@@ -403,14 +403,14 @@ slot0.LoadAnimator = function(slot0_1, slot1_1, slot2_1, slot3, slot4_1, slot5_1
 
 		slot4 = IslandAssetLoadDispatcher.Instance
 
-		table.insert(slot0_1.loadingIdList, slot4:Enqueue(slot3, "", typeof(UnityEngine.RuntimeAnimatorController), UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+		table.insert(slot0_1.loadingIdList, slot4:Enqueue(slot3, "", typeof(UnityEngine.RuntimeAnimatorController), function (slot0)
 			if not IsNil(slot1_1) then
 				slot1_2.runtimeAnimatorController = slot0
 			end
 
 			slot4_1()
-		end), true, true))
-	end), true, true))
+		end))
+	end))
 end
 
 slot0.NestModel = function(slot0, slot1)
@@ -430,11 +430,11 @@ slot0.GetPreviewModel = function(slot0_1, slot1_1, slot2_1, slot3_1, slot4_1)
 		local slot1
 		slot1 = IslandAssetLoadDispatcher.Instance
 
-		table.insert(slot0_1.loadingIdList, slot1:Enqueue(slot1_1.model, "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
-			slot6_1 = Object.Instantiate(slot0)
+		table.insert(slot0_1.loadingIdList, slot1:Enqueue(slot1_1.model, "", typeof(GameObject), function (slot0)
+			slot6_1 = slot0
 
 			slot0_2()
-		end), true, true))
+		end))
 	end)
 	table.insert(slot5, function (slot0)
 		local slot4, slot5
@@ -465,11 +465,11 @@ slot0.GetCommanderModel = function(slot0_1, slot1_1, slot2_1, slot3_1, slot4_1, 
 		local slot1
 		slot1 = IslandAssetLoadDispatcher.Instance
 
-		table.insert(slot0_1.loadingIdList, slot1:Enqueue(slot1_1.model, "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+		table.insert(slot0_1.loadingIdList, slot1:Enqueue(slot1_1.model, "", typeof(GameObject), function (slot0)
 			slot7_1 = Object.Instantiate(slot0)
 
 			slot0_2()
-		end), true, true))
+		end))
 	end)
 
 	if slot3_1 then

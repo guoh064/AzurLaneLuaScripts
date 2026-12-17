@@ -1,6 +1,5 @@
-local slot0_0, slot1_0, slot2_0, slot3_0, slot4_0
+local slot0_0, slot1_0, slot2_0, slot3_0
 slot0_0 = class("MapBuilderSP", import(".MapBuilder"))
-slot1_0 = import("Mgr/Pool/PoolPlural")
 slot0_0.DISPLAY = {
 	STORY = 2,
 	BATTLE = 1
@@ -61,16 +60,16 @@ slot0_0.OnInit = function(slot0_1)
 	setActive(slot0_1.unreleasedNodeTpl, false)
 
 	slot0_1.pools = {
-		[slot0_1.storyNodeTpl] = slot1_0.New(go(slot0_1.storyNodeTpl), 0),
-		[slot0_1.oneLineTpl] = slot1_0.New(go(slot0_1.oneLineTpl), 0),
-		[slot0_1.branchHeadTpl] = slot1_0.New(go(slot0_1.branchHeadTpl), 0),
-		[slot0_1.branchCenterTpl] = slot1_0.New(go(slot0_1.branchCenterTpl), 0),
-		[slot0_1.branchUpTpl] = slot1_0.New(go(slot0_1.branchUpTpl), 0),
-		[slot0_1.branchDownTpl] = slot1_0.New(go(slot0_1.branchDownTpl), 0),
-		[slot0_1.unionTailTpl] = slot1_0.New(go(slot0_1.unionTailTpl), 0),
-		[slot0_1.unionCenterTpl] = slot1_0.New(go(slot0_1.unionCenterTpl), 0),
-		[slot0_1.unionUpTpl] = slot1_0.New(go(slot0_1.unionUpTpl), 0),
-		[slot0_1.unionDownTpl] = slot1_0.New(go(slot0_1.unionDownTpl), 0)
+		[slot0_1.storyNodeTpl] = PoolUtil.New(go(slot0_1.storyNodeTpl), 0),
+		[slot0_1.oneLineTpl] = PoolUtil.New(go(slot0_1.oneLineTpl), 0),
+		[slot0_1.branchHeadTpl] = PoolUtil.New(go(slot0_1.branchHeadTpl), 0),
+		[slot0_1.branchCenterTpl] = PoolUtil.New(go(slot0_1.branchCenterTpl), 0),
+		[slot0_1.branchUpTpl] = PoolUtil.New(go(slot0_1.branchUpTpl), 0),
+		[slot0_1.branchDownTpl] = PoolUtil.New(go(slot0_1.branchDownTpl), 0),
+		[slot0_1.unionTailTpl] = PoolUtil.New(go(slot0_1.unionTailTpl), 0),
+		[slot0_1.unionCenterTpl] = PoolUtil.New(go(slot0_1.unionCenterTpl), 0),
+		[slot0_1.unionUpTpl] = PoolUtil.New(go(slot0_1.unionUpTpl), 0),
+		[slot0_1.unionDownTpl] = PoolUtil.New(go(slot0_1.unionDownTpl), 0)
 	}
 	slot0_1.nodeTplWidth = slot0_1.storyNodeTpl.rect.width
 	slot0_1.oneLineWidth = slot0_1.oneLineTpl.rect.width
@@ -310,7 +309,7 @@ slot0_0.UpdateView = function(slot0)
 		setText(slot0.sceneParent.chapterName, slot2[1])
 	end
 
-	slot0.sceneParent.loader:GetSpriteQuiet("chapterno", "chapter" .. slot1:getMapTitleNumber(), slot0.sceneParent.chapterNoTitle, true)
+	slot0._loader:GetImageSprite("chapterno", "chapter" .. slot1:getMapTitleNumber(), slot0.sceneParent.chapterNoTitle, true)
 
 	slot0.contextData.displayMode = slot0.contextData.displayMode or slot0_0.DISPLAY.BATTLE
 
@@ -565,7 +564,7 @@ slot0_0.UpdateMapItem = function(slot0_1, slot1, slot2)
 		local slot34_1
 		slot34_1 = slot30_1:GetComponent(typeof(CanvasGroup))
 
-		slot0_1.sceneParent.loader:GetSprite("ui/levelmainscene_atlas", slot2:GetDailyBonusIconName(), slot31)
+		slot0_1._loader:GetImageSprite("ui/levelmainscene_atlas", slot2:GetDailyBonusIconName(), slot31)
 
 		if slot32 and slot0_1.bonusPtIconPath then
 			if slot33 then
@@ -661,9 +660,9 @@ slot0_0.RecyclePools = function(slot0)
 	slot0.storyNodeTFsById = {}
 end
 
-slot2_0 = 1
-slot3_0 = 2
-slot4_0 = 3
+slot1_0 = 1
+slot2_0 = 2
+slot3_0 = 3
 
 slot0_0.UpdateStoryNodeStatus = function(slot0)
 	local slot1, slot2, slot3, slot5, slot10, slot11, slot12, slot14, slot15, slot16, slot4_1
@@ -684,8 +683,8 @@ slot0_0.UpdateStoryNodeStatus = function(slot0)
 		slot11 = slot10:GetConfigID()
 		slot12 = slot10:GetPreEvent()
 		slot13_1 = false
-		slot13_1 = slot12 == 0 and true or slot4_1[slot12].status == slot4_0
-		slot14 = slot2_0
+		slot13_1 = slot12 == 0 and true or slot4_1[slot12].status == slot3_0
+		slot14 = slot1_0
 		slot15 = slot10:GetStoryName()
 		slot16 = false
 
@@ -733,9 +732,9 @@ slot0_0.UpdateStoryNodeStatus = function(slot0)
 		end
 
 		if slot16 then
-			slot14 = slot4_0
-		elseif slot13_1 then
 			slot14 = slot3_0
+		elseif slot13_1 then
+			slot14 = slot2_0
 		end
 
 		slot4_1[slot11].status = slot14
@@ -747,7 +746,7 @@ slot0_0.UpdateStoryNodeStatus = function(slot0)
 end
 
 slot0_0.UpdateStory = function(slot0_1)
-	local slot2, slot16, slot17, slot18, slot20, slot21, slot22, slot23, slot25, slot26, slot27, slot28, slot29, slot1_1, slot3_1, slot5_1, slot6_1, slot7_1, slot8_1, slot9_1, slot10_1, slot11_1, slot12_1, slot13_1, slot14_1, slot15_1
+	local slot2, slot16, slot17, slot20, slot22, slot23, slot25, slot26, slot27, slot28, slot29, slot1_1, slot3_1, slot5_1, slot6_1, slot7_1, slot8_1, slot9_1, slot10_1, slot11_1, slot12_1, slot13_1, slot14_1, slot15_1
 	slot0_1:RecyclePools()
 
 	slot1_1 = {
@@ -1143,16 +1142,15 @@ slot0_0.UpdateStory = function(slot0_1)
 
 		setText(slot17_1:Find("text"), slot20:GetDisplayName())
 
-		slot18 = ResourceMgr.Inst
-		slot21 = slot0_1.spStoryUnreleasedNode
+		slot20 = slot0_1.spStoryUnreleasedNode
 
-		slot18:getAssetAsync("ui/" .. slot21:GetCleanAnimator(), "", UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+		LoadAnyAsync("ui/" .. slot20:GetCleanAnimator(), nil, typeof(GameObject), function (slot0)
 			local slot1
 			slot1 = Instantiate(slot0)
 			tf(slot1).localPosition = Vector3.New(-525, 0, 380)
 
 			setParent(slot1, slot17_1)
-		end), true, true)
+		end)
 	end
 
 	slot17 = slot0_1.spStoryNodes
@@ -1165,7 +1163,7 @@ slot0_0.UpdateStory = function(slot0_1)
 		slot25 = slot0_1.storyNodeTFsById[slot23].nodeTF
 		slot26 = slot25:Find("info/bk/title_form/title")
 
-		if slot24_1 == slot2_0 then
+		if slot24_1 == slot1_0 then
 			slot27 = slot22_1:GetUnlockDesc()
 			slot28 = ""
 
@@ -1193,9 +1191,9 @@ slot0_0.UpdateStory = function(slot0_1)
 
 		slot27 = slot22_1:GetType()
 
-		setActive(slot25:Find("circle/lock"), slot24_1 == slot2_0)
+		setActive(slot25:Find("circle/lock"), slot24_1 == slot1_0)
 
-		if slot24_1 == slot2_0 then
+		if slot24_1 == slot1_0 then
 			setActive(slot25:Find("circle/Story"), false)
 			setActive(slot25:Find("circle/Battle"), false)
 			setActive(slot25:Find("circle/Option"), false)
@@ -1204,20 +1202,20 @@ slot0_0.UpdateStory = function(slot0_1)
 			setActive(slot25:Find("circle/Option"), false)
 			setActive(slot25:Find("circle/Story"), true)
 			setActive(slot25:Find("circle/Battle"), false)
-			setActive(slot25:Find("circle/Story/Done"), slot24_1 == slot4_0)
+			setActive(slot25:Find("circle/Story/Done"), slot24_1 == slot3_0)
 		elseif slot27 == ActivitySpStoryNode.NODE_TYPE.OPTION_BRANCH then
 			setActive(slot25:Find("circle/Option"), true)
 			setActive(slot25:Find("circle/Story"), false)
 			setActive(slot25:Find("circle/Battle"), false)
-			setActive(slot25:Find("circle/Option/Done"), slot24_1 == slot4_0)
+			setActive(slot25:Find("circle/Option/Done"), slot24_1 == slot3_0)
 		elseif slot27 == ActivitySpStoryNode.NODE_TYPE.BATTLE then
 			setActive(slot25:Find("circle/Story"), false)
 			setActive(slot25:Find("circle/Option"), false)
 			setActive(slot25:Find("circle/Battle"), slot27 == ActivitySpStoryNode.NODE_TYPE.BATTLE)
-			setActive(slot25:Find("circle/Battle/Done"), slot24_1 == slot4_0)
+			setActive(slot25:Find("circle/Battle/Done"), slot24_1 == slot3_0)
 		end
 
-		setActive(slot25:Find("circle/progress"), slot24_1 == slot4_0)
+		setActive(slot25:Find("circle/progress"), slot24_1 == slot3_0)
 
 		slot29 = slot22_1:IsRecrew()
 
@@ -1233,7 +1231,7 @@ slot0_0.UpdateStory = function(slot0_1)
 
 		onButton(slot0_1, slot25, function ()
 			local slot0, slot1
-			if slot24_1 == slot2_0 then
+			if slot24_1 == slot1_0 then
 				return
 			end
 
@@ -1300,7 +1298,7 @@ slot0_0.Move2UnlockStory = function(slot0)
 	for slot6 = #slot1, 1, -1 do
 		slot8 = slot1[slot6]:GetConfigID()
 
-		if slot2_0 < slot0.storyNodeStatus[slot8].status then
+		if slot1_0 < slot0.storyNodeStatus[slot8].status then
 			slot2 = slot8
 
 			break
@@ -1322,7 +1320,7 @@ slot0_0.SwitchStoryMapAndBGM = function(slot0)
 	for slot8 = 1, #slot4 do
 		slot9 = slot4[slot8]
 
-		if slot0.storyNodeStatus[slot9:GetConfigID()].status == slot4_0 then
+		if slot0.storyNodeStatus[slot9:GetConfigID()].status == slot3_0 then
 			slot2 = slot9:GetCleanBGM()
 			slot1 = slot9:GetCleanBG()
 			slot3 = slot9:GetCleanAnimator()

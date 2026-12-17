@@ -21,8 +21,6 @@ end
 
 slot0_0.LoadScene = function(slot0_1, slot1_1)
 	local slot2
-	gcAll(true)
-
 	slot2 = SceneOpMgr.Inst
 
 	slot2:LoadSceneAsync("scenes/worldoverview", "WorldOverview", LoadSceneMode.Additive, function (slot0, slot1)

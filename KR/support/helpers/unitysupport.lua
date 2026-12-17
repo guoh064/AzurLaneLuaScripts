@@ -971,7 +971,7 @@ end
 
 OnSliderWithButton = function(slot0, slot1, slot2)
 	local slot3_1, slot4_1
-	slot3_1 = slot1:GetComponent("Slider")
+	slot3_1 = slot1:GetComponent(typeof(Slider))
 	slot4_1 = slot3_1.onValueChanged
 
 	slot4_1:RemoveAllListeners()

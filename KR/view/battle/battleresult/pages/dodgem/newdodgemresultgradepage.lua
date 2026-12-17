@@ -11,7 +11,8 @@ slot0_0.LoadBG = function(slot0_1, slot1_1)
 			return
 		end
 
-		Object.Instantiate(slot0, slot0_1.bgTr).transform:SetAsFirstSibling()
+		setParent(slot0, slot0_1.bgTr)
+		slot0.transform:SetAsFirstSibling()
 
 		if slot1_1 then
 			slot1_1()
@@ -78,7 +79,8 @@ slot0_0.LoadPainitingContainer = function(slot0_1, slot1_1)
 			return
 		end
 
-		slot0_1:UpdatePainting(Object.Instantiate(slot0, slot0_1.bgTr), slot1_1)
+		setParent(slot0, slot0_1.bgTr)
+		slot0_1:UpdatePainting(slot0, slot1_1)
 	end)
 end
 
@@ -88,7 +90,11 @@ slot0_0.UpdatePainting = function(slot0, slot1, slot2_1)
 	slot4 = slot0:GetFlagShip()
 	slot5_1 = slot4:getPainting()
 
-	setPaintingPrefabAsync(slot3_1, slot5_1, "biandui", function ()
+	slot0._loader:GetPaintingPrefab({
+		slot3_1,
+		slot5_1,
+		"biandui"
+	}, true, function ()
 		ShipExpressionHelper.SetExpression(findTF(slot3_1, "fitter"):GetChild(0), slot5_1, ShipWordHelper.WORD_TYPE_MVP)
 		slot2_1()
 	end)
@@ -122,14 +128,6 @@ slot0_0.GetFlagShip = function(slot0)
 		configId = 205021,
 		skin_id = 205020
 	})
-end
-
-slot0_0.OnDestroy = function(slot0)
-	if slot0.paintingTr then
-		retPaintingPrefab(slot0.paintingTr, slot0:GetFlagShip():getPainting())
-	end
-
-	slot0_0.super.OnDestroy(slot0)
 end
 
 return slot0_0

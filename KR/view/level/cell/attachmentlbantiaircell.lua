@@ -5,7 +5,7 @@ slot0.GetOrder = function(slot0)
 end
 
 slot0.Update = function(slot0_1)
-	local slot2, slot3, slot4, slot5, slot1_1
+	local slot2, slot3, slot4, slot5, slot6, slot1_1
 	slot1_1 = slot0_1.info
 
 	if IsNil(slot0_1.go) then
@@ -17,19 +17,21 @@ slot0.Update = function(slot0_1)
 		assert(slot2_1, "land_based_template not exist: " .. slot1_1.attachmentId)
 
 		slot3 = slot0_1:GetLoader()
+		slot6 = slot0_1:GetLoader()
 
-		slot3:GetPrefab("leveluiview/Tpl_AntiAirGun", "Tpl_AntiAirGun", function (slot0)
+		slot3:RegisterInst(slot0_1.tf, slot6:GetPrefab("leveluiview/Tpl_AntiAirGun", "Tpl_AntiAirGun", true, function (slot0)
 			setParent(slot0, slot0_1.tf)
 
 			tf(slot0).anchoredPosition3D = Vector3(0, 10, 0)
 			slot0_1.antiAirGun = slot0
 
 			slot0_1:Update()
-		end)
+		end))
 
 		slot3 = slot0_1:GetLoader()
+		slot6 = slot0_1:GetLoader()
 
-		slot3:GetPrefab("leveluiview/Tpl_AntiAirGunArea", "Tpl_AntiAirGunArea", function (slot0)
+		slot3:RegisterInst(slot0_1.tf, slot6:GetPrefab("leveluiview/Tpl_AntiAirGunArea", "Tpl_AntiAirGunArea", true, function (slot0)
 			local slot1, slot2, slot3, slot4
 			setParent(slot0, slot0_1.grid.restrictMap)
 
@@ -40,7 +42,7 @@ slot0.Update = function(slot0_1)
 			tf(slot0).anchoredPosition = Vector2(slot2.x - slot3.x, slot2.y - slot3.y)
 			slot4 = slot2_1.function_args[1]
 			tf(slot0).sizeDelta = Vector2((slot4 * 2 + 1) * slot1.cellSize.x + slot4 * 2 * slot1.cellSpace.x, (slot4 * 2 + 1) * slot1.cellSize.y + slot4 * 2 * slot1.cellSpace.y)
-		end)
+		end))
 	end
 
 	if slot0_1.antiAirGun and slot1_1.flag ~= ChapterConst.CellFlagDisabled then

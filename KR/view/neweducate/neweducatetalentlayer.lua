@@ -69,8 +69,8 @@ slot0_0.UpdateItem = function(slot0_1, slot1_1, slot2_1)
 
 	setText(slot2_1:Find("name/Text"), slot3.name)
 	setText(slot2_1:Find("desc/Text"), slot3.desc)
-	LoadImageSpriteAtlasAsync("ui/neweducatetalentui_atlas", slot0_1:GetRarityBg(slot3.rare), slot2_1, true)
-	LoadImageSpriteAsync("neweducateicon/" .. slot3.item_icon, slot2_1:Find("icon"), true)
+	LoadImageSpriteAsync("ui/neweducatetalentui_atlas", slot0_1:GetRarityBg(slot3.rare), slot2_1, true)
+	LoadImageSpriteAsync("neweducateicon/" .. slot3.item_icon, "", slot2_1:Find("icon"), true)
 
 	slot4_1 = not table.contains(slot0_1.reTalentList, slot1_1)
 

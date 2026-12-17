@@ -65,7 +65,7 @@ end
 
 slot1.BattleUIEffect = function(slot0, slot1, slot2_1)
 	assert(string.sub(slot1, -2, -1) == "UI", "UI效果不是以UI结尾，请检查")
-	LoadAndInstantiateAsync("UI", slot1, function (slot0)
+	LoadAnyAsync("ui/" .. slot1, "", typeof(GameObject), function (slot0)
 		local slot1
 		slot1 = ys.Battle.BattleState.GetInstance()
 

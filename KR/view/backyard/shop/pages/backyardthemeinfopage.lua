@@ -179,7 +179,7 @@ slot0_0.UpdateThemeInfo = function(slot0_1)
 	slot1 = slot0_1.themeVO
 	slot0_1.nameTxt.text = HXSet.hxLan(slot1:getConfig("name"))
 
-	GetSpriteFromAtlasAsync("BackYardTheme/theme_" .. slot1.id, "", function (slot0)
+	LoadSpriteAsync("BackYardTheme/theme_" .. slot1.id, "", function (slot0)
 		if IsNil(slot0_1.icon) then
 			return
 		end

@@ -217,7 +217,7 @@ slot0_0.Flush = function(slot0)
 		slot3 = "auto_01"
 	end
 
-	GetSpriteFromAtlasAsync("ui/WorldBossUI_atlas", slot3, function (slot0)
+	LoadSpriteAsync("ui/WorldBossUI_atlas", slot3, function (slot0)
 		slot2_1.sprite = slot0
 	end)
 	setActive(slot0.autoBattleBtn, slot1 ~= WorldBossConst.AUTO_BATTLE_STATE_HIDE)
@@ -271,13 +271,13 @@ end
 
 slot0_0.OnDestroy = function(slot0)
 	local slot1
-	slot1 = slot0.painting:Find("fitter"):GetChild(0)
+	if slot0.painting:Find("fitter").childCount > 0 then
+		slot1 = slot0.painting:Find("fitter"):GetChild(0)
 
-	if slot1 and slot1:GetComponent(typeof(Gradient)) then
-		slot1:GetComponent(typeof(Gradient)).enabled = false
+		if slot1 and slot1:GetComponent(typeof(Gradient)) then
+			slot1:GetComponent(typeof(Gradient)).enabled = false
+		end
 	end
-
-	slot0_0.super.OnDestroy(slot0)
 
 	if slot0.helpWindow then
 		slot0.helpWindow:Destroy()
@@ -308,6 +308,8 @@ slot0_0.OnDestroy = function(slot0)
 
 		slot0.autoBattleResultMsg = nil
 	end
+
+	slot0_0.super.OnDestroy(slot0)
 end
 
 return slot0_0

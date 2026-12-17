@@ -102,9 +102,9 @@ slot0_0.OnInit = function(slot0_1)
 
 			if slot3 then
 				slot0_1:emit(BackYardDecorationMediator.ON_SELECTED_FURNITRUE, slot3.furniture.id)
-				slot3:MarkOrUnMark(slot0_1.card.furniture.id)
+				slot3:MarkOrUnMark(slot3.furniture.id)
 
-				slot0_1.selectedId = slot0_1.card.furniture.id
+				slot0_1.selectedId = slot3.furniture.id
 
 				slot0_1:emit(slot0_0.SELECTED_FURNITRUE)
 			end

@@ -8,6 +8,10 @@ slot0_0.STATES = {
 	NONE = 1
 }
 
+slot0_0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
 slot0_0.Ctor = function(slot0, slot1, slot2)
 	slot0.contextData = slot2
 	slot0.parent = slot1
@@ -19,22 +23,22 @@ slot0_0.Ctor = function(slot0, slot1, slot2)
 end
 
 slot0_0.Load = function(slot0_1)
-	local slot1_1
+	local slot1
 	if slot0_1._state ~= slot0_0.STATES.NONE then
 		return
 	end
 
 	slot0_1._state = slot0_0.STATES.LOADING
-	slot1_1 = pg.UIMgr.GetInstance()
+	slot1 = pg.UIMgr.GetInstance()
 
-	slot1_1:LoadingOn()
+	slot1:LoadingOn()
 
-	slot1_1 = PoolMgr.GetInstance()
-
-	slot1_1:GetUI(slot0_1:getUIName(), true, function (slot0)
+	slot1 = slot0_1:GetLoader()
+	slot0_1.requestUI = slot1:GetPrefab("ui/" .. slot0_1:getUIName(), "", true, function (slot0)
 		if slot0_1._state == slot0_0.STATES.DESTROY then
 			pg.UIMgr.GetInstance():LoadingOff()
-			slot1_1:ReturnUI(slot0_1:getUIName(), slot0)
+
+			return
 		else
 			slot0_1:Loaded(slot0)
 			slot0_1:Init()
@@ -70,31 +74,44 @@ slot0_0.Init = function(slot0)
 end
 
 slot0_0.Destroy = function(slot0)
-	local slot1, slot2
 	if slot0._state == slot0_0.STATES.DESTROY then
 		return
 	end
 
-	if not slot0:GetLoaded() then
-		slot0._state = slot0_0.STATES.DESTROY
-
-		return
+	if slot0._state == slot0_0.STATES.LOADING then
+		pg.UIMgr.GetInstance():LoadingOff()
 	end
 
 	slot0._state = slot0_0.STATES.DESTROY
+
+	if not slot0:GetLoaded() then
+		return
+	end
 
 	pg.DelegateInfo.Dispose(slot0)
 	slot0:OnDestroy()
 
 	slot0._tf = nil
-	slot1 = PoolMgr.GetInstance()
-	slot2 = slot0:getUIName()
 
-	if slot0._go ~= nil and slot2 then
-		slot1:ReturnUI(slot2, slot0._go)
+	if slot0.requestUI then
+		slot0:GetLoader():CancelRequest(slot0.requestUI)
 
-		slot0._go = nil
+		slot0.requestUI = nil
 	end
+end
+
+slot0_0.setAutoLoaderRegister = function(slot0, slot1)
+	slot2, slot3 = slot0:loaderInfo()
+
+	if slot1 then
+		slot0._loader = slot0._loader or pg.AutoLoaderMgr.GetInstance():GetAutoLoader(slot2, slot3)
+	else
+		pg.AutoLoaderMgr.GetInstance():ReleaseAutoLoader(slot2 or tostring(slot0._loader))
+	end
+end
+
+slot0_0.loaderInfo = function(slot0)
+	return nil, AutoLoader
 end
 
 slot0_0.HandleFuncQueue = function(slot0)

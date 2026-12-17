@@ -470,7 +470,7 @@ slot0_0.UpdateTicket = function(slot0_1)
 		slot7 = slot6
 
 		setActive(slot6.Find(slot7, "tip"), slot2.stopTime - pg.TimeMgr.GetInstance():GetServerTime() < 259200 and slot3_1.count > 0)
-		LoadImageSpriteAtlasAsync(slot3_1:getConfig("icon"), "", slot0_1.freeCount:Find("icon"))
+		LoadImageSpriteAsync(slot3_1:getConfig("icon"), "", slot0_1.freeCount:Find("icon"))
 		setText(slot0_1.ticketTF, slot2.data1)
 		onButton(slot0_1, slot0_1.freeCount, function ()
 			slot0_1:emit(BaseUI.ON_DROP, slot3_1)
@@ -478,7 +478,7 @@ slot0_0.UpdateTicket = function(slot0_1)
 
 		slot5 = slot0_1._tf:Find("gallery/item_bg/ticket")
 
-		LoadImageSpriteAtlasAsync(slot3_1:getConfig("icon"), "", slot5:Find("icon"))
+		LoadImageSpriteAsync(slot3_1:getConfig("icon"), "", slot5:Find("icon"))
 		setText(slot5:Find("name"), slot3_1:getConfig("name"))
 		setText(slot5:Find("tip"), i18n("build_ticket_description"))
 	end
@@ -522,7 +522,7 @@ slot0_0.SwitchPool = function(slot0_1, slot1_1)
 	end
 
 	slot4 = slot1_1:GetMark()
-	slot0_1._tf:Find("gallery/bg/type"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/BuildShipUI_atlas", "sub_title_" .. slot4)
+	slot0_1._tf:Find("gallery/bg/type"):GetComponent(typeof(Image)).sprite = LoadSprite("ui/BuildShipUI_atlas", "sub_title_" .. slot4)
 	slot6_1 = slot1_1:getConfigTable()
 	slot7, slot8 = nil
 	slot7 = (not slot1_1:IsActivity() or slot2_1:getBuildActivityCfgByID(slot6_1.id)) and slot2_1:getNoneActBuildActivityCfgByID(slot6_1.id)
@@ -680,9 +680,19 @@ slot0_0.UpdateBuildPoolPaiting = function(slot0_1, slot1)
 		slot0_1:RevertHxChannel()
 
 		if slot0_1.buildPainting then
-			setBuildPaintingPrefabAsync(slot0_1.patingTF, slot2_1, "build", slot3)
+			slot0_1._loader:GetPaintingPrefab({
+				slot0_1.patingTF,
+				slot2_1,
+				"build",
+				nil,
+				"buildpainting/"
+			}, true, slot3)
 		else
-			setPaintingPrefabAsync(slot0_1.patingTF, slot2_1, "build", slot3)
+			slot0_1._loader:GetPaintingPrefab({
+				slot0_1.patingTF,
+				slot2_1,
+				"build"
+			}, true, slot3)
 		end
 	end
 end

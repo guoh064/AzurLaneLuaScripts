@@ -90,7 +90,7 @@ slot0_0.updateDetail = function(slot0_1)
 	local slot6, slot10, slot3_1, slot4_1, slot5_1, slot7_1, slot8_1, slot9_1
 	slot0_1.modelImgCom.enabled = false
 
-	LoadSpriteAsync("shipmodels/" .. slot0_1.shipPaintName, function (slot0)
+	LoadSpriteAsync("shipmodels/" .. slot0_1.shipPaintName, "", function (slot0)
 		if slot0 then
 			setImageSprite(slot0_1.modelImg, slot0, true)
 
@@ -98,14 +98,14 @@ slot0_0.updateDetail = function(slot0_1)
 			slot0_1.modelImgCom.enabled = true
 		end
 	end)
-	setImageSprite(slot0_1.baseImg, GetSpriteFromAtlas("shipraritybaseicon", "base_" .. slot0_1.rarity))
-	setImageSprite(slot0_1.typeTextImg, GetSpriteFromAtlas("ShipType", "ch_title_" .. slot0_1.shipType), true)
+	setImageSprite(slot0_1.baseImg, LoadSprite("shipraritybaseicon", "base_" .. slot0_1.rarity))
+	setImageSprite(slot0_1.typeTextImg, LoadSprite("ShipType", "ch_title_" .. slot0_1.shipType), true)
 	setText(slot0_1.nameText, ShipGroup.getDefaultShipNameByGroupID(slot0_1.groupID))
 
 	if ShipGroup.IsMetaGroup(slot0_1.groupID) or ShipGroup.IsMotGroup(slot0_1.groupID) then
 		setActive(slot0_1.levelImg, false)
 	else
-		setImageSprite(slot0_1.levelImg, GetSpriteFromAtlas("TecClassLevelIcon", "T" .. slot0_1.classLevel), true)
+		setImageSprite(slot0_1.levelImg, LoadSprite("TecClassLevelIcon", "T" .. slot0_1.classLevel), true)
 		setActive(slot0_1.levelImg, true)
 	end
 

@@ -3890,11 +3890,11 @@ slot0_0.LoadSkeletonData = function(slot0_1, slot1_1)
 end
 
 slot0_0.getBeachMap = function(slot0)
-	return GetSpriteFromAtlas(BeachGuardAsset.map_asset_path, slot0)
+	return LoadSprite(BeachGuardAsset.map_asset_path, slot0)
 end
 
 slot0_0.getFloorImage = function(slot0)
-	return GetSpriteFromAtlas(CastleGameVo.ui_atlas, slot0)
+	return LoadSprite(CastleGameVo.ui_atlas, slot0)
 end
 
 slot0_0.Sign = function(slot0, slot1, slot2)

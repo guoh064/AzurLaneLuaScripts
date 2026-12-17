@@ -75,7 +75,7 @@ slot0_0.preload = function(slot0_1, slot1_1)
 	local slot2
 	slot2 = slot0_1.contextData.ship
 
-	LoadSpriteAsync("newshipbg/bg_" .. slot2:rarity2bgPrintForGet(), function (slot0)
+	LoadSpriteAsync("newshipbg/bg_" .. slot2:rarity2bgPrintForGet(), "", function (slot0)
 		slot0_1.bgSprite = slot0
 		slot0_1.isLoadBg = true
 
@@ -161,8 +161,6 @@ end
 
 slot0_0.setShip = function(slot0_1, slot1_1)
 	local slot2, slot3, slot4, slot6, slot7, slot8, slot9, slot10, slot12, slot13, slot14, slot15, slot16, slot17, slot19, slot20, slot21, slot22, slot24, slot26, slot5_1, slot11_1
-	slot0_1:recyclePainting()
-
 	slot0_1._shipVO = slot1_1
 	slot0_1.isRemoulded = slot1_1:isRemoulded()
 
@@ -179,20 +177,20 @@ slot0_0.setShip = function(slot0_1, slot1_1)
 			setActive(slot0_1.metaBg, false)
 		end
 
-		if slot0_1.designBg and slot0_1.designName ~= "raritydesign" .. slot1_1:getRarity() then
-			PoolMgr.GetInstance():ReturnUI(slot0_1.designName, slot0_1.designBg)
+		if not slot0_1.requestDesign or slot0_1.designName ~= "raritydesign" .. slot0_1._shipVO:getRarity() then
+			if slot0_1.requestDesign then
+				slot0_1._loader:CancelRequest(slot0_1.requestDesign)
 
-			slot0_1.designBg = nil
-		end
+				slot0_1.requestDesign = nil
+			end
 
-		if not slot0_1.designBg then
-			slot4 = PoolMgr.GetInstance()
-
-			slot4:GetUI("raritydesign" .. slot1_1:getRarity(), true, function (slot0)
+			slot5_1 = slot0_1._shipVO
+			slot0_1.designName = "raritydesign" .. slot5_1:getRarity()
+			slot4 = slot0_1._loader
+			slot0_1.requestDesign = slot4:GetPrefab("ui/" .. slot0_1.designName, "", true, function (slot0)
 				slot0_1.designBg = slot0
-				slot0_1.designName = "raritydesign" .. slot1_1:getRarity()
 
-				slot0.transform:SetParent(slot0_1._shake, false)
+				slot0.transform:SetParent(slot0_1._tf, false)
 
 				slot0.transform.localPosition = Vector3(1, 1, 1)
 				slot0.transform.localScale = Vector3(1, 1, 1)
@@ -200,7 +198,7 @@ slot0_0.setShip = function(slot0_1, slot1_1)
 				slot0.transform:SetSiblingIndex(1)
 				setActive(slot0, true)
 			end)
-		else
+		elseif slot0_1.designBg then
 			setActive(slot0_1.designBg, true)
 		end
 	elseif slot3 then
@@ -208,20 +206,20 @@ slot0_0.setShip = function(slot0_1, slot1_1)
 			setActive(slot0_1.designBg, false)
 		end
 
-		if slot0_1.metaBg and slot0_1.metaName ~= "raritymeta" .. slot1_1:getRarity() then
-			PoolMgr.GetInstance():ReturnUI(slot0_1.metaName, slot0_1.metaBg)
+		if not slot0_1.requestMeta or slot0_1.metaName ~= "raritymeta" .. slot0_1._shipVO:getRarity() then
+			if slot0_1.requestMeta then
+				slot0_1._loader:CancelRequest(slot0_1.requestMeta)
 
-			slot0_1.metaBg = nil
-		end
+				slot0_1.requestMeta = nil
+			end
 
-		if not slot0_1.metaBg then
-			slot4 = PoolMgr.GetInstance()
-
-			slot4:GetUI("raritymeta" .. slot1_1:getRarity(), true, function (slot0)
+			slot5_1 = slot0_1._shipVO
+			slot0_1.metaName = "raritymeta" .. slot5_1:getRarity()
+			slot4 = slot0_1._loader
+			slot0_1.requestMeta = slot4:GetPrefab("ui/" .. slot0_1.metaName, "", true, function (slot0)
 				slot0_1.metaBg = slot0
-				slot0_1.metaName = "raritymeta" .. slot1_1:getRarity()
 
-				slot0.transform:SetParent(slot0_1._shake, false)
+				slot0.transform:SetParent(slot0_1._tf, false)
 
 				slot0.transform.localPosition = Vector3(1, 1, 1)
 				slot0.transform.localScale = Vector3(1, 1, 1)
@@ -229,7 +227,7 @@ slot0_0.setShip = function(slot0_1, slot1_1)
 				slot0.transform:SetSiblingIndex(1)
 				setActive(slot0, true)
 			end)
-		else
+		elseif slot0_1.metaBg then
 			setActive(slot0_1.metaBg, true)
 		end
 	else
@@ -244,7 +242,7 @@ slot0_0.setShip = function(slot0_1, slot1_1)
 
 	if slot1_1.virgin and not slot0_1.isRemoulded and not slot1_1:isActivityNpc() then
 		setActive(slot0_1.newTF, true)
-		LoadImageSpriteAsync("clutter/new", slot0_1.newTF)
+		LoadImageSpriteAsync("clutter/new", "", slot0_1.newTF)
 
 		if OPEN_TEC_TREE_SYSTEM and table.indexof(pg.fleet_tech_ship_template.all, slot0_1._shipVO.groupId, 1) then
 			slot5_1 = ShipType.FilterOverQuZhuType(pg.fleet_tech_ship_template[slot0_1._shipVO.groupId].add_get_shiptype)
@@ -287,11 +285,27 @@ slot0_0.setShip = function(slot0_1, slot1_1)
 	slot4 = slot0_1._shipVO:getConfigTable()
 
 	if slot0_1.isRemoulded then
-		setPaintingPrefabAsync(slot0_1._paintingTF, slot0_1._shipVO:getRemouldPainting(), "huode")
-		setPaintingPrefabAsync(slot0_1._paintingShadowTF, slot0_1._shipVO:getRemouldPainting(), "huode")
+		slot0_1._loader:GetPaintingPrefab({
+			slot0_1._paintingTF,
+			slot0_1._shipVO:getRemouldPainting(),
+			"huode"
+		}, true, nil)
+		slot0_1._loader:GetPaintingPrefab({
+			slot0_1._paintingShadowTF,
+			slot0_1._shipVO:getRemouldPainting(),
+			"huode"
+		}, true, nil)
 	else
-		setPaintingPrefabAsync(slot0_1._paintingTF, slot0_1._shipVO:getPainting(), "huode")
-		setPaintingPrefabAsync(slot0_1._paintingShadowTF, slot0_1._shipVO:getPainting(), "huode")
+		slot0_1._loader:GetPaintingPrefab({
+			slot0_1._paintingTF,
+			slot0_1._shipVO:getPainting(),
+			"huode"
+		}, true, nil)
+		slot0_1._loader:GetPaintingPrefab({
+			slot0_1._paintingShadowTF,
+			slot0_1._shipVO:getPainting(),
+			"huode"
+		}, true, nil)
 	end
 
 	slot0_1._shipType.text = pg.ship_data_by_type[slot0_1._shipVO:getShipType()].type_name
@@ -328,11 +342,11 @@ slot0_0.setShip = function(slot0_1, slot1_1)
 	slot14 = slot0_1._shake:Find("rarity/type/rarLogo")
 
 	if slot1_1:isMetaShip() then
-		LoadImageSpriteAsync("shiprarity/1" .. slot5_1 .. "m", slot13, true)
-		LoadImageSpriteAsync("shiprarity/1" .. slot5_1 .. "s", slot14, true)
+		LoadImageSpriteAsync("shiprarity/1" .. slot5_1 .. "m", "", slot13, true)
+		LoadImageSpriteAsync("shiprarity/1" .. slot5_1 .. "s", "", slot14, true)
 	else
-		LoadImageSpriteAsync("shiprarity/" .. (slot2 and "0" or "") .. slot5_1 .. "m", slot13, true)
-		LoadImageSpriteAsync("shiprarity/" .. (slot2 and "0" or "") .. slot5_1 .. "s", slot14, true)
+		LoadImageSpriteAsync("shiprarity/" .. (slot2 and "0" or "") .. slot5_1 .. "m", "", slot13, true)
+		LoadImageSpriteAsync("shiprarity/" .. (slot2 and "0" or "") .. slot5_1 .. "s", "", slot14, true)
 	end
 
 	setActive(slot11_1, false)
@@ -372,7 +386,7 @@ slot0_0.setShip = function(slot0_1, slot1_1)
 	end
 
 	slot22 = slot0_1._shipVO:getConfigTable()
-	findTF(slot15, "type_bg/type"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("shiptype", tostring(slot0_1._shipVO:getShipType()))
+	findTF(slot15, "type_bg/type"):GetComponent(typeof(Image)).sprite = LoadSprite("shiptype", tostring(slot0_1._shipVO:getShipType()))
 
 	setScrollText(slot15:Find("name_bg/mask/Text"), slot0_1._shipVO:getName())
 
@@ -383,14 +397,10 @@ slot0_0.setShip = function(slot0_1, slot1_1)
 	end
 
 	if not slot0_1.rarityEffect[slot5_1] then
-		slot24 = PoolMgr.GetInstance()
+		slot24 = slot0_1._loader
 
-		slot24:GetUI("getrole_" .. slot5_1, true, function (slot0)
+		slot24:GetPrefab("ui/getrole_" .. slot5_1, "", true, function (slot0)
 			local slot2
-			if IsNil(slot0_1._tf) then
-				return
-			end
-
 			slot0_1.rarityEffect[slot5_1] = slot0
 
 			slot0.transform:SetParent(slot0_1._tf, false)
@@ -503,16 +513,10 @@ slot0_0.switch2Property = function(slot0_1)
 end
 
 slot0_0.showExitTip = function(slot0_1, slot1_1)
-	local slot2, slot3, slot4, slot5
+	local slot2, slot3
 	slot2 = slot0_1._shipVO:GetLockState()
-	slot3 = pg.settings_other_template[22]
-	slot4 = getProxy(PlayerProxy):getRawData():GetCommonFlag(_G[slot3.name])
 
-	if slot3.default == 1 then
-		slot4 = not slot4
-	end
-
-	if slot0_1._shipVO.virgin and slot2 == Ship.LOCK_STATE_UNLOCK and not slot4 then
+	if slot0_1._shipVO.virgin and slot2 == Ship.LOCK_STATE_UNLOCK and not SettingsConst.GetConfigSettingsActivate(SettingsConst.AutoLockNewShip) then
 		if slot0_1.effectObj then
 			setActive(slot0_1.effectObj, false)
 		end
@@ -521,9 +525,9 @@ slot0_0.showExitTip = function(slot0_1, slot1_1)
 			setActive(slot0_1.effectLineObj, false)
 		end
 
-		slot5 = pg.MsgboxMgr.GetInstance()
+		slot3 = pg.MsgboxMgr.GetInstance()
 
-		slot5:ShowMsgBox({
+		slot3:ShowMsgBox({
 			modal = true,
 			content = i18n("ship_lock_tip"),
 			onYes = function ()
@@ -757,20 +761,11 @@ slot0_0.paintView = function(slot0_1)
 	end
 end
 
-slot0_0.recyclePainting = function(slot0)
-	if slot0._shipVO then
-		retPaintingPrefab(slot0._paintingTF, slot0._shipVO:getPainting())
-		retPaintingPrefab(slot0._paintingShadowTF, slot0._shipVO:getPainting())
-
-		slot0._shipVO = nil
-	end
-end
-
 slot0_0.starsAnimation = function(slot0_1)
 	local slot2
 	slot0_1.inAnimating = true
 
-	if slot0_1._shipVO:getMaxStar() >= 6 and PlayerPrefs.GetInt(RARE_SHIP_VIBRATE) == 1 then
+	if slot0_1._shipVO:getMaxStar() >= 6 and SettingsConst.GetConfigSettingsActivate(SettingsConst.VibrateOnNewShip) then
 		LuaHelper.Vibrate()
 	end
 
@@ -954,20 +949,6 @@ slot0_0.willExit = function(slot0)
 	slot0:StopAutoExitTimer()
 	slot0:DestroyNewShipDocumentView()
 
-	if slot0.designBg then
-		PoolMgr.GetInstance():ReturnUI(slot0.designName, slot0.designBg)
-	end
-
-	if slot0.metaBg then
-		PoolMgr.GetInstance():ReturnUI(slot0.metaName, slot0.metaBg)
-	end
-
-	for slot4, slot5 in pairs(slot0.rarityEffect) do
-		if slot5 then
-			PoolMgr.GetInstance():ReturnUI("getrole_" .. slot4, slot5)
-		end
-	end
-
 	if slot0.dragTrigger then
 		ClearEventTrigger(slot0.dragTrigger)
 
@@ -978,7 +959,6 @@ slot0_0.willExit = function(slot0)
 		pg.TipsMgr.GetInstance():ShowTips(i18n("ship_newShipLayer_get", pg.ship_data_by_type[slot0._shipVO:getShipType()].type_name, slot0._shipVO:getName()), COLOR_GREEN)
 	end
 
-	slot0:recyclePainting()
 	pg.UIMgr.GetInstance():UnOverlayPanel(slot0._tf)
 	slot0:stopVoice()
 

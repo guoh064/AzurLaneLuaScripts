@@ -92,7 +92,7 @@ slot0_0.Register = function(slot0_1)
 			cloneTplTo(slot0_1._starTpl, slot5)
 		end
 
-		slot7 = GetSpriteFromAtlas("shiptype", shipType2print(slot1:getShipType()))
+		slot7 = LoadSprite("shiptype", shipType2print(slot1:getShipType()))
 
 		if not slot7 then
 			warning("找不到船形, shipConfigId: " .. slot1.configId)

@@ -15,17 +15,15 @@ slot0.LoadBGAndGrade = function(slot0_1, slot1)
 end
 
 slot0.LoadActivityBossSPRes = function(slot0_1, slot1_1)
-	local slot2
-	slot2 = ResourceMgr.Inst
-
-	slot2:getAssetAsync("BattleResultItems/ActivitybossSP", "", UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+	LoadAnyAsync("BattleResultItems/ActivitybossSP", "", nil, function (slot0)
 		if slot0_1.exited then
 			return
 		end
 
-		slot0_1:InitActivityPanel(Object.Instantiate(slot0, slot0_1.bgTr).transform)
+		setParent(slot0, slot0_1.bgTr)
+		slot0_1:InitActivityPanel(slot0.transform)
 		slot1_1()
-	end), true, true)
+	end)
 end
 
 slot0.InitActivityPanel = function(slot0, slot1)

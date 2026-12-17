@@ -134,7 +134,7 @@ slot0_0.didEnter = function(slot0_1)
 			slot3_2 = slot0_1.ids[slot1 + 1]
 			slot2.name = slot3_2
 
-			LoadImageSpriteAsync("qicon/" .. (slot3_2 == 0 and "linghangyuan1_1" or pg.child2_data[slot3_2].head), slot2:Find("icon"))
+			LoadImageSpriteAsync("qicon/" .. (slot3_2 == 0 and "linghangyuan1_1" or pg.child2_data[slot3_2].head), "", slot2:Find("icon"))
 			onToggle(slot0_1, slot2, function (slot0)
 				if slot0 then
 					slot0_1.contextData.id = slot3_2

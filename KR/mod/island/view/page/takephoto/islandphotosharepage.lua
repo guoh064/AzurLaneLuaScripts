@@ -189,7 +189,7 @@ slot0.LoadFrame = function(slot0_1, slot1_1, slot2_1, slot3_1)
 
 	slot9_1 = slot0_1.selectFrameId
 
-	table.insert(slot0_1.loadingIdList or {}, IslandAssetLoadDispatcher.Instance:Enqueue("ui/" .. slot4.frameTfName, "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+	table.insert(slot0_1.loadingIdList or {}, IslandAssetLoadDispatcher.Instance:Enqueue("ui/" .. slot4.frameTfName, "", typeof(GameObject), function (slot0)
 		local slot1, slot4, slot5
 		slot0_1.loadingDic[slot9_1] = false
 		slot1 = Object.Instantiate(slot0, slot0_1.photoAdapter).transform
@@ -214,7 +214,7 @@ slot0.LoadFrame = function(slot0_1, slot1_1, slot2_1, slot3_1)
 		end
 
 		slot7_1(slot1)
-	end), true, true))
+	end))
 end
 
 slot0.TakePhoto = function(slot0, slot1, slot2_1, slot3_1, slot4_1)

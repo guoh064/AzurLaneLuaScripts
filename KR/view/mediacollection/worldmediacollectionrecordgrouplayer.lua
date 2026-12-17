@@ -86,9 +86,6 @@ slot0_0.OnInit = function(slot0_1)
 	slot0_1:OverlayPanel(slot0_1.recordTogGroup, {
 		overlayType = LayerWeightConst.OVERLAY_UI_ADAPT
 	})
-
-	slot0_1.loader = AutoLoader.New()
-
 	setText(slot0_1.scroll:Find("ProgressDesc"), i18n("world_collection_3"))
 end
 
@@ -135,7 +132,7 @@ slot0_0.OnUpdateGroup = function(slot0_1, slot1, slot2)
 	slot8.fontSize = slot6 <= 4 and 32 or slot6 <= 6 and 28 or 24
 	slot8.text = slot3_1.name_abbreviate
 
-	slot0_1.loader:GetSprite("ui/WorldMediaCollectionRecordUI_atlas", slot1_0[slot3_1.type], slot4:Find("BG"))
+	slot0_1._loader:GetImageSprite("ui/WorldMediaCollectionRecordUI_atlas", slot1_0[slot3_1.type], slot4:Find("BG"))
 
 	slot9 = nowWorld():GetCollectionProxy()
 

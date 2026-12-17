@@ -9,15 +9,20 @@ slot0_0.Ctor = function(slot0, slot1, slot2)
 end
 
 slot0_0.Flush = function(slot0_1)
-	local slot2
+	local slot2, slot3
 	slot0_1:Clear()
 	onButton(slot0_1, slot0_1._tf, function ()
 		slot0_1:emit(PlayerVitaeMediator.ON_SEL_EDUCATE_CHAR)
 	end, SFX_PANEL)
 
 	slot2 = VirtualEducateCharShip.New(getProxy(PlayerProxy):getRawData():GetEducateCharacter())
+	slot3 = slot0_1:GetLoader()
 
-	setPaintingPrefabAsync(slot0_1.paintingTr, slot2:getPainting(), "biandui")
+	slot3:GetPaintingPrefab({
+		slot0_1.paintingTr,
+		slot2:getPainting(),
+		"biandui"
+	}, true, nil)
 	slot0_1.nameTxt:SetText(slot2.name)
 
 	slot0_1.ship = slot2
@@ -25,7 +30,7 @@ end
 
 slot0_0.Clear = function(slot0)
 	if slot0.ship then
-		retPaintingPrefab(slot0.paintingTr, slot0.ship:getPainting())
+		slot0:GetLoader():RemoveInst(slot0.paintingTr)
 	end
 
 	removeOnButton(slot0._tf)

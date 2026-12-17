@@ -44,8 +44,6 @@ slot0_0.init = function(slot0)
 	end
 
 	slot0:RegisterDataResponse()
-
-	slot0.loader = AutoLoader.New()
 end
 
 slot0_0.RegisterDataResponse = function(slot0)
@@ -70,7 +68,7 @@ slot0_0.RegisterDataResponse = function(slot0)
 				return
 			end
 
-			slot0.loader:GetSpriteQuiet("ui/AmusementParkUI2_atlas", "entrance_" .. slot6_1 .. slot1, slot0["map_" .. slot6_1])
+			slot0._loader:GetImageSprite("ui/AmusementParkUI2_atlas", "entrance_" .. slot6_1 .. slot1, slot0["map_" .. slot6_1])
 
 			slot2 = slot0["upper_" .. slot6_1]
 

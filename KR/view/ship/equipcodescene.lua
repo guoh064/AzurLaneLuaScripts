@@ -430,7 +430,7 @@ slot0_0.init = function(slot0_1)
 				local slot0
 				slot0 = {}
 
-				if slot3_2 and PlayerPrefs.GetInt("QUICK_CHANGE_EQUIP", 1) == 1 then
+				if slot3_2 and SettingsConst.GetConfigSettingsActivate(SettingsConst.ConfirmOnQuickChangeEquip) then
 					table.insert(slot0, function (slot0)
 						slot0_1:emit(slot0_0.ON_SPWEAPON, {
 							quickFlag = true,
@@ -473,7 +473,7 @@ slot0_0.init = function(slot0_1)
 
 				slot0 = {}
 
-				if slot3_2 and PlayerPrefs.GetInt("QUICK_CHANGE_EQUIP", 1) == 1 then
+				if slot3_2 and SettingsConst.GetConfigSettingsActivate(SettingsConst.ConfirmOnQuickChangeEquip) then
 					table.insert(slot0, function (slot0)
 						slot0_1:emit(slot0_0.ON_EQUIPMENT, {
 							quickFlag = true,

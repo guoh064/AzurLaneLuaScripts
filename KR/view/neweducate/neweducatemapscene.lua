@@ -128,8 +128,8 @@ slot0_0.didEnter = function(slot0_1)
 			slot2_2.name = slot3_2
 			slot4 = pg.child2_site_display[slot3_2]
 
-			LoadImageSpriteAsync("neweducateicon/" .. slot4.event_icon, slot2_2, true)
-			LoadImageSpriteAsync("neweducateicon/" .. slot4.event_title, slot2_2:Find("name"), true)
+			LoadImageSpriteAsync("neweducateicon/" .. slot4.event_icon, "", slot2_2, true)
+			LoadImageSpriteAsync("neweducateicon/" .. slot4.event_title, "", slot2_2:Find("name"), true)
 			setAnchoredPosition(slot2_2, {
 				x = slot4.position[1],
 				y = slot4.position[2]
@@ -321,8 +321,8 @@ end
 slot0_0.InitPermanent = function(slot0, slot1, slot2)
 	slot3 = pg.child2_site_display[slot1]
 
-	LoadImageSpriteAsync("neweducateicon/" .. slot3.event_icon, slot2, true)
-	LoadImageSpriteAsync("neweducateicon/" .. slot3.event_title, slot2:Find("name"), true)
+	LoadImageSpriteAsync("neweducateicon/" .. slot3.event_icon, "", slot2, true)
+	LoadImageSpriteAsync("neweducateicon/" .. slot3.event_title, "", slot2:Find("name"), true)
 	setAnchoredPosition(slot2, {
 		x = slot3.position[1],
 		y = slot3.position[2]
@@ -392,7 +392,7 @@ slot0_0.UpdateShipSite = function(slot0_1, slot1, slot2_1)
 		x = slot4.position[1],
 		y = slot4.position[2]
 	})
-	LoadImageSpriteAsync("squareicon/" .. slot4.icon, slot2_1:Find("top/mask/icon"), true)
+	LoadImageSpriteAsync("squareicon/" .. slot4.icon, "", slot2_1:Find("top/mask/icon"), true)
 
 	slot6_1 = pg.child2_site_character[slot4.param].level
 

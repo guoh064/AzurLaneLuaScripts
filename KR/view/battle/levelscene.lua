@@ -5,12 +5,12 @@ slot2_0 = 1
 slot3_0 = 2
 slot4_0 = 3
 
-slot0_0.forceGC = function(slot0)
-	return true
-end
-
 slot0_0.getUIName = function(slot0)
 	return "LevelMainScene"
+end
+
+slot0_0.loaderInfo = function(slot0)
+	return "level", AutoLoader
 end
 
 slot0_0.getResource = function(slot0)
@@ -210,6 +210,7 @@ slot0_0.initData = function(slot0)
 	slot0.currentBG = nil
 	slot0.mbDict = {}
 	slot0.mapGroup = {}
+	slot0.requestDic = {}
 
 	if not slot0.contextData.huntingRangeVisibility then
 		slot0.contextData.huntingRangeVisibility = 2
@@ -379,7 +380,6 @@ slot0_0.initUI = function(slot0)
 	})
 
 	slot0.bubbleMsgBoxes = {}
-	slot0.loader = AutoLoader.New()
 	slot0.levelFleetView = LevelFleetView.New(slot0.topPanel, slot0.event, slot0.contextData)
 	slot0.levelInfoView = LevelInfoView.New(slot0.topPanel, slot0.event, slot0.contextData)
 
@@ -395,43 +395,44 @@ slot0_0.initUI = function(slot0)
 end
 
 slot0_0.LoadEntranceActivityBg = function(slot0_1)
-	local slot2, slot3, slot1_1
-	slot1_1 = slot0_1.entranceActivity:getConfig("config_client").entrance_bg
+	local slot1, slot2, slot4, slot7, slot3_1
+	slot1 = slot0_1.entranceActivity:getConfig("config_client").entrance_bg
 
-	if not slot1_1 then
+	if not slot1 then
 		return
 	end
 
 	slot2 = "activitybanner"
 
-	if string.sub(slot1_1, 1, #slot2) == slot2 then
-		slot1_1 = "MainUIBanner" .. string.sub(slot1_1, #slot2 + 1)
+	if string.sub(slot1, 1, #slot2) == slot2 then
+		slot1 = "MainUIBanner" .. string.sub(slot1, #slot2 + 1)
 	end
 
-	if HXSet.isHx() and checkABExist(slot1_1 .. "_hx") then
-		slot1_1 = slot1_1 .. "_hx"
+	if HXSet.isHx() and checkABExist(slot1 .. "_hx") then
+		slot1 = slot1 .. "_hx"
 	end
 
-	slot0_1.entranceActivityBgPath = slot1_1
-	slot3 = pg.PoolMgr.GetInstance()
+	slot0_1.entranceActivityBgPath = slot1
+	slot3_1 = slot0_1.entranceLayer
+	slot3_1 = slot3_1:Find("enters/enter_ready/activity")
+	slot4 = slot0_1._loader
 
-	slot3:GetPrefab(slot1_1, "", true, function (slot0)
-		if slot0_1.exited then
-			pg.PoolMgr.GetInstance():ReturnPrefab(slot1_1, "", slot0)
+	slot4:RemoveInst(slot3_1)
 
-			return
-		end
+	slot4 = slot0_1._loader
+	slot7 = slot0_1._loader
 
+	slot4:RegisterInst(slot3_1, slot7:GetPrefab(slot1, "", true, function (slot0)
 		slot0_1.entranceActivityBg = slot0
 
-		setParent(slot0.transform, slot0_1.entranceLayer:Find("enters/enter_ready/activity"))
+		setParent(slot0.transform, slot3_1)
 		setText(slot0.transform:Find("Text"), slot0_1.entranceActivity:GetActivityTimeStr(true))
 
 		slot0.transform.anchorMin = Vector2.zero
 		slot0.transform.anchorMax = Vector2.one
 		slot0.transform.offsetMin = Vector2.zero
 		slot0.transform.offsetMax = Vector2.zero
-	end)
+	end))
 end
 
 slot0_0.initEvents = function(slot0_1)
@@ -1012,7 +1013,7 @@ slot0_0.PreloadLevelMainUI = function(slot0_1, slot1, slot2_1)
 	slot4 = getProxy(ChapterProxy)
 
 	table.ParallelIpairsAsync(slot0_1:GetMapBG(slot4:getMapById(slot1)), function (slot0, slot1, slot2)
-		GetSpriteFromAtlasAsync("levelmap/" .. slot1.BG, "", slot2)
+		LoadSpriteAsync("levelmap/" .. slot1.BG, "", slot2)
 	end, function ()
 		if not slot0_1.exited then
 			slot0_1.preloadLevelDone = true
@@ -1281,9 +1282,9 @@ slot0_0.updateCouldAnimator = function(slot0_1, slot1, slot2_1)
 		end
 	end
 
-	slot6 = slot0_1.loader
+	slot6 = slot0_1._loader
 
-	table.insert(slot0_1.mapGroup, slot6:GetPrefab("ui/" .. slot1, slot1, function (slot0)
+	table.insert(slot0_1.mapGroup, slot6:GetPrefab("ui/" .. slot1, slot1, true, function (slot0)
 		slot0:SetActive(true)
 		setParent(slot0, slot0_1.mapTFs[slot2_1])
 		pg.ViewUtils.SetSortingOrder(slot0, ChapterConst.LayerWeightMap + slot2_1 * 2 - 1)
@@ -2002,11 +2003,33 @@ slot0_0.tryPlayMapStory = function(slot0_1)
 end
 
 slot0_0.DisplaySPAnim = function(slot0_1, slot1_1, slot2_1, slot3_1)
-	local slot6, slot4_1, slot5_1
+	local slot5, slot4_1
 	slot0_1.uiAnims = slot0_1.uiAnims or {}
 	slot4_1 = slot0_1.uiAnims[slot1_1]
+	slot5 = {}
 
-	slot5_1 = function()
+	if not slot4_1 then
+		table.insert(slot5, function (slot0_2)
+			local slot3
+			if slot0_1.requestDic["anims_" .. slot1_1] then
+				slot0_1._loader:CancelRequest(slot0_1.requestDic["anims_" .. slot1_1])
+
+				slot0_1.requestDic["anims_" .. slot1_1] = nil
+			end
+
+			slot3 = slot0_1._loader
+			slot0_1.requestDic["anims_" .. slot1_1] = slot3:GetPrefab("ui/" .. slot1_1, "", true, function (slot0)
+				slot0:SetActive(true)
+
+				slot0_1.uiAnims[slot1_1] = slot0
+				slot4_1 = slot0_1.uiAnims[slot1_1]
+
+				slot0_2()
+			end)
+		end)
+	end
+
+	seriesAsync(slot5, function ()
 		local slot0
 		slot0_1.playing = true
 
@@ -2031,22 +2054,7 @@ slot0_0.DisplaySPAnim = function(slot0_1, slot1_1, slot2_1, slot3_1)
 			slot0_1:unfrozen()
 		end)
 		pg.CriMgr.GetInstance():PlaySoundEffect_V3(SFX_UI_WARNING)
-	end
-
-	if not slot4_1 then
-		slot6 = PoolMgr.GetInstance()
-
-		slot6:GetUI(slot1_1, true, function (slot0)
-			slot0:SetActive(true)
-
-			slot0_1.uiAnims[slot1_1] = slot0
-			slot4_1 = slot0_1.uiAnims[slot1_1]
-
-			slot5_1()
-		end)
-	else
-		slot5_1()
-	end
+	end)
 end
 
 slot0_0.displaySpResult = function(slot0_1, slot1, slot2_1)
@@ -2593,7 +2601,7 @@ slot0_0.SwitchBG = function(slot0_1, slot1_1, slot2_1, slot3)
 	slot0_1.currentBG = slot1_1
 
 	for slot7, slot8 in ipairs(slot0_1.mapGroup) do
-		slot0_1.loader:ClearRequest(slot8)
+		slot0_1._loader:CancelRequest(slot8)
 	end
 
 	table.clear(slot0_1.mapGroup)
@@ -2601,11 +2609,19 @@ slot0_0.SwitchBG = function(slot0_1, slot1_1, slot2_1, slot3)
 	slot4_1 = {}
 
 	table.ParallelIpairsAsync(slot1_1, function (slot0_2, slot1, slot2_2)
-		table.insert(slot0_1.mapGroup, slot0_1.loader:GetSpriteDirect((slot1.bgPrefix and slot1.bgPrefix .. "/" or "levelmap/") .. slot1.BG, "", function (slot0)
+		local slot3, slot5
+		slot3 = slot0_1.mapTFs[slot0_2]
+
+		slot0_1._loader:RemoveInst(slot3)
+
+		slot5 = slot0_1._loader:GetAsset((slot1.bgPrefix and slot1.bgPrefix .. "/" or "levelmap/") .. slot1.BG, "", typeof(Sprite), true, function (slot0)
 			slot4_1[slot0_2] = slot0
 
 			slot2_2()
-		end, slot0_1.mapTFs[slot0_2]))
+		end)
+
+		slot0_1._loader:RegisterInst(slot3, slot5)
+		table.insert(slot0_1.mapGroup, slot5)
 		slot0_1:updateCouldAnimator(slot1.Animator, slot0_2)
 	end, function ()
 		for slot3, slot4 in ipairs(slot0_1.mapTFs) do
@@ -2649,11 +2665,7 @@ slot0_0.ClearMapTransitions = function(slot0)
 	end
 
 	for slot4, slot5 in pairs(slot0.mapTransitions) do
-		if slot5 then
-			PoolMgr.GetInstance():ReturnPrefab("ui/" .. slot4, slot4, slot5, true)
-		else
-			PoolMgr.GetInstance():DestroyPrefab("ui/" .. slot4, slot4)
-		end
+		slot0._loader:CancelRequest(slot5)
 	end
 
 	slot0.mapTransitions = nil
@@ -2872,11 +2884,28 @@ slot0_0.GetMapAnimator = function(slot0, slot1)
 end
 
 slot0_0.PlayMapTransition = function(slot0_1, slot1_1, slot2_1, slot3_1, slot4_1)
-	local slot5_1, slot6_1
+	local slot5_1
 	slot0_1.mapTransitions = slot0_1.mapTransitions or {}
+
+	if slot0_1.mapTransitions[slot1_1] then
+		slot0_1._loader:CancelRequest(slot0_1.mapTransitions[slot1_1])
+
+		slot0_1.mapTransitions[slot1_1] = nil
+	end
+
 	slot5_1 = nil
 
-	slot6_1 = function()
+	seriesAsync({
+		function (slot0_2)
+			local slot3
+			slot3 = slot0_1._loader
+			slot0_1.mapTransitions[slot1_1] = slot3:GetPrefab("ui/" .. slot1_1, "", true, function (slot0)
+				slot5_1 = slot0
+
+				slot0_2()
+			end)
+		end
+	}, function ()
 		local slot1, slot0_2
 		slot0_1:frozen()
 		existCall(slot3_1, slot5_1)
@@ -2892,19 +2921,15 @@ slot0_0.PlayMapTransition = function(slot0_1, slot1_1, slot2_1, slot3_1, slot4_1
 		slot0_2:GetComponent("DftAniEvent"):SetEndEvent(function (slot0)
 			pg.UIMgr.GetInstance():UnOverlayPanel(slot0_2, slot0_1._tf)
 			existCall(slot4_1, slot5_1)
-			PoolMgr.GetInstance():ReturnPrefab("ui/" .. slot1_1, slot1_1, slot5_1)
 
-			slot0_1.mapTransitions[slot1_1] = false
+			if slot0_1.mapTransitions[slot1_1] then
+				slot0_1._loader:CancelRequest(slot0_1.mapTransitions[slot1_1])
+
+				slot0_1.mapTransitions[slot1_1] = nil
+			end
 
 			slot0_1:unfrozen()
 		end)
-	end
-
-	PoolMgr.GetInstance():GetPrefab("ui/" .. slot1_1, slot1_1, true, function (slot0)
-		slot5_1 = slot0
-		slot0_1.mapTransitions[slot1_1] = slot0
-
-		slot6_1()
 	end)
 end
 
@@ -2932,10 +2957,32 @@ slot0_0.hideAmbushInfo = function(slot0)
 end
 
 slot0_0.doAmbushWarning = function(slot0_1, slot1_1)
-	local slot3, slot2_1
+	local slot2
 	slot0_1:frozen()
 
-	slot2_1 = function()
+	slot2 = {}
+
+	if not slot0_1.ambushWarning then
+		table.insert(slot2, function (slot0_2)
+			local slot2
+			if slot0_1.requestDic.ambushWarning then
+				slot0_1._loader:CancelRequest(slot0_1.requestDic.ambushWarning)
+
+				slot0_1.requestDic.ambushWarning = nil
+			end
+
+			slot2 = slot0_1._loader
+			slot0_1.requestDic.ambushWarning = slot2:GetPrefab("ui/ambushwarnui", "", true, function (slot0)
+				slot0:SetActive(true)
+
+				slot0_1.ambushWarning = slot0
+
+				slot0_2()
+			end)
+		end)
+	end
+
+	seriesAsync(slot2, function ()
 		local slot0, slot1
 		slot0_1.ambushWarning:SetActive(true)
 
@@ -2957,28 +3004,14 @@ slot0_0.doAmbushWarning = function(slot0_1, slot1_1)
 		Timer.New(function ()
 			pg.CriMgr.GetInstance():PlaySoundEffect_V3(SFX_UI_WARNING)
 		end, 1, 1):Start()
-	end
-
-	if not slot0_1.ambushWarning then
-		slot3 = PoolMgr.GetInstance()
-
-		slot3:GetUI("ambushwarnui", true, function (slot0)
-			slot0:SetActive(true)
-
-			slot0_1.ambushWarning = slot0
-
-			slot2_1()
-		end)
-	else
-		slot2_1()
-	end
+	end)
 end
 
 slot0_0.destroyAmbushWarn = function(slot0)
-	if slot0.ambushWarning then
-		PoolMgr.GetInstance():ReturnUI("ambushwarnui", slot0.ambushWarning)
+	if slot0.requestDic.ambushWarning then
+		slot0._loader:CancelRequest(slot0.requestDic.ambushWarning)
 
-		slot0.ambushWarning = nil
+		slot0.requestDic.ambushWarning = nil
 	end
 end
 
@@ -3144,10 +3177,32 @@ slot0_0.destroyGrid = function(slot0)
 end
 
 slot0_0.doTracking = function(slot0_1, slot1_1)
-	local slot3, slot2_1
+	local slot2
 	slot0_1:frozen()
 
-	slot2_1 = function()
+	slot2 = {}
+
+	if not slot0_1.radar then
+		table.insert(slot2, function (slot0_2)
+			local slot2
+			if slot0_1.requestDic.RadarEffectUI then
+				slot0_1._loader:CancelRequest(slot0_1.requestDic.RadarEffectUI)
+
+				slot0_1.requestDic.RadarEffectUI = nil
+			end
+
+			slot2 = slot0_1._loader
+			slot0_1.requestDic.RadarEffectUI = slot2:GetPrefab("ui/RadarEffectUI", "", true, function (slot0)
+				slot0:SetActive(true)
+
+				slot0_1.radar = slot0
+
+				slot0_2()
+			end)
+		end)
+	end
+
+	seriesAsync(slot2, function ()
 		local slot0
 		slot0_1.radar:SetActive(true)
 
@@ -3161,34 +3216,42 @@ slot0_0.doTracking = function(slot0_1, slot1_1)
 			slot1_1()
 		end)
 		pg.CriMgr.GetInstance():PlaySoundEffect_V3(SFX_UI_WEIGHANCHOR_SEARCH)
-	end
-
-	if not slot0_1.radar then
-		slot3 = PoolMgr.GetInstance()
-
-		slot3:GetUI("RadarEffectUI", true, function (slot0)
-			slot0:SetActive(true)
-
-			slot0_1.radar = slot0
-
-			slot2_1()
-		end)
-	else
-		slot2_1()
-	end
+	end)
 end
 
 slot0_0.destroyTracking = function(slot0)
-	if slot0.radar then
-		PoolMgr.GetInstance():ReturnUI("RadarEffectUI", slot0.radar)
+	if slot0.requestDic.RadarEffectUI then
+		slot0._loader:CancelRequest(slot0.requestDic.RadarEffectUI)
 
-		slot0.radar = nil
+		slot0.requestDic.RadarEffectUI = nil
 	end
 end
 
 slot0_0.doPlayAirStrike = function(slot0_1, slot1_1, slot2_1, slot3_1)
-	local slot5, slot4_1
-	slot4_1 = function()
+	local slot4
+	slot4 = {}
+
+	if not slot0_1.airStrike then
+		table.insert(slot4, function (slot0_2)
+			local slot2
+			if slot0_1.requestDic.AirStrike then
+				slot0_1._loader:CancelRequest(slot0_1.requestDic.AirStrike)
+
+				slot0_1.requestDic.AirStrike = nil
+			end
+
+			slot2 = slot0_1._loader
+			slot0_1.requestDic.AirStrike = slot2:GetPrefab("ui/AirStrike", "", true, function (slot0)
+				slot0:SetActive(true)
+
+				slot0_1.airStrike = slot0
+
+				slot0_2()
+			end)
+		end)
+	end
+
+	seriesAsync(slot4, function ()
 		local slot0, slot1
 		slot0_1.playing = true
 
@@ -3223,38 +3286,51 @@ slot0_0.doPlayAirStrike = function(slot0_1, slot1_1, slot2_1, slot3_1)
 		end
 
 		pg.CriMgr.GetInstance():PlaySoundEffect_V3(SFX_UI_WARNING)
-	end
-
-	if not slot0_1.airStrike then
-		slot5 = PoolMgr.GetInstance()
-
-		slot5:GetUI("AirStrike", true, function (slot0)
-			slot0:SetActive(true)
-
-			slot0_1.airStrike = slot0
-
-			slot4_1()
-		end)
-	else
-		slot4_1()
-	end
+	end)
 end
 
 slot0_0.destroyAirStrike = function(slot0)
 	if slot0.airStrike then
 		slot0.airStrike:GetComponent("DftAniEvent"):SetEndEvent(nil)
-		PoolMgr.GetInstance():ReturnUI("AirStrike", slot0.airStrike)
 
 		slot0.airStrike = nil
+	end
+
+	if slot0.requestDic.AirStrike then
+		slot0._loader:CancelRequest(slot0.requestDic.AirStrike)
+
+		slot0.requestDic.AirStrike = nil
 	end
 end
 
 slot0_0.doPlayAnim = function(slot0_1, slot1_1, slot2_1, slot3_1)
-	local slot6, slot4_1, slot5_1
+	local slot5, slot4_1
 	slot0_1.uiAnims = slot0_1.uiAnims or {}
 	slot4_1 = slot0_1.uiAnims[slot1_1]
+	slot5 = {}
 
-	slot5_1 = function()
+	if not slot4_1 then
+		table.insert(slot5, function (slot0_2)
+			local slot3
+			if slot0_1.requestDic["anims_" .. slot1_1] then
+				slot0_1._loader:CancelRequest(slot0_1.requestDic["anims_" .. slot1_1])
+
+				slot0_1.requestDic["anims_" .. slot1_1] = nil
+			end
+
+			slot3 = slot0_1._loader
+			slot0_1.requestDic["anims_" .. slot1_1] = slot3:GetPrefab("ui/" .. slot1_1, "", true, function (slot0)
+				slot0:SetActive(true)
+
+				slot0_1.uiAnims[slot1_1] = slot0
+				slot4_1 = slot0_1.uiAnims[slot1_1]
+
+				slot0_2()
+			end)
+		end)
+	end
+
+	seriesAsync(slot5, function ()
 		local slot0_2
 		slot0_1.playing = true
 
@@ -3281,22 +3357,7 @@ slot0_0.doPlayAnim = function(slot0_1, slot1_1, slot2_1, slot3_1)
 			slot0_1:unfrozen()
 		end)
 		pg.CriMgr.GetInstance():PlaySoundEffect_V3(SFX_UI_WARNING)
-	end
-
-	if not slot4_1 then
-		slot6 = PoolMgr.GetInstance()
-
-		slot6:GetUI(slot1_1, true, function (slot0)
-			slot0:SetActive(true)
-
-			slot0_1.uiAnims[slot1_1] = slot0
-			slot4_1 = slot0_1.uiAnims[slot1_1]
-
-			slot5_1()
-		end)
-	else
-		slot5_1()
-	end
+	end)
 end
 
 slot0_0.destroyUIAnims = function(slot0)
@@ -3304,7 +3365,6 @@ slot0_0.destroyUIAnims = function(slot0)
 		for slot4, slot5 in pairs(slot0.uiAnims) do
 			pg.UIMgr.GetInstance():UnOverlayPanel(tf(slot5), slot0._tf)
 			slot5:GetComponent("DftAniEvent"):SetEndEvent(nil)
-			PoolMgr.GetInstance():ReturnUI(slot4, slot5)
 		end
 
 		slot0.uiAnims = nil
@@ -3312,8 +3372,30 @@ slot0_0.destroyUIAnims = function(slot0)
 end
 
 slot0_0.doPlayTorpedo = function(slot0_1, slot1_1)
-	local slot3, slot2_1
-	slot2_1 = function()
+	local slot2
+	slot2 = {}
+
+	if not slot0_1.torpetoAni then
+		table.insert(slot2, function (slot0_2)
+			local slot2
+			if slot0_1.requestDic.Torpeto then
+				slot0_1._loader:CancelRequest(slot0_1.requestDic.Torpeto)
+
+				slot0_1.requestDic.Torpeto = nil
+			end
+
+			slot2 = slot0_1._loader
+			slot0_1.requestDic.Torpeto = slot2:GetPrefab("ui/" .. Torpeto, "", true, function (slot0)
+				slot0:SetActive(true)
+
+				slot0_1.torpetoAni = slot0
+
+				slot0_2()
+			end)
+		end)
+	end
+
+	seriesAsync(slot2, function ()
 		local slot0
 		slot0_1.playing = true
 
@@ -3336,34 +3418,25 @@ slot0_0.doPlayTorpedo = function(slot0_1, slot1_1)
 			slot0_1:unfrozen()
 		end)
 		pg.CriMgr.GetInstance():PlaySoundEffect_V3(SFX_UI_WARNING)
-	end
-
-	if not slot0_1.torpetoAni then
-		slot3 = PoolMgr.GetInstance()
-
-		slot3:GetUI("Torpeto", true, function (slot0)
-			slot0:SetActive(true)
-
-			slot0_1.torpetoAni = slot0
-
-			slot2_1()
-		end)
-	else
-		slot2_1()
-	end
+	end)
 end
 
 slot0_0.destroyTorpedo = function(slot0)
 	if slot0.torpetoAni then
 		slot0.torpetoAni:GetComponent("DftAniEvent"):SetEndEvent(nil)
-		PoolMgr.GetInstance():ReturnUI("Torpeto", slot0.torpetoAni)
 
 		slot0.torpetoAni = nil
+	end
+
+	if slot0.requestDic.Torpeto then
+		slot0._loader:CancelRequest(slot0.requestDic.Torpeto)
+
+		slot0.requestDic.Torpeto = nil
 	end
 end
 
 slot0_0.doPlayStrikeAnim = function(slot0_1, slot1_1, slot2_1, slot3_1)
-	local slot9, slot4_1, slot5_1, slot6_1, slot7_1, slot8_1
+	local slot11, slot4_1, slot5_1, slot6_1, slot7_1, slot8_1
 	slot0_1.strikeAnims = slot0_1.strikeAnims or {}
 	slot4_1, slot5_1, slot6_1 = nil
 
@@ -3424,7 +3497,7 @@ slot0_0.doPlayStrikeAnim = function(slot0_1, slot1_1, slot2_1, slot3_1)
 		end)
 		onButton(slot0_1, slot1, slot7_1, SFX_CANCEL)
 		coroutine.yield()
-		retPaintingPrefab(slot3, slot1_1:getPainting())
+		slot0_1._loader:RemoveInst(slot3)
 		slot5_1:SetActionCallBack(nil)
 
 		slot6_2.freeze = false
@@ -3447,7 +3520,7 @@ slot0_0.doPlayStrikeAnim = function(slot0_1, slot1_1, slot2_1, slot3_1)
 		end
 	end
 
-	PoolMgr.GetInstance():GetPainting(slot1_1:getPainting(), true, function (slot0)
+	slot0_1._loader:GetPainting(slot1_1:getPainting(), true, function (slot0)
 		slot4_1 = slot0
 
 		ShipExpressionHelper.SetExpression(slot4_1, slot1_1:getPainting())
@@ -3463,9 +3536,14 @@ slot0_0.doPlayStrikeAnim = function(slot0_1, slot1_1, slot2_1, slot3_1)
 	end)
 
 	if not slot0_1.strikeAnims[slot2_1] then
-		slot9 = PoolMgr.GetInstance()
+		if slot0_1.requestDic["strike_" .. slot2_1] then
+			slot0_1._loader:CancelRequest(slot0_1.requestDic["strike_" .. slot2_1])
 
-		slot9:GetUI(slot2_1, true, function (slot0)
+			slot0_1.requestDic["strike_" .. slot2_1] = nil
+		end
+
+		slot11 = slot0_1._loader
+		slot0_1.requestDic["strike_" .. slot2_1] = slot11:GetPrefab("ui/" .. slot2_1, "", true, function (slot0)
 			slot0_1.strikeAnims[slot2_1] = slot0
 
 			slot8_1()
@@ -3477,7 +3555,6 @@ slot0_0.destroyStrikeAnim = function(slot0)
 	if slot0.strikeAnims then
 		for slot4, slot5 in pairs(slot0.strikeAnims) do
 			slot5:GetComponent("DftAniEvent"):SetEndEvent(nil)
-			PoolMgr.GetInstance():ReturnUI(slot4, slot5)
 		end
 
 		slot0.strikeAnims = nil
@@ -3485,7 +3562,7 @@ slot0_0.destroyStrikeAnim = function(slot0)
 end
 
 slot0_0.doPlayEnemyAnim = function(slot0_1, slot1, slot2_1, slot3_1)
-	local slot8, slot4_1, slot5_1, slot6_1, slot7_1
+	local slot10, slot4_1, slot5_1, slot6_1, slot7_1
 	slot0_1.strikeAnims = slot0_1.strikeAnims or {}
 	slot4_1, slot5_1 = nil
 
@@ -3575,9 +3652,14 @@ slot0_0.doPlayEnemyAnim = function(slot0_1, slot1, slot2_1, slot3_1)
 	end)
 
 	if not slot0_1.strikeAnims[slot2_1] then
-		slot8 = PoolMgr.GetInstance()
+		if slot0_1.requestDic["strike_" .. slot2_1] then
+			slot0_1._loader:CancelRequest(slot0_1.requestDic["strike_" .. slot2_1])
 
-		slot8:GetUI(slot2_1, true, function (slot0)
+			slot0_1.requestDic["strike_" .. slot2_1] = nil
+		end
+
+		slot10 = slot0_1._loader
+		slot0_1.requestDic["strike_" .. slot2_1] = slot10:GetPrefab("ui/" .. slot2_1, "", true, function (slot0)
 			slot0_1.strikeAnims[slot2_1] = slot0
 
 			slot7_1()
@@ -3593,7 +3675,7 @@ slot0_0.doPlayCommander = function(slot0_1, slot1, slot2_1)
 	slot3 = slot1:getSkills()
 
 	setText(slot0_1.commanderTinkle:Find("name"), #slot3 > 0 and slot3[1]:getConfig("name") or "")
-	setImageSprite(slot0_1.commanderTinkle:Find("icon"), GetSpriteFromAtlas("commanderhrz/" .. slot1:getConfig("painting"), ""))
+	setImageSprite(slot0_1.commanderTinkle:Find("icon"), LoadSprite("commanderhrz/" .. slot1:getConfig("painting"), ""))
 
 	slot4_1 = slot0_1.commanderTinkle:GetComponent(typeof(CanvasGroup))
 	slot4_1.alpha = 0
@@ -4046,14 +4128,10 @@ end
 slot0_0.willExit = function(slot0)
 	slot0:ExitEasterEgg()
 	slot0:ClearMapTransitions()
-	slot0.loader:Clear()
+	slot0._loader:RemoveInst(slot0.entranceLayer:Find("enters/enter_ready/activity"))
 
-	if slot0.entranceActivityBg then
-		pg.PoolMgr.GetInstance():ReturnPrefab(slot0.entranceActivityBgPath, "", slot0.entranceActivityBg)
-
-		slot0.entranceActivityBg = nil
-		slot0.entranceActivityBgPath = nil
-	end
+	slot0.entranceActivityBg = nil
+	slot0.entranceActivityBgPath = nil
 
 	if slot0.contextData.chapterVO then
 		slot0:UnOverlayPanel(slot0.topPanel, slot0._tf)
@@ -4086,13 +4164,6 @@ slot0_0.willExit = function(slot0)
 	slot0:destroyTracking()
 	slot0:destroyUIAnims()
 	slot0:DestroyChapterAutoDetailPanel()
-	PoolMgr.GetInstance():DestroyPrefab("chapter/cell_quad_mark", "")
-	PoolMgr.GetInstance():DestroyPrefab("chapter/cell_quad", "")
-	PoolMgr.GetInstance():DestroyPrefab("chapter/cell", "")
-
-	slot4 = ""
-
-	PoolMgr.GetInstance():DestroyPrefab("chapter/plane", slot4)
 
 	for slot4, slot5 in pairs(slot0.mbDict) do
 		slot5:Destroy()

@@ -1,6 +1,5 @@
-local slot0_0, slot1_0, slot2_0
+local slot0_0, slot1_0
 slot0_0 = class("BossRushKurskScene", import("view.activity.BossRush.BossRushBaseScene"))
-slot1_0 = require("Mgr/Pool/PoolPlural")
 slot0_0.DISPLAY = {
 	STORY = 2,
 	BATTLE = 1
@@ -27,19 +26,13 @@ slot0_0.ResUISettings = function(slot0)
 	return true
 end
 
-slot0_0.Ctor = function(slot0)
-	slot0_0.super.Ctor(slot0)
-
-	slot0.loader = AutoLoader.New()
-end
-
 slot0_0.preload = function(slot0, slot1)
 	existCall(slot1)
-	slot0.loader:LoadBundle(slot0:GetAtalsName())
+	slot0._loader:StoreBundle(slot0:GetAtalsName())
 end
 
 slot0_0.init = function(slot0)
-	local slot1, slot2, slot5, slot6
+	local slot1, slot6
 	slot0.top = slot0._tf:Find("Top")
 	slot0.map = slot0._tf:Find("Map")
 	slot1 = slot0._tf:Find("Battle/Nodes")
@@ -80,7 +73,7 @@ slot0_0.init = function(slot0)
 
 	setActive(slot2, false)
 
-	slot0.plural = slot1_0.New(slot2, 32)
+	slot0.plural = PoolUtil.New(slot2, 32)
 	slot0.linksContainer = slot0._tf:Find("Links")
 	slot0.links = {}
 	slot0.storyBar = slot0._tf:Find("Story/StoryBar")
@@ -299,7 +292,7 @@ slot0_0.UpdateBattle = function(slot0_1)
 	setText(slot0_1.ptText, slot0_1.ptActivity.data1)
 end
 
-slot2_0 = {
+slot1_0 = {
 	"story_bar_green",
 	"story_bar_yellow",
 	"story_bar_purple"
@@ -322,10 +315,10 @@ slot0_0.UpdateStory = function(slot0_1)
 		slot5 = slot1_2:GetType()
 
 		if slot5 == BossRushStoryNode.NODE_TYPE.NORMAL then
-			slot0_1.loader:GetSprite(slot0_1:GetAtalsName(), slot3_2 and "story_green_active" or "story_green", slot2_2:GetChild(0), true)
+			slot0_1._loader:GetImageSprite(slot0_1:GetAtalsName(), slot3_2 and "story_green_active" or "story_green", slot2_2:GetChild(0), true)
 		elseif slot5 == BossRushStoryNode.NODE_TYPE.EVENT then
 			setActive(slot2_2, slot3_2)
-			slot0_1.loader:GetSprite(slot0_1:GetAtalsName(), slot3_2 and "story_yellow_active" or "story_yellow", slot2_2:GetChild(0), true)
+			slot0_1._loader:GetImageSprite(slot0_1:GetAtalsName(), slot3_2 and "story_yellow_active" or "story_yellow", slot2_2:GetChild(0), true)
 		elseif slot5 == BossRushStoryNode.NODE_TYPE.BATTLE then
 			-- Nothing
 		end
@@ -333,7 +326,7 @@ slot0_0.UpdateStory = function(slot0_1)
 		if slot3_2 then
 			setAnchoredPosition(slot0_1.storyBar, slot0_1._tf:Find("Story"):InverseTransformPoint(slot2_2.position))
 			setText(slot0_1.storyBar:Find("Text"), slot1_2:GetName())
-			slot0_1.loader:GetSprite(slot0_1:GetAtalsName(), slot2_0[slot5], slot0_1.storyBar, true)
+			slot0_1._loader:GetImageSprite(slot0_1:GetAtalsName(), slot1_0[slot5], slot0_1.storyBar, true)
 			onButton(slot0_1, slot0_1.storyBar, function ()
 				slot0_1:PlayStory(slot1_2:GetStory(), function ()
 					slot0_1:UpdateView()
@@ -504,7 +497,13 @@ end
 
 slot0_0.willExit = function(slot0)
 	slot0:ReturnLinks(true)
-	slot0.loader:Clear()
+
+	if slot0.plural then
+		slot0.plural:Clear()
+
+		slot0.plural = nil
+	end
+
 	slot0_0.super.willExit(slot0)
 end
 

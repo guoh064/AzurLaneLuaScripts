@@ -4,9 +4,8 @@ slot0.Init = function(slot0_1, slot1, slot2_1)
 	local slot3
 	slot0_1.view = slot1
 	slot0_1.loaded = false
-	slot3 = PoolMgr.GetInstance()
-
-	slot3:GetUI("BackYardMsgBox", true, function (slot0)
+	slot3 = slot0_1:GetLoader()
+	slot0_1.requestUI = slot3:GetPrefab("ui/BackYardMsgBox", "", true, function (slot0)
 		if slot0_1.exited then
 			return
 		end
@@ -32,7 +31,12 @@ slot0.Init = function(slot0_1, slot1, slot2_1)
 		setActive(slot0_1._tf, false)
 		slot2_1()
 	end)
+
 	pg.DelegateInfo.New(slot0_1.view)
+end
+
+slot0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
 end
 
 slot0.Show = function(slot0, slot1)
@@ -123,7 +127,11 @@ slot0.Destroy = function(slot0)
 		slot0:Hide()
 	end
 
-	PoolMgr.GetInstance():ReturnUI("BackYardMsgBox", slot0._go)
+	if slot0.requestUI then
+		slot0:GetLoader():CancelRequest(slot0.requestUI)
+
+		slot0.requestUI = nil
+	end
 end
 
 return slot0

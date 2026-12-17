@@ -161,7 +161,11 @@ slot0_0.updatePaint = function(slot0_1, slot1)
 		slot11 = slot0_1.shipTF[slot5_1]
 		slot12_1 = slot11:Find("Mask/Paint")
 
-		setPaintingPrefabAsync(slot12_1, Ship.getPaintingName(slot6), "build", function ()
+		slot0_1._loader:GetPaintingPrefab({
+			slot12_1,
+			Ship.getPaintingName(slot6),
+			"build"
+		}, true, function ()
 			local slot2, slot3, slot4
 			slot2 = GetComponent(slot12_1:Find("fitter"):GetChild(0), "MeshImage")
 			slot3 = slot5_1 == 2 and slot0_1.material2

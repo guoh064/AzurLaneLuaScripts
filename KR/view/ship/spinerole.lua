@@ -7,6 +7,7 @@ slot0_0.STATE_DISPOSE = 3
 
 slot0_0.Ctor = function(slot0, slot1, slot2)
 	slot0.state = slot0_0.STATE_EMPTY
+	slot0._loader = pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
 
 	if slot1 then
 		slot0.ship = slot1
@@ -28,36 +29,35 @@ slot0_0.Load = function(slot0_1, slot1_1, slot2, slot3_1)
 		slot2 = true
 	end
 
-	slot4 = PoolMgr.GetInstance()
-
-	slot4:GetSpineChar(slot0_1.prefabName, slot2, function (slot0)
+	slot4 = slot0_1._loader
+	slot0_1.requestModel = slot4:GetSpineChar(slot0_1.prefabName, slot2, function (slot0)
 		assert(slot0, "没有这个角色的模型  " .. slot0_1.prefabName)
 
 		if slot0_1.state == slot0_0.STATE_DISPOSE then
-			PoolMgr.GetInstance():ReturnSpineChar(slot0_1.prefabName, slot0)
-		else
-			slot0_1._modelRoot = GameObject.New(slot0_1.prefabName .. "_root")
-
-			slot0_1._modelRoot:AddComponent(typeof(RectTransform))
-
-			slot0_1._model = slot0
-
-			slot0_1:Init()
-			slot0_1:SetLocalScale(Vector3.one)
-			slot0_1:SetModelScale(Vector3.one)
-			slot0_1._model.transform:SetParent(slot0_1._modelRoot.transform, false)
-
-			slot0_1._model.transform.localPosition = Vector3.zero
-
-			setActive(slot0_1._model.transform, true)
-
-			if slot1_1 then
-				slot1_1()
-			end
-
-			slot0_1:AttachOrbit(slot3_1)
-			slot0_1:sortAttachmentGO()
+			return
 		end
+
+		slot0_1._modelRoot = GameObject.New(slot0_1.prefabName .. "_root")
+
+		slot0_1._modelRoot:AddComponent(typeof(RectTransform))
+
+		slot0_1._model = slot0
+
+		slot0_1:Init()
+		slot0_1:SetLocalScale(Vector3.one)
+		slot0_1:SetModelScale(Vector3.one)
+		slot0_1._model.transform:SetParent(slot0_1._modelRoot.transform, false)
+
+		slot0_1._model.transform.localPosition = Vector3.zero
+
+		setActive(slot0_1._model.transform, true)
+
+		if slot1_1 then
+			slot1_1()
+		end
+
+		slot0_1:AttachOrbit(slot3_1)
+		slot0_1:sortAttachmentGO()
 	end)
 end
 
@@ -67,26 +67,25 @@ slot0_0.LoadLite = function(slot0_1, slot1_1, slot2)
 		slot2 = true
 	end
 
-	slot3 = PoolMgr.GetInstance()
-
-	slot3:GetSpineChar(slot0_1.prefabName, slot2, function (slot0)
+	slot3 = slot0_1._loader
+	slot0_1.requestLite = slot3:GetSpineChar(slot0_1.prefabName, slot2, function (slot0)
 		assert(slot0, "没有这个角色的模型  " .. slot0_1.prefabName)
 
 		if slot0_1.state == slot0_0.STATE_DISPOSE then
-			PoolMgr.GetInstance():ReturnSpineChar(slot0_1.prefabName, slot0)
-		else
-			slot0_1._modelRoot = slot0
-			slot0_1._model = slot0
+			return
+		end
 
-			slot0_1:Init()
-			slot0_1:SetLocalScale(Vector3.one)
-			slot0_1:SetModelScale(Vector3.one)
+		slot0_1._modelRoot = slot0
+		slot0_1._model = slot0
 
-			slot0_1._model.transform.localPosition = Vector3.zero
+		slot0_1:Init()
+		slot0_1:SetLocalScale(Vector3.one)
+		slot0_1:SetModelScale(Vector3.one)
 
-			if slot1_1 then
-				slot1_1()
-			end
+		slot0_1._model.transform.localPosition = Vector3.zero
+
+		if slot1_1 then
+			slot1_1()
 		end
 	end)
 end
@@ -117,13 +116,13 @@ slot0_0.AttachOrbit = function(slot0, slot1)
 
 		if slot11 ~= "" then
 			slot12 = slot9.orbit_ui_bound[1]
-			slot14 = slot0._modleGraphic.Skeleton:FindBoneIndex("char1_" .. slot12)
-			slot15 = slot0._modleGraphic.Skeleton:FindBoneIndex("char2_" .. slot12)
+			slot14 = slot0._modleGraphic.Skeleton:FindBone("char1_" .. slot12)
+			slot15 = slot0._modleGraphic.Skeleton:FindBone("char2_" .. slot12)
 			slot16 = slot9.double_char_bone
 			slot17 = ys.Battle.BattleResourceManager.GetOrbitPath(slot11)
 
-			if (slot0.ship and slot0.ship:IsDoubleSkin() and true or false) and (slot14 >= 0 or slot15 > 0) or slot14 >= 0 and slot15 > 0 then
-				if slot15 >= 0 and slot16 and #slot16 > 0 and slot16[1] == 1 then
+			if (slot0.ship and slot0.ship:IsDoubleSkin() and true or false) and (slot14 or slot15) then
+				if slot15 and slot16 and #slot16 > 0 and slot16[1] == 1 then
 					slot0:loadOrbitUI(slot17, slot2, slot11, "char2" .. "_" .. slot12, slot10, slot9)
 				end
 
@@ -131,7 +130,7 @@ slot0_0.AttachOrbit = function(slot0, slot1)
 					slot0:loadOrbitUI(slot17, slot2, slot11, slot12, slot10, slot9)
 				end
 
-				if slot14 >= 0 and slot16 and #slot16 > 0 and slot16[3] == 1 then
+				if slot14 and slot16 and #slot16 > 0 and slot16[3] == 1 then
 					slot0:loadOrbitUI(slot17, slot2, slot11, "char1" .. "_" .. slot12, slot10, slot9)
 				end
 			else
@@ -142,10 +141,7 @@ slot0_0.AttachOrbit = function(slot0, slot1)
 end
 
 slot0_0.loadOrbitUI = function(slot0_1, slot1, slot2_1, slot3_1, slot4_1, slot5_1, slot6_1)
-	local slot7
-	slot7 = ResourceMgr.Inst
-
-	slot7:getAssetAsync(slot1, "", UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+	LoadAnyAsync(slot1, "", nil, function (slot0)
 		local slot1
 		slot1 = tf(slot0).childCount
 
@@ -156,7 +152,7 @@ slot0_0.loadOrbitUI = function(slot0_1, slot1, slot2_1, slot3_1, slot4_1, slot5_
 		else
 			slot0_1:CreateOrbitUI(0, slot0, slot2_1, slot3_1, slot4_1, slot5_1, slot6_1)
 		end
-	end), true, true)
+	end)
 end
 
 slot0_0.CreateOrbitUI = function(slot0_1, slot1, slot2, slot3, slot4, slot5, slot6, slot7)
@@ -614,7 +610,6 @@ slot0_0.Dispose = function(slot0)
 		slot0._modleAnim:SetActionCallBack(nil)
 		slot0:StopTweenShining()
 		slot0:RevertMaterial()
-		PoolMgr.GetInstance():ReturnSpineChar(slot0.prefabName, slot0._model)
 		slot0:SetVisible(true)
 		slot0._modleGraphic.material:SetColor("_Color", Color.New(0, 0, 0, 0))
 
@@ -637,6 +632,18 @@ slot0_0.Dispose = function(slot0)
 	end
 
 	slot0.state = slot0_0.STATE_DISPOSE
+
+	if slot0.requestModel then
+		slot0._loader:CancelRequest(slot0.requestModel)
+
+		slot0.requestModel = nil
+	end
+
+	if slot0.requestLite then
+		slot0._loader:CancelRequest(slot0.requestLite)
+
+		slot0.requestLite = nil
+	end
 end
 
 return slot0_0

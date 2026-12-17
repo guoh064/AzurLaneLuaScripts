@@ -29,10 +29,8 @@ slot1.Init = function(slot0, slot1_1)
 		sourcehanserifcn = "sourcehanserifcn-bold_0",
 		bankgthd = "bankgthd"
 	}) do
-		table.insert(slot2, function (slot0_2)
-			AssetBundleHelper.StoreAssetBundle("font/" .. slot7_1, true, false, function (slot0)
-				slot0_2()
-			end)
+		table.insert(slot2, function (slot0)
+			AssetBundleHelper.StoreAssetBundle("font/" .. slot7_1, slot0)
 		end)
 	end
 

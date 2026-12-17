@@ -445,14 +445,14 @@ end
 
 slot0_0.UpdateRaceState = function(slot0_1, slot1, slot2_1, slot3)
 	local slot4, slot5, slot8, slot7_1
-	slot1:Find("border"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/VoteScheduleUI_atlas", slot11_0(slot2_1, slot3))
-	slot1:Find("title"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/VoteScheduleUI_atlas", slot12_0(slot2_1, slot3))
+	slot1:Find("border"):GetComponent(typeof(Image)).sprite = LoadSprite("ui/VoteScheduleUI_atlas", slot11_0(slot2_1, slot3))
+	slot1:Find("title"):GetComponent(typeof(Image)).sprite = LoadSprite("ui/VoteScheduleUI_atlas", slot12_0(slot2_1, slot3))
 	slot4 = slot13_0(slot2_1, slot3)
 
 	setActive(slot1:Find("title/content/icon"), slot4)
 
 	if slot4 then
-		slot1:Find("title/content/icon"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/VoteScheduleUI_atlas", slot4)
+		slot1:Find("title/content/icon"):GetComponent(typeof(Image)).sprite = LoadSprite("ui/VoteScheduleUI_atlas", slot4)
 	end
 
 	slot5 = slot3 ~= slot9_0 and slot2_1.type == VoteConst.RACE_TYPE_RESURGENCE and "#074e51" or COLOR_WHITE

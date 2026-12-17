@@ -204,7 +204,7 @@ slot0_0.didEnter = function(slot0_1)
 	shuffle(slot2)
 
 	for slot6_1 = 1, slot0_1.scroll.childCount do
-		slot7 = PoolMgr.GetInstance()
+		slot7 = slot0_1._loader
 
 		slot7:GetSpineChar(slot0_1.standAnim[slot2[slot6_1]], false, function (slot0)
 			slot0.transform.localScale = Vector3.one

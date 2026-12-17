@@ -6,6 +6,10 @@ slot0_0.getUIName = function(slot0)
 	return "FireworkFactoryUI"
 end
 
+slot0_0.preload = function(slot0, slot1)
+	slot0._loader:StoreBundle("ui/fireworkfactoryui_atlas", slot1)
+end
+
 slot2_0 = 50
 slot3_0 = {
 	{
@@ -82,15 +86,15 @@ slot0_0.init = function(slot0_1)
 	slot0_1.btn_next = slot0_1._tf:Find("Button")
 	slot0_1.btn_next_text = slot0_1.btn_next:Find("Image")
 	slot0_1.desc_dispense = slot0_1.dispenseView:Find("intro/Scroll View/Viewport/text")
-	slot4 = "help_firework_produce"
 
-	setText(slot0_1.desc_dispense, i18n(slot4))
+	setText(slot0_1.desc_dispense, i18n("help_firework_produce"))
 
 	slot0_1.btn_dispenseBG = slot0_1.dispenseView:Find("bg")
 	slot0_1.btn_hammer = slot0_1.dispenseView:Find("container/Button")
 	slot0_1.btn_hammer_text = slot0_1.btn_hammer:Find("text")
-	slot0_1.slider_powder = slot0_1.dispenseView:Find("container/Slider/Fill Area"):GetComponent("Slider")
-	slot0_1.slider_progress = slot0_1.dispenseView:Find("progress/Slider"):GetComponent("Slider")
+	slot0_1.slider_powder = slot0_1.dispenseView:Find("container/Slider/Fill Area"):GetComponent(typeof(Slider))
+	slot4 = Slider
+	slot0_1.slider_progress = slot0_1.dispenseView:Find("progress/Slider"):GetComponent(typeof(slot4))
 	slot0_1.slider_progress_bg = slot0_1.dispenseView:Find("progress/Slider/Background/progressdi")
 	slot0_1.slider_bubble = slot0_1.dispenseView:Find("container/Slider/Fill Area/Fill/handler/bubble")
 	slot0_1.slider_bubble_text = slot0_1.slider_bubble:Find("text")
@@ -105,7 +109,7 @@ slot0_0.init = function(slot0_1)
 
 	slot0_1.result_digits = {}
 
-	pg.PoolMgr.GetInstance():GetPrefab("ui/light01", "", true, function (slot0)
+	slot0_1._loader:GetPrefab("ui/light01", "", true, function (slot0)
 		tf(slot0):SetParent(slot0_1.dispenseView, false)
 		slot0:SetActive(false)
 
@@ -129,12 +133,18 @@ slot0_0.SetSprite = function(slot0, slot1, slot2)
 end
 
 slot0_0.SetImageSprite = function(slot0, slot1_1, slot2)
-	local slot3
-	slot3 = pg.PoolMgr.GetInstance()
+	local slot3, slot4, slot7
+	slot3 = tf(slot1_1)
+	slot4 = slot0._loader
 
-	slot3:GetSprite("ui/fireworkfactoryui_atlas", slot2, false, function (slot0)
+	slot4:RemoveInst(slot3)
+
+	slot4 = slot0._loader
+	slot7 = slot0._loader
+
+	slot4:RegisterInst(slot3, slot7:GetAsset("ui/fireworkfactoryui_atlas", slot2, typeof(Sprite), false, function (slot0)
 		slot1_1.sprite = slot0
-	end)
+	end))
 end
 
 slot0_0.didEnter = function(slot0_1)
@@ -669,13 +679,6 @@ end
 slot0_0.willExit = function(slot0)
 	slot0:ExitDispenseView()
 	pg.UIMgr.GetInstance():UnOverlayPanel(slot0.top, slot0._tf)
-
-	if slot0.effect_light then
-		pg.PoolMgr.GetInstance():ReturnPrefab("ui/light01", "", slot0.effect_light)
-	end
-
-	pg.PoolMgr.GetInstance():DestroyPrefab("ui/light01", "")
-	pg.PoolMgr.GetInstance():DestroySprite("ui/fireworkfactoryui_atlas")
 
 	if slot0.OPTimer then
 		slot0.OPTimer:Stop()

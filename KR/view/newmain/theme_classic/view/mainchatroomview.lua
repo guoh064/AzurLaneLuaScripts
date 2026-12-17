@@ -135,7 +135,7 @@ slot0_0.UpdateMessage = function(slot0, slot1, slot2)
 	local slot4, slot5, slot6, slot8
 	setActive(slot1, true)
 
-	findTF(slot1, "channel"):GetComponent("Image").sprite = GetSpriteFromAtlas("channel", ChatConst.GetChannelSprite(slot2.type) .. "_1920")
+	findTF(slot1, "channel"):GetComponent("Image").sprite = LoadSprite("channel", ChatConst.GetChannelSprite(slot2.type) .. "_1920")
 	slot4 = findTF(slot1, "text"):GetComponent("RichText")
 
 	if slot2.type == ChatConst.ChannelPublic then

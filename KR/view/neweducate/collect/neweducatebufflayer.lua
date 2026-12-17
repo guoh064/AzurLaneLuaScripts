@@ -261,11 +261,11 @@ slot0.UpdateItem = function(slot0_1, slot1_1, slot2_1)
 			end, SFX_PANEL)
 		end,
 		[NewEducateBuff.TYPE.TALENT] = function ()
-			local slot0, slot2, slot3, slot4
+			local slot0, slot2, slot4
 			slot0 = slot0_1.config[slot1_1]
-			slot3 = slot2_1
+			slot4 = slot2_1
 
-			LoadImageSpriteAsync("neweducateicon/" .. slot0.item_icon, slot3:Find("unlock/icon"))
+			LoadImageSpriteAsync("neweducateicon/" .. slot0.item_icon, "", slot4:Find("unlock/icon"))
 
 			slot2 = slot2_1
 
@@ -277,7 +277,7 @@ slot0.UpdateItem = function(slot0_1, slot1_1, slot2_1)
 
 			slot4 = slot2_1
 
-			LoadImageSpriteAtlasAsync("ui/neweducatebuffui_atlas", "rarity_" .. slot0.rare, slot4:Find("unlock"))
+			LoadImageSpriteAsync("ui/neweducatebuffui_atlas", "rarity_" .. slot0.rare, slot4:Find("unlock"))
 			onButton(slot0_1, slot2_1, function ()
 				if not slot3_1 then
 					return
@@ -314,11 +314,11 @@ slot0.ShowDetailBox = function(slot0_1, slot1_1, slot2)
 			slot0 = slot0_1.config[slot1_1]
 			slot1 = slot3_1:Find("bg/talent")
 
-			LoadImageSpriteAsync("neweducateicon/" .. slot0.item_icon, slot1:Find("rarity/icon"))
+			LoadImageSpriteAsync("neweducateicon/" .. slot0.item_icon, "", slot1:Find("rarity/icon"))
 			setText(slot1:Find("name"), slot0.name)
 			setText(slot1:Find("level"), "LV." .. slot0.benefit_level)
 			setText(slot1:Find("desc/Text"), slot0.desc)
-			LoadImageSpriteAtlasAsync("ui/neweducatebuffui_atlas", "rarity_" .. slot0.rare, slot1:Find("rarity"))
+			LoadImageSpriteAsync("ui/neweducatebuffui_atlas", "rarity_" .. slot0.rare, slot1:Find("rarity"))
 		end
 	})
 end

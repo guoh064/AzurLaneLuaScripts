@@ -42,7 +42,7 @@ slot0_0.FlushInfo = function(slot0_1, slot1)
 	slot0_1.descTxt.text = slot2:GetDesc()
 	slot0_1.cntTxt.text = slot1:GetAvailableCnt()
 
-	LoadSpriteAsync("island/IslandFurnitureIcon/" .. slot2:GetIcon(), function (slot0)
+	LoadSpriteAsync("island/IslandFurnitureIcon/" .. slot2:GetIcon(), "", function (slot0)
 		if not IsNil(slot0_1.icon) then
 			slot0_1.icon.sprite = slot0
 		end

@@ -52,7 +52,7 @@ slot0.LoadOtherPart = function(slot0_1, slot1_1, slot2_1, slot3, slot4_1)
 	local slot5
 	slot5 = IslandAssetLoadDispatcher.Instance
 
-	slot0_1:AddLoadingID(slot5:Enqueue("Island/Effect/Prefab/game/bar/vfx_bar_heidong", "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+	slot0_1:AddLoadingID(slot5:Enqueue("Island/Effect/Prefab/game/bar/vfx_bar_heidong", "", typeof(GameObject), function (slot0)
 		local slot1
 		slot1 = FrameAsyncInstantiateManager.Instance
 
@@ -65,7 +65,7 @@ slot0.LoadOtherPart = function(slot0_1, slot1_1, slot2_1, slot3, slot4_1)
 			slot2_1:SetEffect(slot0)
 			slot4_1(slot0)
 		end))
-	end), true, true))
+	end))
 end
 
 return slot0

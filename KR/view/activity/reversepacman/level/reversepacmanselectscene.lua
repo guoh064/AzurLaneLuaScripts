@@ -153,7 +153,7 @@ slot0_0.init = function(slot0_1)
 			setActive(slot2:Find("icon"), not slot4)
 
 			if not slot4 then
-				LoadImageSpriteAsync(pg.activity_chasing_skill[slot3].icon, slot2:Find("icon"))
+				LoadImageSpriteAsync(pg.activity_chasing_skill[slot3].icon, "", slot2:Find("icon"))
 			end
 
 			setActive(slot2:Find("Text"), false)
@@ -510,7 +510,7 @@ slot0_0.UpdateShipTpl = function(slot0_1, slot1, slot2)
 	setActive(slot2:Find("recommend"), table.contains(slot0_1.recommendIds, slot3_1))
 	setActive(slot2:Find("sel"), slot3_1 == slot0_1.slotShipIds[slot0_1.selSlot])
 	setActive(slot2:Find("occupy"), table.contains(slot0_1.slotShipIds, slot3_1))
-	LoadImageSpriteAsync(slot4.sd_avatar, slot2:Find("icon"))
+	LoadImageSpriteAsync(slot4.sd_avatar, "", slot2:Find("icon"))
 
 	slot5 = ReversePacmanHomeConst.GetSpeedLevel(slot4.base_speed)
 	slot6 = slot2:Find("speed/Text")
@@ -580,7 +580,7 @@ slot0_0.UpdateShipViewWithShipOrSlot = function(slot0_1)
 		setActive(slot5:Find("ship"), slot0_1.slotShipIds[slot4] ~= 0)
 
 		if slot0_1.slotShipIds[slot4] ~= 0 then
-			LoadImageSpriteAsync(slot2_0[slot0_1.slotShipIds[slot4]].sd_avatar, slot5:Find("ship/Image"))
+			LoadImageSpriteAsync(slot2_0[slot0_1.slotShipIds[slot4]].sd_avatar, "", slot5:Find("ship/Image"))
 		end
 	end
 end

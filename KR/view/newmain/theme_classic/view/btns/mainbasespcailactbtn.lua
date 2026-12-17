@@ -9,7 +9,6 @@ slot0.Ctor = function(slot0, slot1, slot2)
 end
 
 slot0.Init = function(slot0_1, slot1, slot2)
-	local slot3
 	slot0_1.isScale = slot1
 	slot0_1.isOverflow = slot2
 
@@ -19,18 +18,20 @@ slot0.Init = function(slot0_1, slot1, slot2)
 
 	if not slot0_1._tf then
 		slot0_1.isloading = true
-		slot3 = ResourceMgr.Inst
 
-		slot3:getAssetAsync("ui/" .. slot0_1:GetUIName(), "", UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
-			local slot1, slot4
+		LoadAnyAsync("ui/" .. slot0_1:GetUIName(), "", nil, function (slot0)
+			local slot1, slot3
 			slot0_1.isloading = false
 
 			if slot0_1.exited then
 				return
 			end
 
-			slot4 = slot0_1
-			slot0_1._tf = Object.Instantiate(slot0, slot4:GetContainer()).transform
+			slot3 = slot0_1
+
+			setParent(slot0, slot3:GetContainer())
+
+			slot0_1._tf = slot0.transform
 			slot1 = slot0_1
 
 			slot1:OnRegister()
@@ -45,7 +46,7 @@ slot0.Init = function(slot0_1, slot1, slot2)
 			if slot0_1.shouldHide then
 				setActive(slot0_1._tf, false)
 			end
-		end), true, true)
+		end)
 	else
 		slot0_1:OnInit()
 	end

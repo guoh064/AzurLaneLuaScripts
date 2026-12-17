@@ -164,7 +164,7 @@ slot0_0.init = function(slot0_1)
 	end
 
 	SetActive(slot0_1._levelText, false)
-	LoadImageSpriteAsync("battlescore/grade_label_clear", slot0_1._gradeLabel, true)
+	LoadImageSpriteAsync("battlescore/grade_label_clear", "", slot0_1._gradeLabel, true)
 	setActive(slot0_1._gradeLabel, true)
 
 	slot11 = slot0_1._grade
@@ -516,7 +516,7 @@ slot0_0.displayShips = function(slot0_1)
 			slot25 = slot20:Find("result/type")
 			slot20:Find("result/mask/icon"):GetComponent(typeof(Image)).sprite = LoadSprite("herohrzicon/" .. slot16_1:getPainting())
 
-			setImageSprite(slot25, GetSpriteFromAtlas("shiptype", shipType2print(slot16_1:getShipType())), true)
+			setImageSprite(slot25, LoadSprite("shiptype", shipType2print(slot16_1:getShipType())), true)
 			slot0_1:setAtkAnima(slot20, slot21, slot3[slot16_1.id].output / slot5, slot5, slot4 and slot16_1.id == slot4.id, slot3[slot16_1.id].output, slot3[slot16_1.id].kill_count)
 
 			slot11 = slot11 + slot3[slot16_1.id].output
@@ -889,7 +889,11 @@ slot0_0.showPainting = function(slot0_1)
 	slot4 = slot4 or slot0_1.flagShipVO
 	slot0_1.paintingName = slot4:getPainting()
 
-	setPaintingPrefabAsync(slot0_1._painting, slot0_1.paintingName, "jiesuan", function ()
+	slot0_1._loader:GetPaintingPrefab({
+		slot0_1._painting,
+		slot0_1.paintingName,
+		"jiesuan"
+	}, true, function ()
 		if findTF(slot0_1._painting, "fitter").childCount > 0 then
 			ShipExpressionHelper.SetExpression(findTF(slot0_1._painting, "fitter"):GetChild(0), slot0_1.paintingName, "win_mvp")
 		end
@@ -1064,10 +1068,6 @@ slot0_0.willExit = function(slot0)
 
 	if slot0._atkBG.gameObject.activeSelf then
 		pg.UIMgr.GetInstance():UnOverlayPanel(slot0._blurConatiner, slot0._tf)
-	end
-
-	if slot0.paintingName then
-		retPaintingPrefab(slot0._painting, slot0.paintingName)
 	end
 
 	if slot0._rightTimer then

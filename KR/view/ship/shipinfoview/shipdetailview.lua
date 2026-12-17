@@ -478,7 +478,7 @@ slot0_0.changeEquip = function(slot0, slot1)
 	}
 
 	if slot4 then
-		if PlayerPrefs.GetInt("QUICK_CHANGE_EQUIP", 1) == 1 then
+		if SettingsConst.GetConfigSettingsActivate(SettingsConst.ConfirmOnQuickChangeEquip) then
 			slot0:emit(BaseUI.ON_EQUIPMENT, slot4)
 		else
 			slot5, slot6 = slot3:canEquipAtPos(slot1, slot2)

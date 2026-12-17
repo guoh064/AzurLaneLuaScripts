@@ -2,7 +2,6 @@ local slot0_0
 slot0_0 = class("TacticsShipItem", import(".DockyardShipItem"))
 
 slot0_0.Ctor = function(slot0_1, slot1_1, slot2, slot3_1, slot4_1)
-	local slot6
 	slot0_1.isLoaded = false
 
 	if IsNil(slot2) then
@@ -24,11 +23,9 @@ slot0_0.Ctor = function(slot0_1, slot1_1, slot2, slot3_1, slot4_1)
 			end
 		end
 
-		slot6 = ResourceMgr.Inst
-
-		slot6:getAssetAsync("template/shipcardtpl", "", UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+		LoadAnyAsync("template/shipcardtpl", "", nil, function (slot0)
 			slot5_1(Instantiate(slot0))
-		end), true, true)
+		end)
 
 		return
 	end

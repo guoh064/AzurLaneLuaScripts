@@ -54,6 +54,7 @@ slot0_0.OnInit = function(slot0_1)
 	setActive(slot0_1.spDay, false)
 	setText(slot0_1._tf:Find("login/Text"), i18n("yearly_sign_in"))
 	setText(slot0_1._tf:Find("login/count/Text"), i18n("word_date"))
+	changeToScrollText(slot0_1._tf:Find("timer/Text"), i18n("monthsign_timer"))
 end
 
 slot0_0.OnDataSetting = function(slot0)

@@ -1120,7 +1120,7 @@ end
 
 slot0_0.filter = function(slot0)
 	local slot2, slot3, slot8, slot9
-	LoadImageSpriteAtlasAsync("ui/dockyardui_atlas", slot0:isDefaultStatus() and "shaixuan_off" or "shaixuan_on", slot0.indexBtn, true)
+	LoadImageSpriteAsync("ui/dockyardui_atlas", slot0:isDefaultStatus() and "shaixuan_off" or "shaixuan_on", slot0.indexBtn, true)
 
 	if slot0.isRemouldOrUpgradeMode then
 		slot0:filterForRemouldAndUpgrade()

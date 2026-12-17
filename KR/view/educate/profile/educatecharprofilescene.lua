@@ -109,8 +109,8 @@ slot0_0.InitToggles = function(slot0_1)
 end
 
 slot0_0.UpdateToggle = function(slot0_1, slot1, slot2_1)
-	setImageSprite(slot1:Find("sel/Text"), GetSpriteFromAtlas("ui/EducateCharProfileUI_atlas", slot2_1:GetSpriteName()), true)
-	setImageSprite(slot1:Find("Text"), GetSpriteFromAtlas("ui/EducateCharProfileUI_atlas", slot2_1:GetSpriteName()), true)
+	setImageSprite(slot1:Find("sel/Text"), LoadSprite("ui/EducateCharProfileUI_atlas", slot2_1:GetSpriteName()), true)
+	setImageSprite(slot1:Find("Text"), LoadSprite("ui/EducateCharProfileUI_atlas", slot2_1:GetSpriteName()), true)
 	setActive(slot1:Find("lock"), slot2_1:IsLock())
 	onToggle(slot0_1, slot1, function (slot0)
 		local slot1
@@ -261,21 +261,15 @@ slot0_0.StartCharAnimation = function(slot0_1, slot1, slot2_1)
 end
 
 slot0_0.InitPainting = function(slot0, slot1)
-	slot0:ReturnPainting()
-
 	slot2 = pg.secretary_special_ship[slot1]
 
-	setPaintingPrefabAsync(slot0.paintingTr, slot2.painting, "tb3")
+	slot0._loader:GetPaintingPrefab({
+		slot0.paintingTr,
+		slot2.painting,
+		"tb3"
+	}, true, nil)
 
 	slot0.paintingName = slot2.painting
-end
-
-slot0_0.ReturnPainting = function(slot0)
-	if slot0.paintingName then
-		retPaintingPrefab(slot0.paintingTr, slot0.paintingName)
-
-		slot0.paintingName = nil
-	end
 end
 
 slot0_0.ClearCurrentWord = function(slot0)
@@ -305,7 +299,6 @@ end
 slot0_0.willExit = function(slot0)
 	slot0:ClearCurrentWord()
 	slot0:RemoveAllTimer()
-	slot0:ReturnPainting()
 
 	if slot0.cvLoader then
 		slot0.cvLoader:Dispose()

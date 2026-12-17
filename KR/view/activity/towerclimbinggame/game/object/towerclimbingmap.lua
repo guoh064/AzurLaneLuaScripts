@@ -6,6 +6,10 @@ slot0.Ctor = function(slot0, slot1, slot2)
 	slot0.map = slot2
 end
 
+slot0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
 slot0.Init = function(slot0, slot1)
 	slot0.blocks = {}
 	slot0.groundContainer = slot0._tf:Find("game")
@@ -38,6 +42,7 @@ slot0.Init = function(slot0, slot1)
 
 	setActive(slot0.tip, false)
 
+	slot0.requestDic = {}
 	slot0.timers = {}
 end
 
@@ -53,39 +58,32 @@ slot0.LoadEffect = function(slot0, slot1)
 end
 
 slot0.LoadSingleEffect = function(slot0_1, slot1_1, slot2_1, slot3_1)
-	local slot4
-	slot4 = PoolMgr.GetInstance()
+	local slot5
+	slot5 = slot0_1:GetLoader()
+	slot0_1.requestDic[slot1_1] = slot5:GetPrefab("ui/" .. slot1_1, "", true, function (slot0)
+		slot0.name = slot1_1
 
-	slot4:GetUI(slot1_1, true, function (slot0)
-		if not slot0_1.groundContainer then
-			PoolMgr.GetInstance():ReturnUI(slot1_1, slot0)
-		else
-			slot0.name = slot1_1
+		SetParent(slot0, slot0_1.groundContainer)
 
-			SetParent(slot0, slot0_1.groundContainer)
+		slot0.transform.anchoredPosition3D = Vector3(slot2_1[1], slot2_1[2], -200)
 
-			slot0.transform.anchoredPosition3D = Vector3(slot2_1[1], slot2_1[2], -200)
-
-			setActive(slot0, true)
-
-			if slot3_1 then
-				slot3_1(slot0)
-			end
-		end
+		setActive(slot0, true)
+		existCall(slot3_1, slot0)
 	end)
 end
 
 slot0.ReturnEffect = function(slot0, slot1)
-	local slot2, slot8, slot9
+	local slot2, slot8
 	slot2 = TowerClimbingGameSettings.MAPID2EFFECT[slot1]
 
 	if slot2 then
 		for slot6, slot7 in ipairs(slot2) do
 			slot8 = slot7[1]
-			slot9 = slot0.groundContainer:Find(slot8)
 
-			if slot9 then
-				PoolMgr.GetInstance():ReturnUI(slot8, slot9.gameObject)
+			if slot0.requestDic[slot8] then
+				slot0:GetLoader():CancelRequest(slot0.requestDic[slot8])
+
+				slot0.requestDic[slot8] = nil
 			end
 		end
 	end
@@ -373,18 +371,13 @@ slot0.Dispose = function(slot0)
 	end
 
 	slot0.bg:Clear()
-	slot0:ReturnEffect(slot0.map.id)
 
-	if slot0.awardEffect then
-		PoolMgr.GetInstance():ReturnUI(slot0.awardEffect.name, slot0.awardEffect)
+	if slot0.requestDic then
+		for slot4, slot5 in pairs(slot0.requestDic) do
+			slot0:GetLoader():CancelRequest(slot5)
+		end
 
-		slot0.awardEffect = nil
-	end
-
-	if slot0.awardEffect1 then
-		PoolMgr.GetInstance():ReturnUI(slot0.awardEffect1.name, slot0.awardEffect1)
-
-		slot0.awardEffect1 = nil
+		slot0.requestDic = nil
 	end
 
 	if slot0.tipTimer then

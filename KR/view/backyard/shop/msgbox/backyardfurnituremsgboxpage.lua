@@ -189,7 +189,7 @@ slot0_0.UpdateEnergy = function(slot0_1, slot1)
 	slot2 = slot0_1.dorm:getComfortable()
 	slot4 = slot0_1.dorm:getComfortable(slot1) - slot2
 
-	LoadSpriteAtlasAsync("ui/CourtyardUI_atlas", "express_" .. slot0_1.dorm:_GetComfortableLevel(), function (slot0)
+	LoadSpriteAsync("ui/CourtyardUI_atlas", "express_" .. slot0_1.dorm:_GetComfortableLevel(), function (slot0)
 		if slot0_1.exited then
 			return
 		end
@@ -226,7 +226,7 @@ end
 
 slot0_0.UpdateIcon = function(slot0_1)
 	local slot2, slot1_1
-	slot0_1.icon.sprite = GetSpriteFromAtlas("furnitureicon/" .. slot0_1.furniture:getConfig("icon"), "")
+	slot0_1.icon.sprite = LoadSprite("furnitureicon/" .. slot0_1.furniture:getConfig("icon"), "")
 
 	slot0_1.icon:SetNativeSize()
 	setActive(slot0_1.icon.gameObject, true)

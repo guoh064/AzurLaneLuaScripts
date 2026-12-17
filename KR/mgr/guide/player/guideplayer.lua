@@ -278,7 +278,9 @@ slot0.LoadCounsellor = function(slot0_1, slot1_1, slot2_1)
 				return
 			end
 
-			slot0_1.counsellors[slot1_1] = Object.Instantiate(slot0, slot0_1.charContainer).transform
+			SetParent(slot0, slot0_1.charContainer)
+
+			slot0_1.counsellors[slot1_1] = slot0.transform
 
 			slot2_1()
 		end)
@@ -293,7 +295,9 @@ slot0.LoadDialogueWindow = function(slot0_1, slot1_1, slot2_1)
 			return
 		end
 
-		slot0_1.dialogueWindows[slot1_1] = Object.Instantiate(slot0, slot0_1.windowContainer).transform
+		setParent(slot0, slot0_1.windowContainer)
+
+		slot0_1.dialogueWindows[slot1_1] = slot0.transform
 
 		if slot2_1 then
 			slot2_1()

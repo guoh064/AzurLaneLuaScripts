@@ -12,15 +12,16 @@ slot0.Update = function(slot0_1)
 		slot0_1:PrepareBase("dock")
 
 		slot2 = slot0_1:GetLoader()
+		slot5 = slot0_1:GetLoader()
 
-		slot2:GetPrefab("leveluiview/Tpl_Dockyard", "Tpl_Dockyard", function (slot0)
+		slot2:RegisterInst(slot0_1.tf, slot5:GetPrefab("leveluiview/Tpl_Dockyard", "Tpl_Dockyard", true, function (slot0)
 			setParent(slot0, slot0_1.tf)
 
 			tf(slot0).anchoredPosition3D = Vector3(0, 10, 0)
 			slot0_1.dock = tf(slot0)
 
 			slot0_1:Update()
-		end)
+		end))
 	end
 
 	if slot0_1.dock then

@@ -34,8 +34,6 @@ slot0.init = function(slot0_1)
 	setText(slot0_1._tf:Find("Items/List"):GetChild(0):Find("Min/Text"), i18n("ryza_tip_control_buff_not_obtain"))
 	setText(slot0_1._tf:Find("Top/Tips"), i18n("ryza_tip_control"))
 	setText(slot0_1._tf:Find("Effects/Total"), i18n("ryza_tip_control_buff"))
-
-	slot0_1.loader = AutoLoader.New()
 end
 
 slot0.didEnter = function(slot0_1)
@@ -271,7 +269,7 @@ slot0.UpdateSlot = function(slot0, slot1, slot2)
 				id = slot10:GetBuffs()[math.min(#slot10:GetBuffs(), slot5)]
 			})
 
-			slot0.loader:GetSpriteQuiet(slot12:getConfig("icon"), "", slot1:Find("Avaliable/Item/Image"))
+			slot0._loader:GetImageSprite(slot12:getConfig("icon"), "", slot1:Find("Avaliable/Item/Image"))
 			setText(slot1:Find("Avaliable/Item/Name/Text"), slot12:getConfig("name"))
 		end
 	end
@@ -344,7 +342,6 @@ slot0.LoadingOff = function(slot0)
 end
 
 slot0.willExit = function(slot0)
-	slot0.loader:Clear()
 	slot0:CleanTween()
 	slot0:LoadingOff()
 	pg.UIMgr.GetInstance():UnOverlayPanel(slot0._tf)

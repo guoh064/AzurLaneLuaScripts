@@ -205,7 +205,7 @@ slot0_0.updatePage1 = function(slot0, slot1, slot2)
 
 			setParent(slot10, slot4)
 			setActive(slot10, true)
-			LoadImageSpriteAsync("bg/" .. slot9.icon, slot10:Find("icon"))
+			LoadImageSpriteAsync("bg/" .. slot9.icon, "", slot10:Find("icon"))
 
 			slot12 = slot10:Find("desc_bg/desc")
 
@@ -240,7 +240,7 @@ slot0_0.updatePage1 = function(slot0, slot1, slot2)
 end
 
 slot0_0.updatePage3 = function(slot0_1, slot1, slot2)
-	local slot3, slot4, slot7, slot8, slot9, slot10, slot11, slot12, slot13, slot14, slot15, slot17
+	local slot3, slot4, slot7, slot8, slot9, slot10, slot11, slot12, slot13, slot14, slot15, slot16, slot17
 	if not slot0_1.page3Items then
 		slot0_1.page3Items = {}
 		slot3 = findTF(slot1, "list/content/itemTpl")
@@ -263,10 +263,13 @@ slot0_0.updatePage3 = function(slot0_1, slot1, slot2)
 
 			if slot13 then
 				slot14 = HXSet.hxLan(slot9_1.name)
-				slot15 = slot13.painting
+				slot16 = slot0_0.StaticGetPaintingName(slot13.painting)
 
-				LoadPaintingPrefabAsync(slot11, slot15, slot0_0.StaticGetPaintingName(slot15), "biandui", function ()
-				end)
+				slot0_1._loader:GetPaintingPrefab({
+					slot11,
+					slot16,
+					"biandui"
+				}, true, nil)
 			else
 				print("skin_id no exist" .. slot12)
 			end

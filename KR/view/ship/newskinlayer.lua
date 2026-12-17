@@ -15,7 +15,7 @@ slot0_0.getResource = function(slot0)
 end
 
 slot0_0.preload = function(slot0, slot1)
-	GetSpriteFromAtlasAsync(ShipSkin.GetBgPrint(slot0.contextData.skinId), "", slot1)
+	LoadSpriteAsync(ShipSkin.GetBgPrint(slot0.contextData.skinId), "", slot1)
 end
 
 slot0_0.init = function(slot0_1)
@@ -111,71 +111,73 @@ slot0_0.setSkin = function(slot0_1, slot1_1)
 end
 
 slot0_0.setSkinPri = function(slot0_1, slot1)
-	local slot3, slot4, slot5, slot6, slot7, slot9, slot2_1, slot8_1
-	slot2_1 = slot0_1:loadUISync("getrole")
-	slot2_1.layer = LayerMask.NameToLayer("UI")
-	slot2_1.transform.localPosition = Vector3(0, 0, -10)
+	local slot2, slot3, slot4, slot5, slot6, slot8, slot7_1
+	slot0_1._loader:GetPrefab("ui/getrole", "", false, function (slot0_2)
+		slot0_2.layer = LayerMask.NameToLayer("UI")
+		slot0_2.transform.localPosition = Vector3(0, 0, -10)
 
-	setParent(slot2_1, slot0_1._tf, false)
-	setActive(slot2_1, false)
-	onNextTick(function ()
-		setActive(slot2_1, true)
+		setParent(slot0_2, slot0_1._tf, false)
+		setActive(slot0_2, false)
+		onNextTick(function ()
+			setActive(slot0_2, true)
+		end)
+		pg.CriMgr.GetInstance():PlaySoundEffect_V3(SFX_UI_DOCKYARD_CHARGET)
 	end)
-	pg.CriMgr.GetInstance():PlaySoundEffect_V3(SFX_UI_DOCKYARD_CHARGET)
 
 	slot0_1.cg.alpha = 1
 	slot0_1._shade:GetComponent(typeof(Image)).color = Color.New(0, 0, 0, 0)
-
-	slot0_1:recyclePainting()
-
 	slot0_1._skinConfig = pg.ship_skin_template[slot1]
-	slot3 = pg.ship_skin_template[slot1].ship_group
-	slot4 = pg.ship_data_statistics[slot0_1._skinConfig.ship_group * 10 + 1]
-	slot5 = nil
-	slot5 = (not slot0_1._skinConfig.bg_sp or slot0_1._skinConfig.bg_sp == "" or slot0_1._skinConfig.bg_sp) and (slot0_1._skinConfig.bg and #slot0_1._skinConfig.bg > 0 and slot0_1._skinConfig.bg or slot0_1._skinConfig.rarity_bg and #slot0_1._skinConfig.rarity_bg > 0 and slot0_1._skinConfig.rarity_bg)
+	slot2 = pg.ship_skin_template[slot1].ship_group
+	slot3 = pg.ship_data_statistics[slot0_1._skinConfig.ship_group * 10 + 1]
+	slot4 = nil
+	slot4 = (not slot0_1._skinConfig.bg_sp or slot0_1._skinConfig.bg_sp == "" or slot0_1._skinConfig.bg_sp) and (slot0_1._skinConfig.bg and #slot0_1._skinConfig.bg > 0 and slot0_1._skinConfig.bg or slot0_1._skinConfig.rarity_bg and #slot0_1._skinConfig.rarity_bg > 0 and slot0_1._skinConfig.rarity_bg)
 
-	if slot5 then
-		slot6 = pg.DynamicBgMgr.GetInstance()
+	if slot4 then
+		slot5 = pg.DynamicBgMgr.GetInstance()
 
-		slot6:LoadBg(slot0_1, slot5, slot0_1._bg, slot0_1._staticBg, function (slot0)
+		slot5:LoadBg(slot0_1, slot4, slot0_1._bg, slot0_1._staticBg, function (slot0)
 			slot0_1.isLoadBg = true
 		end, function (slot0)
 			slot0_1.isLoadBg = true
 		end)
 	else
-		GetSpriteFromAtlasAsync("newshipbg/bg_" .. shipRarity2bgPrint(slot4.rarity, ShipGroup.IsBluePrintGroup(slot3), ShipGroup.IsMetaGroup(slot3)), "", function (slot0)
+		LoadSpriteAsync("newshipbg/bg_" .. shipRarity2bgPrint(slot3.rarity, ShipGroup.IsBluePrintGroup(slot2), ShipGroup.IsMetaGroup(slot2)), "", function (slot0)
 			setImageSprite(slot0_1._staticBg, slot0, true)
 
 			slot0_1.isLoadBg = true
 		end)
 	end
 
-	setPaintingPrefabAsync(slot0_1._paintingTF, slot0_1._skinConfig.painting, "huode")
+	slot0_1._loader:GetPaintingPrefab({
+		slot0_1._paintingTF,
+		slot0_1._skinConfig.painting,
+		"huode"
+	}, true, nil)
 
 	slot0_1._skinName.text = i18n("ship_newSkin_name", slot0_1._skinConfig.name)
-	slot6 = nil
-	slot7 = ""
-	slot8_1 = nil
+	slot5 = nil
+	slot6 = ""
+	slot7_1 = nil
 
 	if ShipWordHelper.RawGetWord(slot1, ShipWordHelper.WORD_TYPE_UNLOCK) == "" then
-		slot6, slot8_1, slot7 = ShipWordHelper.GetWordAndCV(slot1, ShipWordHelper.WORD_TYPE_DROP)
+		slot5, slot7_1, slot6 = ShipWordHelper.GetWordAndCV(slot1, ShipWordHelper.WORD_TYPE_DROP)
 	else
-		slot6, slot8_1, slot7 = ShipWordHelper.GetWordAndCV(slot1, ShipWordHelper.WORD_TYPE_UNLOCK)
+		slot5, slot7_1, slot6 = ShipWordHelper.GetWordAndCV(slot1, ShipWordHelper.WORD_TYPE_UNLOCK)
 	end
 
-	setWidgetText(slot0_1._dialogue, SwitchSpecialChar(slot7, true), "desc/Text")
+	setWidgetText(slot0_1._dialogue, SwitchSpecialChar(slot6, true), "desc/Text")
 
 	slot0_1._dialogue.transform.localScale = Vector3(0, 1, 1)
 
 	SetActive(slot0_1._dialogue, false)
 	SetActive(slot0_1._dialogue, true)
 
-	slot9 = LeanTween.scale(slot0_1._dialogue, Vector3(1, 1, 1), 0.1)
+	slot8 = LeanTween.scale(slot0_1._dialogue, Vector3(1, 1, 1), 0.1)
 
-	slot9:setOnComplete(System.Action(function ()
+	slot8:setOnComplete(System.Action(function ()
 		setActive(slot0_1._shade, false)
 		setActive(slot0_1.clickTF, true)
-		slot0_1:voice(slot8_1)
+		slot0_1:voice(slot7_1)
 	end))
 end
 
@@ -375,12 +377,6 @@ slot0_0.paintView = function(slot0_1)
 	end
 end
 
-slot0_0.recyclePainting = function(slot0)
-	if slot0._shipVO then
-		retPaintingPrefab(slot0._paintingTF, slot0._shipVO:getPainting())
-	end
-end
-
 slot0_0.openSelectPanel = function(slot0)
 	slot0.selectShipPage:ExecuteAction("Show", ShipSkin.New({
 		id = slot0.contextData.skinId
@@ -416,7 +412,6 @@ end
 slot0_0.willExit = function(slot0)
 	pg.CpkPlayMgr.GetInstance():DisposeCpkMovie()
 	pg.TipsMgr.GetInstance():ShowTips(i18n("ship_newSkinLayer_get", pg.ship_data_statistics[slot0._skinConfig.ship_group * 10 + 1].name, slot0._skinConfig.name), COLOR_GREEN)
-	slot0:recyclePainting()
 	pg.UIMgr.GetInstance():UnOverlayPanel(slot0._tf)
 	slot0:stopVoice()
 

@@ -89,10 +89,11 @@ slot0_0.updatePlayer = function(slot0, slot1)
 end
 
 slot0_0.didEnter = function(slot0_1)
-	local slot3, slot2_1
+	local slot1, slot2
 	slot0_1.projectTFs = {}
+	slot1 = slot0_1.multList
 
-	slot0_1.multList:make(function (slot0, slot1, slot2)
+	slot1:make(function (slot0, slot1, slot2)
 		if slot0 == UIItemList.EventUpdate then
 			slot2.gameObject.name = "project_" .. slot1 + 1
 			slot0_1.projectTFs[slot1 + 1] = slot2
@@ -100,7 +101,10 @@ slot0_0.didEnter = function(slot0_1)
 			slot0_1:updateProject(slot1 + 1, slot0_1.projectList[slot1 + 1])
 		end
 	end)
-	slot0_1.singleList:make(function (slot0, slot1, slot2)
+
+	slot1 = slot0_1.singleList
+
+	slot1:make(function (slot0, slot1, slot2)
 		if slot0 == UIItemList.EventUpdate then
 			slot2.gameObject.name = "project_" .. slot1 + 1
 			slot0_1.projectTFs[slot1 + 1] = slot2
@@ -111,7 +115,10 @@ slot0_0.didEnter = function(slot0_1)
 	slot0_1:initProjectList()
 	slot0_1:updateItem()
 	slot0_1:updateListCount()
-	slot0_1.aniBgTF.transform:SetParent(GameObject.Find("Overlay/UIOverlay").transform, false)
+
+	slot2 = slot0_1.aniBgTF.transform
+
+	slot2:SetParent(GameObject.Find("Overlay/UIOverlay").transform, false)
 	onButton(slot0_1, slot0_1.allLaunch, function ()
 		local slot0
 		slot0 = slot0_1:getNeedCount()
@@ -146,17 +153,10 @@ slot0_0.didEnter = function(slot0_1)
 		}, 9, "build_ship_quickly_buy_tool")
 	end)
 
-	slot2_1 = pg.settings_other_template[22]
-	slot3 = getProxy(PlayerProxy):getRawData():GetCommonFlag(_G[slot2_1.name])
-
-	if slot2_1.default == 1 then
-		slot3 = not slot3
-	end
-
-	slot0_1.autoLockShipToggle.isOn = slot3 or false
+	slot0_1.autoLockShipToggle.isOn = SettingsConst.GetConfigSettingsActivate(SettingsConst.AutoLockNewShip)
 
 	onToggle(slot0_1, go(slot0_1.autoLockShipToggle), function (slot0)
-		slot0_1:ChangeAutoLockShip(slot2_1, slot0)
+		SettingsConst.SetConfigSettingsActivate(SettingsConst.AutoLockNewShip, slot0)
 	end, SFX_PANEL)
 end
 
@@ -220,7 +220,7 @@ slot0_0.initSingleLine = function(slot0)
 end
 
 slot0_0.updateProject = function(slot0_1, slot1_1, slot2_1)
-	local slot3, slot6, slot8, slot9, slot11, slot12, slot17, slot4_1, slot5_1, slot10_1
+	local slot3, slot6, slot8, slot9, slot11, slot12, slot16, slot17, slot4_1, slot5_1, slot10_1
 	assert(isa(slot2_1, BuildShip), "必须是实例BuildShip")
 
 	slot3 = slot0_1.projectTFs[slot1_1]
@@ -257,9 +257,14 @@ slot0_0.updateProject = function(slot0_1, slot1_1, slot2_1)
 		slot12 = slot10_1:Find("shipModelBuliding" .. slot9)
 
 		if not slot12 then
-			slot13_1 = PoolMgr.GetInstance()
+			slot13_1 = slot0_1._loader
 
-			slot13_1:GetUI("shipModelBuliding" .. slot9, true, function (slot0)
+			slot13_1:RemoveInst(slot10_1)
+
+			slot13_1 = slot0_1._loader
+			slot16 = slot0_1._loader
+
+			slot13_1:RegisterInst(slot10_1, slot16:GetPrefab("ui/shipModelBuliding" .. slot9, "", true, function (slot0)
 				slot0.transform:SetParent(slot10_1, false)
 
 				slot0.transform.localPosition = Vector3(1, 1, 1)
@@ -267,7 +272,7 @@ slot0_0.updateProject = function(slot0_1, slot1_1, slot2_1)
 
 				slot0.transform:SetAsFirstSibling()
 				setActive(slot0, true)
-			end)
+			end))
 		else
 			setActive(slot12, true)
 		end
@@ -392,36 +397,33 @@ slot0_0.playGetShipAnimate = function(slot0_1, slot1_1, slot2)
 	end, "ui", slot3_1.build_anim or "Building", true, false, 4.5, true)
 end
 
-slot0_0.willExit = function(slot0)
+slot0_0.willExit = function(slot0_1)
+	local slot1
 	pg.CpkPlayMgr.GetInstance():DisposeCpkMovie()
 
-	for slot4, slot5 in pairs(slot0.buildTimers) do
+	for slot4, slot5 in pairs(slot0_1.buildTimers) do
 		pg.TimeMgr.GetInstance():RemoveTimer(slot5)
 	end
 
-	if slot0.aniBgTF then
-		SetParent(slot0.aniBgTF, slot0._tf)
+	if slot0_1.aniBgTF then
+		SetParent(slot0_1.aniBgTF, slot0_1._tf)
 	end
 
-	slot0.buildTimers = nil
+	slot0_1.buildTimers = nil
 
-	slot0:stopCV()
+	slot0_1:stopCV()
 
-	slot0.onLoading = false
-	slot1 = slot0.multList
+	slot0_1.onLoading = false
+	slot1 = slot0_1.multList
 
 	slot1:each(function (slot0, slot1)
-		eachChild(slot1:Find("frame/buiding/ship_modal"), function (slot0)
-			PoolMgr.GetInstance():ReturnUI(slot0.name, slot0)
-		end)
+		slot0_1._loader:RemoveInst(slot1:Find("frame/buiding/ship_modal"))
 	end)
 
-	slot1 = slot0.singleList
+	slot1 = slot0_1.singleList
 
 	slot1:each(function (slot0, slot1)
-		eachChild(slot1:Find("frame/buiding/ship_modal"), function (slot0)
-			PoolMgr.GetInstance():ReturnUI(slot0.name, slot0)
-		end)
+		slot0_1._loader:RemoveInst(slot1:Find("frame/buiding/ship_modal"))
 	end)
 end
 
@@ -441,27 +443,6 @@ slot0_0.stopCV = function(slot0)
 	end
 
 	slot0.voiceContent = nil
-end
-
-slot0_0.ChangeAutoLockShip = function(slot0, slot1, slot2)
-	local slot3
-	slot3 = _G[slot1.name]
-	slot4 = getProxy(PlayerProxy):getRawData():GetCommonFlag(slot3)
-	slot5 = not slot2
-
-	if slot1.default == 1 then
-		slot5 = slot2
-	end
-
-	if slot5 then
-		pg.m02:sendNotification(GAME.CANCEL_COMMON_FLAG, {
-			flagID = slot3
-		})
-	else
-		pg.m02:sendNotification(GAME.COMMON_FLAG, {
-			flagID = slot3
-		})
-	end
 end
 
 return slot0_0

@@ -14,7 +14,7 @@ slot0_0.Type2PictrueName = {
 }
 
 slot0_0.Init = function(slot0_1, slot1_1)
-	LoadAndInstantiateAsync("ui", "WorldTaskFloatUI", function (slot0)
+	LoadAnyAsync("ui/WorldTaskFloatUI", "", typeof(GameObject), function (slot0)
 		slot0_1._go = slot0
 
 		slot0_1._go:SetActive(false)

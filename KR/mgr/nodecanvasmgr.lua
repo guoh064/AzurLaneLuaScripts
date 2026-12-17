@@ -100,6 +100,9 @@ LuaActionTaskCall = function(slot0, ...)
 	local slot1
 	slot1 = slot0_0.NodeCanvasMgr.GetInstance()
 
-	assert(slot1 and slot1.functionDic)
+	if not slot1 or not slot1.functionDic then
+		return
+	end
+
 	slot1:CallFunc(slot0, ...)
 end

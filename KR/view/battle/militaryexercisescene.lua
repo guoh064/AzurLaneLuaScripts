@@ -405,10 +405,10 @@ slot0_0.initPlayerInfo = function(slot0)
 
 	slot7 = SeasonInfo.getEmblem(slot1, slot0.seasonInfo.rank)
 
-	LoadImageSpriteAsync("emblem/" .. slot7, findTF(slot2, "medal_bg/medal"), true)
-	LoadImageSpriteAsync("emblem/n_" .. slot7, findTF(slot2, "medal_bg/Text"), true)
+	LoadImageSpriteAsync("emblem/" .. slot7, "", findTF(slot2, "medal_bg/medal"), true)
+	LoadImageSpriteAsync("emblem/n_" .. slot7, "", findTF(slot2, "medal_bg/Text"), true)
 
-	slot8 = findTF(slot2, "exp_slider"):GetComponent("Slider")
+	slot8 = findTF(slot2, "exp_slider"):GetComponent(typeof(Slider))
 	slot9, slot10, slot11 = SeasonInfo.getNextMilitaryRank(slot1, slot0.seasonInfo.rank)
 	slot1 = math.min(slot10, slot1)
 
@@ -445,8 +445,8 @@ slot0_0.updateRival = function(slot0_1, slot1)
 	slot5 = findTF(slot2, "shiptpl")
 	slot6 = SeasonInfo.getEmblem(slot3_1.score, slot3_1.rank)
 
-	LoadImageSpriteAsync("emblem/" .. slot6, findTF(slot2, "medal"), true)
-	LoadImageSpriteAsync("emblem/n_" .. slot6, findTF(slot2, "Text"), true)
+	LoadImageSpriteAsync("emblem/" .. slot6, "", findTF(slot2, "medal"), true)
+	LoadImageSpriteAsync("emblem/n_" .. slot6, "", findTF(slot2, "Text"), true)
 	updateDrop(slot5, {
 		type = DROP_TYPE_SHIP,
 		id = slot3_1.icon,

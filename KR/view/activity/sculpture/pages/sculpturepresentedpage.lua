@@ -43,9 +43,8 @@ slot0_0.LoadSculpture = function(slot0_1, slot1_1)
 	local slot2, slot4, slot3_1
 	slot2 = slot0_1.activity
 	slot3_1 = "gift_" .. slot2:GetResorceName(slot0_1.id)
-	slot4 = PoolMgr.GetInstance()
-
-	slot4:GetSpineChar(slot3_1, true, function (slot0)
+	slot4 = slot0_1._loader
+	slot0_1.requestChar = slot4:GetSpineChar(slot3_1, true, function (slot0)
 		slot0.transform:SetParent(slot0_1.container)
 
 		slot0.transform.localScale = Vector3.one
@@ -69,9 +68,14 @@ slot0_0.RegisterEvent = function(slot0_1)
 end
 
 slot0_0.Clear = function(slot0)
-	if slot0.charGo then
-		PoolMgr.GetInstance():ReturnSpineChar(slot0.charName, slot0.charGo)
+	if slot0.requestChar then
+		slot0._loader:CancelRequest(slot0.requestChar)
+
+		slot0.requestChar = nil
 	end
+
+	slot0.charName = nil
+	slot0.charGo = nil
 end
 
 slot0_0.Hide = function(slot0)

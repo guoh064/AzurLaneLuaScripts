@@ -46,12 +46,11 @@ slot0_0.preload = function(slot0_1, slot1)
 			path = "dorm3d/scenesres/scenes/carwash/carwash_gameplay_scene"
 		}
 	}
-	slot0_1.loader = AutoLoader.New()
-	slot0_1.hxHelper = Dorm3dHxHelper.New(slot0_1.loader)
+	slot0_1.hxHelper = Dorm3dHxHelper.New()
 
 	seriesAsync({
 		function (slot0)
-			slot0_1.hxHelper:LoadMaterials(slot0_1.contextData.groupId, slot0)
+			slot0_1.hxHelper:LoadMaterials(slot0_1._loader, slot0_1.contextData.groupId, slot0)
 		end,
 		function (slot0_2)
 			local slot1
@@ -72,9 +71,9 @@ slot0_0.preload = function(slot0_1, slot1)
 		end,
 		function (slot0_2)
 			local slot2
-			slot2 = slot0_1.loader
+			slot2 = slot0_1._loader
 
-			slot2:GetPrefab(pg.dorm3d_carwash[slot0_1.contextData.groupId].character_prefab, "", function (slot0)
+			slot2:GetPrefab(pg.dorm3d_carwash[slot0_1.contextData.groupId].character_prefab, "", true, function (slot0)
 				slot0_1.ladyGO = slot0
 
 				slot0_2()
@@ -84,7 +83,6 @@ slot0_0.preload = function(slot0_1, slot1)
 end
 
 slot0_0.willExit = function(slot0)
-	local slot1
 	slot0_0.super.willExit(slot0)
 
 	if slot0.updateHandler then
@@ -92,10 +90,6 @@ slot0_0.willExit = function(slot0)
 
 		slot0.updateHandler = nil
 	end
-
-	slot1 = slot0.loader
-
-	slot1:Clear()
 
 	slot0.hxHelper = nil
 

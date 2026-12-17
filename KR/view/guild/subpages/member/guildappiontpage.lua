@@ -113,27 +113,19 @@ slot0_0.OnShow = function(slot0_1)
 	slot0_1.nameTF.text = slot2_1.name
 	slot11_1 = AttireFrame.attireFrameRes(slot2_1, slot2_1.id == getProxy(PlayerProxy):getRawData().id, AttireConst.TYPE_ICON_FRAME, slot2_1.propose)
 
-	PoolMgr.GetInstance():GetPrefab("IconFrame/" .. slot11_1, slot11_1, true, function (slot0)
-		if IsNil(slot0_1._tf) then
-			return
-		end
+	slot0_1._loader:RegisterInst(slot0_1.circle, slot0_1._loader:GetPrefab("IconFrame/" .. slot11_1, "", true, function (slot0)
+		slot0.name = slot11_1
+		findTF(slot0.transform, "icon"):GetComponent(typeof(Image)).raycastTarget = false
 
-		if slot0_1.circle then
-			slot0.name = slot11_1
-			findTF(slot0.transform, "icon"):GetComponent(typeof(Image)).raycastTarget = false
-
-			setParent(slot0, slot0_1.circle, false)
-		else
-			PoolMgr.GetInstance():ReturnPrefab("IconFrame/" .. slot11_1, slot11_1, slot0)
-		end
-	end)
+		setParent(slot0, slot0_1.circle, false)
+	end))
 
 	slot12 = pg.ship_data_statistics[slot2_1.icon]
 
 	LoadSpriteAsync("qicon/" .. Ship.New({
 		configId = slot2_1.icon,
 		skin_id = slot2_1.skinId
-	}):getPainting(), function (slot0)
+	}):getPainting(), "", function (slot0)
 		if not IsNil(slot0_1.iconTF) then
 			slot0_1.iconTF.sprite = slot0
 		end

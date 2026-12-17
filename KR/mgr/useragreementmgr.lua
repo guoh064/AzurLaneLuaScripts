@@ -15,6 +15,10 @@ slot0.Init = function(slot0, slot1)
 	end
 end
 
+slot0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
 slot0.Show = function(slot0, slot1)
 	slot0.onClose = slot1.onClose
 	slot0.content = slot1.content
@@ -34,7 +38,8 @@ slot0.LoadUI = function(slot0_1)
 	slot0_1.state = slot3_0
 
 	pg.UIMgr.GetInstance():LoadingOn()
-	PoolMgr.GetInstance():GetUI(slot1_0, true, function (slot0)
+
+	slot0_1.requestUI = slot0_1:GetLoader():GetPrefab("ui/" .. slot1_0, "", true, function (slot0)
 		slot0_1.state = slot4_0
 
 		pg.UIMgr.GetInstance():LoadingOff()
@@ -103,9 +108,14 @@ slot0.Hide = function(slot0)
 
 	if slot0._go then
 		pg.UIMgr.GetInstance():UnOverlayPanel(slot0._go.transform, pg.UIMgr.GetInstance().UIMain)
-		PoolMgr.GetInstance():ReturnUI(slot1_0, slot0._go)
 
 		slot0._go = nil
+	end
+
+	if slot0.requestUI then
+		slot0:GetLoader():CancelRequest(slot0.requestUI)
+
+		slot0.requestUI = nil
 	end
 
 	slot0.state = slot2_0

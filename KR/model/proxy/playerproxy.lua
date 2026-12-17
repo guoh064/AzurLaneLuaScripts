@@ -88,7 +88,7 @@ slot0_0.register = function(slot0_1)
 		local slot1
 		slot1 = slot0_1.data:clone()
 
-		slot1:SetCommonFlag(slot0.id, slot0.value == 1)
+		slot1:UpdateCommonFlag(slot0.id, slot0.value == 1)
 		slot0_1:updatePlayer(slot1)
 	end)
 end

@@ -1,10 +1,10 @@
 slot0 = class("CreateNewPlayerCommand", pm.SimpleCommand)
 
 slot0.execute = function(slot0_1, slot1)
-	local slot2, slot3, slot5, slot9, slot4_1
+	local slot2, slot3, slot4, slot5, slot9
 	slot2 = slot1:getBody()
 	slot3 = slot2.nickname
-	slot4_1 = slot2.shipId
+	slot4 = slot2.shipId
 
 	if slot3 == "" then
 		pg.TipsMgr.GetInstance():ShowTips(i18n("login_createNewPlayer_error_nameNull"))
@@ -15,13 +15,12 @@ slot0.execute = function(slot0_1, slot1)
 
 	slot5:Send(10024, {
 		nick_name = slot3,
-		ship_id = slot4_1,
+		ship_id = slot4,
 		device_id = slot9:GetDeviceId()
 	}, 10025, function (slot0)
 		if slot0.result == 0 then
 			print("created new player: " .. slot0.user_id)
 			pg.TrackerMgr.GetInstance():Tracking(TRACKING_ROLE_CREATE, nil, slot0.user_id)
-			getProxy(SettingsProxy):SetSelectedShipId(slot4_1)
 			slot0_1:sendNotification(GAME.CREATE_NEW_PLAYER_DONE, slot0.user_id)
 			pg.TipsMgr.GetInstance():ShowTips(i18n("create_player_success"))
 		elseif slot0.result == 6 then

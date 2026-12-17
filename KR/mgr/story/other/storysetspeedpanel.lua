@@ -90,7 +90,7 @@ slot0.Show = function(slot0_1, slot1)
 	setActive(slot0_1.speedBtn, true)
 	setActiveByCanvasGroup(slot0_1.speedBtn, true)
 
-	slot0_1.speedImg.sprite = GetSpriteFromAtlas("ui/story_atlas", slot7_0(slot1))
+	slot0_1.speedImg.sprite = LoadSprite("ui/story_atlas", slot7_0(slot1))
 
 	slot0_1.speedImg:SetNativeSize()
 	slot0_1.speedAniEvent:SetEndEvent(function ()
@@ -114,7 +114,7 @@ slot0.ShowSettings = function(slot0_1)
 
 	slot1 = slot7_0(slot0_1.story)
 	slot5 = slot1
-	slot0_1.speedPanelImg.sprite = GetSpriteFromAtlas("ui/story_atlas", slot5)
+	slot0_1.speedPanelImg.sprite = LoadSprite("ui/story_atlas", slot5)
 
 	slot0_1.speedPanelImg:SetNativeSize()
 

@@ -38,7 +38,7 @@ slot0_0.Init = function(slot0_1)
 	LoadSpriteAsync(Drop.New({
 		type = DROP_TYPE_VITEM,
 		id = slot2:getConfig("config_client").itemID
-	}):getIcon(), function (slot0)
+	}):getIcon(), "", function (slot0)
 		if not IsNil(slot0_1.uiCurrencyIcon) then
 			slot0_1.uiCurrencyIcon.sprite = slot0
 		end

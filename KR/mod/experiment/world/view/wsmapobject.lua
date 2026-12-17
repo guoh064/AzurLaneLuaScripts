@@ -5,6 +5,7 @@ slot0.Fields = {
 	modelResPath = "string",
 	modelParent = "userdata",
 	modelActionTimer = "table",
+	request = "table",
 	modelAngles = "table",
 	modelScale = "table",
 	model = "userdata",
@@ -289,19 +290,10 @@ slot0.LoadSpine = function(slot0_1, slot1_1)
 end
 
 slot0.LoadPrefab = function(slot0_1, slot1_1)
-	local slot5, slot2_1, slot3_1
-	slot2_1 = slot0_1.modelResPath
-	slot3_1 = slot0_1.modelResName
-	slot5 = PoolMgr.GetInstance()
-
-	slot5:GetPrefab(slot2_1, slot3_1, slot0_1.modelResAsync, function (slot0)
+	local slot5
+	slot5 = slot0_1:GetLoader()
+	slot0_1.request = slot5:GetPrefab(slot0_1.modelResPath, slot0_1.modelResName, slot0_1.modelResAsync, function (slot0)
 		local slot2, slot3
-		if slot0_1.modelType ~= WorldConst.ModelPrefab or slot0_1.modelResPath ~= slot2_1 or slot0_1.modelResName ~= slot3_1 then
-			PoolMgr.GetInstance():ReturnPrefab(slot2_1, slot3_1, slot0, true)
-
-			return
-		end
-
 		for slot5, slot6 in ipairs(slot0:GetComponentsInChildren(typeof(Image)):ToTable()) do
 			slot6.raycastTarget = false
 		end
@@ -341,7 +333,11 @@ slot0.UnloadPrefab = function(slot0)
 		slot1:SetEndEvent(nil)
 	end
 
-	PoolMgr.GetInstance():ReturnPrefab(slot0.modelResPath, slot0.modelResName, slot0.model:GetChild(0).gameObject, true)
+	if slot0.request then
+		slot0:GetLoader():CancelRequest(slot0.request)
+
+		slot0.request = nil
+	end
 end
 
 slot0.NewActionTimer = function(slot0, slot1, slot2)

@@ -2,26 +2,24 @@ local slot0_0
 slot0_0 = class("MsgboxSubPanel", BaseSubPanel)
 
 slot0_0.Load = function(slot0_1)
-	local slot1_1
+	local slot1
 	if slot0_1._state ~= slot0_0.STATES.NONE then
 		return
 	end
 
 	slot0_1._state = slot0_0.STATES.LOADING
-	slot1_1 = pg.UIMgr.GetInstance()
 
-	slot1_1:LoadingOn()
+	slot0_1:setAutoLoaderRegister(true)
 
-	slot1_1 = PoolMgr.GetInstance()
+	slot1 = pg.UIMgr.GetInstance()
 
-	slot1_1:GetUI(slot0_1:getUIName(), false, function (slot0)
-		if slot0_1._state == slot0_0.STATES.DESTROY then
-			pg.UIMgr.GetInstance():LoadingOff()
-			slot1_1:ReturnUI(slot0_1:getUIName(), slot0)
-		else
-			slot0_1:Loaded(slot0)
-			slot0_1:Init()
-		end
+	slot1:LoadingOn()
+
+	slot1 = slot0_1._loader
+
+	slot1:GetPrefab("ui/" .. slot0_1:getUIName(), "", false, function (slot0)
+		slot0_1:Loaded(slot0)
+		slot0_1:Init()
 	end)
 end
 

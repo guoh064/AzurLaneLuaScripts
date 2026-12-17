@@ -152,21 +152,20 @@ slot0_0.State2CharNameAndActionName = function(slot0, slot1)
 end
 
 slot0_0.LoadSculpture = function(slot0_1, slot1_1)
-	local slot2, slot3
+	local slot2
 	slot2 = slot0_1.activity
-	slot3 = ResourceMgr.Inst
 
-	slot3:getAssetAsync("ui/" .. slot2:GetResorceName(slot0_1.id) .. "_puzzle_whole", "", UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
-		local slot1
-		slot1 = Object.Instantiate(slot0, slot0_1.container)
-		slot1.transform.localScale = slot0_1.activity:GetScale(slot0_1.id)
+	LoadAnyAsync("ui/" .. slot2:GetResorceName(slot0_1.id) .. "_puzzle_whole", "", nil, function (slot0)
+		setParent(slot0, slot0_1.frame)
 
-		slot0_1:InitSculpture(slot1.transform)
+		slot0.transform.localScale = slot0_1.activity:GetScale(slot0_1.id)
 
-		slot0_1.puzzle = slot1
+		slot0_1:InitSculpture(slot0.transform)
+
+		slot0_1.puzzle = slot0
 
 		slot1_1()
-	end), true, true)
+	end)
 end
 
 slot0_0.InitSculpture = function(slot0_1, slot1_1)
@@ -204,9 +203,8 @@ slot0_0.UpdateRole = function(slot0_1, slot1_1, slot2_1, slot3_1, slot4_1)
 
 	slot0_1:ClearChar()
 
-	slot5 = PoolMgr.GetInstance()
-
-	slot5:GetSpineChar("takegift_" .. slot1_1, true, function (slot0)
+	slot5 = slot0_1._loader
+	slot0_1.requestChar = slot5:GetSpineChar("takegift_" .. slot1_1, true, function (slot0)
 		local slot1_2
 		slot0.transform:SetParent(slot0_1.roleImg.gameObject.transform.parent)
 
@@ -232,23 +230,24 @@ slot0_0.UpdateRole = function(slot0_1, slot1_1, slot2_1, slot3_1, slot4_1)
 			slot4_1()
 		end
 	end)
-
 	slot0_1.charName = slot1_1
 end
 
 slot0_0.ClearChar = function(slot0)
-	if slot0.charName and slot0.charGo then
-		if slot0.spineAnimUI then
-			slot0.spineAnimUI:SetActionCallBack(nil)
+	if slot0.charName and slot0.charGo and slot0.spineAnimUI then
+		slot0.spineAnimUI:SetActionCallBack(nil)
 
-			slot0.spineAnimUI = nil
-		end
-
-		PoolMgr.GetInstance():ReturnSpineChar(slot0.charName, slot0.charGo)
-
-		slot0.charName = nil
-		slot0.charGo = nil
+		slot0.spineAnimUI = nil
 	end
+
+	if slot0.requestChar then
+		slot0._loader:CancelRequest(slot0.requestChar)
+
+		slot0.requestChar = nil
+	end
+
+	slot0.charName = nil
+	slot0.charGo = nil
 end
 
 slot0_0.RegisterEvent = function(slot0_1)

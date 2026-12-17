@@ -43,7 +43,6 @@ slot0_0.didEnter = function(slot0_1, slot1_1)
 	slot0_1._tf.name = slot1_1.uid
 
 	if slot1_1.id and slot1_1.id ~= 0 then
-		local slot2_1
 		if slot0_1.data and slot0_1.data.id == slot1_1.id then
 			return
 		end
@@ -53,26 +52,20 @@ slot0_0.didEnter = function(slot0_1, slot1_1)
 		slot0_1:HideContour()
 		slot0_1:ShowRarity(slot1_1)
 
-		slot2_1 = AuctionGameTools.GetRevealItemEffectName(slot1_1.id)
-		slot3 = PoolMgr.GetInstance()
+		slot3 = slot0_1:GetLoader()
+		slot0_1.request = slot3:GetPrefab(AuctionGameTools.GetRevealItemEffectName(slot1_1.id), "", true, function (slot0)
+			slot0_1.effectGo = slot0
 
-		slot3:GetPrefab(slot2_1, "", true, function (slot0)
-			if not IsNil(slot0_1._go) then
-				slot0_1.effectGo = slot0
+			setParent(slot0, slot0_1._tf)
+			setActive(slot0, true)
+			LoadSpriteAsync(pg.auction_collection[slot1_1.id].icon, "", function (slot0)
+				if not IsNil(slot0_1.uiIconImage) then
+					slot0_1.uiIconImage.sprite = slot0
 
-				setParent(slot0, slot0_1._tf)
-				setActive(slot0, true)
-				LoadSpriteAsync(pg.auction_collection[slot1_1.id].icon, function (slot0)
-					if not IsNil(slot0_1.uiIconImage) then
-						slot0_1.uiIconImage.sprite = slot0
-
-						setActive(slot0_1.uiIconImage, true)
-					end
-				end)
-				setActive(slot0_1._go, true)
-			else
-				PoolMgr.GetInstance():ReturnPrefab(slot2_1, "", slot0, true)
-			end
+					setActive(slot0_1.uiIconImage, true)
+				end
+			end)
+			setActive(slot0_1._go, true)
 		end)
 	else
 		setActive(slot0_1.uiPosGo, false)
@@ -140,7 +133,7 @@ slot0_0.ShowRarity = function(slot0_1, slot1)
 	if slot1.showContour then
 		setActive(slot0_1.uiRarityImage, true)
 		setActive(slot0_1.uiRarityContourImage, false)
-		LoadSpriteAtlasAsync("ui/auctiongameui_atlas", string.format("main_cell_item_rarity_%s", slot1.rarity), function (slot0)
+		LoadSpriteAsync("ui/auctiongameui_atlas", string.format("main_cell_item_rarity_%s", slot1.rarity), function (slot0)
 			if not IsNil(slot0_1.uiRarityImage) then
 				slot0_1.uiRarityImage.sprite = slot0
 			end
@@ -148,14 +141,14 @@ slot0_0.ShowRarity = function(slot0_1, slot1)
 	else
 		setActive(slot0_1.uiRarityImage, false)
 		setActive(slot0_1.uiRarityContourImage, true)
-		LoadSpriteAtlasAsync("ui/auctiongameui_atlas", string.format("main_cell_item_contour_rarity_%s", slot1.rarity), function (slot0)
+		LoadSpriteAsync("ui/auctiongameui_atlas", string.format("main_cell_item_contour_rarity_%s", slot1.rarity), function (slot0)
 			if not IsNil(slot0_1.uiRarityContourImage) then
 				slot0_1.uiRarityContourImage.sprite = slot0
 			end
 		end)
 	end
 
-	LoadSpriteAtlasAsync("ui/auctiongameui_atlas", string.format("main_cell_item_frame_rarity_%s", slot1.rarity), function (slot0)
+	LoadSpriteAsync("ui/auctiongameui_atlas", string.format("main_cell_item_frame_rarity_%s", slot1.rarity), function (slot0)
 		if not IsNil(slot0_1.uiRarityFrameImage) then
 			slot0_1.uiRarityFrameImage.sprite = slot0
 		end
@@ -178,8 +171,10 @@ end
 slot0_0.willExit = function(slot0)
 	slot0:detach()
 
-	if slot0.effectGo then
-		PoolMgr.GetInstance():ReturnPrefab(AuctionGameTools.GetRevealItemEffectName(slot0.data.id), "", slot0.effectGo, true)
+	if slot0.request then
+		slot0:GetLoader():CancelRequest(slot0.request)
+
+		slot0.request = nil
 	end
 
 	Object.Destroy(slot0._go)

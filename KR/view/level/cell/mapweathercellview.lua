@@ -12,7 +12,7 @@ slot0_0.GetOrder = function(slot0)
 end
 
 slot0_0.Update = function(slot0_1, slot1)
-	local slot8, slot9
+	local slot8, slot10
 	if IsNil(slot0_1.go) then
 		local slot6_1
 		slot6_1 = "_"
@@ -26,28 +26,23 @@ slot0_0.Update = function(slot0_1, slot1)
 			slot8 = pg.weather_data_template[slot6_1].icon
 
 			if slot8 and #slot8 > 0 then
-				slot9 = slot0_1:GetLoader()
-
-				slot9:GetPrefab("ui/" .. slot8, slot8, function (slot0)
+				slot10 = slot0_1:GetLoader()
+				slot0_1.weatherPrefabs[slot6_1] = slot10:GetPrefab("ui/" .. slot8, slot8, true, function (slot0)
 					setParent(slot0, slot0_1.tf)
 					setActive(slot0, true)
 					slot0_1:OnLoadedPrefab(slot0, slot6_1)
-				end, "Weather" .. slot6_1)
-			elseif IsUnityEditor then
-				slot9 = GameObject("weatherID_" .. slot6_1)
-
-				slot0_1:GetLoader():RegisterLoaded("Weather" .. slot6_1, slot9)
-				setParent(slot9, slot0_1.tf)
-				setActive(slot9, true)
+				end)
 			end
 		end
 	end
 
 	for slot5, slot6 in pairs(slot0_1.weatherPrefabs) do
 		if not table.contains(slot1, slot5) then
-			slot0_1:GetLoader():ClearRequest("Weather" .. slot5)
-
 			slot0_1.weatherPrefabs[slot5] = nil
+
+			if isa(slot6, RequestPackage) then
+				slot0_1:GetLoader():CancelRequest(slot6)
+			end
 		end
 	end
 end

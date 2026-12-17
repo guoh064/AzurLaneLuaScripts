@@ -699,7 +699,7 @@ slot0_0.initSort = function(slot0_1)
 		slot6 = slot6 or cloneTplTo(slot0_1.sortTpl, slot0_1.sortContain)
 
 		setActive(slot6, true)
-		setImageSprite(findTF(slot6, "Image"), GetSpriteFromAtlas("ui/equipmentui_atlas", slot5_1.spr), true)
+		setImageSprite(findTF(slot6, "Image"), LoadSprite("ui/equipmentui_atlas", slot5_1.spr), true)
 		onToggle(slot0_1, slot6, function (slot0)
 			if slot0 then
 				if slot0_1.page == slot2_0 then
@@ -934,7 +934,7 @@ slot0_0.filterEquipment = function(slot0_1)
 		return
 	end
 
-	GetSpriteFromAtlasAsync("ui/share/index_atlas", slot0_1:isDefaultStatus() and "shaixuan_off" or "shaixuan_on", function (slot0)
+	LoadSpriteAsync("ui/share/index_atlas", slot0_1:isDefaultStatus() and "shaixuan_off" or "shaixuan_on", function (slot0)
 		setImageSprite(slot0_1.indexBtn, slot0, true)
 	end)
 
@@ -988,7 +988,7 @@ slot0_0.filterEquipment = function(slot0_1)
 
 	slot0_1:updateSelected()
 	slot0_1:updateEquipmentCount()
-	setImageSprite(slot0_1.sortBtn:Find("Image"), GetSpriteFromAtlas("ui/equipmentui_atlas", slot5.spr), true)
+	setImageSprite(slot0_1.sortBtn:Find("Image"), LoadSprite("ui/equipmentui_atlas", slot5.spr), true)
 	setActive(slot0_1.sortImgAsc, slot0_1.asc)
 	setActive(slot0_1.sortImgDec, not slot0_1.asc)
 	slot0_1:updateCapacity()
@@ -1051,7 +1051,7 @@ slot0_0.filterSpWeapon = function(slot0_1)
 		assert(false, "不是特殊兵装分页")
 	end
 
-	GetSpriteFromAtlasAsync("ui/share/index_atlas", slot0_1:isDefaultSpWeaponIndexData() and "shaixuan_off" or "shaixuan_on", function (slot0)
+	LoadSpriteAsync("ui/share/index_atlas", slot0_1:isDefaultSpWeaponIndexData() and "shaixuan_off" or "shaixuan_on", function (slot0)
 		setImageSprite(slot0_1.indexBtn, slot0, true)
 	end)
 
@@ -1087,7 +1087,7 @@ slot0_0.filterSpWeapon = function(slot0_1)
 
 	slot0_1:updateSelected()
 	slot0_1:updateEquipmentCount()
-	setImageSprite(slot0_1.sortBtn:Find("Image"), GetSpriteFromAtlas("ui/equipmentui_atlas", slot6.spr), true)
+	setImageSprite(slot0_1.sortBtn:Find("Image"), LoadSprite("ui/equipmentui_atlas", slot6.spr), true)
 	setActive(slot0_1.sortImgAsc, slot0_1.asc)
 	setActive(slot0_1.sortImgDec, not slot0_1.asc)
 	slot0_1:UpdateSpweaponCapacity()

@@ -28,7 +28,7 @@ slot0.OnShow = function(slot0_1, slot1_1)
 	slot0_1.nameTxt.text = slot2.name
 	slot0_1.descTxt.text = slot2.desc
 
-	LoadImageSpriteAtlasAsync("island/IslandMapIcon/" .. slot1_1, "", slot0_1.iconTr)
+	LoadImageSpriteAsync("island/IslandMapIcon/" .. slot1_1, "", slot0_1.iconTr)
 	onButton(slot0_1, slot0_1.goBtn, function ()
 		slot0_1:GoMap(slot1_1)
 	end, SFX_PANEL)

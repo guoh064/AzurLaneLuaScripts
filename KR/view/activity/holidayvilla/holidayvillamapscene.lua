@@ -564,7 +564,7 @@ slot0_0.SetTaskBar = function(slot0_1)
 end
 
 slot0_0.ShowSiteDescPage = function(slot0_1, slot1, slot2, slot3_1)
-	local slot4, slot5, slot6
+	local slot4, slot5, slot6, slot7
 	setActive(slot0_1.siteDescPage, true)
 
 	slot4 = pg.UIMgr.GetInstance()
@@ -583,9 +583,9 @@ slot0_0.ShowSiteDescPage = function(slot0_1, slot1, slot2, slot3_1)
 
 	setText(slot5:Find("panel/desc"), slot1.jumpto[2][1])
 
-	slot6 = slot0_1.siteDescPage
+	slot7 = slot0_1.siteDescPage
 
-	LoadImageSpriteAsync(slot1.jumpto[3][1], slot6:Find("panel/picBg/mask/picture"))
+	LoadImageSpriteAsync(slot1.jumpto[3][1], "", slot7:Find("panel/picBg/mask/picture"))
 
 	slot6 = slot0_1.siteDescPage
 

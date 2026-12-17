@@ -39,7 +39,7 @@ slot0.Update = function(slot0_1, slot1)
 	slot0_1.desc.text = HXSet.hxLan(slot1:getConfig("describe"))
 	slot0_1.comfortable.text = "+" .. slot1:getConfig("comfortable")
 
-	GetSpriteFromAtlasAsync("furnitureicon/" .. slot1:getConfig("icon"), "", function (slot0)
+	LoadSpriteAsync("furnitureicon/" .. slot1:getConfig("icon"), "", function (slot0)
 		if IsNil(slot0_1.icon) then
 			return
 		end

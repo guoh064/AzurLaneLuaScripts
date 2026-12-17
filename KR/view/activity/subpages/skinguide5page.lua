@@ -82,7 +82,7 @@ slot0.OnDataSetting = function(slot0_1)
 				slot0_1:selectItem(slot4_1)
 			end, SFX_CONFIRM)
 
-			GetComponent(slot7, typeof(Image)).sprite = GetSpriteFromAtlas(slot3_0, "item_" .. slot6)
+			GetComponent(slot7, typeof(Image)).sprite = LoadSprite(slot3_0, "item_" .. slot6)
 			slot9 = tf(Instantiate(slot0_1.iconTpl))
 
 			setParent(slot9, slot0_1.iconContent)
@@ -151,16 +151,16 @@ slot0.selectItem = function(slot0, slot1)
 	setActive(slot0.paintGot, slot5)
 
 	slot6 = GetComponent(findTF(slot0.paint, "show"), typeof(Image))
-	slot6.sprite = GetSpriteFromAtlas(slot3_0, "bg_" .. slot0.skinDatas[slot1].name)
+	slot6.sprite = LoadSprite(slot3_0, "bg_" .. slot0.skinDatas[slot1].name)
 
 	slot6:SetNativeSize()
 
 	slot7 = GetComponent(findTF(slot0.paint, "temp"), typeof(Image))
 
 	if slot0.selectIndex then
-		slot7.sprite = GetSpriteFromAtlas(slot3_0, "bg_" .. slot0.skinDatas[slot0.selectIndex].name)
+		slot7.sprite = LoadSprite(slot3_0, "bg_" .. slot0.skinDatas[slot0.selectIndex].name)
 	else
-		slot7.sprite = GetSpriteFromAtlas(slot3_0, "bg_" .. slot0.skinDatas[slot1].name)
+		slot7.sprite = LoadSprite(slot3_0, "bg_" .. slot0.skinDatas[slot1].name)
 	end
 
 	slot7:SetNativeSize()

@@ -206,6 +206,7 @@ SCENE = {
 	SENRANKAGURA_BACKHILL = "SENRANKAGURA_BACKHILL",
 	AMUSEMENT_PARK = "amusement park",
 	ACT_BOSS_BATTLE = "act boss battle",
+	MANUALS = "MANUALS",
 	NEW_SERVER_CARNIVAL = "new server carnival",
 	CARD_PAIRS = "card pairs",
 	DOA2_MEDAL_COLLECTION_SCENE = "scene doa2 medal collection",
@@ -1473,6 +1474,11 @@ end
 slot0_0[SCENE.REVERSE_PACMAN_HOME] = function (slot0, slot1)
 	slot0.mediator = ReversePacmanHomeMediator
 	slot0.viewComponent = ReversePacmanHomeScene
+end
+
+slot0_0[SCENE.MANUALS] = function (slot0, slot1)
+	slot0.mediator = ManualsMediator
+	slot0.viewComponent = ManualsScene
 end
 
 SCENE.SetSceneInfo = function(slot0, slot1)

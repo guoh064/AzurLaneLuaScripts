@@ -200,7 +200,7 @@ slot0_0.movePaint = function(slot0, slot1_1)
 end
 
 slot0_0.loadShowPaint = function(slot0_1, slot1, slot2, slot3_1)
-	local slot4, slot5, slot6, slot7, slot8
+	local slot4, slot5, slot6, slot7, slot8, slot9
 	slot0_1.loading = true
 	slot0_1.flagShip = Ship.New({
 		configId = slot1,
@@ -247,8 +247,13 @@ slot0_0.loadShowPaint = function(slot0_1, slot1, slot2, slot3_1)
 		end
 
 		slot8 = slot4:getPainting()
+		slot9 = slot0_1._loader
 
-		LoadPaintingPrefabAsync(slot0_1.paintTf, slot8, slot8, "mainNormal", function (slot0)
+		slot9:GetPaintingPrefab({
+			slot0_1.paintTf,
+			slot8,
+			"mainNormal"
+		}, true, function (slot0)
 			local slot1
 			slot0_1.loading = false
 			slot1 = findTF(slot0, "shop_hx")
@@ -288,8 +293,13 @@ slot0_0.loadShowPaint = function(slot0_1, slot1, slot2, slot3_1)
 		end
 
 		slot8 = slot4:getPainting()
+		slot9 = slot0_1._loader
 
-		LoadPaintingPrefabAsync(slot0_1.paintTf, slot8, slot8, "mainNormal", function ()
+		slot9:GetPaintingPrefab({
+			slot0_1.paintTf,
+			slot8,
+			"mainNormal"
+		}, true, function ()
 			slot0_1.loading = false
 		end)
 	end

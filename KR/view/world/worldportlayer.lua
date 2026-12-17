@@ -69,6 +69,9 @@ slot0_0.init = function(slot0_1)
 	GetImageSpriteFromAtlasAsync(slot1:getIcon(), "", slot0_1.rtNShopRes:Find("icon/Image"), false)
 	setText(slot0_1.rtNShopRes:Find("icon/name"), slot1:getName())
 
+	slot0_1.btnPurchase = slot0_1.rtNShop:Find("frame/content/purchase/btnPurchase")
+	slot0_1.btnCancel = slot0_1.rtNShop:Find("frame/content/purchase/mode/btnCancel")
+	slot0_1.shopPurchase = WorldShopPurchase.New(slot0_1, slot0_1.rtNShop:Find("frame/content/purchase"))
 	slot0_1.rtTop = slot0_1.rtBlurPanel:Find("adapt/top")
 	slot0_1.btnBack = slot0_1.rtTop:Find("title/back_button")
 	slot0_1.rtTopTitle = slot0_1.rtTop:Find("title")
@@ -91,9 +94,9 @@ slot0_0.init = function(slot0_1)
 	slot0_1.btnOperation = slot0_1.rtTopBottom:Find("btn/operation")
 	slot0_1.btnSupply = slot0_1.rtTopBottom:Find("btn/supply")
 	slot0_1.btnDockyard = slot0_1.rtTopBottom:Find("btn/dockyard")
-	slot0_1.resPanel = WorldResource.New()
+	slot0_1.resPanel = WorldResource.New(slot0_1.rtTop:Find("title/resources"), slot0_1.event)
 
-	slot0_1.resPanel._tf:SetParent(slot0_1.rtTop:Find("title/resources"), false)
+	slot0_1.resPanel:ExecuteAction("Show")
 
 	slot0_1.rtTaskWindow = slot0_1._tf:Find("task_window")
 	slot0_1.wsTasks = {}
@@ -139,6 +142,10 @@ slot0_0.didEnter = function(slot0_1)
 	onButton(slot0_1, slot0_1.btnDockyard, function ()
 		slot0_1:emit(WorldPortMediator.OnOpenBay)
 	end, SFX_PANEL)
+	onButton(slot0_1, slot0_1.btnPurchase, function ()
+		slot0_1.shopPurchase:setShop(slot0_1.nGoodsPortDic[slot0_1.nShopPortId])
+		slot0_1.shopPurchase:Switch()
+	end)
 	slot0_1:UpdatePainting(slot0_1:GetPaintingInfo())
 	slot0_1:UpdateTaskTip()
 	slot0_1:UpdateCDTip()
@@ -152,6 +159,10 @@ slot0_0.didEnter = function(slot0_1)
 
 	slot0_1:SetPage(slot0_1.contextData.page or WorldPortLayer.PageMain)
 	slot0_1:EaseInUI()
+end
+
+slot0_0.updateShopGoodList = function(slot0)
+	slot0:UpdateNShopGoods(slot0.nShopPortId or slot0.port.id)
 end
 
 slot0_0.onBackPressed = function(slot0)
@@ -183,7 +194,7 @@ slot0_0.willExit = function(slot0)
 
 	slot0.port = nil
 
-	slot0.resPanel:exit()
+	slot0.resPanel:Destroy()
 
 	slot0.resPanel = nil
 
@@ -215,7 +226,11 @@ end
 slot0_0.UpdatePainting = function(slot0, slot1, slot2)
 	slot0.paintingName = slot1
 
-	setPaintingPrefab(slot0.rtPainting, slot1, "chuanwu")
+	slot0._loader:GetPaintingPrefab({
+		slot0.rtPainting,
+		slot1,
+		"chuanwu"
+	}, false, nil)
 
 	if slot2 then
 		slot0:AddGlitchArtEffectForPating(slot0.rtPainting)
@@ -229,7 +244,7 @@ slot0_0.AddGlitchArtEffectForPating = function(slot0, slot1)
 end
 
 slot0_0.RecyclePainting = function(slot0, slot1)
-	local slot4
+	local slot3, slot4
 	if slot1:Find("fitter").childCount > 0 then
 		for slot6, slot7 in ipairs(slot1:GetComponentsInChildren(typeof(Image)):ToTable()) do
 			slot8 = Color.white
@@ -245,7 +260,7 @@ slot0_0.RecyclePainting = function(slot0, slot1)
 
 		slot3 = slot1:Find("fitter"):GetChild(0)
 
-		retPaintingPrefab(slot1, slot3.name)
+		slot0._loader:RemoveInst(slot1)
 
 		slot4 = slot3:Find("temp_mask")
 
@@ -394,7 +409,7 @@ end
 slot0_0.SetPlayer = function(slot0, slot1)
 	slot0.player = slot1
 
-	slot0.resPanel:setPlayer(slot1)
+	slot0.resPanel:ActionInvoke("setPlayer", slot1)
 end
 
 slot0_0.SetAtlas = function(slot0, slot1)
@@ -518,6 +533,10 @@ slot0_0.OnUpdateNGoods = function(slot0, slot1, slot2, slot3, slot4)
 		setText(slot6:Find("count_contain/count"), slot5:GetPurchasableCnt() .. "/" .. slot5:GetLimitGoodCount())
 		setActive(slot6:Find("mask"), not slot5:canPurchase())
 		setActive(slot6:Find("new"), false)
+
+		if slot0.shopPurchase:IsOn() then
+			slot0.shopPurchase:Switch()
+		end
 	else
 		slot0:SetPageDirty(slot0_0.PageNShop)
 	end
@@ -556,6 +575,10 @@ end
 slot0_0.UpdatePage = function(slot0)
 	local slot1
 	slot1 = slot0.page
+
+	if slot0.shopPurchase and slot0.shopPurchase:IsOn() and slot1 ~= slot0_0.PageNShop then
+		slot0.shopPurchase:Switch()
+	end
 
 	slot0:DisplayTopUI(slot1)
 	setActive(slot0.rtTasks, slot1 == slot0_0.PageTask)
@@ -703,6 +726,8 @@ slot0_0.UpdateNShopPorts = function(slot0_1)
 				slot0_1.atlas:UpdatePortMarkNShop(slot6_1, false)
 				slot0_1:UpdateNShopTip()
 				slot0_1:UpdateNShopGoods(slot6_1)
+				slot0_1.shopPurchase:setShop(slot0_1.nGoodsPortDic[slot0_1.nShopPortId])
+				slot0_1.shopPurchase:Reset()
 			end
 		end, SFX_PANEL)
 		triggerToggle(slot7_1, slot6_1 == slot0_1.port.id)
@@ -741,37 +766,66 @@ slot0_0.UpdateNShopGoods = function(slot0_1, slot1)
 
 			slot4 = slot2:Find("container")
 
-			UIItemList.StaticAlign(slot4, slot4:Find("item_tpl"), #slot4_1[slot3_2], function (slot0, slot1, slot2)
-				local slot4, slot5
+			UIItemList.StaticAlign(slot4, slot4:Find("item_tpl"), #slot4_1[slot3_2], function (slot0, slot1, slot2_3)
+				local slot4, slot5, slot6
 				slot1 = slot1 + 1
 
 				if slot0 == UIItemList.EventUpdate then
 					local slot3_3
 					slot3_3 = slot4_1[slot3_2][slot1]
-					slot0_1.rtNGoodsDic[slot3_3.id] = slot2
+					slot0_1.rtNGoodsDic[slot3_3.id] = slot2_3
 					slot4 = slot3_3:getDropInfo()
 
-					updateDrop(slot2:Find("IconTpl"), slot4)
-					setText(slot2:Find("name_mask/name"), shortenString(slot4:getConfig("name"), 6))
+					updateDrop(slot2_3:Find("IconTpl"), slot4)
+					setText(slot2_3:Find("name_mask/name"), shortenString(slot4:getConfig("name"), 6))
 
 					slot5 = slot3_3:GetPriceInfo()
 
-					GetImageSpriteFromAtlasAsync(slot5:getIcon(), "", slot2:Find("consume/contain/icon"), false)
-					setText(slot2:Find("consume/contain/Text"), slot5.count)
-					setText(slot2:Find("count_contain/count"), slot3_3:GetPurchasableCnt() .. "/" .. slot3_3:GetLimitGoodCount())
-					setText(slot2:Find("count_contain/label"), i18n("activity_shop_exchange_count"))
-					setText(slot2:Find("mask/tag/sellout_tag"), i18n("word_sell_out"))
-					setActive(slot2:Find("mask"), not slot3_3:canPurchase())
-					setText(slot2:Find("lock/Image/Text"), i18n("word_sell_lock"))
-					setActive(slot2:Find("lock"), slot2_1 < slot3_2)
-					setActive(slot2:Find("new"), slot3_3.buyCount == 0 and slot3_1 < slot3_2 and slot3_2 <= slot2_1)
-					onButton(slot0_1, slot2, function ()
+					GetImageSpriteFromAtlasAsync(slot5:getIcon(), "", slot2_3:Find("consume/contain/icon"), false)
+					setText(slot2_3:Find("consume/contain/Text"), slot5.count)
+					setText(slot2_3:Find("count_contain/count"), slot3_3:GetPurchasableCnt() .. "/" .. slot3_3:GetLimitGoodCount())
+					setText(slot2_3:Find("count_contain/label"), i18n("activity_shop_exchange_count"))
+					setText(slot2_3:Find("mask/tag/sellout_tag"), i18n("word_sell_out"))
+					setActive(slot2_3:Find("mask"), not slot3_3:canPurchase())
+					setText(slot2_3:Find("lock/Image/Text"), i18n("word_sell_lock"))
+					setActive(slot2_3:Find("lock"), slot2_1 < slot3_2)
+					setActive(slot2_3:Find("new"), slot3_3.buyCount == 0 and slot3_1 < slot3_2 and slot3_2 <= slot2_1)
+
+					slot6 = slot0_1.shopPurchase:isInShoppingCart(slot3_3.id)
+
+					setActive(slot2_3:Find("select"), slot3_2 <= slot2_1 and slot0_1.shopPurchase:IsOn())
+					setActive(slot2_3:Find("select/on"), slot6)
+					onButton(slot0_1, slot2_3, function ()
 						local slot0
+						if slot0_1.shopPurchase:IsOn() then
+							slot0_1.shopPurchase:updateShoppingCart(slot3_3, function ()
+								local slot0
+								slot0 = slot0_1.shopPurchase:isInShoppingCart(slot3_3.id)
+
+								setActive(slot2_3:Find("select/on"), slot0)
+
+								if slot0 then
+									setText(slot2_3:Find("count_contain/count"), string.format("%d/%d", slot0_1.shopPurchase:getGoodBuyCount(slot3_3.id), slot3_3:GetPurchasableCnt()))
+									setText(slot2_3:Find("count_contain/label"), i18n("world_shop_purchase_count"))
+								else
+									setText(slot2_3:Find("count_contain/count"), slot3_3:GetPurchasableCnt() .. "/" .. slot3_3:GetLimitGoodCount())
+									setText(slot2_3:Find("count_contain/label"), i18n("activity_shop_exchange_count"))
+								end
+							end)
+
+							return
+						end
+
 						slot0 = slot3_3:GetLimitGoodCount() > 1 and slot0_1.multiWindow
 						slot0 = slot0 or slot0_1.singleWindow
 
 						slot0:ExecuteAction("Open", slot3_3, function (slot0, slot1)
-							slot0_1:emit(WorldPortMediator.OnBuyNShopGoods, slot0, slot1)
+							slot0_1:emit(WorldPortMediator.OnBuyNShopGoods, {
+								[slot0.id] = {
+									vo = slot0,
+									buyCount = slot1
+								}
+							})
 						end)
 					end, SFX_PANEL)
 				end

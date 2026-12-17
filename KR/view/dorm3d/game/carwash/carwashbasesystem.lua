@@ -25,7 +25,7 @@ slot0.WrapContext = function(slot0, slot1_1)
 			return slot1_1.contextData
 		end,
 		GetLoader = function ()
-			return slot1_1.loader
+			return slot1_1._loader
 		end,
 		GetHxHelper = function ()
 			return slot1_1.hxHelper

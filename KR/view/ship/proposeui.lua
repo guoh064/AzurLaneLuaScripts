@@ -176,7 +176,7 @@ slot0_0.doPlay = function(slot0)
 end
 
 slot0_0.doMain = function(slot0_1)
-	local slot1_1, slot2_1
+	local slot1_1
 	onButton(slot0_1, slot0_1.skipBtn, function ()
 		slot0_1:closeView()
 	end, SFX_CANCEL)
@@ -196,17 +196,10 @@ slot0_0.doMain = function(slot0_1)
 	end, SFX_CANCEL)
 
 	slot1_1 = slot0_1.shipVO:getConfigTable().nationality
-	slot2_1 = "Propose" .. Nation.Nation2Side(slot1_1) .. "UI"
 	slot0_1.bgName = Nation.Nation2BG(slot1_1) or Nation.Nation2BG(0)
 
-	PoolMgr.GetInstance():GetUI(slot2_1, true, function (slot0)
+	slot0_1._loader:GetPrefab("ui/" .. ("Propose" .. Nation.Nation2Side(slot1_1) .. "UI"), "", true, function (slot0)
 		local slot1, slot2, slot3, slot4, slot7, slot8, slot5_2, slot6_2
-		if slot0_1.exited then
-			PoolMgr.GetInstance():ReturnUI(slot2_1, slot0)
-
-			return
-		end
-
 		slot0_1.window = tf(slot0)
 
 		setParent(tf(slot0), slot0_1._tf:Find("window"))
@@ -452,7 +445,6 @@ slot0_0.onBackPressed = function(slot0)
 end
 
 slot0_0.willExit = function(slot0)
-	local slot1
 	if slot0._currentVoice then
 		slot0._currentVoice:PlaybackStop()
 	end
@@ -462,17 +454,14 @@ slot0_0.willExit = function(slot0)
 	pg.BgmMgr.GetInstance():ContinuePlay()
 
 	if not IsNil(slot0.actorPainting) then
-		slot1 = tf(slot0.actorPainting)
-
-		if slot1:Find("temp_mask") then
-			Destroy(slot1:Find("temp_mask"))
-		end
-
-		slot1:GetComponent(typeof(Image)).material = nil
-
-		PoolMgr.GetInstance():ReturnPainting(slot0.paintingName, slot0.actorPainting)
-
+		tf(slot0.actorPainting):GetComponent(typeof(Image)).material = nil
 		slot0.actorPainting = nil
+	end
+
+	if slot0.actorRequest then
+		slot0._loader:CancelRequest(slot0.actorRequest)
+
+		slot0.actorRequest = nil
 	end
 
 	if slot0.delayTId then
@@ -629,8 +618,7 @@ slot0_0.stampWindow = function(slot0_1)
 	local slot5, slot1_1, slot2_1
 	slot0_1.proposeEndFlag = true
 
-	slot0_1:loadChar(nil, nil, function ()
-	end)
+	slot0_1:loadChar()
 	setActive(slot0_1.window, true)
 	setActive(slot0_1.button, false)
 	setActive(slot0_1.giftButton, false)
@@ -679,38 +667,30 @@ slot0_0.stampWindow = function(slot0_1)
 end
 
 slot0_0.showProposePanel = function(slot0_1)
-	local slot1, slot2
+	local slot1
 	slot1 = {}
 	slot0_1.proposeSkin = ShipGroup.getProposeSkin(slot0_1.shipGroupID)
 
-	if slot0_1.proposeSkin and slot0_1.actorPainting then
-		slot2 = tf(slot0_1.actorPainting)
-
-		if slot2:Find("temp_mask") then
-			Destroy(slot2:Find("temp_mask"))
+	if slot0_1.proposeSkin then
+		if slot0_1.actorPainting then
+			tf(slot0_1.actorPainting):GetComponent(typeof(Image)).material = nil
+			slot0_1.actorPainting = nil
 		end
 
-		slot2:GetComponent(typeof(Image)).material = nil
+		if slot0_1.actorRequest then
+			slot0_1._loader:CancelRequest(slot0_1.actorRequest)
 
-		PoolMgr.GetInstance():ReturnPainting(slot0_1.paintingName, slot0_1.actorPainting)
-
-		slot0_1.actorPainting = nil
+			slot0_1.actorRequest = nil
+		end
 	end
 
 	if not slot0_1.proposePanel then
 		table.insert(slot1, function (slot0_2)
-			local slot2, slot1_2
-			slot1_2 = "ProposeRingUI"
-			slot2 = PoolMgr.GetInstance()
+			local slot2
+			slot2 = slot0_1._loader
 
-			slot2:GetUI(slot1_2, true, function (slot0)
-				local slot1, slot2, slot5, slot4_3
-				if slot0_1.exited then
-					PoolMgr.GetInstance():ReturnUI(slot1_2, slot0)
-
-					return
-				end
-
+			slot2:GetPrefab("ui/" .. "ProposeRingUI", "", true, function (slot0)
+				local slot1, slot2, slot4, slot5
 				slot0_1.proposePanel = tf(slot0)
 
 				setParent(tf(slot0), slot0_1._tf:Find("contain"))
@@ -742,7 +722,7 @@ slot0_0.showProposePanel = function(slot0_1)
 
 				setText(slot0_1.ringTipTF:Find("Text"), i18n(slot0_1.proposeType == "imas" and "word_propose_tiara_tip" or "word_propose_ring_tip"))
 				setActive(slot0_1.ringTipTF:Find("finger"), false)
-				LoadImageSpriteAsync(slot0_1.bgName, slot0_1.storybg)
+				LoadImageSpriteAsync(slot0_1.bgName, "", slot0_1.storybg)
 
 				slot0_1.storybg.localScale = Vector3(1.2, 1.2, 1.2)
 				slot1 = slot0_1.weddingReview and slot0_1.reviewSkinID
@@ -758,21 +738,15 @@ slot0_0.showProposePanel = function(slot0_1)
 					end
 				end
 
-				slot4_3 = ({
+				slot4 = ({
 					default = "",
 					meta = "Meta_",
 					imas = "Imas_"
 				})[slot0_1.proposeType] .. "ProposeHand_" .. slot0_1.handId
-				slot0_1.handName = slot4_3
-				slot5 = PoolMgr.GetInstance()
+				slot0_1.handName = slot4
+				slot5 = slot0_1._loader
 
-				slot5:GetUI(slot4_3, true, function (slot0)
-					if slot0_1.exited then
-						PoolMgr.GetInstance():ReturnUI(slot4_3, slot0)
-
-						return
-					end
-
+				slot5:GetPrefab("ui/" .. slot4, "", true, function (slot0)
 					slot0_1.transHand = tf(slot0)
 
 					setActive(slot0_1.transHand, false)
@@ -1053,18 +1027,11 @@ slot0_0.showStoryUI = function(slot0_1, slot1_1)
 
 	if not slot0_1.storyTF then
 		table.insert(slot2, function (slot0_2)
-			local slot2, slot1_2
-			slot1_2 = "ProposeStoryUI"
-			slot2 = PoolMgr.GetInstance()
+			local slot2
+			slot2 = slot0_1._loader
 
-			slot2:GetUI(slot1_2, true, function (slot0)
+			slot2:GetPrefab("ui/" .. "ProposeStoryUI", "", true, function (slot0)
 				local slot2, slot3
-				if slot0_1.exited then
-					PoolMgr.GetInstance():ReturnUI(slot1_2, slot0)
-
-					return
-				end
-
 				slot0_1.storyTF = tf(slot0)
 				slot3 = slot0_1._tf
 
@@ -1187,15 +1154,15 @@ slot0_0.TypeWriter = function(slot0_1)
 	end
 end
 
-slot0_0.loadChar = function(slot0_1, slot1_1, slot2_1, slot3_1)
+slot0_0.loadChar = function(slot0_1, slot1, slot2_1, slot3_1)
 	local slot4
-	slot1_1 = slot1_1 or slot0_1._paintingTF
+	slot0_1.loadedPaintingTF = slot1 or slot0_1._paintingTF
 	slot2_1 = slot2_1 or "wedding"
 	slot4 = {}
 
-	if not slot0_1.actorPainting then
+	if not slot0_1.actorRequest then
 		table.insert(slot4, function (slot0_2)
-			local slot1, slot2
+			local slot1, slot3
 			if slot0_1.reviewSkinID then
 				slot0_1.paintingName = pg.ship_skin_template[slot0_1.reviewSkinID].painting
 			elseif slot0_1.proposeSkin then
@@ -1210,9 +1177,8 @@ slot0_0.loadChar = function(slot0_1, slot1_1, slot2_1, slot3_1)
 				slot1 = slot1 .. "_n"
 			end
 
-			slot2 = PoolMgr.GetInstance()
-
-			slot2:GetPainting(slot1, true, function (slot0)
+			slot3 = slot0_1._loader
+			slot0_1.actorRequest = slot3:GetPainting(slot1, true, function (slot0)
 				local slot1
 				slot1 = findTF(slot0, "Touch")
 
@@ -1230,21 +1196,25 @@ slot0_0.loadChar = function(slot0_1, slot1_1, slot2_1, slot3_1)
 				slot0_1:createLive2D(slot0_1.paintingName)
 			end
 		end)
+	elseif not slot0_1.actorPainting then
+		return
 	end
 
 	seriesAsync(slot4, function ()
 		local slot0, slot1
-		if not IsNil(slot1_1) then
-			slot0 = findTF(slot1_1, "fitter")
-
-			assert(slot0, "请添加子物体fitter")
-
-			slot1 = GetOrAddComponent(slot0, "PaintingScaler")
-			slot1.FrameName = slot2_1
-			slot1.Tween = 1
-
-			setParent(slot0_1.actorPainting, slot0)
+		if slot0_1.exited then
+			return
 		end
+
+		slot0 = findTF(slot0_1.loadedPaintingTF, "fitter")
+
+		assert(slot0, "请添加子物体fitter")
+
+		slot1 = GetOrAddComponent(slot0, "PaintingScaler")
+		slot1.FrameName = slot2_1
+		slot1.Tween = 1
+
+		setParent(slot0_1.actorPainting, slot0)
 
 		if slot3_1 then
 			slot3_1()
@@ -1372,7 +1342,7 @@ slot0_0.initChangeNamePanel = function(slot0_1)
 		local slot0
 		slot0 = getInputText(findTF(slot0_1._renamePanel, "frame/name_field"))
 
-		pg.PushNotificationMgr.GetInstance():setSwitchShipName(slot0_1._renameToggle.isOn)
+		SettingsConst.SetConfigSettingsActivate(SettingsConst.DisplayCustomShipName, slot0_1._renameToggle.isOn)
 		slot0_1:emit(ProposeMediator.RENAME_SHIP, slot0_1.shipVO.id, slot0)
 	end, SFX_CONFIRM)
 	onButton(slot0_1, slot0_1._renameRevert, function ()

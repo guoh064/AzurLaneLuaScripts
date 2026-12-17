@@ -1017,30 +1017,37 @@ slot0_0.getResource = function(slot0)
 end
 
 slot0_0.preload = function(slot0_1, slot1_1)
-	local slot2
+	local slot2, slot3
 	slot2 = {}
 
 	for slot6 = 0, 4 do
-		for slot10 = 0, 2 do
-			table.insert(slot2, slot6 .. "_" .. slot10)
+		local slot7_1
+		slot7_1 = 0
+
+		for slot10 = slot7_1, 2 do
+			local slot11_1
+			slot11_1 = table.insert
+
+			slot11_1(slot2, slot6 .. "_" .. slot10)
 		end
 	end
 
 	slot17_0 = {}
+	slot3 = 0
 
-	AssetBundleHelper.LoadManyAssets("ui/blackwhitegrid_atlas", slot2, nil, true, function (slot0)
-		for slot4 = 0, 4 do
-			slot17_0[slot4] = {}
+	for slot7_1 = 0, 4 do
+		slot17_0[slot7_1] = {}
 
-			for slot8 = 0, 2 do
-				slot17_0[slot4][slot8] = slot0[slot4 .. "_" .. slot8]
-			end
+		for slot11_1 = 0, 2 do
+			LoadAnyAsync("ui/blackwhitegrid_atlas", slot2[slot3 + 1], nil, function (slot0)
+				slot17_0[slot7_1][slot11_1] = slot0
+			end)
 		end
-	end, true)
+	end
 
 	slot0_1.bgSprite = nil
 
-	LoadSpriteAsync("clutter/blackwhite_bg", function (slot0)
+	LoadSpriteAsync("clutter/blackwhite_bg", "", function (slot0)
 		slot0_1.bgSprite = slot0
 
 		slot1_1()

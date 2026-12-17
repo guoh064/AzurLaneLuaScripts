@@ -300,7 +300,7 @@ slot0_0.initSort = function(slot0_1)
 		slot6 = slot6 or cloneTplTo(slot0_1.sortTpl, slot0_1.sortContain)
 
 		setActive(slot6, true)
-		setImageSprite(findTF(slot6, "Image"), GetSpriteFromAtlas("ui/equipmentui_atlas", slot5_1.spr), true)
+		setImageSprite(findTF(slot6, "Image"), LoadSprite("ui/equipmentui_atlas", slot5_1.spr), true)
 		onToggle(slot0_1, slot6, function (slot0)
 			if slot0 then
 				slot0_1.contextData.sortData = slot5_1
@@ -439,7 +439,7 @@ end
 
 slot0_0.filterEquipment = function(slot0_1)
 	local slot2_1
-	GetSpriteFromAtlasAsync("ui/share/index_atlas", slot0_1:isDefaultStatus() and "shaixuan_off" or "shaixuan_on", function (slot0)
+	LoadSpriteAsync("ui/share/index_atlas", slot0_1:isDefaultStatus() and "shaixuan_off" or "shaixuan_on", function (slot0)
 		setImageSprite(slot0_1.indexBtn, slot0, true)
 	end)
 
@@ -489,7 +489,7 @@ slot0_0.filterEquipment = function(slot0_1)
 		end
 	end)()
 	slot0_1:UpdateCraftCount()
-	setImageSprite(slot0_1.sortBtn:Find("Image"), GetSpriteFromAtlas("ui/equipmentui_atlas", slot2_1.spr), true)
+	setImageSprite(slot0_1.sortBtn:Find("Image"), LoadSprite("ui/equipmentui_atlas", slot2_1.spr), true)
 	setActive(slot0_1.sortImgAsc, slot0_1.asc)
 	setActive(slot0_1.sortImgDec, not slot0_1.asc)
 end

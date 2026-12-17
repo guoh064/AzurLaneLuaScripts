@@ -4,6 +4,7 @@ slot0.execute = function(slot0_1, slot1)
 	local slot4, slot2_1, slot3_1
 	slot2_1 = slot1:getBody()
 	slot3_1 = slot2_1.callback
+	getProxy(IslandProxy).isSwitchMaProcess = true
 	slot4 = pg.ConnectionMgr.GetInstance()
 
 	slot4:Send(21213, {
@@ -11,6 +12,8 @@ slot0.execute = function(slot0_1, slot1)
 		map_id = slot2_1.mapId
 	}, 21214, function (slot0)
 		local slot1, slot2
+		getProxy(IslandProxy).isSwitchMaProcess = false
+
 		if slot0.result == 0 then
 			slot1 = slot0_1:IsSelf(slot2_1.islandId)
 			slot2 = slot1 and getProxy(IslandProxy):GetIsland()

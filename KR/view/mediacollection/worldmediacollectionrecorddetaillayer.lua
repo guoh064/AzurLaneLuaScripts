@@ -26,9 +26,6 @@ slot0_0.OnInit = function(slot0_1)
 	slot0_1.recordItems = {}
 
 	setActive(tf(slot0_1.recordItemList):Find("Item"), false)
-
-	slot0_1.loader = AutoLoader.New()
-
 	setText(slot0_1._tf:Find("ItemRect/ProgressDesc"), i18n("world_collection_2"))
 end
 
@@ -68,7 +65,7 @@ slot0_0.OnUpdateRecordItem = function(slot0_1, slot1, slot2)
 
 		slot4:Find("normal/title"):GetComponent(typeof(Text)).text = slot3_1.name
 
-		slot0_1.loader:GetSpriteQuiet("memoryicon/" .. slot3_1.icon, "", slot4:Find("normal"))
+		slot0_1._loader:GetImageSprite("memoryicon/" .. slot3_1.icon, "", slot4:Find("normal"))
 		setText(slot4:Find("normal/id"), string.format("#%u", slot3_1.group_ID))
 	else
 		setActive(slot4:Find("normal"), false)

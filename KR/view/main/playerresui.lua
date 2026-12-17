@@ -16,6 +16,10 @@ slot0_0.DEFAULT_MODE = {
 	showType = slot0_0.TYPE_ALL
 }
 
+slot0_0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
 slot0_0.Ctor = function(slot0)
 	slot0_0.super.Ctor(slot0)
 	pg.DelegateInfo.New(slot0)
@@ -44,8 +48,7 @@ slot0_0.Load = function(slot0, slot1)
 	end
 
 	slot0.state = slot2_0
-
-	PoolMgr.GetInstance():GetUI("ResPanel", true, slot1)
+	slot0.requestUI = slot0:GetLoader():GetPrefab("ui/ResPanel", "", true, slot1)
 end
 
 slot0_0.Init = function(slot0_1, slot1)
@@ -301,7 +304,12 @@ slot0_0.Dispose = function(slot0)
 	pg.DelegateInfo.Dispose(slot0)
 	slot0:Disable()
 	pg.m02:removeMediator(slot0.__cname)
-	PoolMgr.GetInstance():ReturnUI("ResPanel", slot0._go)
+
+	if slot0.requestUI then
+		slot0:GetLoader():CancelRequest(slot0.requestUI)
+
+		slot0.requestUI = nil
+	end
 
 	slot0.state = slot1_0
 end

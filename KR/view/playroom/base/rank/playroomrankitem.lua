@@ -72,7 +72,7 @@ slot0_0.didEnter = function(slot0_1, slot1)
 		configId = slot3.display.icon
 	})
 
-	LoadSpriteAsync("qicon/" .. slot4:getPrefab(), function (slot0)
+	LoadSpriteAsync("qicon/" .. slot4:getPrefab(), "", function (slot0)
 		slot0_1.uiIcon.sprite = slot0
 	end)
 	GetImageSpriteFromAtlasAsync("Island/IslandCheaterTavernIcon/" .. PlayRoomTools.GetPtScoreIcon(PlayRoomTools.GetGameTypeID()), "", slot0_1.uiPtIcon)

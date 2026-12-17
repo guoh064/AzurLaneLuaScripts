@@ -47,12 +47,9 @@ slot0_0.Init = function(slot0)
 end
 
 slot0_0.loadPrefab = function(slot0, slot1, slot2_1)
-	local slot3
-	slot3 = ResourceMgr.Inst
-
-	slot3:getAssetAsync(slot1, "", function (slot0)
+	LoadAnyAsync(slot1, "", nil, function (slot0)
 		slot2_1(instantiate(slot0))
-	end, true, true)
+	end)
 end
 
 slot0_0.InitMainUI = function(slot0_1)
@@ -91,7 +88,7 @@ slot0_0.RefreshLevels = function(slot0_1)
 	slot0_1.levelList:make(function (slot0, slot1, slot2)
 		local slot4, slot5
 		if slot0 == UIItemList.EventUpdate then
-			slot2:Find("Text"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/minigameui/FushunAdventureGame_atlas", "level_" .. slot1 + 1)
+			slot2:Find("Text"):GetComponent(typeof(Image)).sprite = LoadSprite("ui/minigameui/FushunAdventureGame_atlas", "level_" .. slot1 + 1)
 			slot4 = slot1 >= slot0_1.gameData.usedtime + (slot0_1.gameData.count > 0 and 1 or 0)
 
 			setActive(slot2:Find("lock"), slot4)

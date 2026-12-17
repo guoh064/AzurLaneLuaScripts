@@ -13,24 +13,28 @@ slot0_0.Ctor = function(slot0, slot1, slot2)
 end
 
 slot0_0.UpdateGO = function(slot0_1, slot1, slot2)
-	local slot3, slot4
-	slot3 = slot0_1:GetLoader():GetRequestPackage("main")
-
-	if slot3 and slot3.name == slot0_1.assetName then
+	local slot3
+	if slot0_1.request and slot0_1.requestName == slot0_1.assetName then
 		return
 	end
 
-	slot4 = slot0_1.buffer
+	if slot0_1.request then
+		slot0_1:GetLoader():CancelRequest(slot0_1.request)
 
-	slot4:Clear()
+		slot0_1.request = nil
+	end
 
-	slot4 = slot0_1.buffer
+	slot3 = slot0_1.buffer
 
-	slot4:SetNotifier(nil)
+	slot3:Clear()
 
-	slot4 = slot0_1:GetLoader()
+	slot3 = slot0_1.buffer
 
-	slot4:GetPrefab(slot1, slot2, function (slot0)
+	slot3:SetNotifier(nil)
+
+	slot0_1.requestName = slot0_1.assetName
+	slot3 = slot0_1:GetLoader()
+	slot0_1.request = slot3:GetPrefab(slot1, slot2, true, function (slot0)
 		slot0_1.go = slot0
 		slot0_1.tf = slot0_1.go.transform
 
@@ -39,7 +43,7 @@ slot0_0.UpdateGO = function(slot0_1, slot1, slot2)
 		slot0_1.buffer:ExcuteAll()
 		slot0_1:OverrideCanvas()
 		slot0_1:ResetCanvasOrder()
-	end, "main")
+	end)
 end
 
 slot0_0.OnLoaded = function(slot0, slot1)

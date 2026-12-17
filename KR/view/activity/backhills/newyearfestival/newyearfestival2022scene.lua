@@ -134,7 +134,7 @@ slot0_0.RegisterDataResponse = function(slot0)
 				return
 			end
 
-			slot0.loader:GetSpriteQuiet("ui/NewyearFestival2022UI_atlas", slot6_1 .. slot1, slot0["map_" .. slot6_1], true)
+			slot0._loader:GetImageSprite("ui/NewyearFestival2022UI_atlas", slot6_1 .. slot1, slot0["map_" .. slot6_1], true)
 
 			slot2 = slot0["upper_" .. slot6_1]
 
@@ -223,7 +223,7 @@ slot0_0.UpdateView = function(slot0_1)
 	slot0_1.Respones.qiyuanwuTip = Shrine2022View.IsNeedShowTipWithoutActivityFinalReward()
 	slot7 = getProxy(MiniGameProxy):GetMiniGameData(36):GetRuntimeData("elements")
 
-	setActive(slot0_1.btnPlayFirework, slot7 and #slot7 >= 4 and slot7[4] == SummerFeastScene.GetCurrentDay() and not tobool(slot0_1.loader:GetRequestPackage("Firework")))
+	setActive(slot0_1.btnPlayFirework, slot7 and #slot7 >= 4 and slot7[4] == SummerFeastScene.GetCurrentDay() and not tobool(slot0_1.requestFirework))
 	slot0_1:TryPlayStory()
 end
 
@@ -271,7 +271,13 @@ slot0_0.PlayFirework = function(slot0_1, slot1_1)
 	}
 	slot2_1 = UnityEngine.ParticleSystem.MinMaxGradient.New
 
-	slot0_1.loader:GetPrefab("ui/firework", "", function (slot0)
+	if slot0_1.requestFirework then
+		slot0_1._loader:CancelRequest(slot0_1.requestFirework)
+
+		slot0_1.requestFirework = nil
+	end
+
+	slot0_1.requestFirework = slot0_1._loader:GetPrefab("ui/firework", "", true, function (slot0)
 		local slot1
 		slot1 = SummerFeastScene.Elements
 		tf(slot0):Find("Fire"):GetComponent("ParticleSystem").main.startColor = slot2_1(SummerFeastScene.TransformColor(slot1[slot1_1[1]].color))
@@ -285,10 +291,15 @@ slot0_0.PlayFirework = function(slot0_1, slot1_1)
 
 		pg.ViewUtils.SetSortingOrder(slot0, -1)
 		slot0_1:PlaySE()
-	end, "Firework")
-
+	end)
 	slot0_1.fireworkTimer = Timer.New(function ()
-		slot0_1.loader:GetPrefab("ui/firework", "", function (slot0)
+		if slot0_1.requestFirework2 then
+			slot0_1._loader:CancelRequest(slot0_1.requestFirework2)
+
+			slot0_1.requestFirework2 = nil
+		end
+
+		slot0_1.requestFirework2 = slot0_1._loader:GetPrefab("ui/firework", "", true, function (slot0)
 			local slot1
 			slot1 = SummerFeastScene.Elements
 			tf(slot0):Find("Fire"):GetComponent("ParticleSystem").main.startColor = slot2_1(SummerFeastScene.TransformColor(slot1[slot1_1[1]].color))
@@ -299,13 +310,19 @@ slot0_0.PlayFirework = function(slot0_1, slot1_1)
 
 			slot0.transform.localPosition = Vector2(123, 110)
 			slot0.transform.localScale = Vector3(1.2, 1.2, 1.2)
-		end, "Firework2")
+		end)
 	end, 2)
 
 	slot0_1.fireworkTimer:Start()
 
 	slot0_1.fireworkTimer2 = Timer.New(function ()
-		slot0_1.loader:GetPrefab("ui/firework", "", function (slot0)
+		if slot0_1.requestFirework3 then
+			slot0_1._loader:CancelRequest(slot0_1.requestFirework3)
+
+			slot0_1.requestFirework3 = nil
+		end
+
+		slot0_1.requestFirework3 = slot0_1._loader:GetPrefab("ui/firework", "", true, function (slot0)
 			local slot1
 			slot1 = SummerFeastScene.Elements
 			tf(slot0):Find("Fire"):GetComponent("ParticleSystem").main.startColor = slot2_1(SummerFeastScene.TransformColor(slot1[slot1_1[1]].color))
@@ -315,7 +332,7 @@ slot0_0.PlayFirework = function(slot0_1, slot1_1)
 			setParent(slot0, slot0_1._map)
 
 			slot0.transform.localPosition = Vector2(-465, -90)
-		end, "Firework3")
+		end)
 	end, 3)
 
 	slot0_1.fireworkTimer2:Start()
@@ -323,9 +340,24 @@ end
 
 slot0_0.ClearEffectFirework = function(slot0)
 	slot0:StopSE()
-	slot0.loader:ClearRequest("Firework")
-	slot0.loader:ClearRequest("Firework2")
-	slot0.loader:ClearRequest("Firework3")
+
+	if slot0.requestFirework then
+		slot0._loader:CancelRequest(slot0.requestFirework)
+
+		slot0.requestFirework = nil
+	end
+
+	if slot0.requestFirework2 then
+		slot0._loader:CancelRequest(slot0.requestFirework2)
+
+		slot0.requestFirework2 = nil
+	end
+
+	if slot0.requestFirework3 then
+		slot0._loader:CancelRequest(slot0.requestFirework3)
+
+		slot0.requestFirework3 = nil
+	end
 
 	if slot0.fireworkTimer then
 		slot0.fireworkTimer:Stop()

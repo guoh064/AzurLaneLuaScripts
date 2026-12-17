@@ -9,33 +9,56 @@ slot0_0.HUB_ID = 4
 
 slot0_0.init = function(slot0_1)
 	local slot1
-	slot0_1.top = slot0_1._tf:Find("top")
-	slot0_1._closeBtn = slot0_1._tf:Find("top/back")
-	slot0_1._homeBtn = slot0_1._tf:Find("top/home")
-	slot0_1._helpBtn = slot0_1._tf:Find("top/help")
-	slot0_1.ticketTimes = slot0_1.top:Find("ticket/text")
-	slot0_1.yinhuace = slot0_1.top:Find("sign")
-	slot0_1.yinhuaceTimes = slot0_1.yinhuace:Find("get")
-	slot0_1.yinhuaceTips = slot0_1.yinhuace:Find("tip")
-	slot0_1.shouce = slot0_1._tf:Find("yinhuashouceye")
-	slot0_1.shouce_bg = slot0_1.shouce:Find("bg")
-	slot0_1.layout_shouce = slot0_1.shouce:Find("yinhuace/layout")
+	slot1 = slot0_1._tf
+	slot0_1.top = slot1:Find("top")
+	slot1 = slot0_1._tf
+	slot0_1._closeBtn = slot1:Find("top/back")
+	slot1 = slot0_1._tf
+	slot0_1._homeBtn = slot1:Find("top/home")
+	slot1 = slot0_1._tf
+	slot0_1._helpBtn = slot1:Find("top/help")
+	slot1 = slot0_1.top
+	slot0_1.ticketTimes = slot1:Find("ticket/text")
+	slot1 = slot0_1.top
+	slot0_1.yinhuace = slot1:Find("sign")
+	slot1 = slot0_1.yinhuace
+	slot0_1.yinhuaceTimes = slot1:Find("get")
+	slot1 = slot0_1.yinhuace
+	slot0_1.yinhuaceTips = slot1:Find("tip")
+	slot1 = slot0_1._tf
+	slot0_1.shouce = slot1:Find("yinhuashouceye")
+	slot1 = slot0_1.shouce
+	slot0_1.shouce_bg = slot1:Find("bg")
+	slot1 = slot0_1.shouce
+	slot0_1.layout_shouce = slot1:Find("yinhuace/layout")
 	slot0_1.group_get = CustomIndexLayer.Clone2Full(slot0_1.layout_shouce, 7)
-	slot0_1.btn_receive = slot0_1.shouce:Find("yinhuace/receive")
-	slot0_1.btn_shouce_help = slot0_1.shouce:Find("yinhuace/help")
-	slot0_1.img_get = slot0_1.shouce:Find("yinhuace/get")
+	slot1 = slot0_1.shouce
+	slot0_1.btn_receive = slot1:Find("yinhuace/receive")
+	slot1 = slot0_1.shouce
+	slot0_1.btn_shouce_help = slot1:Find("yinhuace/help")
+	slot1 = slot0_1.shouce
+	slot0_1.img_get = slot1:Find("yinhuace/get")
 
 	setActive(slot0_1.shouce, false)
 
-	slot0_1._map = slot0_1._tf:Find("map")
-	slot0_1.shrine = slot0_1._map:Find("shrine")
-	slot0_1.snack_street = slot0_1._map:Find("snack")
-	slot0_1.divination = slot0_1._map:Find("divination")
-	slot0_1.shop = slot0_1._map:Find("shop")
-	slot0_1.cube = slot0_1._map:Find("magiccube")
-	slot0_1.bottom2 = slot0_1._map:Find("bottom2")
-	slot0_1.bottom = slot0_1._map:Find("bottom")
-	slot0_1.middle = slot0_1._map:Find("middle")
+	slot1 = slot0_1._tf
+	slot0_1._map = slot1:Find("map")
+	slot1 = slot0_1._map
+	slot0_1.shrine = slot1:Find("shrine")
+	slot1 = slot0_1._map
+	slot0_1.snack_street = slot1:Find("snack")
+	slot1 = slot0_1._map
+	slot0_1.divination = slot1:Find("divination")
+	slot1 = slot0_1._map
+	slot0_1.shop = slot1:Find("shop")
+	slot1 = slot0_1._map
+	slot0_1.cube = slot1:Find("magiccube")
+	slot1 = slot0_1._map
+	slot0_1.bottom2 = slot1:Find("bottom2")
+	slot1 = slot0_1._map
+	slot0_1.bottom = slot1:Find("bottom")
+	slot1 = slot0_1._map
+	slot0_1.middle = slot1:Find("middle")
 	slot1 = slot0_1._map
 	slot0_1.front = slot1:Find("top")
 	slot0_1.containers = {
@@ -44,9 +67,12 @@ slot0_0.init = function(slot0_1)
 		slot0_1.bottom,
 		slot0_1.bottom2
 	}
-	slot0_1._shipTpl = slot0_1._map:Find("ship")
+	slot1 = slot0_1._map
+	slot0_1._shipTpl = slot1:Find("ship")
 	slot0_1.graphPath = GraphPath.New(import("GameCfg.BackHillGraphs.NewyearFestivalGraph"))
-	slot0_1.effectReq = LoadPrefabRequestPackage.New("ui/xuedichangjing", "xuedichangjing", function (slot0)
+	slot1 = slot0_1._loader
+
+	slot1:GetPrefab("ui/xuedichangjing", "", true, function (slot0)
 		local slot2
 		setParent(slot0, slot0_1._map, false)
 
@@ -55,7 +81,20 @@ slot0_0.init = function(slot0_1)
 		for slot7, slot8 in ipairs(slot0:GetComponentsInChildren(typeof(Renderer)):ToTable()) do
 			slot8.sortingOrder = slot2 + 1
 		end
-	end):Start()
+	end)
+
+	slot1 = slot0_1._loader
+
+	slot1:GetPrefab("ui/xuedichangjing", "xuedichangjing", true, function (slot0)
+		local slot2
+		setParent(slot0, slot0_1._map, false)
+
+		slot2 = GameObject.Find("UICamera/Canvas"):GetComponent(typeof(Canvas)).sortingOrder
+
+		for slot7, slot8 in ipairs(slot0:GetComponentsInChildren(typeof(Renderer)):ToTable()) do
+			slot8.sortingOrder = slot2 + 1
+		end
+	end)
 end
 
 slot0_0.didEnter = function(slot0_1)
@@ -202,7 +241,6 @@ slot0_0.TryPlayStory = function(slot0)
 end
 
 slot0_0.willExit = function(slot0)
-	slot0.effectReq:Stop()
 	pg.UIMgr.GetInstance():UnOverlayPanel(slot0.top, slot0._tf)
 
 	if isActive(slot0.shouce) then

@@ -11,6 +11,7 @@ slot0.Ctor = function(slot0, slot1)
 	slot0.continueBtn = slot1:Find("btns/continue")
 	slot0.presentedBtn = slot1:Find("btns/presented")
 	slot0.lockBtn = slot1:Find("mask")
+	slot0._loader = pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
 end
 
 slot0.Update = function(slot0, slot1, slot2)
@@ -43,7 +44,7 @@ slot0.UpdateConsume = function(slot0)
 end
 
 slot0.UpdateName = function(slot0)
-	slot0.nameImg.sprite = GetSpriteFromAtlas("ui/SculptureUI_atlas", slot0.activity:GetResorceName(slot0.id) .. "_title")
+	slot0.nameImg.sprite = LoadSprite("ui/SculptureUI_atlas", slot0.activity:GetResorceName(slot0.id) .. "_title")
 
 	slot0.nameImg:SetNativeSize()
 end
@@ -62,7 +63,7 @@ slot0.UpdateRole = function(slot0_1, slot1)
 			slot2 = slot2 .. "_gray"
 		end
 
-		LoadSpriteAtlasAsync("SculptureRole/" .. slot2, nil, function (slot0)
+		LoadSpriteAsync("SculptureRole/" .. slot2, nil, function (slot0)
 			if slot0_1.exited then
 				return
 			end
@@ -82,9 +83,8 @@ slot0.LoadChar = function(slot0_1, slot1_1)
 
 	slot0_1:ClearChar()
 
-	slot2 = PoolMgr.GetInstance()
-
-	slot2:GetSpineChar("takegift_" .. slot1_1, true, function (slot0)
+	slot2 = slot0_1._loader
+	slot0_1.requestChar = slot2:GetSpineChar("takegift_" .. slot1_1, true, function (slot0)
 		slot0.transform:SetParent(slot0_1.roleImg.gameObject.transform.parent)
 
 		slot0.transform.localScale = Vector3(0.8, 0.8, 0)
@@ -94,17 +94,18 @@ slot0.LoadChar = function(slot0_1, slot1_1)
 
 		slot0_1.charGo = slot0
 	end)
-
 	slot0_1.charName = slot1_1
 end
 
 slot0.ClearChar = function(slot0)
-	if slot0.charName and slot0.charGo then
-		PoolMgr.GetInstance():ReturnSpineChar(slot0.charName, slot0.charGo)
+	if slot0.requestChar then
+		slot0._loader:CancelRequest(slot0.requestChar)
 
-		slot0.charName = nil
-		slot0.charGo = nil
+		slot0.requestChar = nil
 	end
+
+	slot0.charGo = nil
+	slot0.charName = nil
 end
 
 slot0.UpdateBtns = function(slot0, slot1)

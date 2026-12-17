@@ -107,9 +107,13 @@ slot0.UpdateSkinItem = function(slot0_1, slot1, slot2)
 
 	slot8_1 = slot2:Find("icon_mask/painting")
 	slot9_1 = slot4:getConfig("painting")
+	slot10_1 = slot0_1._loader
 
-	retPaintingPrefab(slot8_1, slot9_1, "pifu")
-	setPaintingPrefabAsync(slot8_1, slot9_1, "pifu", function ()
+	slot10_1:GetPaintingPrefab({
+		slot8_1,
+		slot9_1,
+		"pifu"
+	}, true, function ()
 		setLocalPosition(slot8_1, {
 			x = 0,
 			y = 40
@@ -219,7 +223,6 @@ slot0.OnDestroy = function(slot0)
 			x = 0,
 			y = 0
 		})
-		retPaintingPrefab(slot5, slot4)
 	end
 end
 

@@ -43,7 +43,7 @@ end
 slot0.updateItem = function(slot0_1, slot1_1, slot2)
 	local slot4, slot5
 	GetImageSpriteFromAtlasAsync("ui/educatememoryui_atlas", slot1_0[slot2.name] .. "_" .. slot1_1.sp_bg, slot2)
-	LoadImageSpriteAsync("bg/" .. slot1_1.pic, slot2:Find("icon/Image"))
+	LoadImageSpriteAsync("bg/" .. slot1_1.pic, "", slot2:Find("icon/Image"))
 	setText(slot2:Find("unlock/name"), slot1_1.desc)
 	setText(slot2:Find("lock/name"), slot1_1.lock_name)
 	setText(slot2:Find("lock/desc/Text"), slot1_1.unlock_desc)
@@ -78,7 +78,7 @@ slot0.showPerformWindow = function(slot0_1, slot1_1)
 	slot2 = slot0_1.performTF
 	slot2 = slot2:Find("Image")
 
-	LoadImageSpriteAsync("bg/" .. slot1_1.pic, slot2)
+	LoadImageSpriteAsync("bg/" .. slot1_1.pic, "", slot2)
 	setActive(slot0_1.performTF, true)
 	onButton(slot0_1, slot2, function ()
 		setActive(slot0_1.performTF, false)

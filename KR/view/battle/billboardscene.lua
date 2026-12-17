@@ -191,7 +191,7 @@ slot0_0.init = function(slot0)
 	if table.contains(slot0_0.SINGLE_SHOW, slot2) then
 		setActive(slot0.leftPanel, false)
 		setAnchoredPosition(slot0.mainPanel, Vector2(0, -35.5))
-		setImageSprite(slot0.extraChapterBg, GetSpriteFromAtlas("commonbg/bg_fengshan", ""))
+		setImageSprite(slot0.extraChapterBg, LoadSprite("commonbg/bg_fengshan", ""))
 	end
 
 	setActive(slot0.extraChapterBg, slot2 == PowerRank.TYPE_EXTRA_CHAPTER)
@@ -413,10 +413,6 @@ slot0_0.willExit = function(slot0)
 	end
 
 	slot0.playerCard:dispose()
-
-	if slot0.name then
-		retPaintingPrefab(slot0.paintingTF, slot0.name)
-	end
 end
 
 return slot0_0

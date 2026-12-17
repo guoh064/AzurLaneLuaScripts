@@ -58,14 +58,14 @@ end
 slot0_0.InitDefault = function(slot0)
 	slot0.selected = {}
 	slot0.titles = {
-		[slot0_0.MODE_VIEW] = GetSpriteFromAtlas("ui/dockyardui_atlas", "title_random_ship"),
-		[slot0_0.MODE_ADD] = GetSpriteFromAtlas("ui/dockyardui_atlas", "title_add_random_ship"),
-		[slot0_0.MODE_REMOVE] = GetSpriteFromAtlas("ui/dockyardui_atlas", "title_remove_random_ship")
+		[slot0_0.MODE_VIEW] = LoadSprite("ui/dockyardui_atlas", "title_random_ship"),
+		[slot0_0.MODE_ADD] = LoadSprite("ui/dockyardui_atlas", "title_add_random_ship"),
+		[slot0_0.MODE_REMOVE] = LoadSprite("ui/dockyardui_atlas", "title_remove_random_ship")
 	}
 	slot0.titleEns = {
-		[slot0_0.MODE_VIEW] = GetSpriteFromAtlas("ui/dockyardui_atlas", "title_rd_en"),
-		[slot0_0.MODE_ADD] = GetSpriteFromAtlas("ui/dockyardui_atlas", "title_add_en"),
-		[slot0_0.MODE_REMOVE] = GetSpriteFromAtlas("ui/dockyardui_atlas", "title_remove_en")
+		[slot0_0.MODE_VIEW] = LoadSprite("ui/dockyardui_atlas", "title_rd_en"),
+		[slot0_0.MODE_ADD] = LoadSprite("ui/dockyardui_atlas", "title_add_en"),
+		[slot0_0.MODE_REMOVE] = LoadSprite("ui/dockyardui_atlas", "title_remove_en")
 	}
 	slot0.msgBoxTitle = {
 		[slot0_0.MODE_VIEW] = {

@@ -35,10 +35,11 @@ slot0_0.Flush = function(slot0)
 end
 
 slot0_0.LoadEmoji = function(slot0_1, slot1)
-	local slot2
-	slot2 = PoolMgr.GetInstance()
+	local slot2, slot5
+	slot2 = slot0_1._loader
+	slot5 = slot0_1._loader
 
-	slot2:GetPrefab("emoji/" .. slot1.pic, slot1.pic, true, function (slot0)
+	slot2:RegisterInst(slot0_1.emojiContainer, slot5:GetPrefab("emoji/" .. slot1.pic, slot1.pic, true, function (slot0)
 		local slot1
 		slot1 = slot0:GetComponent("Animator")
 
@@ -49,20 +50,13 @@ slot0_0.LoadEmoji = function(slot0_1, slot1)
 		setParent(slot0, slot0_1.emojiContainer, false)
 
 		slot0_1.emoji = slot0
-	end)
+	end))
 
 	slot0_1.template = slot1
 end
 
 slot0_0.ReturnEmoji = function(slot0)
-	if slot0.template and slot0.emoji then
-		slot1 = slot0.template
-
-		PoolMgr.GetInstance():ReturnPrefab("emoji/" .. slot1.pic, slot1.pic, slot0.emoji)
-
-		slot0.template = nil
-		slot0.emoji = nil
-	end
+	slot0._loader:RemoveInst(slot0.emojiContainer)
 end
 
 slot0_0.onBackPressed = function(slot0)

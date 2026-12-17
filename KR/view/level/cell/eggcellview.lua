@@ -20,10 +20,10 @@ end
 slot0_0.StartEggCellView = function(slot0, slot1, slot2)
 	if ChapterConst.EnemySize[slot1.type] == 99 then
 		setActive(slot0.tfBossIcon, true)
-		slot0:GetLoader():GetSpriteQuiet("ui/share/ship_gizmos_atlas", "enemy_boss", slot0.tfBossIcon)
+		slot0:GetLoader():GetImageSprite("ui/share/ship_gizmos_atlas", "enemy_boss", slot0.tfBossIcon)
 	elseif ChapterConst.EnemySize[slot1.type] == 98 then
 		setActive(slot0.tfBossIcon, true)
-		slot0:GetLoader():GetSpriteQuiet("ui/share/ship_gizmos_atlas", "enemy_elite", slot0.tfBossIcon)
+		slot0:GetLoader():GetImageSprite("ui/share/ship_gizmos_atlas", "enemy_elite", slot0.tfBossIcon)
 	else
 		setActive(slot0.tfBossIcon, false)
 	end
@@ -40,9 +40,9 @@ slot0_0.StartEggCellView = function(slot0, slot1, slot2)
 	slot0_0.LoadExtraEffects(slot0, slot1.effect_prefab)
 
 	if defaultValue(slot0.visible, true) then
-		slot0:GetLoader():GetSprite("enemies/" .. slot1.icon, "", slot0.tfIcon)
+		slot0:GetLoader():GetImageSprite("enemies/" .. slot1.icon, "", slot0.tfIcon)
 	else
-		slot0:GetLoader():GetSprite("enemies/fogsrqz", "", slot0.tfIcon)
+		slot0:GetLoader():GetImageSprite("enemies/fogsrqz", "", slot0.tfIcon)
 	end
 
 	setText(slot0.textLV, slot1.level)

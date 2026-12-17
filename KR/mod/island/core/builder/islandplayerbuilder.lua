@@ -41,10 +41,10 @@ slot0.LoadOtherPart = function(slot0_1, slot1_1, slot2_1, slot3, slot4_1)
 			slot1 = IslandAssetLoadDispatcher.Instance
 			slot2 = slot0_1
 
-			slot2:AddLoadingID(slot1:Enqueue("island/jumpcurve/jumpcurve", "", typeof(JumpCurve), UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+			slot2:AddLoadingID(slot1:Enqueue("island/jumpcurve/jumpcurve", "", typeof(JumpCurve), function (slot0)
 				slot2_1:InitJump(slot0.curve)
 				slot0_2()
-			end), true, true))
+			end))
 		end,
 		function (slot0)
 			local slot1

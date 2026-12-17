@@ -30,14 +30,14 @@ slot0_0.didEnter = function(slot0_1, slot1)
 	slot0_1.uiIconImage.sprite = nil
 
 	setActive(slot0_1.uiIconImage, false)
-	LoadSpriteAsync(slot2.icon, function (slot0)
+	LoadSpriteAsync(slot2.icon, "", function (slot0)
 		if not IsNil(slot0_1.uiIconImage) then
 			slot0_1.uiIconImage.sprite = slot0
 
 			setActive(slot0_1.uiIconImage, true)
 		end
 	end)
-	LoadSpriteAtlasAsync("ui/auctiongameui_atlas", string.format("rarity%s", slot2.rarity), function (slot0)
+	LoadSpriteAsync("ui/auctiongameui_atlas", string.format("rarity%s", slot2.rarity), function (slot0)
 		if not IsNil(slot0_1.uiRarityImage) then
 			slot0_1.uiRarityImage.sprite = slot0
 		end

@@ -59,7 +59,7 @@ slot0.Load = function(slot0_1)
 
 	slot0_1.state = slot2_0
 
-	LoadAndInstantiateAsync("ui", slot0_1.data.uiName, function (slot0)
+	LoadAnyAsync("ui/" .. slot0_1.data.uiName, "", typeof(GameObject), function (slot0)
 		if slot0_1:IsDestory() then
 			slot0_1:Unload(slot0)
 

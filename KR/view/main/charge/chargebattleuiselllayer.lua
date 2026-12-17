@@ -6,8 +6,6 @@ slot0_0.getUIName = function(slot0)
 end
 
 slot0_0.init = function(slot0)
-	slot0.loader = AutoLoader.New()
-
 	slot0:InitData()
 	slot0:InitUI()
 	slot0:updateGiftWindow()
@@ -19,7 +17,6 @@ slot0_0.didEnter = function(slot0)
 end
 
 slot0_0.willExit = function(slot0)
-	slot0.loader:Clear()
 	UpdateBeat:RemoveListener(slot0.handle)
 	slot0:ClearPreviewer()
 	pg.UIMgr.GetInstance():UnOverlayPanel(slot0._tf)
@@ -211,9 +208,9 @@ slot0_0.InitBattleShow = function(slot0_1)
 		seriesAsync({
 			function (slot0_3)
 				local slot1
-				slot1 = PoolMgr.GetInstance()
+				slot1 = slot0_1._loader
 
-				slot1:GetUI(slot1_2, true, function (slot0)
+				slot1:GetPrefab("ui/" .. slot1_2, "", true, function (slot0)
 					slot3_2 = slot0
 
 					slot0_3()
@@ -221,9 +218,9 @@ slot0_0.InitBattleShow = function(slot0_1)
 			end,
 			function (slot0_3)
 				local slot1
-				slot1 = PoolMgr.GetInstance()
+				slot1 = slot0_1._loader
 
-				slot1:GetUI(slot1_2, true, function (slot0)
+				slot1:GetPrefab("ui/" .. slot1_2, "", true, function (slot0)
 					slot4_2 = slot0
 
 					slot0_3()
@@ -231,9 +228,9 @@ slot0_0.InitBattleShow = function(slot0_1)
 			end,
 			function (slot0_3)
 				local slot1
-				slot1 = PoolMgr.GetInstance()
+				slot1 = slot0_1._loader
 
-				slot1:GetUI(slot0_2, true, function (slot0)
+				slot1:GetPrefab("ui/" .. slot0_2, "", true, function (slot0)
 					slot2_2 = slot0
 
 					slot0_3()
@@ -292,14 +289,14 @@ slot0_0.InitTitle = function(slot0_1, slot1)
 
 			slot8_1 = pg.item_data_battleui[slot6.id]
 
-			slot0_1.loader:GetSpriteQuiet("ui/combatskinrare", string.format("rare_%s", slot8_1.rare), slot0_1._tf:Find("mainPanel/topBar/left/rareImage"))
+			slot0_1._loader:GetImageSprite("ui/combatskinrare", string.format("rare_%s", slot8_1.rare), slot0_1._tf:Find("mainPanel/topBar/left/rareImage"))
 			slot0_1.toggleList:make(function (slot0, slot1, slot2_2)
 				if slot0 == UIItemList.EventUpdate then
 					local slot3_2
 					slot3_2 = slot8_1.rare_display[slot1 + 1]
 
-					slot0_1.loader:GetSpriteQuiet("ui/combatskinrare", CombatSkinConst.TYPE_ICON_NAME[slot3_2], findTF(slot2_2, "on"))
-					slot0_1.loader:GetSpriteQuiet("ui/combatskinrare", string.format("%s_unselected", CombatSkinConst.TYPE_ICON_NAME[slot3_2]), findTF(slot2_2, "off"))
+					slot0_1._loader:GetImageSprite("ui/combatskinrare", CombatSkinConst.TYPE_ICON_NAME[slot3_2], findTF(slot2_2, "on"))
+					slot0_1._loader:GetImageSprite("ui/combatskinrare", string.format("%s_unselected", CombatSkinConst.TYPE_ICON_NAME[slot3_2]), findTF(slot2_2, "off"))
 					onToggle(slot0_1, slot2_2, function (slot0)
 						setText(slot0_1.tipsText, i18n("battleui_display" .. slot3_2))
 						setLocalPosition(slot0_1.tipsGo, slot0_1._tf:Find("mainPanel/topBar/left"):InverseTransformPoint(slot2_2.transform.position) + Vector3(-20, 46, 0))

@@ -9,8 +9,6 @@ slot0_0.init = function(slot0)
 	slot0.window = slot0._tf:Find("Window")
 
 	setText(slot0.window:Find("Text"), i18n("expedition_award_tip"))
-
-	slot0.loader = AutoLoader.New()
 end
 
 slot0_0.didEnter = function(slot0_1)
@@ -45,7 +43,6 @@ slot0_0.didEnter = function(slot0_1)
 end
 
 slot0_0.willExit = function(slot0)
-	slot0.loader:Clear()
 	pg.UIMgr.GetInstance():UnOverlayPanel(slot0._tf)
 end
 

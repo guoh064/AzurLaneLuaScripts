@@ -66,7 +66,7 @@ slot0_0.updateItem = function(slot0_1, slot1, slot2, slot3)
 		end
 	end
 
-	LoadImageSpriteAsync(slot6_1:GetIcon(), slot2:Find("icon"), true)
+	LoadImageSpriteAsync(slot6_1:GetIcon(), "", slot2:Find("icon"), true)
 	setText(slot2:Find("lock/Image/Text"), slot6_1:GetUnlockText())
 	setActive(slot2:Find("lock"), not slot5_1)
 	setActive(slot2:Find("selected"), slot5_1)

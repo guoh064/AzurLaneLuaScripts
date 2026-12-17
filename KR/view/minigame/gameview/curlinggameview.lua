@@ -954,7 +954,7 @@ slot0_0.initUI = function(slot0_1)
 		slot11_1 = slot0_1.mainUI
 
 		setParent(slot8_1, slot11_1:Find("item_list/Viewport/Content"))
-		GetSpriteFromAtlasAsync("ui/minigameui/curlinggameui_atlas", "text_" .. slot7, function (slot0)
+		LoadSpriteAsync("ui/minigameui/curlinggameui_atlas", "text_" .. slot7, function (slot0)
 			setImageSprite(slot8_1:Find("bg/text"), slot0, true)
 		end)
 		setActive(slot8_1, true)

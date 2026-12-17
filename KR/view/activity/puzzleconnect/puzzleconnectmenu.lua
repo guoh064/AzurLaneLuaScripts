@@ -52,7 +52,7 @@ slot3_0 = function(slot0_1, slot1_1, slot2_1)
 		updateUI = function (slot0_2)
 			local slot1, slot6, slot7
 			setActive(slot0_2._iconTf, false)
-			GetSpriteFromAtlasAsync("ui/puzzleconnecticon_atlas", slot0_2._data.item_icon, function (slot0)
+			LoadSpriteAsync("ui/puzzleconnecticon_atlas", slot0_2._data.item_icon, function (slot0)
 				setImageSprite(slot0_2._iconTf, slot0, true)
 				setActive(slot0_2._iconTf, true)
 			end)

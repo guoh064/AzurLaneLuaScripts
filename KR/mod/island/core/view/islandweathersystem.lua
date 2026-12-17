@@ -5,8 +5,6 @@ slot2_0 = 240
 slot3_0 = 86400
 
 slot0.Ctor = function(slot0, slot1)
-	warning(tostring(slot0) .. "weatehr init")
-
 	slot0.view = slot1
 	slot0.TOD = GameObject.Find("/[MainBlock]/[Climat]/day/[Settings]/TOD_Timeline")
 	slot0._inited = false

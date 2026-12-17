@@ -94,7 +94,7 @@ slot0_0.InitFrame = function(slot0)
 end
 
 slot0_0.LoadFrame = function(slot0_1, slot1_1, slot2_1, slot3_1)
-	local slot4, slot8, slot10, slot5_1, slot6_1, slot7_1, slot9_1
+	local slot4, slot8, slot5_1, slot6_1, slot7_1, slot9_1
 	slot4 = pg.dorm3d_camera_photo_frame[slot0_1.selectFrameId]
 	slot5_1 = slot4.frameTfName == "FilmFrame"
 	slot6_1 = slot4.frameTfName == "InsFrame"
@@ -175,12 +175,14 @@ slot0_0.LoadFrame = function(slot0_1, slot1_1, slot2_1, slot3_1)
 	end
 
 	slot9_1 = slot0_1.selectFrameId
-	slot10 = ResourceMgr.Inst
 
-	slot10:getAssetAsync("ui/" .. slot4.frameTfName, "", UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+	LoadAnyAsync("ui/" .. slot4.frameTfName, "", nil, function (slot0)
 		local slot1, slot4, slot5
 		slot0_1.loadingDic[slot9_1] = false
-		slot1 = Object.Instantiate(slot0, slot0_1.photoAdapter).transform
+
+		setParent(slot0, slot0_1.photoAdapter)
+
+		slot1 = slot0.transform
 		slot0_1.frameDic[slot9_1] = slot1
 
 		if slot0_1.selectFrameId == slot9_1 then
@@ -203,7 +205,7 @@ slot0_0.LoadFrame = function(slot0_1, slot1_1, slot2_1, slot3_1)
 		end
 
 		slot7_1(slot1)
-	end), true, true)
+	end)
 end
 
 slot0_0.TakePhoto = function(slot0, slot1, slot2_1, slot3_1, slot4_1)

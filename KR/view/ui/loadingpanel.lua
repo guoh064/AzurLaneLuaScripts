@@ -8,10 +8,7 @@ slot0_0.Ctor = function(slot0_1, slot1_1)
 			slot0_1:preload(slot0)
 		end
 	}, function ()
-		local slot0
-		slot0 = PoolMgr.GetInstance()
-
-		slot0:GetUI("Loading", true, function (slot0)
+		LoadAnyAsync("ui/Loading", "", typeof(GameObject), function (slot0)
 			slot0.transform:SetParent(GameObject.Find("Overlay/UIOverlay").transform, false)
 			slot0:SetActive(false)
 			slot0_1:onUILoaded(slot0)
@@ -44,7 +41,7 @@ slot0_0.preload = function(slot0_1, slot1_1)
 	slot0_1.isCri, slot0_1.bgPath = getLoginConfig()
 
 	if slot0_1.isCri then
-		LoadAndInstantiateAsync("effect", slot0_1.bgPath, function (slot0)
+		LoadAnyAsync("effect/" .. slot0_1.bgPath, "", typeof(GameObject), function (slot0)
 			slot0_1.criBgGo = slot0
 
 			if slot1_1 then
@@ -54,7 +51,7 @@ slot0_0.preload = function(slot0_1, slot1_1)
 	else
 		slot2 = LOGIN_HX and PlayerProxy.GetDeviceMaxPlayerLevel() <= pg.gameset.LOGIN_HX_LV.key_value
 
-		LoadSpriteAsync((slot2 and "loadingbg_hx/" or "loadingbg/") .. slot0_1.bgPath, function (slot0)
+		LoadSpriteAsync((slot2 and "loadingbg_hx/" or "loadingbg/") .. slot0_1.bgPath, "", function (slot0)
 			slot0_1.staticBgSprite = slot0
 
 			if slot1_1 then

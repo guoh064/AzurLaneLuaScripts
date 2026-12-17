@@ -5,7 +5,8 @@ slot0.Fields = {
 	emotion = "string",
 	transform = "userdata",
 	emotionTFs = "table",
-	fleet = "table"
+	fleet = "table",
+	requestDic = "table"
 }
 slot0.Listeners = {
 	onUpdateFleetEmotion = "OnUpdateFleetEmotion",
@@ -19,17 +20,18 @@ slot0.Setup = function(slot0)
 	pg.DelegateInfo.New(slot0)
 
 	slot0.emotionTFs = {}
+	slot0.requestDic = {}
 end
 
 slot0.Dispose = function(slot0)
 	slot0:RemoveFleetListener(slot0.fleet)
 	slot0:RemoveMapListener()
 
-	slot1 = PoolMgr.GetInstance()
-
-	for slot5, slot6 in pairs(slot0.emotionTFs) do
-		slot1:ReturnUI(slot5, go(slot6))
+	for slot4, slot5 in pairs(slot0.requestDic) do
+		slot0:GetLoader():CancelRequest(slot5)
 	end
+
+	slot0.requestDic = nil
 
 	pg.DelegateInfo.Dispose(slot0)
 	slot0:Clear()
@@ -87,7 +89,7 @@ slot0.OnUpdateSelectedFleet = function(slot0)
 end
 
 slot0.OnUpdateFleetEmotion = function(slot0_1)
-	local slot2, slot4, slot1_1
+	local slot2, slot3, slot5, slot1_1
 	if not slot0_1.map.active then
 		return
 	end
@@ -96,9 +98,7 @@ slot0.OnUpdateFleetEmotion = function(slot0_1)
 	slot2 = nil
 
 	if slot0_1.emotion ~= slot1_1 then
-		local slot3_1
-		slot3_1 = PoolMgr.GetInstance()
-		slot4 = {}
+		slot3 = {}
 
 		if slot0_1.emotion and slot0_1.emotionTFs[slot0_1.emotion] then
 			setActive(slot0_1.emotionTFs[slot0_1.emotion], false)
@@ -110,15 +110,18 @@ slot0.OnUpdateFleetEmotion = function(slot0_1)
 			if slot0_1.emotionTFs[slot1_1] then
 				setActive(slot0_1.emotionTFs[slot0_1.emotion], true)
 			else
-				slot3_1:GetUI(slot1_1, true, function (slot0)
-					if slot0_1.emotion == slot1_1 then
-						setParent(slot0, slot0_1.transform)
-						setActive(slot0, true)
+				if slot0_1.requestDic[slot1_1] then
+					slot0_1:GetLoader():CancelRequest(slot0_1.requestDic[slot1_1])
 
-						slot0_1.emotionTFs[slot1_1] = tf(slot0)
-					else
-						slot3_1:ReturnUI(slot1_1, slot0)
-					end
+					slot0_1.requestDic[slot1_1] = nil
+				end
+
+				slot5 = slot0_1:GetLoader()
+				slot0_1.requestDic[slot1_1] = slot5:GetPrefab("ui/" .. slot1_1, "", true, function (slot0)
+					setParent(slot0, slot0_1.transform)
+					setActive(slot0, true)
+
+					slot0_1.emotionTFs[slot1_1] = tf(slot0)
 				end)
 			end
 		end

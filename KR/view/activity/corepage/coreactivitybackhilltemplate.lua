@@ -2,7 +2,6 @@ local slot0_0
 slot0_0 = class("CoreActivityBackHillTemplate", import("view.activity.CorePage.CoreActivityPage"))
 
 slot0_0.OnInit = function(slot0)
-	slot0.loader = AutoLoader.New()
 end
 
 slot0_0.InitFacility = function(slot0, slot1, slot2)

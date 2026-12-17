@@ -114,7 +114,7 @@ slot0_0.InitTransformMapBtn = function(slot0_1, slot1_1, slot2_1, slot3_1)
 				slot2 = Map.bindConfigTable(Map)[slot0_1.contextData.mapIdx + slot2_1]
 
 				if slot2 and #slot2.bg > 0 then
-					GetSpriteFromAtlasAsync("levelmap/" .. slot2.bg, "", function (slot0)
+					LoadSpriteAsync("levelmap/" .. slot2.bg, "", function (slot0)
 					end)
 				end
 
@@ -138,7 +138,7 @@ end
 
 slot0_0.UpdateView = function(slot0)
 	setText(slot0.sceneParent.chapterName, string.split(slot0.contextData.map:getConfig("name"), "||")[1])
-	slot0.sceneParent.loader:GetSpriteQuiet("chapterno", "chapter" .. slot0.contextData.map:getMapTitleNumber(), slot0.sceneParent.chapterNoTitle, true)
+	slot0._loader:GetImageSprite("chapterno", "chapter" .. slot0.contextData.map:getMapTitleNumber(), slot0.sceneParent.chapterNoTitle, true)
 	slot0_0.super.UpdateView(slot0)
 end
 
@@ -467,7 +467,7 @@ slot0_0.UpdateMapItem = function(slot0_1, slot1_1, slot2)
 		local slot27_1
 		slot27_1 = slot23_1:GetComponent(typeof(CanvasGroup))
 
-		slot0_1.sceneParent.loader:GetSprite("ui/levelmainscene_atlas", slot2:GetDailyBonusIconName(), slot24)
+		slot0_1._loader:GetImageSprite("ui/levelmainscene_atlas", slot2:GetDailyBonusIconName(), slot24)
 
 		if slot25 and slot0_1.bonusPtIconPath then
 			if slot26 then

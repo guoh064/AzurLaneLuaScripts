@@ -200,29 +200,21 @@ slot0_0.DestroyActiveMark = function(slot0)
 end
 
 slot0_0.LoadExtraMarkPrefab = function(slot0, slot1_1, slot2_1, slot3_1)
-	local slot4_1
-	slot4_1 = PoolMgr.GetInstance()
+	local slot4, slot7
+	slot4 = slot0:GetLoader()
+	slot7 = slot0:GetLoader()
 
-	slot4_1:GetPrefab("world/mark/" .. slot2_1, slot2_1, true, function (slot0)
-		if IsNil(slot1_1) then
-			slot4_1:ReturnPrefab("world/mark/" .. slot2_1, slot2_1, slot0, true)
-		else
-			slot0.name = slot2_1
+	slot4:RegisterInst(slot1_1, slot7:GetPrefab("world/mark/" .. slot2_1, "", true, function (slot0)
+		slot0.name = slot2_1
 
-			tf(slot0):SetParent(slot1_1, false)
-			setActive(slot0, true)
-			existCall(slot3_1, tf(slot0))
-		end
-	end)
+		tf(slot0):SetParent(slot1_1, false)
+		setActive(slot0, true)
+		existCall(slot3_1, tf(slot0))
+	end))
 end
 
 slot0_0.RemoveExtraMarkPrefab = function(slot0, slot1)
-	local slot2_1
-	slot2_1 = PoolMgr.GetInstance()
-
-	eachChild(slot1, function (slot0)
-		slot2_1:ReturnPrefab("world/mark/" .. slot0.name, slot0.name, go(slot0), true)
-	end)
+	slot0:GetLoader():RemoveInst(slot1)
 end
 
 slot0_0.DoUpdatExtraMark = function(slot0, slot1, slot2, slot3, slot4)

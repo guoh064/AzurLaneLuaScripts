@@ -40,7 +40,7 @@ slot0.Play = function(slot0_1, slot1_1)
 		slot7 = slot2.iconScale
 		slot7 = slot7 or 1
 
-		LoadImageSpriteAtlasAsync("ui/ryzaicon_atlas", slot2.icon, slot0_1._tf:Find("Image"))
+		LoadImageSpriteAsync("ui/ryzaicon_atlas", slot2.icon, slot0_1._tf:Find("Image"))
 
 		slot9 = slot0_1._tf:Find("Image")
 

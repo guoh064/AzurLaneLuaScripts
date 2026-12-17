@@ -1,15 +1,15 @@
-local slot0_0, slot1_0
-slot0_0 = class("MapBuilderBismarck", import(".MapBuilderShinano"))
+local slot0, slot1_0
+slot0 = class("MapBuilderBismarck", import(".MapBuilderShinano"))
 
-slot0_0.GetType = function(slot0)
+slot0.GetType = function(slot0)
 	return MapBuilder.TYPEBISMARCK
 end
 
-slot0_0.getUIName = function(slot0)
+slot0.getUIName = function(slot0)
 	return "Bismarck_levels"
 end
 
-slot0_0.GetAtlasPath = function(slot0)
+slot0.GetAtlasPath = function(slot0)
 	return "ui/" .. slot0:getUIName() .. "_atlas"
 end
 
@@ -26,7 +26,7 @@ slot1_0 = {
 	[2100581.0] = "green"
 }
 
-slot0_0.OnInit = function(slot0)
+slot0.OnInit = function(slot0)
 	slot0.tpl = slot0._tf:Find("level_tpl")
 
 	setActive(slot0.tpl, false)
@@ -41,11 +41,9 @@ slot0_0.OnInit = function(slot0)
 	pg.ViewUtils.SetSortingOrder(slot0.effectDown:Find("zhongzhijiguang_jiasu"), ChapterConst.LayerWeightMap + 1)
 	slot0:InitTransformMapBtn(slot0.buttonDown, 1, slot0.effectDown)
 	slot0:InitTransformMapBtn(slot0.buttonUp, -1, slot0.effectUp)
-
-	slot0.loader = AutoLoader.New()
 end
 
-slot0_0.InitTransformMapBtn = function(slot0_1, slot1_1, slot2_1, slot3_1)
+slot0.InitTransformMapBtn = function(slot0_1, slot1_1, slot2_1, slot3_1)
 	onButton(slot0_1, slot1_1, function ()
 		if slot0_1:isfrozen() then
 			return
@@ -74,7 +72,7 @@ slot0_0.InitTransformMapBtn = function(slot0_1, slot1_1, slot2_1, slot3_1)
 	end)
 end
 
-slot0_0.UpdateCustomButtons = function(slot0)
+slot0.UpdateCustomButtons = function(slot0)
 	local slot1, slot5
 	slot1 = slot0.contextData.map
 
@@ -97,7 +95,7 @@ slot0_0.UpdateCustomButtons = function(slot0)
 	end
 end
 
-slot0_0.UpdateMapItem = function(slot0_1, slot1_1, slot2)
+slot0.UpdateMapItem = function(slot0_1, slot1_1, slot2)
 	local slot3, slot4, slot6, slot7, slot8, slot9, slot10, slot11, slot12, slot13, slot14, slot15, slot16, slot17, slot18, slot19, slot20, slot21, slot22, slot23, slot25, slot26, slot27, slot24_1, slot30_1, slot28_1_1
 	slot3 = slot2:getConfigTable()
 
@@ -120,11 +118,11 @@ slot0_0.UpdateMapItem = function(slot0_1, slot1_1, slot2)
 	slot12 = string.split(slot3.name, "|")
 	slot13 = slot1_0[slot0_1.data:GetConfigID()]
 
-	slot0_1.loader:GetSpriteQuiet(slot0_1:GetAtlasPath(), "stage_bar_" .. slot13, slot4:Find("info/bk"))
-	slot0_1.loader:GetSpriteQuiet(slot0_1:GetAtlasPath(), "chapter_progress_bg_" .. slot13, slot4:Find("circle/bk"))
-	slot0_1.loader:GetSpriteQuiet(slot0_1:GetAtlasPath(), "chapter_progress_circle_" .. slot13, slot4:Find("circle/progress/Fill/progress"))
-	slot0_1.loader:GetSpriteQuiet(slot0_1:GetAtlasPath(), "chapter_progress_wave_" .. slot13, slot4:Find("circle/progress/Mask/Handler/Wave"))
-	slot0_1.loader:GetSpriteQuiet(slot0_1:GetAtlasPath(), "clear_text_" .. slot13, slot4:Find("circle/clear_flag"))
+	slot0_1._loader:GetImageSprite(slot0_1:GetAtlasPath(), "stage_bar_" .. slot13, slot4:Find("info/bk"))
+	slot0_1._loader:GetImageSprite(slot0_1:GetAtlasPath(), "chapter_progress_bg_" .. slot13, slot4:Find("circle/bk"))
+	slot0_1._loader:GetImageSprite(slot0_1:GetAtlasPath(), "chapter_progress_circle_" .. slot13, slot4:Find("circle/progress/Fill/progress"))
+	slot0_1._loader:GetImageSprite(slot0_1:GetAtlasPath(), "chapter_progress_wave_" .. slot13, slot4:Find("circle/progress/Mask/Handler/Wave"))
+	slot0_1._loader:GetImageSprite(slot0_1:GetAtlasPath(), "clear_text_" .. slot13, slot4:Find("circle/clear_flag"))
 	setSlider(slot4:Find("circle/progress"), 0, 1, slot2.progress / 100)
 
 	slot14 = slot8 and "#737373" or "#FFFFFF"
@@ -214,7 +212,7 @@ slot0_0.UpdateMapItem = function(slot0_1, slot1_1, slot2)
 		local slot28_1
 		slot28_1 = slot24_1:GetComponent(typeof(CanvasGroup))
 
-		slot0_1.sceneParent.loader:GetSprite("ui/levelmainscene_atlas", slot2:GetDailyBonusIconName(), slot25)
+		slot0_1._loader:GetImageSprite("ui/levelmainscene_atlas", slot2:GetDailyBonusIconName(), slot25)
 
 		if slot26 and slot0_1.bonusPtIconPath then
 			if slot27 then
@@ -258,9 +256,4 @@ slot0_0.UpdateMapItem = function(slot0_1, slot1_1, slot2)
 	end, SFX_UI_WEIGHANCHOR_SELECT)
 end
 
-slot0_0.OnDestroy = function(slot0)
-	slot0.loader:Clear()
-	slot0_0.super.OnDestroy(slot0)
-end
-
-return slot0_0
+return slot0

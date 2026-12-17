@@ -79,7 +79,7 @@ slot0_0.ResUISettings = function(slot0)
 end
 
 slot0_0.init = function(slot0_1)
-	local slot3, slot4, slot5, slot6, slot7, slot8, slot9, slot10, slot11
+	local slot3, slot4, slot5, slot6, slot7, slot8, slot9, slot10, slot11, slot12
 	slot0_1.blurPanel = slot0_1._tf:Find("blur_panel")
 	slot0_1.top = slot0_1.blurPanel:Find("adapt/top")
 	slot0_1.frame = slot0_1._tf:Find("frame")
@@ -135,8 +135,13 @@ slot0_0.init = function(slot0_1)
 			configId = 312011
 		})
 		slot11 = slot10:getPainting()
+		slot12 = slot0_1._loader
 
-		LoadPaintingPrefabAsync(slot0_1.painting, slot11, slot11, "mainNormal", function ()
+		slot12:GetPaintingPrefab({
+			slot0_1.painting,
+			slot11,
+			"mainNormal"
+		}, true, function ()
 			slot0_1.loading = false
 		end)
 	else

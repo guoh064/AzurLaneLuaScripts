@@ -7,82 +7,75 @@ slot0_0.char_asset_path = "beachguardgameassets/char"
 slot0_0.bullet_asset_path = "beachguardgameassets/bullet"
 slot0_0.effect_asset_path = "beachguardgameassets/effect"
 
+slot0_0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
 slot0_0.Ctor = function(slot0, slot1)
 	slot0._tf = slot1
 end
 
 slot0_0.getCardIcon = function(slot0)
-	return GetSpriteFromAtlas(BeachGuardAsset.card_asset_path, slot0)
+	return LoadSprite(BeachGuardAsset.card_asset_path, slot0)
 end
 
 slot0_0.getCardQIcon = function(slot0)
-	return GetSpriteFromAtlas(BeachGuardAsset.cardQ_asset_path, slot0)
+	return LoadSprite(BeachGuardAsset.cardQ_asset_path, slot0)
 end
 
 slot0_0.getBeachMap = function(slot0)
-	return GetSpriteFromAtlas(BeachGuardAsset.map_asset_path, slot0)
+	return LoadSprite(BeachGuardAsset.map_asset_path, slot0)
 end
 
-slot0_0.clearName = {}
+slot0_0.requestList = {}
 
-slot0_0.getChar = function(slot0_1)
-	local slot2, slot1_1
+slot0_0.getChar = function(slot0)
+	local slot4, slot1_1
 	slot1_1 = nil
-	slot2 = PoolMgr.GetInstance()
+	slot4 = self
+	slot4 = slot4:GetLoader()
 
-	slot2:GetPrefab(BeachGuardAsset.char_asset_path, slot0_1, false, function (slot0)
+	table.insert(slot0_0.requestList, slot4:GetPrefab(BeachGuardAsset.char_asset_path, slot0, false, function (slot0)
 		slot1_1 = slot0
-
-		if not table.contains(slot0_0.clearName, slot0_1) then
-			table.insert(slot0_0.clearName, slot0_1)
-		end
-	end)
+	end))
 
 	return tf(slot1_1)
 end
 
-slot0_0.getBullet = function(slot0_1)
-	local slot2, slot1_1
+slot0_0.getBullet = function(slot0)
+	local slot4, slot1_1
 	slot1_1 = nil
-	slot2 = PoolMgr.GetInstance()
+	slot4 = self
+	slot4 = slot4:GetLoader()
 
-	slot2:GetPrefab(BeachGuardAsset.bullet_asset_path, slot0_1, false, function (slot0)
+	table.insert(slot0_0.requestList, slot4:GetPrefab(BeachGuardAsset.bullet_asset_path, slot0, false, function (slot0)
 		slot1_1 = slot0
-
-		if not table.contains(slot0_0.clearName, slot0_1) then
-			table.insert(slot0_0.clearName, slot0_1)
-		end
-
 		GetOrAddComponent(slot1_1, typeof(CanvasGroup)).blocksRaycasts = false
-	end)
+	end))
 
 	return tf(slot1_1)
 end
 
-slot0_0.getEffect = function(slot0_1)
-	local slot2, slot1_1
+slot0_0.getEffect = function(slot0)
+	local slot4, slot1_1
 	slot1_1 = nil
-	slot2 = PoolMgr.GetInstance()
+	slot4 = self
+	slot4 = slot4:GetLoader()
 
-	slot2:GetPrefab(BeachGuardAsset.effect_asset_path, slot0_1, false, function (slot0)
+	table.insert(slot0_0.requestList, slot4:GetPrefab(BeachGuardAsset.effect_asset_path, slot0, false, function (slot0)
 		slot1_1 = slot0
-
-		if not table.contains(slot0_0.clearName, slot0_1) then
-			table.insert(slot0_0.clearName, slot0_1)
-		end
-
 		GetOrAddComponent(slot1_1, typeof(CanvasGroup)).blocksRaycasts = false
-	end)
+	end))
 
 	return tf(slot1_1)
 end
 
 slot0_0.clear = function()
-	for slot3 = 1, #slot0_0.clearName do
-		PoolMgr.GetInstance():DestroyPrefab(BeachGuardAsset.char_asset_path, slot0_0.clearName[slot3])
+	for slot3, slot4 in ipairs(slot0_0.requestList) do
+		self:GetLoader():CancelRequest(slot4)
 	end
 
-	slot0_0.clearName = {}
+	slot0_0.requestList = {}
 end
 
 return slot0_0

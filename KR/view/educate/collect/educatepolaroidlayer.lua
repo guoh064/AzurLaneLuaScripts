@@ -189,7 +189,7 @@ slot0.updateItem = function(slot0_1, slot1, slot2)
 	if slot5 then
 		slot6 = slot0_1.polaroidData[slot3_1[1]]
 
-		LoadImageSpriteAsync("educatepolaroid/" .. slot4_1.pic, slot2:Find("unlock/mask/Image"))
+		LoadImageSpriteAsync("educatepolaroid/" .. slot4_1.pic, "", slot2:Find("unlock/mask/Image"))
 		setText(slot2:Find("unlock/name"), slot4_1.title)
 		onButton(slot0_1, slot2, function ()
 			slot0_1:showPerformWindow(slot3_1)
@@ -219,7 +219,7 @@ slot0.updatePerform = function(slot0_1, slot1, slot2)
 	local slot4, slot3_1
 	slot3_1 = slot0_1.config[slot1]
 
-	LoadImageSpriteAsync("educatepolaroid/" .. slot3_1.pic, slot0_1.performTF:Find("bg/icon/Image"))
+	LoadImageSpriteAsync("educatepolaroid/" .. slot3_1.pic, "", slot0_1.performTF:Find("bg/icon/Image"))
 	setActive(slot0_1.performTF:Find("bg/icon/lock"), not slot2)
 	setText(slot0_1.performTF:Find("bg/Text"), slot2 and slot3_1.title or "")
 	setActive(slot0_1.performTF:Find("bg/lock"), not slot2)

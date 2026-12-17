@@ -68,7 +68,11 @@ slot1_0.COLOR_MAP = {
 	["#6[Dd][Dd]329"] = "#238c40"
 }
 
-slot1_0.Init = function(slot0_1, slot1_1)
+slot1_0.GetLoader = function(slot0)
+	return slot0_0.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
+slot1_0.Init = function(slot0_1, slot1)
 	local slot2
 	print("initializing new style msgbox manager...")
 
@@ -79,7 +83,7 @@ slot1_0.Init = function(slot0_1, slot1_1)
 
 	for slot6_1, slot7_1 in pairs(slot1_0.RES_LIST) do
 		table.insert(slot2, function (slot0_2)
-			LoadSpriteAtlasAsync(slot7_1[1], slot7_1[2], function (slot0)
+			slot0_1:GetLoader():GetAsset(slot7_1[1], slot7_1[2], typeof(Sprite), true, function (slot0)
 				slot0_1.richTextSprites[slot6_1] = slot0
 
 				slot0_2()
@@ -87,9 +91,7 @@ slot1_0.Init = function(slot0_1, slot1_1)
 		end)
 	end
 
-	seriesAsync(slot2, function ()
-		existCall(slot1_1)
-	end)
+	parallelAsync(slot2, slot1)
 end
 
 slot1_0.Show = function(slot0, ...)
@@ -116,7 +118,7 @@ slot1_0.DoShow = function(slot0_1, slot1_1, slot2_1)
 	if not slot0_1.rtDic[slot1_1] then
 		table.insert(slot3, function (slot0_2)
 			slot0_0.UIMgr.GetInstance():LoadingOn()
-			PoolMgr.GetInstance():GetUI(slot1_0.UI_NAME_DIC[slot1_1], true, function (slot0)
+			LoadAnyAsync("ui/" .. slot1_0.UI_NAME_DIC[slot1_1], "", typeof(GameObject), function (slot0)
 				setParent(slot0, slot0_0.UIMgr.GetInstance().OverlayMain, false)
 
 				slot0_1.rtDic[slot1_1] = slot0.transform

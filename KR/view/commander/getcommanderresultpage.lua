@@ -46,7 +46,7 @@ slot0_0.UpdateCommander = function(slot0, slot1, slot2)
 	if slot1 then
 		slot6 = slot1:getPainting()
 		slot7 = slot2:Find("info/mask/paint")
-		slot2:Find("info/frame"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/CommanderBuildResultUI_atlas", ({
+		slot2:Find("info/frame"):GetComponent(typeof(Image)).sprite = LoadSprite("ui/CommanderBuildResultUI_atlas", ({
 			"",
 			"",
 			"R",
@@ -54,7 +54,13 @@ slot0_0.UpdateCommander = function(slot0, slot1, slot2)
 			"SSR"
 		})[slot1:getRarity()])
 
-		setCommanderPaintingPrefab(slot7, slot6, "result2")
+		slot0._loader:GetPaintingPrefab({
+			slot7,
+			slot6,
+			"result2",
+			nil,
+			"commanderpainting/"
+		}, false, nil)
 		slot0:UpdateTalent(slot1, slot2)
 
 		slot0.paintings[slot6] = slot7
@@ -90,10 +96,6 @@ slot0_0.OnDestroy = function(slot0)
 		slot0.treePanel:Destroy()
 
 		slot0.treePanel = nil
-	end
-
-	for slot4, slot5 in ipairs(slot0.paintings) do
-		retCommanderPaintingPrefab(slot5, slot4)
 	end
 
 	slot0.paintings = {}

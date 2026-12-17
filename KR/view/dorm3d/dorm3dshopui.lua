@@ -456,7 +456,7 @@ slot0_0.SetBannnerCard = function(slot0_1)
 		setActive(slot8_1:Find("zhuanshu"), slot10)
 		setActive(slot8_1:Find("tedian"), slot11)
 		setActive(slot8_1:Find("favor"), slot7_1.type == 2)
-		LoadImageSpriteAsync("dorm3dbanner/" .. slot7_1.banners[1] .. "_shopCard1", slot8_1:Find("bannerMask/banner"), true)
+		LoadImageSpriteAsync("dorm3dbanner/" .. slot7_1.banners[1] .. "_shopCard1", "", slot8_1:Find("bannerMask/banner"), true)
 		setText(slot8_1:Find("name"), slot7_1.name)
 
 		slot17 = slot3_0[slot7_1.shop_id[1]].time
@@ -600,7 +600,7 @@ slot0_0.SetGiftCard = function(slot0_1)
 	setText(slot1_1:Find("normal/countLimit"), slot5)
 	setText(slot1_1:Find("zhuanshu/countLimit"), slot5)
 	setText(slot1_1:Find("tedian/countLimit"), slot5)
-	LoadImageSpriteAsync("dorm3dbanner/" .. slot2_1.banners[1] .. "_shopCard2", slot1_1:Find("mask/item"), true)
+	LoadImageSpriteAsync("dorm3dbanner/" .. slot2_1.banners[1] .. "_shopCard2", "", slot1_1:Find("mask/item"), true)
 	setScrollText(slot1_1:Find("name/text"), slot2_1.name)
 	setActive(slot1_1:Find("favor"), slot2_1.type == 2)
 	setActive(slot1_1:Find("consume"), not slot4)
@@ -1147,7 +1147,7 @@ slot0_0.SetBubbles = function(slot0_1, slot1, slot2_1)
 		if slot0 == UIItemList.EventInit then
 			slot4 = slot2_1[slot1 + 1]
 
-			LoadImageSpriteAtlasAsync("ui/shoptip_atlas", "icon_" .. slot4, slot2_2:Find("icon/icon"), true)
+			LoadImageSpriteAsync("ui/shoptip_atlas", "icon_" .. slot4, slot2_2:Find("icon/icon"), true)
 			setText(slot2_2:Find("bubble/Text"), i18n("dorm3d_shop_tag" .. slot4))
 			setActive(slot2_2:Find("bubble"), false)
 			onToggle(slot0_1, slot2_2, function (slot0)

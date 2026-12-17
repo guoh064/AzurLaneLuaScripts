@@ -812,10 +812,16 @@ slot0_0.PlayOpenBox = function(slot0_1, slot1_1, slot2_1)
 
 	if not slot0_1[slot1_1] then
 		table.insert(slot3, function (slot0_2)
-			local slot1
-			slot1 = PoolMgr.GetInstance()
+			local slot2, slot1_2
+			slot1_2 = nil
+			slot2 = slot0_1._loader
+			slot1_2 = slot2:GetPrefab("ui/" .. string.lower(slot1_1), "", true, function (slot0)
+				if slot0_1[slot1_1] then
+					slot0_1._loader:CancelRequest(slot1_2)
 
-			slot1:GetPrefab("ui/" .. string.lower(slot1_1), "", true, function (slot0)
+					return
+				end
+
 				slot0:SetActive(true)
 
 				slot0_1[slot1_1] = slot0

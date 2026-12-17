@@ -6,9 +6,8 @@ slot0.NeedCloseCamera = function(slot0)
 end
 
 slot0.NeedVibrate = function(slot0)
-	local slot1, slot3
-	slot3 = 0
-	slot1 = PlayerPrefs.GetInt(AUTO_BATTLE_LABEL, slot3) > 0
+	local slot1
+	slot1 = SettingsConst.GetConfigSettingsActivate(SettingsConst.VibrateOnAutoBattle)
 
 	return ys.Battle.BattleState.IsAutoBotActive() and slot1 and not slot0
 end

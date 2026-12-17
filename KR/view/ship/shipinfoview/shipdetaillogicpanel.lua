@@ -445,7 +445,7 @@ slot0_0.updateSkillTF = function(slot0, slot1, slot2, slot3)
 		setActive(slot4, true)
 		setActive(slot6, false)
 		setActive(slot5, not slot3)
-		LoadImageSpriteAsync("skillicon/" .. slot2.icon, findTF(slot4, "icon"))
+		LoadImageSpriteAsync("skillicon/" .. slot2.icon, "", findTF(slot4, "icon"))
 
 		findTF(slot4, "mask/name").anchoredPosition = Vector2(0, 0)
 

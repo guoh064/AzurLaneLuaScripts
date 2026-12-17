@@ -7,7 +7,7 @@ slot1_0 = 5
 slot0.Init = function(slot0_1, slot1_1)
 	slot0_1.schedule = {}
 
-	LoadAndInstantiateAsync("ui", "IslandVisitorNotificationUI", function (slot0)
+	LoadAnyAsync("ui/IslandVisitorNotificationUI", "", typeof(GameObject), function (slot0)
 		slot0_1.UIOverlay = GameObject.Find("Overlay/UIOverlay")
 
 		slot0.transform:SetParent(slot0_1.UIOverlay.transform, false)
@@ -21,7 +21,7 @@ slot0.Init = function(slot0_1, slot1_1)
 end
 
 slot0.Enqueue = function(slot0, slot1)
-	if PlayerPrefs.GetInt(ISLAND_NOTIFYCATION, 0) <= 0 then
+	if not SettingsConst.GetConfigSettingsActivate(SettingsConst.NotificationIslandVisiter) then
 		return
 	end
 

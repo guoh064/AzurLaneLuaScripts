@@ -28,7 +28,7 @@ slot0.Update = function(slot0_1, slot1, slot2)
 		slot0_1.nextTxt.text = "<color=#A9F548FF>" .. slot1.exp .. "</color>/" .. slot1:GetNextLevelExp()
 	end
 
-	LoadSpriteAsync("skillicon/" .. slot1:GetIcon(), function (slot0)
+	LoadSpriteAsync("skillicon/" .. slot1:GetIcon(), "", function (slot0)
 		slot0_1.icon.sprite = slot0
 	end)
 end

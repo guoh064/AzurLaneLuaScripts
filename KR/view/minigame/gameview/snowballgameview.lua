@@ -1295,12 +1295,12 @@ slot0_0.initUI = function(slot0_1)
 
 		slot12 = slot10
 
-		GetSpriteFromAtlasAsync("ui/minigameui/snowballgameui_atlas", "tx_" .. slot12, function (slot0)
+		LoadSpriteAsync("ui/minigameui/snowballgameui_atlas", "tx_" .. slot12, function (slot0)
 			setImageSprite(findTF(slot11_1, "state_open/icon"), slot0, true)
 			setImageSprite(findTF(slot11_1, "state_clear/icon"), slot0, true)
 			setImageSprite(findTF(slot11_1, "state_current/icon"), slot0, true)
 		end)
-		GetSpriteFromAtlasAsync("ui/minigameui/snowballgameui_atlas", "battleDesc" .. slot12, function (slot0)
+		LoadSpriteAsync("ui/minigameui/snowballgameui_atlas", "battleDesc" .. slot12, function (slot0)
 			setImageSprite(findTF(slot11_1, "state_open/buttomDesc"), slot0, true)
 			setImageSprite(findTF(slot11_1, "state_clear/buttomDesc"), slot0, true)
 			setImageSprite(findTF(slot11_1, "state_current/buttomDesc"), slot0, true)

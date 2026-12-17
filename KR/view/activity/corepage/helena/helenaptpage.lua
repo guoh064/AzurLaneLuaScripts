@@ -18,8 +18,6 @@ slot0_0.OnInit = function(slot0)
 	slot0.scenario:SetCoreStoryPage(slot0)
 	slot0.scenario:RegisterView(slot0.coreActivityUI)
 
-	slot0.loader = AutoLoader.New()
-	slot0.mapGroup = {}
 	slot0.currentBG = nil
 
 	setText(slot0.task_bg:Find("Text"), i18n("Outpost_20250904_Progress"))
@@ -76,32 +74,21 @@ slot0_0.OnAddUI = function(slot0_1)
 	setActive(slot0_1.skinBtn:Find("red"), slot0_1.scenario:IsShowRed(slot0_1.activity))
 end
 
-slot0_0.SwitchBG = function(slot0_1, slot1, slot2, slot3)
-	local slot4
+slot0_0.SwitchBG = function(slot0, slot1, slot2, slot3)
 	if not slot1 or #slot1 <= 0 then
 		existCall(slot2)
 
 		return
 	elseif slot3 then
 		-- Nothing
-	elseif table.equal(slot0_1.currentBG, slot1) then
+	elseif table.equal(slot0.currentBG, slot1) then
 		return
 	end
 
-	slot0_1.currentBG = slot1
+	slot0.currentBG = slot1
 
-	for slot7, slot8 in ipairs(slot0_1.mapGroup) do
-		slot0_1.loader:ClearRequest(slot8)
-	end
-
-	table.clear(slot0_1.mapGroup)
-
-	slot4 = slot0_1.loader
-
-	table.insert(slot0_1.mapGroup, slot4:GetSpriteDirect("bg/" .. slot1[1].BG, "", function (slot0)
-		setImageSprite(slot0_1.bg, slot0)
-		SetActive(slot0_1.bg, true)
-	end))
+	SetActive(slot0.bg, true)
+	slot0._loader:GetImageSprite("bg/" .. slot1[1].BG, "", slot0.bg, false)
 end
 
 slot0_0.ShowScenarioLayer = function(slot0, slot1)

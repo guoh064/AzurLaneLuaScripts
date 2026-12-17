@@ -126,9 +126,9 @@ slot0_0.UpdateLineStyle = function(slot0)
 
 	slot1_1 = function(slot0, slot1_2)
 		if slot0.gameObject.name == "line" then
-			slot0:GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/guildmissionui_atlas", slot1_2 .. "_line")
+			slot0:GetComponent(typeof(Image)).sprite = LoadSprite("ui/guildmissionui_atlas", slot1_2 .. "_line")
 		elseif slot0.gameObject.name == "head" then
-			slot0:GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/guildmissionui_atlas", slot1_2)
+			slot0:GetComponent(typeof(Image)).sprite = LoadSprite("ui/guildmissionui_atlas", slot1_2)
 		elseif slot0.gameObject.name == "adapter" then
 			eachChild(slot0, function (slot0)
 				slot1_1(slot0, slot1_2)

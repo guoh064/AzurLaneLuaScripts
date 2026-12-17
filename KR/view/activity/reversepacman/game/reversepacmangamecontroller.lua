@@ -106,7 +106,7 @@ slot0_0.AddDialogue = function(slot0, slot1)
 	slot4 = slot4 and pg.activity_chasing_character[slot1.shipId]
 
 	if slot4 then
-		LoadImageSpriteAsync(slot4.sd_avatar, slot2:Find("icon"))
+		LoadImageSpriteAsync(slot4.sd_avatar, "", slot2:Find("icon"))
 	end
 
 	setText(slot2:Find("dialogue/Text"), slot3)

@@ -69,8 +69,8 @@ slot0_0.updateDetail = function(slot0_1)
 			slot5 = slot2:Find("Container")
 			slot6 = slot0_1.typeOrder[slot1 + 1]
 
-			setImageSprite(slot2:Find("TypeTitle/TypeTextImg"), GetSpriteFromAtlas("ShipType", "ch_title_" .. slot6))
-			setImageSprite(slot3, GetSpriteFromAtlas("ShipType", "buffitem_tec_" .. slot6), true)
+			setImageSprite(slot2:Find("TypeTitle/TypeTextImg"), LoadSprite("ShipType", "ch_title_" .. slot6))
+			setImageSprite(slot3, LoadSprite("ShipType", "buffitem_tec_" .. slot6), true)
 			Canvas.ForceUpdateCanvases()
 			slot0_1:updateBuffList(slot5, slot6)
 		end

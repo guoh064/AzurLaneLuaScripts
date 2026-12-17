@@ -21,7 +21,7 @@ slot0.OnRegister = function(slot0)
 end
 
 slot0.OnInit = function(slot0)
-	local slot1, slot2
+	local slot1
 	slot0.animator = slot0._tf:Find("icon"):GetComponent(typeof(Animator))
 	slot1 = getProxy(InstagramProxy):ShouldShowTip()
 	slot1 = slot1 or getProxy(InstagramChatProxy):ShouldShowTip() or getProxy(InstagramProxy):ShouldShowTip()
@@ -30,10 +30,9 @@ slot0.OnInit = function(slot0)
 	setActive(slot0._tf:Find("Tip"), slot1)
 
 	slot0._tf.localScale = slot0.isScale and Vector3(0.85, 0.85, 1) or Vector3(1, 1, 1)
-	slot2 = slot0.isOverflow and slot0.initX - 200
 
 	setAnchoredPosition(slot0._tf, {
-		x = slot2 or slot0.initX,
+		x = slot0.initX - 200 * slot0.isOverflow,
 		y = slot0.isScale and -950 or -752.5
 	})
 end

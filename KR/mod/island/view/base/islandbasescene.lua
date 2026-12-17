@@ -50,10 +50,8 @@ slot0_0.preload = function(slot0_1, slot1)
 	end)
 
 	for slot6, slot7_1 in ipairs(slot0_1.cacheAbList) do
-		table.insert(slot2, function (slot0_2)
-			AssetBundleHelper.StoreAssetBundle(slot7_1, true, false, function (slot0)
-				slot0_2()
-			end)
+		table.insert(slot2, function (slot0)
+			AssetBundleHelper.StoreAssetBundle(slot7_1, slot0)
 		end)
 	end
 
@@ -85,25 +83,20 @@ slot0_0.getResource = function(slot0)
 end
 
 slot0_0.LoadUIContainer = function(slot0_1, slot1_1)
-	local slot2
-	slot2 = ResourceMgr.Inst
+	LoadAnyAsync("UI/UIIsland", "", typeof(GameObject), function (slot0)
+		slot0_1._container = slot0.transform
+		slot0_1.canvasGroup = GetOrAddComponent(slot0_1._container, typeof(CanvasGroup))
+		slot0_1.uiLayer1 = slot0_1._container:Find("layer1")
+		slot0_1.uiLayer2 = slot0_1._container:Find("layer2")
+		slot0_1.uiContainer = slot0_1._container:Find("layer1/ui")
+		slot0_1.opContainer = slot0_1._container:Find("layer1/op")
+		slot0_1.pageContainer = slot0_1._container:Find("layer1/page")
+		slot0_1.poolContainer = slot0_1._container:Find("_pool_")
+		slot0_1._container.name = "UIIsland"
 
-	slot2:getAssetAsync("UI/UIIsland", "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
-		IslandHelper.InstantiateAsyncGameObject(slot0, function (slot0)
-			slot0_1._container = slot0.transform
-			slot0_1.canvasGroup = GetOrAddComponent(slot0_1._container, typeof(CanvasGroup))
-			slot0_1.uiLayer1 = slot0_1._container:Find("layer1")
-			slot0_1.uiLayer2 = slot0_1._container:Find("layer2")
-			slot0_1.uiContainer = slot0_1._container:Find("layer1/ui")
-			slot0_1.opContainer = slot0_1._container:Find("layer1/op")
-			slot0_1.pageContainer = slot0_1._container:Find("layer1/page")
-			slot0_1.poolContainer = slot0_1._container:Find("_pool_")
-			slot0_1._container.name = "UIIsland"
-
-			setParent(slot0_1._container, pg.UIMgr.GetInstance().UICanvas)
-			slot1_1()
-		end)
-	end), true, true)
+		setParent(slot0_1._container, pg.UIMgr.GetInstance().UICanvas)
+		slot1_1()
+	end)
 end
 
 slot0_0.SetUIParent = function(slot0, slot1)

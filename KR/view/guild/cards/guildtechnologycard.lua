@@ -33,7 +33,7 @@ slot0.Update = function(slot0_1, slot1_1, slot2)
 	local slot3, slot5, slot7, slot9, slot11, slot12, slot13, slot6_1, slot8_1
 	slot3 = slot1_1.group.id
 	slot0_1.titleImg.text = slot1_1:getConfig("name")
-	slot0_1.iconImag.sprite = GetSpriteFromAtlas("GuildTechnology", slot3)
+	slot0_1.iconImag.sprite = LoadSprite("GuildTechnology", slot3)
 	slot5 = slot1_1:GetMaxLevel()
 	slot6_1 = slot1_1:GetLevel()
 	slot7 = slot1_1.group:GetFakeLevel()

@@ -31,7 +31,7 @@ slot0_0.StatusCheck = function(slot0)
 	if not slot0.status or slot0.status ~= slot1 then
 		slot0.status = slot1
 
-		LoadImageSpriteAtlasAsync("island/islandbtnicon", slot0_0.STATUS2ICON[slot0.status], slot0.iconTF, true)
+		LoadImageSpriteAsync("island/islandbtnicon", slot0_0.STATUS2ICON[slot0.status], slot0.iconTF, true)
 	end
 end
 

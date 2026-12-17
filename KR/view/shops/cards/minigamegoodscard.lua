@@ -64,7 +64,7 @@ slot0_0.update = function(slot0_1, slot1)
 	setActive(slot0_1.limitCountLabelTF, true)
 	setActive(slot0_1.discountTF, false)
 	setText(slot0_1.countTF, math.ceil(slot6))
-	GetSpriteFromAtlasAsync("ui/ShopsUI_atlas", "minigameRes", function (slot0)
+	LoadSpriteAsync("ui/ShopsUI_atlas", "minigameRes", function (slot0)
 		slot0_1.resIconTF:GetComponent(typeof(Image)).sprite = slot0
 	end)
 	setActive(slot0_1.groupLocked, slot0_1.itemTF:Find("group_locked").gameObject.activeSelf)

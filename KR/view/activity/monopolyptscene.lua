@@ -249,7 +249,7 @@ slot0.createMap = function(slot0_1, slot1)
 			configId = slot1_0,
 			skin_id = slot2_0
 		})
-		slot10 = PoolMgr.GetInstance()
+		slot10 = slot0_1._loader
 
 		slot10:GetSpineChar(slot8:getPrefab(), true, function (slot0)
 			slot0_1.mingShimodel = slot0
@@ -261,7 +261,7 @@ slot0.createMap = function(slot0_1, slot1)
 		end)
 	elseif slot1 == "ground_5" then
 		if slot0_1.useCount <= 19 and not MonopolyPtScene.battle then
-			slot8 = PoolMgr.GetInstance()
+			slot8 = slot0_1._loader
 
 			slot8:GetSpineChar(slot5_0, true, function (slot0)
 				slot0_1.enemyModel = slot0
@@ -272,7 +272,7 @@ slot0.createMap = function(slot0_1, slot1)
 				slot0_1:setModelAnim(slot0_1.enemyModel:GetComponent(typeof(SpineAnimUI)), "normal", 0, nil)
 			end)
 		else
-			slot8 = PoolMgr.GetInstance()
+			slot8 = slot0_1._loader
 
 			slot8:GetSpineChar(slot3_0, true, function (slot0)
 				local slot1
@@ -381,7 +381,7 @@ slot0.initUI = function(slot0_1)
 			configId = slot6_1,
 			skin_id = slot7_0[slot4]
 		})
-		slot11 = PoolMgr.GetInstance()
+		slot11 = slot0_1._loader
 
 		slot11:GetSpineChar(slot9:getPrefab(), true, function (slot0_2)
 			local slot1_2
@@ -805,7 +805,7 @@ slot0.createCell = function(slot0_1, slot1, slot2)
 		elseif slot5[1] == 2 and slot5[2] == 54016 then
 			setActive(findTF(slot3_1, "bg_item"), true)
 		else
-			slot6 = PoolMgr.GetInstance()
+			slot6 = slot0_1._loader
 
 			slot6:GetSpineChar(slot4_0, true, function (slot0)
 				if slot3_1 then
@@ -979,30 +979,6 @@ slot0.willExit = function(slot0)
 
 	if LeanTween.isTweening(go(slot0._tf)) then
 		LeanTween.cancel(go(slot0._tf))
-	end
-
-	if #slot0.baoxiangCells > 0 then
-		for slot4 = 1, #slot0.baoxiangCells do
-			PoolMgr.GetInstance():ReturnSpineChar(slot4_0, slot0.baoxiangCells[slot4])
-		end
-
-		slot0.baoxiangCells = {}
-	end
-
-	if slot0.enemyModel then
-		PoolMgr.GetInstance():ReturnSpineChar(slot5_0, slot0.enemyModel)
-	end
-
-	if slot0.baoxiangModel then
-		PoolMgr.GetInstance():ReturnSpineChar(slot3_0, slot0.baoxiangModel)
-	end
-
-	if slot0.mingShimodel then
-		PoolMgr.GetInstance():ReturnSpineChar(slot1_0, slot0.mingShimodel)
-	end
-
-	for slot4 = 1, #slot0.models do
-		PoolMgr.GetInstance():ReturnSpineChar(slot0.modelIds[slot4], slot0.models[slot4])
 	end
 
 	for slot4 = #slot0.mapCells, 1, -1 do

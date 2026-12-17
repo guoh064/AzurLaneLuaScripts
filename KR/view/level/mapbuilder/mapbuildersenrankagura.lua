@@ -7,11 +7,11 @@ end
 
 slot0_0.OnShow = function(slot0)
 	slot0_0.super.OnShow(slot0)
-	setImageSprite(slot0.sceneParent.actEliteBtn, GetSpriteFromAtlas("ui/levelmainscene_atlas", "btn_challenge"), true)
+	setImageSprite(slot0.sceneParent.actEliteBtn, LoadSprite("ui/levelmainscene_atlas", "btn_challenge"), true)
 end
 
 slot0_0.OnHide = function(slot0)
-	setImageSprite(slot0.sceneParent.actEliteBtn, GetSpriteFromAtlas("ui/levelmainscene_atlas", "btn_elite"), true)
+	setImageSprite(slot0.sceneParent.actEliteBtn, LoadSprite("ui/levelmainscene_atlas", "btn_elite"), true)
 	slot0_0.super.OnHide(slot0)
 end
 

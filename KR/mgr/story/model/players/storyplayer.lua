@@ -12,6 +12,10 @@ slot9_0 = 0
 slot10_0 = 1
 slot11_0 = 2
 
+slot0_0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
 slot0_0.Ctor = function(slot0, slot1)
 	slot0_0.super.Ctor(slot0)
 	pg.DelegateInfo.New(slot0)
@@ -60,6 +64,7 @@ slot0_0.Ctor = function(slot0, slot1)
 	slot0.branchCodeList = {}
 	slot0.stop = false
 	slot0.pause = false
+	slot0.spineChars = {}
 end
 
 slot0_0.Disable = function(slot0)
@@ -703,7 +708,7 @@ slot0_0.UpdateOptionBGWithTB = function(slot0, slot1, slot2)
 		slot6 = slot2 and slot2 == 1
 
 		if slot6 then
-			LoadImageSpriteAsync("neweducateicon/" .. slot3:GetPersonalityTagOptionBg(slot2), slot4)
+			LoadImageSpriteAsync("neweducateicon/" .. slot3:GetPersonalityTagOptionBg(slot2), "", slot4)
 		end
 
 		setActive(slot4, slot6)
@@ -713,7 +718,7 @@ slot0_0.UpdateOptionBGWithTB = function(slot0, slot1, slot2)
 		slot6 = slot2 and slot2 == 2
 
 		if slot6 then
-			LoadImageSpriteAsync("neweducateicon/" .. slot3:GetPersonalityTagOptionBg(slot2), slot5)
+			LoadImageSpriteAsync("neweducateicon/" .. slot3:GetPersonalityTagOptionBg(slot2), "", slot5)
 		end
 
 		setActive(slot5, slot6)
@@ -733,7 +738,7 @@ slot0_0.UpdateOptionBGWithTB = function(slot0, slot1, slot2)
 
 	if slot2 and slot2 == 3 and slot1:Find("icon") then
 		setActive(slot1:Find("icon"), false)
-		setImageSprite(slot1, GetSpriteFromAtlas("ui/story_atlas", "option_bg_left_global"))
+		setImageSprite(slot1, LoadSprite("ui/story_atlas", "option_bg_left_global"))
 	end
 end
 
@@ -1017,23 +1022,21 @@ slot0_0.MoveAllNode = function(slot0_1, slot1_1, slot2, slot3_1)
 end
 
 slot12_0 = function(slot0_1, slot1_1, slot2_1, slot3_1, slot4_1)
-	local slot5
-	slot0_1.spineChar = SpineAnimChar.New()
-	slot5 = slot0_1.spineChar
+	local slot5_1
+	slot5_1 = SpineAnimChar.New()
 
-	slot5:SetPaint(slot1_1)
-
-	slot5 = slot0_1.spineChar
-
-	slot5:Load(true, function (slot0)
+	slot5_1:SetPaint(slot1_1)
+	slot5_1:Load(true, function (slot0)
 		slot0:SetParent(slot0_1.movePanel)
 		slot0:SetLocalScale(Vector3(slot2_1.scale, slot2_1.scale, 0))
 		slot0:SetLocalPosition(slot3_1)
 		slot0:SetAction(slot2_1.action, 0)
 		slot0:SetName(slot1_1)
 
+		slot0_1.spineChars[slot5_1:GetModel()] = slot5_1
+
 		if slot4_1 then
-			slot4_1(slot0_1.spineChar:GetModel())
+			slot4_1(slot5_1:GetModel())
 		end
 	end)
 end
@@ -1049,7 +1052,7 @@ slot13_0 = function(slot0, slot1, slot2_1, slot3_1)
 	slot5_1 = GetOrAddComponent(slot4, typeof(RectTransform))
 	slot6_1 = GetOrAddComponent(slot4, typeof(Image))
 
-	LoadSpriteAsync(slot1, function (slot0)
+	LoadSpriteAsync(slot1, "", function (slot0)
 		slot6_1.sprite = slot0
 
 		slot6_1:SetNativeSize()
@@ -1086,14 +1089,20 @@ slot0_0.ClearMoveNodes = function(slot0, slot1)
 	slot3 = slot0.moveTargets or {}
 
 	for slot5, slot6 in slot2(slot3) do
-		if slot6:GetComponent(typeof(SpineAnimUI)) ~= nil then
-			PoolMgr.GetInstance():ReturnSpineChar(slot6.name, slot6.gameObject)
-		else
+		if slot6:GetComponent(typeof(SpineAnimUI)) == nil then
 			Destroy(slot0.movePanel:GetChild(slot5 - 1))
 		end
 	end
 
 	slot0.moveTargets = {}
+
+	for slot5, slot6 in pairs(slot0.spineChars) do
+		slot6:Dispose()
+
+		slot0.spineChars[slot5] = nil
+	end
+
+	slot0.spineChars = {}
 end
 
 slot0_0.FadeOutStory = function(slot0, slot1, slot2)
@@ -1412,7 +1421,7 @@ slot0_0.LoadEffects = function(slot0_1, slot1, slot2)
 
 			if slot16_1 and slot16_1 ~= "" then
 				table.insert(slot4, function (slot0_2)
-					LoadAndInstantiateAsync(slot16_1, slot10_1, function (slot0)
+					LoadAnyAsync(slot16_1 .. "/" .. slot10_1, "", typeof(GameObject), function (slot0)
 						setParent(slot0, slot13_1 and slot0_1.centerPanel or slot0_1.effectPanel.transform)
 
 						slot0.transform.localScale = Vector3.one
@@ -1460,7 +1469,7 @@ slot0_0.UpdateEffectInterLayer = function(slot0, slot1, slot2)
 	slot3 = slot0._go:GetComponent(typeof(Canvas)).sortingOrder
 
 	for slot8, slot9 in ipairs(slot2:GetComponentsInChildren(typeof("UnityEngine.ParticleSystemRenderer")):ToTable()) do
-		slot10 = ReflectionHelp.RefGetProperty(typeof("UnityEngine.ParticleSystemRenderer"), "sortingOrder", slot9)
+		slot10 = slot9.sortingOrder
 
 		if slot3 < slot10 then
 			slot3 = slot10

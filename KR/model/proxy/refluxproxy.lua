@@ -1,11 +1,13 @@
-slot0 = class("RefluxProxy", import(".NetProxy"))
+local slot0_0
+slot0_0 = class("RefluxProxy", import(".NetProxy"))
+slot0_0.LOCAL_KEY_STOP_REMIND = "RefluxProxy.LOCAL_KEY_STOP_REMIND"
 
-slot0.register = function(slot0)
+slot0_0.register = function(slot0)
 	slot0:initData()
 	slot0:addListener()
 end
 
-slot0.timeCall = function(slot0_1)
+slot0_0.timeCall = function(slot0_1)
 	return {
 		[ProxyRegister.DayCall] = function (slot0)
 			slot0_1:setAutoActionForbidden(false)
@@ -14,7 +16,7 @@ slot0.timeCall = function(slot0_1)
 	}
 end
 
-slot0.initData = function(slot0)
+slot0_0.initData = function(slot0)
 	slot0.active = false
 	slot0.returnLV = 0
 	slot0.returnTimestamp = 0
@@ -25,9 +27,10 @@ slot0.initData = function(slot0)
 	slot0.signCount = 0
 	slot0.signLastTimestamp = 0
 	slot0.autoActionForbidden = false
+	slot0.autoPopFlag = false
 end
 
-slot0.setData = function(slot0, slot1)
+slot0_0.setData = function(slot0, slot1)
 	slot0.active = slot1.active == 1
 	slot0.returnLV = slot1.return_lv
 	slot0.returnTimestamp = slot1.return_time
@@ -39,37 +42,37 @@ slot0.setData = function(slot0, slot1)
 	slot0.signLastTimestamp = slot1.sign_last_time
 end
 
-slot0.addListener = function(slot0_1)
+slot0_0.addListener = function(slot0_1)
 	slot0_1:on(11752, function (slot0)
 		slot0_1:setData(slot0)
 	end)
 end
 
-slot0.setSignLastTimestamp = function(slot0, slot1)
+slot0_0.setSignLastTimestamp = function(slot0, slot1)
 	local slot2
 	slot2 = slot1
 	slot0.signLastTimestamp = slot2 or pg.TimeMgr.GetInstance():GetServerTime()
 end
 
-slot0.addSignCount = function(slot0)
+slot0_0.addSignCount = function(slot0)
 	slot0.signCount = slot0.signCount + 1
 end
 
-slot0.addPtAfterSubTasks = function(slot0, slot1)
+slot0_0.addPtAfterSubTasks = function(slot0, slot1)
 	for slot5, slot6 in ipairs(slot1) do
 		slot0.ptNum = slot0.ptNum + pg.return_task_template[slot6.id].pt_award
 	end
 end
 
-slot0.addPTStage = function(slot0)
+slot0_0.addPTStage = function(slot0)
 	slot0.ptStage = slot0.ptStage + 1
 end
 
-slot0.isActive = function(slot0)
+slot0_0.isActive = function(slot0)
 	return slot0.active
 end
 
-slot0.isCanSign = function(slot0)
+slot0_0.isCanSign = function(slot0)
 	if slot0:isActive() and not slot0.autoActionForbidden then
 		slot1 = pg.TimeMgr.GetInstance()
 		slot6 = slot1:IsSameDay(slot1:GetServerTime(), slot0.signLastTimestamp)
@@ -80,7 +83,7 @@ slot0.isCanSign = function(slot0)
 	end
 end
 
-slot0.isInRefluxTime = function(slot0)
+slot0_0.isInRefluxTime = function(slot0)
 	if slot0:isActive() then
 		if slot0.returnTimestamp + #pg.return_sign_template.all * 86400 <= pg.TimeMgr.GetInstance():GetServerTime() then
 			return false
@@ -92,11 +95,11 @@ slot0.isInRefluxTime = function(slot0)
 	end
 end
 
-slot0.setAutoActionForbidden = function(slot0, slot1)
+slot0_0.setAutoActionForbidden = function(slot0, slot1)
 	slot0.autoActionForbidden = slot1
 end
 
-slot0.GetRefluxBgs = function(slot0)
+slot0_0.GetRefluxBgs = function(slot0)
 	local slot2, slot3, slot15
 	slot1 = getProxy(RefluxProxy).returnLastTimestamp
 	slot2 = {}
@@ -150,4 +153,41 @@ slot0.GetRefluxBgs = function(slot0)
 	return slot3
 end
 
-return slot0
+slot0_0.SetAutoPopFlag = function(slot0)
+	slot0.autoPopFlag = true
+end
+
+slot0_0.NeedAutoOpen = function(slot0)
+	local slot1, slot3
+	slot1 = true
+
+	if PlayerPrefs.HasKey(slot0_0.LOCAL_KEY_STOP_REMIND) then
+		slot3 = pg.TimeMgr.GetInstance()
+
+		if slot3:IsSameDay(PlayerPrefs.GetInt(slot0_0.LOCAL_KEY_STOP_REMIND), slot3:GetServerTime()) then
+			slot1 = false
+		end
+	elseif slot0.autoPopFlag then
+		slot1 = false
+	end
+
+	return slot1
+end
+
+slot0_0.SetStopRemind = function(slot0, slot1)
+	slot0:SetAutoPopFlag()
+
+	if slot1 then
+		PlayerPrefs.SetInt(slot0_0.LOCAL_KEY_STOP_REMIND, pg.TimeMgr.GetInstance():GetServerTime())
+	else
+		PlayerPrefs.DeleteKey(slot0_0.LOCAL_KEY_STOP_REMIND)
+	end
+
+	PlayerPrefs.Save()
+end
+
+slot0_0.GetStopRemind = function(slot0)
+	return PlayerPrefs.HasKey(slot0_0.LOCAL_KEY_STOP_REMIND)
+end
+
+return slot0_0

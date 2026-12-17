@@ -209,7 +209,11 @@ slot0_0.InitPainting = function(slot0, slot1, slot2)
 
 	slot0.painting = slot1:getPainting()
 
-	setPaintingPrefabAsync(slot0.paintingTr, slot0.painting, "chuanwu", slot2)
+	slot0._loader:GetPaintingPrefab({
+		slot0.paintingTr,
+		slot0.painting,
+		"chuanwu"
+	}, true, slot2)
 end
 
 slot0_0.InitL2D = function(slot0, slot1, slot2)
@@ -222,9 +226,8 @@ end
 
 slot0_0.UpdateChar = function(slot0_1, slot1, slot2_1)
 	local slot4
-	slot4 = PoolMgr.GetInstance()
-
-	slot4:GetSpineChar(slot1:getPrefab(), true, function (slot0)
+	slot4 = slot0_1._loader
+	slot0_1.requestChar = slot4:GetSpineChar(slot1:getPrefab(), true, function (slot0)
 		slot0_1.modelTf = tf(slot0)
 		slot0_1.modelTf.localScale = Vector3(0.9, 0.9, 1)
 		slot0_1.modelTf.localPosition = Vector3(0, -135, 0)
@@ -242,7 +245,7 @@ slot0_0.ClearPainting = function(slot0, slot1)
 
 		slot0.live2d = nil
 	elseif slot0.painting then
-		retPaintingPrefab(slot0.paintingTr, slot0.painting)
+		slot0._loader:RemoveInst(slot0.paintingTr)
 
 		slot0.painting = nil
 	end
@@ -250,9 +253,13 @@ end
 
 slot0_0.ClearChar = function(slot0, slot1)
 	if slot0.modelTf then
-		PoolMgr.GetInstance():ReturnSpineChar(slot1:getPrefab(), slot0.modelTf.gameObject)
-
 		slot0.modelTf = nil
+	end
+
+	if slot0.requestChar then
+		slot0._loader:CancelRequest(slot0.requestChar)
+
+		slot0.requestChar = nil
 	end
 end
 

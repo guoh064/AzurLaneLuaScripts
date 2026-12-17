@@ -132,7 +132,11 @@ slot0_0.updatePainting = function(slot0_1, slot1, slot2, slot3, slot4)
 		end))
 	end
 
-	setPaintingPrefab(slot2, slot1, "chuanwu")
+	slot0_1._loader:GetPaintingPrefab({
+		slot2,
+		slot1,
+		"chuanwu"
+	}, false, nil)
 
 	slot6 = slot2:Find("fitter"):GetChild(0)
 
@@ -147,7 +151,11 @@ slot0_0.updatePainting = function(slot0_1, slot1, slot2, slot3, slot4)
 		end
 	end
 
-	setPaintingPrefabAsync(slot3, slot1, "chuanwu")
+	slot0_1._loader:GetPaintingPrefab({
+		slot3,
+		slot1,
+		"chuanwu"
+	}, true, nil)
 
 	slot7 = slot3:Find("fitter"):GetChild(0)
 

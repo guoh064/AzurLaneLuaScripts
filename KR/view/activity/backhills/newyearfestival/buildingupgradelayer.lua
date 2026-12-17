@@ -9,8 +9,6 @@ slot0.init = function(slot0)
 
 	setText(slot0._tf:Find("window/frame/costback/label"), i18n("word_consume"))
 	setText(slot0._tf:Find("window/frame/upgrade_btn/Image"), i18n("msgbox_text_upgrade"))
-
-	slot0.loader = AutoLoader.New()
 end
 
 slot0.UpdateActivity = function(slot0, slot1)
@@ -71,7 +69,7 @@ slot0.Set = function(slot0_1, slot1, slot2_1)
 
 		assert(slot11, "Can't Find benefit_buff_template Config ID: " .. slot12)
 		setText(slot0_1._tf:Find("window/frame/content/preview/next"), slot11.desc)
-		slot0_1.loader:GetSprite(Item.getConfigData(slot8).icon, "", slot0_1._tf:Find("window/frame/costback/icon"))
+		slot0_1._loader:GetImageSprite(Item.getConfigData(slot8).icon, "", slot0_1._tf:Find("window/frame/costback/icon"))
 	end
 
 	setText(slot0_1._tf:Find("window/frame/costback/cost"), not slot7_1 and slot3.material[slot5][1][3] or 0)

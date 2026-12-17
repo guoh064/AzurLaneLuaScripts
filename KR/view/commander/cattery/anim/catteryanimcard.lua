@@ -50,11 +50,19 @@ slot0_0.Clear = function(slot0)
 end
 
 slot0_0.LoadCommander = function(slot0, slot1)
+	local slot2
 	slot0:ReturnCommander()
 
 	slot0.painting = slot1:getPainting()
+	slot2 = slot0:GetLoader()
 
-	setCommanderPaintingPrefab(slot0.char, slot0.painting, "result1")
+	slot2:GetPaintingPrefab({
+		slot0.char,
+		slot0.painting,
+		"result1",
+		nil,
+		"commanderpainting/"
+	}, false, nil)
 end
 
 slot0_0.AdditionAnim = function(slot0_1, slot1, slot2_1)

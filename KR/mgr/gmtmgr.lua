@@ -18,7 +18,7 @@ end
 
 slot0.initUI = function(slot0_1, slot1_1)
 	if slot0_1._go == nil then
-		PoolMgr.GetInstance():GetUI("GMTUI", true, function (slot0)
+		LoadAnyAsync("ui/GMTUI", "", typeof(GameObject), function (slot0)
 			slot0_1._go = slot0
 
 			slot0_1._go:SetActive(false)

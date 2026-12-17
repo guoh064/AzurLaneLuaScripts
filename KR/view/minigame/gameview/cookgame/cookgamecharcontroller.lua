@@ -491,7 +491,7 @@ slot0.createAcCake = function(slot0, slot1)
 
 	slot6_1 = tf(instantiate(slot0._cakeTpl))
 
-	GetSpriteFromAtlasAsync(slot0._gameData.path, "cake_" .. slot1.cakeId, function (slot0)
+	LoadSpriteAsync(slot0._gameData.path, "cake_" .. slot1.cakeId, function (slot0)
 		setImageSprite(findTF(slot6_1, "img"), slot0, true)
 	end)
 	SetParent(slot6_1, slot0._scene)

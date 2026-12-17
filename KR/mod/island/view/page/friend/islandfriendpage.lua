@@ -189,7 +189,7 @@ slot0_0.OnInit = function(slot0_1)
 			end, SF_PANEL)
 			setText(slot2:Find("unsel"), slot9_0(slot1_2 + 1))
 			setText(slot2:Find("sel/content/Text"), slot9_0(slot1_2 + 1))
-			setImageSprite(slot2:Find("sel/content/Image"), GetSpriteFromAtlas("ui/IslandFriendUI_atlas", slot10_0(slot1_2 + 1)), true)
+			setImageSprite(slot2:Find("sel/content/Image"), LoadSprite("ui/IslandFriendUI_atlas", slot10_0(slot1_2 + 1)), true)
 			table.insert(slot0_1.toggles, slot2)
 		end
 	end)

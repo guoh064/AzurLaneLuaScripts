@@ -59,7 +59,7 @@ slot0.InitItem = function(slot0_1, slot1, slot2)
 	slot2.name = slot3_1
 	slot4 = pg.island_achievement_group[slot3_1]
 
-	LoadImageSpriteAtlasAsync("islandachievement", slot4.icon, slot2:Find("icon"), true)
+	LoadImageSpriteAsync("islandachievement", slot4.icon, slot2:Find("icon"), true)
 	setText(slot2:Find("name"), slot4.name)
 	onButton(slot0_1, slot2, function ()
 		slot0_1:OpenPage(IslandAchvDetailPage, slot3_1)

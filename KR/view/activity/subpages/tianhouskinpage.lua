@@ -120,8 +120,7 @@ slot0.PlayFirework = function(slot0_1, slot1_1)
 		0
 	}
 	slot2_1 = UnityEngine.ParticleSystem.MinMaxGradient.New
-
-	pg.PoolMgr.GetInstance():GetPrefab("ui/firework", "", false, function (slot0)
+	slot0_1.fireRequest = slot0_1._loader:GetPrefab("ui/firework", "", false, function (slot0)
 		local slot2
 		slot2 = tf(slot0):Find("Fire"):GetComponent("ParticleSystem").main.startColor
 		tf(slot0):Find("Fire"):GetComponent("ParticleSystem").main.startColor = slot2_1(slot0_1.TransformColor(slot1_0[slot1_1[1]].color))
@@ -133,14 +132,17 @@ slot0.PlayFirework = function(slot0_1, slot1_1)
 		slot0.transform.localPosition = Vector2(0, 0)
 		slot0_1.fireEffect = slot0
 	end)
+
 	slot0_1:PlaySE()
 end
 
 slot0.ClearEffectFirework = function(slot0)
 	slot0:StopSE()
 
-	if slot0.fireEffect then
-		pg.PoolMgr.GetInstance():ReturnPrefab("ui/firework", "", slot0.fireEffect)
+	if slot0.fireRequest then
+		slot0._loader:CancelRequest(slot0.fireRequest)
+
+		slot0.fireRequest = nil
 	end
 end
 

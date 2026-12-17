@@ -118,7 +118,7 @@ slot0_0.RefreshUI = function(slot0_1, slot1)
 		configId = slot2.display.icon
 	})
 
-	LoadSpriteAsync("qicon/" .. slot4:getPrefab(), function (slot0)
+	LoadSpriteAsync("qicon/" .. slot4:getPrefab(), "", function (slot0)
 		slot0_1.uiIcon.sprite = slot0
 	end)
 end

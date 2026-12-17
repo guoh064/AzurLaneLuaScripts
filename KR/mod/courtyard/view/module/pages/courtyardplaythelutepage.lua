@@ -152,7 +152,7 @@ slot0_0.InitKey = function(slot0_1, slot1_1, slot2_1, slot3_1)
 	local slot4, slot6, slot5_1
 	slot4 = slot1_1:Find("Text")
 	slot4 = slot4:GetComponent(typeof(Image))
-	slot4.sprite = GetSpriteFromAtlas("ui/CourtyardLute_atlas", slot2_1)
+	slot4.sprite = LoadSprite("ui/CourtyardLute_atlas", slot2_1)
 
 	slot4:SetNativeSize()
 

@@ -86,14 +86,14 @@ slot1_0 = function(slot0_1)
 	slot2 = slot0_1:GetID()
 	slot3 = slot2 == slot0_0.PAGE_ALL and "text_all" or "text_" .. slot1[slot2].res
 
-	LoadSpriteAtlasAsync("SkinClassified", slot3 .. "01", function (slot0)
+	LoadSpriteAsync("SkinClassified", slot3 .. "01", function (slot0)
 		local slot1
 		slot1 = slot0_1._tr:Find("name"):GetComponent(typeof(Image))
 		slot1.sprite = slot0
 
 		slot1:SetNativeSize()
 	end)
-	LoadSpriteAtlasAsync("SkinClassified", slot3, function (slot0)
+	LoadSpriteAsync("SkinClassified", slot3, function (slot0)
 		local slot1
 		slot1 = slot0_1._tr:Find("selected/Image"):GetComponent(typeof(Image))
 		slot1.sprite = slot0

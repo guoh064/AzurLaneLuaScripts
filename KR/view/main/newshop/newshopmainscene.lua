@@ -671,14 +671,19 @@ slot0_0.OnChargeSuccess = function(slot0, slot1)
 end
 
 slot0_0.LoadMingshi = function(slot0_1)
-	local slot1, slot2
+	local slot1, slot2, slot3
 	if Live2dConst.GetLive2DArm32MatchAble() then
 		slot1 = Ship.New({
 			configId = 312011
 		})
 		slot2 = slot1:getPainting()
+		slot3 = slot0_1._loader
 
-		LoadPaintingPrefabAsync(slot0_1.painting, slot2, slot2, "mainNormal", function ()
+		slot3:GetPaintingPrefab({
+			slot0_1.painting,
+			slot2,
+			"mainNormal"
+		}, true, function ()
 			slot0_1.loading = false
 		end)
 	else
@@ -726,7 +731,7 @@ slot0_0.ShowChargeWarp = function(slot0, slot1)
 
 			slot0.curSubViewNum = 0
 		else
-			slot2:ShowPanel(slot1)
+			slot2:ExecuteAction("ShowPanel", slot1)
 		end
 	end
 end
@@ -897,7 +902,7 @@ slot0_0.switchSubView = function(slot0, slot1)
 	slot2 = slot0.subViewList[slot0.curSubViewNum]
 
 	if slot2 then
-		slot2:Destroy()
+		slot2:ExecuteAction("Destroy")
 	end
 
 	slot0.curSubViewNum = slot1

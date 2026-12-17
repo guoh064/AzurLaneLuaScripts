@@ -114,12 +114,10 @@ slot0.InitFurnitures = function(slot0_1, slot1)
 
 	for slot8, slot9_1 in ipairs(slot3_0.furnitures) do
 		table.insert(slot3, function (slot0_2)
-			local slot1
-			slot1 = ResourceMgr.Inst
-
-			slot1:getAssetAsync("furnitrues/guild/" .. slot9_1.name, "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
-				slot2_1(slot9_1, Object.Instantiate(slot0, slot0_1.pathContainer), slot0_2)
-			end), true, true)
+			LoadAnyAsync("furnitrues/guild/" .. slot9_1.name, "", typeof(GameObject), function (slot0)
+				setParent(slot0, slot0_1.pathContainer)
+				slot2_1(slot9_1, slot0, slot0_2)
+			end)
 		end)
 	end
 

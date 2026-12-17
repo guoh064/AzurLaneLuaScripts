@@ -2,7 +2,7 @@ slot0 = {}
 SplitPackConst = slot0
 
 slot0.DownloadByLuaArr = function(slot0, slot1, slot2)
-	local slot3, slot4, slot6, slot8
+	local slot3, slot4, slot6
 	slot2 = slot2 or {}
 	slot3 = AssetBundleHelper.GetTotalRefList(slot0) or {}
 
@@ -26,13 +26,7 @@ slot0.DownloadByLuaArr = function(slot0, slot1, slot2)
 			slot6[slot10] = slot3[slot10 + 1]
 		end
 
-		slot8 = typeof(ResourceMgr)
-
-		ReflectionHelp.RefCallMethod(slot8, "UpdateMarkedShortPathList", ResourceMgr.Inst, {
-			typeof("System.String[]")
-		}, {
-			slot6
-		})
+		ResourceMgr.Inst:UpdateMarkedShortPathList(slot6)
 		existCall(slot1)
 	elseif #slot3 > 0 then
 		DownloadConst.Download({

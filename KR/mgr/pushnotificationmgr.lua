@@ -1,4 +1,4 @@
-local slot0_0, slot1_0, slot2_0, slot3_0, slot4_0
+local slot0_0, slot1_0, slot2_0, slot3_0
 pg = pg or {}
 slot0_0 = pg
 slot0_0.PushNotificationMgr = singletonClass("PushNotificationMgr")
@@ -14,7 +14,6 @@ slot1_0.PUSH_TYPE_BLUEPRINT = 8
 slot1_0.PUSH_TYPE_COMMANDER = 9
 slot1_0.PUSH_TYPE_GUILD_MISSION_FORMATION = 10
 slot2_0 = {}
-slot3_0 = false
 
 slot1_0.Init = function(slot0)
 	local slot6
@@ -24,8 +23,6 @@ slot1_0.Init = function(slot0)
 		slot6 = slot0_0.push_data_template[slot5]
 		slot2_0[slot6.id] = PlayerPrefs.GetInt("push_setting_" .. slot6.id) == 0
 	end
-
-	slot3_0 = PlayerPrefs.GetInt("setting_ship_name") == 1
 end
 
 slot1_0.Reset = function(slot0)
@@ -39,10 +36,6 @@ slot1_0.Reset = function(slot0)
 
 		slot2_0[slot6.id] = true
 	end
-
-	PlayerPrefs.SetInt("setting_ship_name", 0)
-
-	slot3_0 = false
 end
 
 slot1_0.setSwitch = function(slot0, slot1, slot2)
@@ -55,28 +48,18 @@ slot1_0.setSwitch = function(slot0, slot1, slot2)
 	PlayerPrefs.SetInt("push_setting_" .. slot1, slot2 and 0 or 1)
 end
 
-slot1_0.setSwitchShipName = function(slot0, slot1)
-	slot3_0 = slot1
-
-	PlayerPrefs.SetInt("setting_ship_name", slot1 and 1 or 0)
-end
-
 slot1_0.isEnabled = function(slot0, slot1)
 	return slot2_0[slot1]
 end
 
-slot1_0.isEnableShipName = function(slot0)
-	return slot3_0
-end
-
-slot4_0 = {}
+slot3_0 = {}
 
 slot1_0.Push = function(slot0, slot1, slot2, slot3)
 	local slot4
 	slot4 = slot3 - slot0_0.TimeMgr.GetInstance():GetServerTime()
 
 	slot0:log(slot1, slot2, os.time() + slot4)
-	table.insert(slot4_0, {
+	table.insert(slot3_0, {
 		title = slot1,
 		content = slot2,
 		offsetSecond = slot4
@@ -84,7 +67,7 @@ slot1_0.Push = function(slot0, slot1, slot2, slot3)
 end
 
 slot1_0.PushCache = function(slot0)
-	for slot4, slot5 in ipairs(slot4_0) do
+	for slot4, slot5 in ipairs(slot3_0) do
 		YSNormalTool.NotificationTool.ScheduleNotification(slot4, slot5.title, slot5.content, slot5.offsetSecond * 1000, "ys_icon_notification")
 	end
 end
@@ -93,7 +76,7 @@ slot1_0.cancelAll = function(slot0)
 	originalPrint("取消通知")
 	YSNormalTool.NotificationTool.CancelAllNotification()
 
-	slot4_0 = {}
+	slot3_0 = {}
 end
 
 slot1_0.PushAll = function(slot0)

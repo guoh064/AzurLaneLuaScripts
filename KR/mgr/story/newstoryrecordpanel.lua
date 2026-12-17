@@ -17,21 +17,18 @@ slot0.Ctor = function(slot0)
 end
 
 slot0.Load = function(slot0_1)
-	local slot1
 	slot0_1.state = slot2_0
 	slot0_1.parentTF = slot0_1:GetParent()
-	slot1 = ResourceMgr.Inst
 
-	slot1:getAssetAsync("ui/" .. slot0_1:GetUIName(), "", UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
-		local slot1
-		slot1 = Object.Instantiate(slot0, slot0_1.parentTF)
+	LoadAnyAsync("ui/" .. slot0_1:GetUIName(), "", nil, function (slot0)
+		setParent(slot0, slot0_1.parentTF)
 
 		if slot0_1:IsLoading() then
 			slot0_1.state = slot3_0
 
-			slot0_1:Init(slot1)
+			slot0_1:Init(slot0)
 		end
-	end), true, true)
+	end)
 end
 
 slot0.GetParent = function(slot0)

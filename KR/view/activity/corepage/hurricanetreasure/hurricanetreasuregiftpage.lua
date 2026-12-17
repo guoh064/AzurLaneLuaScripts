@@ -127,17 +127,7 @@ slot0_0.UpdateGiftItem = function(slot0_1, slot1, slot2_1)
 	end)
 	setText(slot7, slot4_1.count)
 	GetImageSpriteFromAtlasAsync("ui/hurricanetreasuregiftpage_atlas", string.format("tpl_title_%s_%d", slot6 and "free" or "day", slot5), slot2_1:Find("title"))
-
-	slot14 = LoadSpriteAsync
-
-	if slot6 then
-		slot15_1 = "chargeicon/fengfanv4_free"
-	else
-		slot17 = slot3_1
-		slot15_1 = "chargeicon/" .. slot3_1.getConfig(slot17, "picture")
-	end
-
-	slot14(slot15_1, function (slot0)
+	LoadSpriteAsync(slot6 and "chargeicon/fengfanv4_free" or "chargeicon/" .. slot3_1:getConfig("picture"), "", function (slot0)
 		local slot1
 		slot1 = slot2_1:Find("icon")
 

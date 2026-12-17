@@ -32,7 +32,7 @@ slot0_0.updateSDModel = function(slot0_1)
 
 	slot5:LoadingOn()
 
-	slot5 = PoolMgr.GetInstance()
+	slot5 = slot0_1._loader
 
 	slot5:GetSpineChar(slot4_1, true, function (slot0)
 		pg.UIMgr.GetInstance():LoadingOff()
@@ -62,7 +62,7 @@ slot0_0.updateSelectedList = function(slot0, slot1)
 		setActive(slot7, not slot10)
 
 		if slot10 then
-			setImageSprite(slot9, GetSpriteFromAtlas("ui/minigameui/newyearsnackui_atlas", "snack_" .. slot10))
+			setImageSprite(slot9, LoadSprite("ui/minigameui/newyearsnackui_atlas", "snack_" .. slot10))
 		end
 	end
 end
@@ -72,7 +72,7 @@ slot0_0.updateSnackList = function(slot0, slot1)
 	for slot5 = 1, slot0_0.Snack_Num do
 		slot6 = slot0.snackContainer:GetChild(slot5 - 1)
 
-		setImageSprite(slot6:Find("SnackImg"), GetSpriteFromAtlas("ui/minigameui/newyearsnackui_atlas", "snack_" .. slot1[slot5]))
+		setImageSprite(slot6:Find("SnackImg"), LoadSprite("ui/minigameui/newyearsnackui_atlas", "snack_" .. slot1[slot5]))
 		setActive(slot6:Find("SelectedTag"), false)
 
 		slot0.snackTFList[slot5] = slot6
@@ -88,7 +88,7 @@ slot0_0.updateSelectedOrderTag = function(slot0, slot1)
 		if slot1 then
 			setActive(slot7, false)
 		else
-			setImageSprite(slot7, GetSpriteFromAtlas("ui/minigameui/newyearsnackui_atlas", "order_" .. table.indexof(slot0.selectedIDList, slot5, 1)))
+			setImageSprite(slot7, LoadSprite("ui/minigameui/newyearsnackui_atlas", "order_" .. table.indexof(slot0.selectedIDList, slot5, 1)))
 		end
 	end
 end

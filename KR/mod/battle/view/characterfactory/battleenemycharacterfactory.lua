@@ -68,7 +68,7 @@ slot1_0.MakeBloodBar = function(slot0, slot1)
 	slot4 = findTF(slot2, "type")
 
 	if slot1:GetUnitData():GetTemplate().icon_type ~= 0 then
-		slot5 = GetSpriteFromAtlas("shiptype", shipType2print(slot1:GetUnitData():GetTemplate().icon_type))
+		slot5 = LoadSprite("shiptype", shipType2print(slot1:GetUnitData():GetTemplate().icon_type))
 
 		setImageSprite(slot4, slot5, true)
 		setImageSprite(findTF(slot4, "type"), slot5, true)

@@ -14,30 +14,22 @@ slot0_0.getResource = function(slot0)
 	return slot1
 end
 
-slot0_0.preload = function(slot0, slot1_1)
-	local slot2_1
-	slot2_1 = PoolMgr.GetInstance()
-
-	slot2_1:GetPrefab("ui/cysx_fk", "cysx_fk", true, function (slot0)
-		slot2_1:ReturnPrefab("ui/cysx_fk", "cysx_fk", slot0)
-		slot1_1()
-	end)
+slot0_0.preload = function(slot0, slot1)
+	pg.PoolMgr.GetInstance():PreloadAsset("ui/cysx_fk", "", nil, true, slot1)
 end
 
 slot0_0.init = function(slot0)
 	slot0_0.super.init(slot0)
 	setText(slot0.rankTF:Find("title/Text"), i18n("word_billboard"))
-
-	slot0.loader = AutoLoader.New()
 end
 
 slot0_0.didEnter = function(slot0_1)
 	local slot1
 	slot0_0.super.didEnter(slot0_1)
 
-	slot1 = slot0_1.loader
+	slot1 = slot0_1._loader
 
-	slot1:GetPrefab("ui/cysx_fk", "cysx_fk", function (slot0)
+	slot1:GetPrefab("ui/cysx_fk", "cysx_fk", true, function (slot0)
 		setParent(slot0, slot0_1.left)
 		setAnchoredPosition(slot0, Vector2(69, 295))
 		slot0.transform:SetAsFirstSibling()
@@ -80,11 +72,6 @@ slot0_0.UpdateDropItems = function(slot0_1)
 			slot0_1:emit(slot0_0.ON_DROP, slot7_1)
 		end, SFX_PANEL)
 	end
-end
-
-slot0_0.willExit = function(slot0)
-	slot0_0.super.willExit(slot0)
-	slot0.loader:Clear()
 end
 
 return slot0_0

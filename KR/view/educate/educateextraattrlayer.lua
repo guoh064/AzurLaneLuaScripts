@@ -52,7 +52,7 @@ slot0_0.didEnter = function(slot0_1)
 		if slot0 == UIItemList.EventInit then
 			slot3 = pg.child_attr[slot0_1.attrList[slot1_2 + 1]]
 
-			LoadImageSpriteAsync("educateprops/" .. slot3.icon, slot2:Find("icon"), true)
+			LoadImageSpriteAsync("educateprops/" .. slot3.icon, "", slot2:Find("icon"), true)
 			setText(slot2:Find("name"), slot3.name)
 			onButton(slot0_1, slot2, function ()
 				if slot0_1.selectedIndex == slot1_2 + 1 then

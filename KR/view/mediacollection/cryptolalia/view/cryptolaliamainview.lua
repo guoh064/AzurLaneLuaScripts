@@ -108,7 +108,7 @@ slot0.FlushState = function(slot0, slot1, slot2, slot3)
 end
 
 slot1_0 = function(slot0_1, slot1, slot2_1)
-	LoadSpriteAtlasAsync("CryptolaliaShip/" .. slot1, "cd", function (slot0)
+	LoadSpriteAsync("CryptolaliaShip/" .. slot1, "cd", function (slot0)
 		if slot0_1.exited then
 			return
 		end
@@ -121,7 +121,7 @@ slot1_0 = function(slot0_1, slot1, slot2_1)
 end
 
 slot2 = function(slot0_1, slot1, slot2_1)
-	LoadSpriteAtlasAsync("CryptolaliaShip/" .. slot1, "name", function (slot0)
+	LoadSpriteAsync("CryptolaliaShip/" .. slot1, "name", function (slot0)
 		if slot0_1.exited then
 			return
 		end
@@ -134,7 +134,7 @@ slot2 = function(slot0_1, slot1, slot2_1)
 end
 
 slot3 = function(slot0_1, slot1, slot2_1)
-	LoadSpriteAtlasAsync("CryptolaliaShip/" .. slot1, "name", function (slot0)
+	LoadSpriteAsync("CryptolaliaShip/" .. slot1, "name", function (slot0)
 		if slot0_1.exited then
 			return
 		end

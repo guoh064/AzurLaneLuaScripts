@@ -48,11 +48,11 @@ slot0.LoadTimeline = function(slot0_1, slot1_1, slot2_1, slot3, slot4_1)
 			slot1 = IslandAssetLoadDispatcher.Instance
 			slot2 = slot0_1
 
-			slot2:AddLoadingID(slot1:Enqueue(slot12_1.name, "", typeof(UnityEngine.Playables.PlayableAsset), UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
-				slot7_1[slot11_1] = Object.Instantiate(slot0)
+			slot2:AddLoadingID(slot1:Enqueue(slot12_1.name, "", typeof(UnityEngine.Playables.PlayableAsset), function (slot0)
+				slot7_1[slot11_1] = slot0
 
 				slot0_2()
-			end), true, true))
+			end))
 		end)
 	end
 

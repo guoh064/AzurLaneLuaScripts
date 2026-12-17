@@ -1,6 +1,4 @@
-local slot0, slot1_0
 slot0 = class("SpinePainting")
-slot1_0 = require("Mgr/Pool/PoolUtil")
 
 slot0.GenerateData = function(slot0)
 	slot1 = {
@@ -63,6 +61,10 @@ slot0.GenerateData = function(slot0)
 	return slot1
 end
 
+slot0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
 slot0.Ctor = function(slot0_1, slot1, slot2_1)
 	slot0_1._spinePaintingData = slot1
 	slot0_1._loadSpineDic = {}
@@ -70,15 +72,18 @@ slot0.Ctor = function(slot0_1, slot1, slot2_1)
 	slot0_1._initCallback = {}
 	slot0_1.loadSheets = {}
 	slot0_1._visible = true
+	slot0_1.requestDic = {}
 
 	parallelAsync({
 		function (slot0_2)
-			local slot2, slot1_2
+			local slot3, slot1_2
 			slot1_2 = slot0_1._spinePaintingData
 			slot1_2 = slot1_2:GetShipName()
-			slot2 = PoolMgr.GetInstance()
+			slot3 = slot0_1
+			slot3 = slot3:GetLoader()
+			slot0_1.requestDic[slot1_2] = slot3:GetSpinePainting(slot1_2, true, function (slot0)
+				assert(not slot0_1._loadSpineDic[slot1_2])
 
-			slot2:GetSpinePainting(slot1_2, true, function (slot0)
 				slot0_1._loadSpineDic[slot1_2] = slot0
 
 				slot0_1:init(slot0)
@@ -88,13 +93,13 @@ slot0.Ctor = function(slot0_1, slot1, slot2_1)
 			end)
 		end,
 		function (slot0_2)
-			local slot2, slot1_2
+			local slot4, slot1_2
 			slot1_2 = slot0_1._spinePaintingData.bgEffectName
 
 			if slot1_2 ~= nil then
-				slot2 = PoolMgr.GetInstance()
-
-				slot2:GetUI(slot1_2, true, function (slot0)
+				slot4 = slot0_1
+				slot4 = slot4:GetLoader()
+				slot0_1.requestDic["ui_" .. slot1_2] = slot4:GetPrefab("ui/" .. slot1_2, "", true, function (slot0)
 					slot0_1._loadUIDic[slot1_2] = slot0
 
 					slot0_1:initBgEffect(slot0)
@@ -155,6 +160,7 @@ slot0.init = function(slot0_1, slot1)
 	end
 
 	slot0_1._skeletonGraphic = slot0_1.mainSpineAnim:GetComponent("SkeletonGraphic")
+	slot0_1._skeletonAnimation = slot0_1.mainSpineAnim:GetComponent("SkeletonAnimation")
 
 	slot0_1.updateLocal = function()
 		slot0_1:onUpdateLocal()
@@ -242,7 +248,7 @@ slot0.updateLink = function(slot0)
 
 		if slot2.link_type == ChangeSkinLink.L2D_TYPE then
 			slot6 = nil
-			slot6 = (PlayerPrefs.GetInt(LIVE2D_STATUS_SAVE, 1) ~= 1 or ChangeSkinLink.GetSaveL2dData(slot0._spinePaintingData.ship.id, slot3)) and ChangeSkinLink.L2D_PARAMETER_DIC[slot0._spinePaintingData.ship.id]
+			slot6 = (not SettingsConst.GetConfigSettingsActivate(SettingsConst.SaveL2dState) or ChangeSkinLink.GetSaveL2dData(slot0._spinePaintingData.ship.id, slot3)) and ChangeSkinLink.L2D_PARAMETER_DIC[slot0._spinePaintingData.ship.id]
 			slot6 = slot6 or {}
 
 			for slot10, slot11 in ipairs(slot4) do
@@ -382,8 +388,8 @@ slot0.applyVisible = function(slot0, slot1)
 	slot0._effectShowFlag = true
 	slot0._dragPassFlag = true
 
-	if slot0._skeletonGraphic then
-		slot0._skeletonGraphic.timeScale = slot0._visible and 1 or 0
+	if slot0._skeletonAnimation then
+		slot0._skeletonAnimation.timeScale = slot0._visible and 1 or 0
 	end
 
 	if not slot0._visible then
@@ -406,7 +412,7 @@ slot0.applyVisible = function(slot0, slot1)
 
 		slot0._displayWord = false
 	else
-		slot0._skeletonGraphic:Update(Time.deltaTime)
+		slot0._skeletonGraphic.skeletonAnimation:Update(Time.deltaTime)
 	end
 
 	slot0:playPaintingInitIdle()
@@ -420,16 +426,14 @@ slot0.applyVisible = function(slot0, slot1)
 end
 
 slot0.playPaintingInitIdle = function(slot0)
-	local slot1, slot2, slot3
+	local slot1, slot2
 	slot1 = SpinePaintingDrag.GetPaintingInitIdle(slot0.mainSpineAnim.name, slot0._spinePaintingData.ship.id)
 	slot2 = slot0:getNormalIdleName()
 
 	if slot1 then
-		slot3 = PlayerPrefs.GetInt(LIVE2D_STATUS_SAVE, 1)
-
-		if slot3 == 1 and slot0._idleName ~= slot1 then
+		if SettingsConst.GetConfigSettingsActivate(SettingsConst.SaveL2dState) and slot0._idleName ~= slot1 then
 			slot2 = slot1
-		elseif slot3 ~= 1 and slot0._idleName ~= slot0:getNormalIdleName() then
+		elseif not SettingsConst.GetConfigSettingsActivate(SettingsConst.SaveL2dState) and slot0._idleName ~= slot0:getNormalIdleName() then
 			slot2 = slot0:getNormalIdleName()
 		end
 	else
@@ -458,9 +462,9 @@ slot0.playPaintingInitSkin = function(slot0)
 	slot2 = slot0:GetDefaultSkeletonSkin()
 
 	if slot1 then
-		if PlayerPrefs.GetInt(LIVE2D_STATUS_SAVE, 1) == 1 and slot0:GetDefaultSkeletonSkin() ~= slot1 then
+		if SettingsConst.GetConfigSettingsActivate(SettingsConst.SaveL2dState) and slot0:GetDefaultSkeletonSkin() ~= slot1 then
 			slot2 = slot1
-		elseif PlayerPrefs.GetInt(LIVE2D_STATUS_SAVE, 1) ~= 1 and slot0._skeletonSkin ~= slot0:GetDefaultSkeletonSkin() then
+		elseif not SettingsConst.GetConfigSettingsActivate(SettingsConst.SaveL2dState) and slot0._skeletonSkin ~= slot0:GetDefaultSkeletonSkin() then
 			slot2 = slot0:GetDefaultSkeletonSkin()
 		end
 	else
@@ -993,12 +997,14 @@ slot0.SetAction = function(slot0, slot1, slot2, slot3)
 	end
 
 	for slot9, slot10 in ipairs(slot0.spineAnimList) do
+		slot12 = slot10:GetComponent("SkeletonAnimation")
+
 		if slot0:getAnimationExist(slot1, slot10:GetComponent("SkeletonGraphic")) then
 			slot10:SetAction(slot1, slot2)
 		end
 
 		if slot10:GetAnimationState() then
-			GetComponent(slot10.transform, "SkeletonGraphic"):Update(Time.deltaTime)
+			slot12:Update(Time.deltaTime)
 		end
 	end
 
@@ -1063,14 +1069,14 @@ slot0.getSlotAlpha = function(slot0, slot1)
 	slot2 = slot0._skeletonGraphic.Skeleton:FindSlot(slot1)
 
 	if slot2 then
-		return ReflectionHelp.RefGetProperty(typeof("Spine.Slot"), "A", slot2)
+		return slot2.A
 	end
 
 	return nil
 end
 
 slot0.setSlotAlpha = function(slot0, slot1, slot2)
-	ReflectionHelp.RefSetProperty(typeof("Spine.Slot"), "A", slot1, slot2)
+	slot1.A = slot2
 end
 
 slot0.setStepSlotAlpha = function(slot0, slot1, slot2, slot3)
@@ -1280,7 +1286,7 @@ slot0.SetEmptyAction = function(slot0, slot1)
 
 		if slot7 then
 			slot7:SetEmptyAnimation(slot1, 0)
-			GetComponent(slot6.transform, "SkeletonGraphic"):Update(Time.deltaTime)
+			slot6:GetComponent("SkeletonAnimation"):Update(Time.deltaTime)
 		end
 	end
 end
@@ -1292,13 +1298,13 @@ end
 slot0.SetSkin = function(slot0, slot1)
 	if slot0._skeletonGraphic and slot0._skeletonGraphic.SkeletonData and slot0._skeletonGraphic.SkeletonData:FindSkin(slot1) ~= nil then
 		slot0._skeletonGraphic.Skeleton:SetSkin(slot1)
-		slot0._skeletonGraphic.Skeleton:SetSlotsToSetupPose()
+		slot0._skeletonGraphic.Skeleton:SetupPoseSlots()
 	end
 end
 
 slot0.updateSkeletonGraphicTime = function(slot0)
-	if slot0._skeletonGraphic then
-		slot0._skeletonGraphic:Update(Time.deltaTime)
+	if slot0._skeletonGraphic and slot0._skeletonGraphic.skeletonAnimation then
+		slot0._skeletonGraphic.skeletonAnimation:Update(Time.deltaTime)
 	end
 end
 
@@ -1345,24 +1351,29 @@ slot0.Dispose = function(slot0)
 	end
 
 	for slot4, slot5 in pairs(slot0._loadSpineDic) do
-		PoolMgr.GetInstance():ReturnSpinePainting(slot4, slot5)
-	end
-
-	for slot4, slot5 in pairs(slot0._loadUIDic) do
-		PoolMgr.GetInstance():ReturnUI(slot4, slot5)
+		slot0:GetLoader():CancelRequest(slot5)
 	end
 
 	slot0._loadSpineDic = {}
+
+	if slot0.requestDic then
+		for slot4, slot5 in pairs(slot0.requestDic) do
+			slot0:GetLoader():CancelRequest(slot5)
+		end
+
+		slot0.requestDic = nil
+	end
+
 	slot0._loadUIDic = {}
 
 	slot0:unloadCueSheet()
 
 	if slot0._go ~= nil then
-		slot1_0.Destroy(slot0._go)
+		PoolUtil.Destroy(slot0._go)
 	end
 
 	if slot0._bgEffectGo ~= nil then
-		slot1_0.Destroy(slot0._bgEffectGo)
+		PoolUtil.Destroy(slot0._bgEffectGo)
 	end
 
 	slot0._go = nil

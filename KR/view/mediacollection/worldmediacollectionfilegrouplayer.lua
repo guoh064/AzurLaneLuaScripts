@@ -24,8 +24,6 @@ slot0_0.OnInit = function(slot0_1)
 	slot0_1.blurFlag = nil
 
 	setText(slot0_1.scroll:Find("ProgressDesc"), i18n("world_collection_3"))
-
-	slot0_1.loader = AutoLoader.New()
 end
 
 slot0_0.UpdateGroupList = function(slot0_1)
@@ -123,11 +121,11 @@ slot0_0.OnUpdateFileGroup = function(slot0_1, slot1, slot2)
 	slot4 = tf(slot2)
 
 	setText(slot4:Find("FileIndex"), slot3_1.id_2)
-	slot0_1.loader:GetSprite("ui/WorldMediaCollectionFileUI_atlas", slot3_1.type, slot4:Find("BG"))
+	slot0_1._loader:GetImageSprite("ui/WorldMediaCollectionFileUI_atlas", slot3_1.type, slot4:Find("BG"))
 
 	slot11 = "FileTitle"
 
-	slot0_1.loader:GetSprite("CollectionFileTitle/" .. slot3_1.name_abbreviate, "", slot4:Find(slot11), true)
+	slot0_1._loader:GetImageSprite("CollectionFileTitle/" .. slot3_1.name_abbreviate, "", slot4:Find(slot11), true)
 
 	slot5 = nowWorld():GetCollectionProxy()
 	slot6 = 0

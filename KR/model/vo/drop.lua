@@ -71,6 +71,9 @@ end
 
 slot0_0.getIcon = function(slot0_1)
 	return switch(slot0_1.type, {
+		[DROP_TYPE_GALLERY] = function ()
+			return GalleryConst.DROP_ICON_PATH
+		end,
 		[DROP_TYPE_ICON_FRAME] = function ()
 			return "Props/icon_frame"
 		end,
@@ -198,7 +201,7 @@ slot0_0.getIslandRarity = function(slot0_1)
 end
 
 slot0_0.getCount = function(slot0)
-	if slot0.type == DROP_TYPE_OPERATION or slot0.type == DROP_TYPE_LOVE_LETTER or MallActivity.IsStaffDrop(slot0) then
+	if slot0.type == DROP_TYPE_OPERATION or slot0.type == DROP_TYPE_LOVE_LETTER or slot0.type == DROP_TYPE_GALLERY or MallActivity.IsStaffDrop(slot0) then
 		return 1
 	else
 		return slot0.count
@@ -509,6 +512,15 @@ slot0_0.InitSwitch = function()
 		[DROP_TYPE_ACTIVITY_MEDAL] = function (slot0)
 			return pg.item_virtual_data_statistics[pg.activity_medal_template[slot0.id].item]
 		end,
+		[DROP_TYPE_GALLERY] = function (slot0)
+			slot1 = pg.gallery_config[slot0.id]
+
+			assert(slot1, slot0.id)
+
+			slot0.desc = slot1.illustrate
+
+			return slot1
+		end,
 		[DROP_TYPE_HOLIDAY_VILLA] = function (slot0)
 			slot1 = Item.getConfigData(slot0.id)
 
@@ -583,10 +595,20 @@ slot0_0.InitSwitch = function()
 			return getProxy(ShipSkinProxy):getSkinCountById(slot0.id)
 		end,
 		[DROP_TYPE_VITEM] = function (slot0_2)
-			local slot3
-			slot3 = slot0_2:getConfig("virtual_type")
+			local slot1, slot4
+			slot1 = slot0_2:getConfig("album_config")
 
-			return switch(slot3, {
+			if type(slot1) == "table" and (slot1[1] == Task.MEDAL_TYPE_TROPHY or slot1[1] == Task.MEDAL_TYPE_ACT) then
+				return Task.OwnSpAward({
+					slot0_2.type,
+					slot0_2.id,
+					slot0_2.count
+				}) and 1 or 0
+			end
+
+			slot4 = slot0_2:getConfig("virtual_type")
+
+			return switch(slot4, {
 				[22] = function ()
 					local slot0
 					slot0 = getProxy(ActivityProxy):getActivityById(slot0_2:getConfig("link_id"))
@@ -803,6 +825,9 @@ slot0_0.InitSwitch = function()
 			slot1 = getProxy(PlayerProxy):getRawData()
 
 			return slot1 and slot1:getActivityMedalExist(slot0.id) and 1 or 0
+		end,
+		[DROP_TYPE_GALLERY] = function (slot0)
+			return GalleryConst.isUnlocked(slot0.id) and 1 or 0, true
 		end
 	}
 
@@ -932,6 +957,9 @@ slot0_0.InitSwitch = function()
 			return ItemRarity.Gold
 		end,
 		[VIRTUAL_DROP_TYPE_ISLAND_SEASON_PT] = function (slot0)
+			return ItemRarity.Gold
+		end,
+		[DROP_TYPE_GALLERY] = function (slot0)
 			return ItemRarity.Gold
 		end
 	}
@@ -1779,6 +1807,10 @@ slot0_0.InitSwitch = function()
 					value = slot2
 				}
 			})
+		end,
+		[DROP_TYPE_GALLERY] = function (slot0)
+			getProxy(AppreciateProxy):addPicIDToUnlockList(slot0.id)
+			getProxy(LoadingPicProxy):addGalleryDropNewID(slot0.id)
 		end
 	}
 
@@ -1918,6 +1950,9 @@ slot0_0.InitSwitch = function()
 		end,
 		[DROP_TYPE_ACTIVITY_MEDAL] = function (slot0, slot1, slot2)
 			setText(slot2, slot0:getConfig("display"))
+		end,
+		[DROP_TYPE_GALLERY] = function (slot0, slot1, slot2)
+			setText(slot2, slot0:getConfig("illustrate"))
 		end,
 		[DROP_TYPE_LIVINGAREA_COVER] = function (slot0, slot1, slot2)
 			setText(slot2, slot0:getConfig("desc"))
@@ -2070,6 +2105,9 @@ slot0_0.InitSwitch = function()
 		end,
 		[DROP_TYPE_ACTIVITY_MEDAL] = function (slot0, slot1, slot2)
 			updateActivityMedal(slot1, slot0:getConfigTable(), slot2)
+		end,
+		[DROP_TYPE_GALLERY] = function (slot0, slot1, slot2)
+			updateGallery(slot1, slot0, slot2)
 		end
 	}
 

@@ -236,7 +236,13 @@ end
 
 slot0.UpdateMain = function(slot0_1, slot1_1)
 	local slot4, slot5
-	setMetaPaintingPrefabAsync(slot0_1.paintingTr, slot1_1.progress.id, "archives")
+	slot0_1._loader:GetPaintingPrefab({
+		slot0_1.paintingTr,
+		slot1_1.progress.id,
+		"archives",
+		nil,
+		"metapainting/"
+	}, true, nil)
 
 	slot4 = slot1_1.progress.metaPtData:IsMaxPt()
 	slot5 = slot1_1.id == WorldBossConst.GetArchivesId() or slot4

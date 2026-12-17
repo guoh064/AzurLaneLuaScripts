@@ -210,7 +210,7 @@ slot0_0.FlushTips = function(slot0_1)
 		if UIItemList.EventUpdate == slot0 then
 			local slot3_2
 			slot3_2 = slot1_1[slot1 + 1]
-			slot2_2:Find("icon"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/MainUI_atlas", slot8_0[slot3_2.type])
+			slot2_2:Find("icon"):GetComponent(typeof(Image)).sprite = LoadSprite("ui/MainUI_atlas", slot8_0[slot3_2.type])
 
 			setText(slot2_2:Find("num"), slot3_2.count)
 			setText(slot2_2:Find("Text"), i18n("main_silent_tip_" .. slot3_2.type))

@@ -16,7 +16,6 @@ slot0_0.Buildings = {
 }
 
 slot0_0.init = function(slot0)
-	slot0.loader = AutoLoader.New()
 	slot0.top = slot0._tf:Find("top")
 	slot0._map = slot0._tf:Find("map")
 
@@ -74,7 +73,7 @@ slot0_0.RegisterDataResponse = function(slot0)
 				return
 			end
 
-			slot0.loader:GetSpriteQuiet("ui/thirdanniversarysquareui_atlas", slot6_1 .. slot1, slot0["map_" .. slot6_1])
+			slot0._loader:GetImageSprite("ui/thirdanniversarysquareui_atlas", slot6_1 .. slot1, slot0["map_" .. slot6_1])
 
 			slot2 = slot0["upper_" .. slot6_1]
 

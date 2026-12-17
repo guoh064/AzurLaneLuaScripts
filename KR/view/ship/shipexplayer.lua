@@ -42,7 +42,7 @@ slot0_0.display = function(slot0_1)
 		setActive(slot0_1._gradeLabel, false)
 	else
 		setActive(slot0_1._gradeLabel, true)
-		LoadImageSpriteAsync("battlescore/" .. (slot0_1.contextData.isCri and "grade_label_task_perfect" or "grade_label_task_complete"), slot0_1._gradeLabel, true)
+		LoadImageSpriteAsync("battlescore/" .. (slot0_1.contextData.isCri and "grade_label_task_perfect" or "grade_label_task_complete"), "", slot0_1._gradeLabel, true)
 	end
 
 	slot1 = slot0_1.contextData.top

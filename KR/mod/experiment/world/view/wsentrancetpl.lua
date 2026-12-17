@@ -1,11 +1,12 @@
 local slot0_0
 slot0_0 = class("WSEntranceTpl", import("...BaseEntity"))
 slot0_0.Fields = {
-	markSigns = "table",
-	markTFs = "table",
+	portCamp = "number",
+	markRequests = "table",
 	world = "table",
 	transform = "userdata",
-	portCamp = "number",
+	markTFs = "table",
+	markSigns = "table",
 	entrance = "table",
 	tfMap = "userdata",
 	tfArea = "userdata"
@@ -74,16 +75,15 @@ slot0_0.Setup = function(slot0)
 end
 
 slot0_0.Dispose = function(slot0)
-	local slot1
 	pg.DelegateInfo.Dispose(slot0)
 	slot0:RemoveEntranceListener()
 
-	slot1 = PoolMgr.GetInstance()
+	for slot4, slot5 in pairs(slot0.markTFs) do
+		slot5.localPosition = Vector3.zero
+	end
 
-	for slot5, slot6 in pairs(slot0.markTFs) do
-		slot6.localPosition = Vector3.zero
-
-		slot1:ReturnPrefab("world/mark/" .. slot0_0.prefabName[slot5], slot0_0.prefabName[slot5], go(slot6), true)
+	for slot4, slot5 in pairs(slot0.markRequests) do
+		slot0:GetLoader():CancelRequest(slot5)
 	end
 
 	Destroy(slot0.transform)
@@ -92,6 +92,7 @@ end
 
 slot0_0.Init = function(slot0)
 	slot0.markTFs = {}
+	slot0.markRequests = {}
 end
 
 slot0_0.UpdateEntrance = function(slot0, slot1, slot2)
@@ -134,25 +135,26 @@ slot0_0.RemoveEntranceListener = function(slot0)
 end
 
 slot0_0.LoadPrefab = function(slot0_1, slot1_1, slot2_1)
-	local slot3_1
-	slot3_1 = PoolMgr.GetInstance()
+	local slot4
+	if slot0_1.markRequests[slot1_1] then
+		slot0_1:GetLoader():CancelRequest(slot0_1.markRequests[slot1_1])
 
-	slot3_1:GetPrefab("world/mark/" .. slot0_0.prefabName[slot1_1], slot0_0.prefabName[slot1_1], true, function (slot0)
-		if slot0_1.markTFs and not slot0_1.markTFs[slot1_1] then
-			slot0_1.markTFs[slot1_1] = tf(slot0)
+		slot0_1.markRequests[slot1_1] = nil
+	end
 
-			SetParent(slot0_1.markTFs[slot1_1], slot0_1.transform, false)
+	slot4 = slot0_1:GetLoader()
+	slot0_1.markRequests[slot1_1] = slot4:GetPrefab("world/mark/" .. slot0_0.prefabName[slot1_1], slot0_0.prefabName[slot1_1], true, function (slot0)
+		slot0_1.markTFs[slot1_1] = tf(slot0)
 
-			slot0_1.markTFs[slot1_1].localPosition = slot0_1:GetPrefabOffset(slot1_1)
-
-			if slot2_1 then
-				SetParent(slot0_1.markTFs[slot1_1], slot2_1, true)
-			end
-
-			setActive(slot0_1.markTFs[slot1_1], true)
+		if slot2_1 then
+			SetParent(slot0_1.markTFs[slot1_1], slot2_1, true)
 		else
-			slot3_1:ReturnPrefab("world/mark/" .. slot0_0.prefabName[slot1_1], slot0_0.prefabName[slot1_1], slot0, true)
+			SetParent(slot0_1.markTFs[slot1_1], slot0_1.transform, false)
 		end
+
+		slot0_1.markTFs[slot1_1].localPosition = slot0_1:GetPrefabOffset(slot1_1)
+
+		setActive(slot0_1.markTFs[slot1_1], true)
 	end)
 end
 

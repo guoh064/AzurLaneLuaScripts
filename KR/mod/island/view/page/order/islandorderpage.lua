@@ -178,7 +178,7 @@ end
 slot0_0.UpdateTrendBtn = function(slot0, slot1)
 	slot2 = slot1:GetTendency()
 	slot0.trendTxt.text = IslandOrderSlot.TENDENCY2CN(slot2)
-	slot0.trendIco.sprite = GetSpriteFromAtlas("ui/IslandOrderUI_atlas", ({
+	slot0.trendIco.sprite = LoadSprite("ui/IslandOrderUI_atlas", ({
 		"icon_common",
 		"icon_easy",
 		"icon_hard"

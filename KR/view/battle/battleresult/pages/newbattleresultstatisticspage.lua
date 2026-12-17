@@ -120,7 +120,7 @@ slot0.InitMainView = function(slot0_1, slot1)
 end
 
 slot0.PlayEnterAnimation = function(slot0, slot1)
-	if not getProxy(SettingsProxy):IsDisplayResultPainting() then
+	if not SettingsConst.GetConfigSettingsActivate(SettingsConst.DisplayBattleResultPainting) then
 		if slot0.resultPaintingData == nil then
 			slot1()
 
@@ -167,7 +167,6 @@ slot0.LoadBG = function(slot0_1, slot1_1)
 		slot1_1()
 	else
 		LoadAnyAsync("BattleResultItems/" .. NewBattleResultUtil.Score2Bg(slot0_1.contextData.score), "", nil, function (slot0)
-			local slot1
 			if slot0_1.exited or IsNil(slot0) then
 				if slot1_1 then
 					slot1_1()
@@ -176,11 +175,10 @@ slot0.LoadBG = function(slot0_1, slot1_1)
 				return
 			end
 
-			slot1 = Object.Instantiate(slot0, slot0_1._tf)
+			setParent(slot0, slot0_1._tf)
+			slot0.transform:SetSiblingIndex(2)
 
-			slot1.transform:SetSiblingIndex(2)
-
-			slot0_1.effectTr = slot1.transform
+			slot0_1.effectTr = slot0.transform
 
 			if slot1_1 then
 				slot1_1()
@@ -256,7 +254,8 @@ slot0.UpdateMetaBtn = function(slot0_1)
 				return
 			end
 
-			slot5_0(slot0_1, Object.Instantiate(slot0, slot0_1._tf).transform)
+			setParent(slot0, slot0_1._tf)
+			slot5_0(slot0_1, slot0.transform)
 		end)
 	end
 end
@@ -360,21 +359,23 @@ slot7_0 = function(slot0_1, slot1_1)
 				return
 			end
 
-			Object.Instantiate(slot0, slot1_1).name = "MVP"
+			setParent(slot0, slot1_1)
+
+			slot0.name = "MVP"
 		end)
 	end
 
 	if IsNil(slot1_1:Find("MVPBG")) then
 		LoadAnyAsync("BattleResultItems/MVPBG", "", nil, function (slot0)
-			local slot1
 			if slot0_1.exited or IsNil(slot0) then
 				return
 			end
 
-			slot1 = Object.Instantiate(slot0, slot1_1)
-			slot1.name = "MVPBG"
+			setParent(slot0, slot1_1)
 
-			slot1.transform:SetAsFirstSibling()
+			slot0.name = "MVPBG"
+
+			slot0.transform:SetAsFirstSibling()
 		end)
 	end
 end
@@ -386,23 +387,24 @@ slot8_0 = function(slot0_1, slot1_1)
 				return
 			end
 
-			Object.Instantiate(slot0, slot1_1).name = "LevelUp"
+			setParent(slot0, slot1_1)
+
+			slot0.name = "LevelUp"
 		end)
 	end
 end
 
 slot9_0 = function(slot0_1, slot1_1)
-	local slot3
 	if IsNil(slot1_1:Find("Intmacy")) then
-		slot3 = ResourceMgr.Inst
-
-		slot3:getAssetAsync("ui/zhandoujiesuan_xingxing", "", UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+		LoadAnyAsync("ui/zhandoujiesuan_xingxing", "", nil, function (slot0)
 			if slot0_1.exited or IsNil(slot0) then
 				return
 			end
 
-			Object.Instantiate(slot0, slot1_1).name = "Intmacy"
-		end), true, true)
+			setParent(slot0, slot1_1)
+
+			slot0.name = "Intmacy"
+		end)
 	end
 end
 
@@ -412,7 +414,7 @@ slot10_0 = function(slot0_1, slot1_1, slot2, slot3, slot4, slot5)
 	slot6.sprite = LoadSprite("herohrzicon/" .. slot2:getPainting())
 	slot6.gameObject.transform.sizeDelta = Vector2(432, 96)
 
-	setImageSprite(slot1_1:Find("type"), GetSpriteFromAtlas("shiptype", shipType2print(slot2:getShipType())), true)
+	setImageSprite(slot1_1:Find("type"), LoadSprite("shiptype", shipType2print(slot2:getShipType())), true)
 
 	slot8 = slot2:getMaxStar()
 	slot9 = UIItemList.New(slot1_1:Find("stars"), slot1_1:Find("stars/star_tpl"))
@@ -482,42 +484,28 @@ slot0.UpdateShips = function(slot0_1, slot1_1, slot2_1)
 	end
 end
 
-slot0.LoadShipTpls = function(slot0_1, slot1_1, slot2_1, slot3)
+slot0.LoadShipTpls = function(slot0_1, slot1_1, slot2, slot3)
 	local slot4
 	slot4 = {}
 
-	if #slot1_1 < #slot2_1 then
-		table.insert(slot4, function (slot0_2)
-			LoadAnyAsync("BattleResultItems/Ship", "", nil, function (slot0)
-				if slot0_1.exited then
+	if #slot1_1 < #slot2 then
+		for slot8 = #slot1_1 + 1, #slot2 do
+			table.insert(slot4, function (slot0_2)
+				LoadAnyAsync("BattleResultItems/Ship", "", nil, function (slot0)
+					local slot1
+					setParent(slot0, slot0_1.shipContainer)
+
+					slot1 = slot0.transform
+					slot1:GetComponent(typeof(CanvasGroup)).alpha = 0
+
+					table.insert(slot1_1, slot1)
 					slot0_2()
-
-					return
-				end
-
-				slot0_2(slot0)
+				end)
 			end)
-		end)
-		table.insert(slot4, function (slot0, slot1)
-			local slot6
-			if not slot1 then
-				slot0()
-
-				return
-			end
-
-			for slot5 = #slot1_1 + 1, #slot2_1 do
-				slot6 = Object.Instantiate(slot1, slot0_1.shipContainer).transform
-				slot6:GetComponent(typeof(CanvasGroup)).alpha = 0
-
-				table.insert(slot1_1, slot6)
-			end
-
-			slot0()
-		end)
+		end
 	end
 
-	seriesAsync(slot4, slot3)
+	parallelAsync(slot4, slot3)
 end
 
 slot0.StartShipsEnterAnimation = function(slot0_1, slot1, slot2_1, slot3)
@@ -581,7 +569,11 @@ slot0.UpdateMvpPainting = function(slot0_1, slot1_1)
 	slot7_1 = slot0_1.resultPaintingTr
 	slot8_1 = slot6_1:getPainting()
 
-	setPaintingPrefabAsync(slot7_1, slot8_1, "jiesuan", function ()
+	slot0_1._loader:GetPaintingPrefab({
+		slot7_1,
+		slot8_1,
+		"jiesuan"
+	}, true, function ()
 		ShipExpressionHelper.SetExpression(findTF(slot7_1, "fitter"):GetChild(0), slot8_1, ShipWordHelper.WORD_TYPE_MVP, slot6_1:getCVIntimacy())
 		slot0_1:RecordPainting(slot1_1)
 	end)
@@ -699,8 +691,8 @@ end
 slot0.UpdateGrade = function(slot0)
 	slot1, slot2 = NewBattleResultUtil.Score2Grade(slot0.contextData.score, slot0.contextData._scoreMark)
 
-	LoadImageSpriteAsync(slot1, slot0.gradeIcon, false)
-	LoadImageSpriteAsync(slot2, slot0.gradeTxt, false)
+	LoadImageSpriteAsync(slot1, "", slot0.gradeIcon, false)
+	LoadImageSpriteAsync(slot2, "", slot0.gradeTxt, false)
 end
 
 slot0.UpdateChapterName = function(slot0)

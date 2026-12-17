@@ -205,7 +205,7 @@ slot0_0.didEnter = function(slot0_1)
 
 		if slot11 then
 			setActive(slot11, true)
-			setImageSprite(slot11, GetSpriteFromAtlas("shiptype", shipType2print(slot6_1[slot1 + 1][2])))
+			setImageSprite(slot11, LoadSprite("shiptype", shipType2print(slot6_1[slot1 + 1][2])))
 		end
 	end)
 
@@ -569,7 +569,7 @@ slot0_0.initCommander = function(slot0_1, slot1_1, slot2)
 		setActive(slot12, slot9)
 
 		if slot9 then
-			setImageSprite(slot12:Find("frame"), GetSpriteFromAtlas("weaponframes", "commander_" .. Commander.rarity2Frame(slot9:getRarity())))
+			setImageSprite(slot12:Find("frame"), LoadSprite("weaponframes", "commander_" .. Commander.rarity2Frame(slot9:getRarity())))
 			GetImageSpriteFromAtlasAsync("CommanderHrz/" .. slot9:getPainting(), "", slot12:Find("mask/icon"))
 		end
 

@@ -108,6 +108,7 @@ slot0.Ctor = function(slot0, slot1, slot2, slot3)
 	slot0._binder = slot1
 	slot0._tf = slot2
 	slot0._event = slot3
+	slot0._loader = pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
 
 	slot0:initData()
 	slot0:initUI()
@@ -342,7 +343,7 @@ slot0.initMap = function(slot0)
 				slot16 = Vector2(slot1_0 * slot13 + slot7.x, -slot2_0 * slot13 + slot7.y)
 				slot15.localPosition = slot16
 				slot17 = pg.activity_event_monopoly_map[slot14].icon
-				findTF(slot15, "image"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/monopolyworldui_atlas", slot17)
+				findTF(slot15, "image"):GetComponent(typeof(Image)).sprite = LoadSprite("ui/monopolyworldui_atlas", slot17)
 				slot19 = findTF(slot15, "image"):GetComponent(typeof(Image))
 
 				slot19:SetNativeSize()
@@ -365,9 +366,8 @@ end
 
 slot0.initChar = function(slot0_1)
 	local slot1
-	slot1 = PoolMgr.GetInstance()
-
-	slot1:GetSpineChar(slot4_0, true, function (slot0)
+	slot1 = slot0_1._loader
+	slot0_1.requestChar = slot1:GetSpineChar(slot4_0, true, function (slot0)
 		slot0_1.model = slot0
 		slot0_1.model.transform.localScale = Vector3.one
 		slot0_1.model.transform.localPosition = Vector3.zero
@@ -945,8 +945,10 @@ end
 
 slot0.dispose = function(slot0)
 	local slot5
-	if slot0.skinCardName and slot0.showModel then
-		PoolMgr.GetInstance():ReturnSpineChar(slot0.skinCardName, slot0.showModel)
+	if slot0.requestChar then
+		slot0._loader:CancelRequest(slot0.requestChar)
+
+		slot0.requestChar = nil
 	end
 
 	if slot0.funrTimer then

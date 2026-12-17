@@ -240,7 +240,11 @@ slot0_0.selectCharacterByIdx = function(slot0_1, slot1, slot2)
 
 	slot3 = pg.ship_data_statistics[slot2]
 
-	setPaintingPrefab(slot0_1.paintTF, slot6_0[slot2], "chuanwu")
+	slot0_1._loader:GetPaintingPrefab({
+		slot0_1.paintTF,
+		slot6_0[slot2],
+		"chuanwu"
+	}, false, nil)
 	setText(slot0_1.nameTF:Find("name_mask/Text"), slot3.name)
 
 	slot5_1 = slot0_1.nameTF
@@ -262,9 +266,8 @@ slot0_0.selectCharacterByIdx = function(slot0_1, slot1, slot2)
 
 	slot6:LoadingOn()
 
-	slot6 = PoolMgr.GetInstance()
-
-	slot6:GetSpineChar(slot5_1, true, function (slot0)
+	slot6 = slot0_1._loader
+	slot0_1.requestChar = slot6:GetSpineChar(slot5_1, true, function (slot0)
 		pg.UIMgr.GetInstance():LoadingOff()
 
 		slot0_1.shipPrefab = slot5_1
@@ -296,7 +299,7 @@ slot0_0.initSkills = function(slot0_1)
 		onButton(slot0_1, slot9, function ()
 			slot0_1:emit(NewPlayerMediator.ON_SKILLINFO, slot7_1.id)
 		end, SFX_PANEL)
-		LoadImageSpriteAsync("skillicon/" .. slot7_1.icon, findTF(slot9, "icon"))
+		LoadImageSpriteAsync("skillicon/" .. slot7_1.icon, "", findTF(slot9, "icon"))
 	end
 end
 
@@ -315,11 +318,10 @@ slot0_0.closeNamedPanel = function(slot0)
 end
 
 slot0_0.recycleSpineChar = function(slot0)
-	if slot0.shipPrefab and slot0.shipModel then
-		PoolMgr.GetInstance():ReturnSpineChar(slot0.shipPrefab, slot0.shipModel)
+	if slot0.requestChar then
+		slot0._loader:CancelRequest(slot0.requestChar)
 
-		slot0.shipPrefab = nil
-		slot0.shipModel = nil
+		slot0.requestChar = nil
 	end
 end
 

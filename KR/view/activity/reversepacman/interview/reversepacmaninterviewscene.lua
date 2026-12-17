@@ -82,7 +82,7 @@ slot0_0.init = function(slot0_1)
 	slot0_1.nameView = ReversePacmanInterviewRoleName.New(slot0_1.uiNamePanel, slot0_1)
 
 	setText(slot0_1.uiFrontText, i18n("reverse_pacman_owned"))
-	setImageSprite(slot0_1.uiCurrencyImage, GetSpriteFromAtlas(Drop.New({
+	setImageSprite(slot0_1.uiCurrencyImage, LoadSprite(Drop.New({
 		type = DROP_TYPE_VITEM,
 		id = ReversePacmanTools.GetInterviewItemID()
 	}):getIcon(), ""))

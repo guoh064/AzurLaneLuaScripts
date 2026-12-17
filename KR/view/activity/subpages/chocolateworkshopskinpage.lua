@@ -8,12 +8,17 @@ slot0_0.OnInit = function(slot0_1)
 	local slot1
 	slot0_0.super.OnInit(slot0_1)
 
-	slot0_1.finishContainer = slot0_1.bg:Find("FinishContainer")
-	slot0_1.bubbleTF = slot0_1.bg:Find("Bubble")
-	slot0_1.bubbleText = slot0_1.bubbleTF:Find("Text")
+	slot1 = slot0_1.bg
+	slot0_1.finishContainer = slot1:Find("FinishContainer")
+	slot1 = slot0_1.bg
+	slot0_1.bubbleTF = slot1:Find("Bubble")
+	slot1 = slot0_1.bubbleTF
+	slot0_1.bubbleText = slot1:Find("Text")
 	slot0_1.bubbleCG = GetComponent(slot0_1.bubbleTF, "CanvasGroup")
-	slot0_1.sdContainer = slot0_1.bg:Find("SDcontainer")
-	slot0_1.sdBtn = slot0_1.bg:Find("SDBtn")
+	slot1 = slot0_1.bg
+	slot0_1.sdContainer = slot1:Find("SDcontainer")
+	slot1 = slot0_1.bg
+	slot0_1.sdBtn = slot1:Find("SDBtn")
 
 	onButton(slot0_1, slot0_1.sdBtn, function ()
 		local slot0
@@ -49,13 +54,17 @@ slot0_0.OnInit = function(slot0_1)
 		end
 	end, SFX_PANEL)
 
-	slot0_1.boxTF = slot0_1._tf:Find("Box")
-	slot0_1.boxBG = slot0_1.boxTF:Find("BG")
-	slot0_1.boxText = slot0_1.boxTF:Find("Content/Text")
+	slot1 = slot0_1._tf
+	slot0_1.boxTF = slot1:Find("Box")
+	slot1 = slot0_1.boxTF
+	slot0_1.boxBG = slot1:Find("BG")
+	slot1 = slot0_1.boxTF
+	slot0_1.boxText = slot1:Find("Content/Text")
 
 	setText(slot0_1.boxText, i18n("valentinesday__shop_tip"))
 
-	slot0_1.confirmBtn = slot0_1.boxTF:Find("Content/Confirm")
+	slot1 = slot0_1.boxTF
+	slot0_1.confirmBtn = slot1:Find("Content/Confirm")
 	slot1 = slot0_1.boxTF
 	slot0_1.cancelBtn = slot1:Find("Content/Cancel")
 
@@ -86,17 +95,19 @@ slot0_0.OnInit = function(slot0_1)
 			"valentinesday__txt6_tip"
 		}
 	}
-	slot0_1.aniContainerTF = slot0_1.bg:Find("AniContainer")
+	slot1 = slot0_1.bg
+	slot0_1.aniContainerTF = slot1:Find("AniContainer")
 	slot0_1.sdName = slot0_1.sdNameList[math.random(#slot0_1.sdNameList)]
 	slot0_1.animChar = nil
+	slot1 = slot0_1._loader
 
-	GetSpineRequestPackage.New(slot0_1.sdName, function (slot0)
+	slot1:GetSpine(slot0_1.sdName, function (slot0)
 		slot0_1.animChar = slot0
 
 		slot0_1.animChar:SetParent(slot0_1.sdContainer)
 		slot0_1.animChar:SetLocalScale(Vector3.one)
 		slot0_1.animChar:SetAction("stand2", 0)
-	end):Start()
+	end)
 end
 
 slot0_0.OnFirstFlush = function(slot0_1)

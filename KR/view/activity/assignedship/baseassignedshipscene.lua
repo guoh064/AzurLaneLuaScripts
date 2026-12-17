@@ -119,7 +119,7 @@ slot0_0.changeShowCharacter = function(slot0_1, slot1_1, slot2_1, slot3)
 		slot0_1.afterAnima[slot1_1] = true
 	end
 
-	GetSpriteFromAtlasAsync("extra_page/" .. slot0_1.style .. "/" .. slot1_1, "", function (slot0)
+	LoadSpriteAsync("extra_page/" .. slot0_1.style .. "/" .. slot1_1, "", function (slot0)
 		slot0_1.spList[slot1_1] = slot0
 
 		slot0_1:checkAndSetSprite(slot1_1, slot2_1)

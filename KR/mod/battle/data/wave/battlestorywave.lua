@@ -59,7 +59,6 @@ slot1_0.DoWave = function(slot0_1)
 				slot0_1:doPass(slot1)
 			end
 		end, slot2, slot0_0.Battle.BattleDataProxy.GetInstance():GetInitData().isMemory)
-		gcAll()
 	else
 		slot0_1:doPass()
 	end

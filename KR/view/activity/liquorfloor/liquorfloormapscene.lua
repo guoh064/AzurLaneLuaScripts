@@ -369,26 +369,27 @@ slot0_0.OnPlaceDes = function(slot0_1)
 end
 
 slot0_0.UpdatePlace = function(slot0, slot1, slot2, slot3)
-	i = slot1 + 1
+	local slot4
+	slot4 = slot1 + 1
 	slot0._subTime = pg.TimeMgr.GetInstance():GetServerTime()
 
-	if slot3[i]:GetType() == 1 then
-		SetActive(slot0.architectureData[i]:Find("tip"), false)
+	if slot3[slot4]:GetType() == 1 then
+		SetActive(slot0.architectureData[slot4]:Find("tip"), false)
 
-		if slot3[i]:OnStartTime() < slot3[i]:GetTypeParam() * 7200 or slot3[i]:GetTypeParam() == 0 then
-			setImageSprite(slot0.architectureData[i]:Find("numbg/icon1"), LoadSprite("ui/LiquorFloorUI_atlas", "settleGold_1"), true)
-		elseif slot3[i]:OnStartTime() > slot3[i]:GetTypeParam() * 7200 and slot3[i]:OnStartTime() < slot3[i]:GetTypeParam() * 14400 then
-			setImageSprite(slot0.architectureData[i]:Find("numbg/icon1"), LoadSprite("ui/LiquorFloorUI_atlas", "settleGold_2"), true)
-		elseif slot3[i]:OnStartTime() > slot3[i]:GetTypeParam() * 14400 then
-			SetActive(slot0.architectureData[i]:Find("tip"), true)
-			setImageSprite(slot0.architectureData[i]:Find("numbg/icon1"), LoadSprite("ui/LiquorFloorUI_atlas", "settleGold_3"), true)
+		if slot3[slot4]:OnStartTime() < slot3[slot4]:GetTypeParam() * 7200 or slot3[slot4]:GetTypeParam() == 0 then
+			setImageSprite(slot0.architectureData[slot4]:Find("numbg/icon1"), LoadSprite("ui/LiquorFloorUI_atlas", "settleGold_1"), true)
+		elseif slot3[slot4]:OnStartTime() > slot3[slot4]:GetTypeParam() * 7200 and slot3[slot4]:OnStartTime() < slot3[slot4]:GetTypeParam() * 14400 then
+			setImageSprite(slot0.architectureData[slot4]:Find("numbg/icon1"), LoadSprite("ui/LiquorFloorUI_atlas", "settleGold_2"), true)
+		elseif slot3[slot4]:OnStartTime() > slot3[slot4]:GetTypeParam() * 14400 then
+			SetActive(slot0.architectureData[slot4]:Find("tip"), true)
+			setImageSprite(slot0.architectureData[slot4]:Find("numbg/icon1"), LoadSprite("ui/LiquorFloorUI_atlas", "settleGold_3"), true)
 		end
 	end
 
-	if slot3[i]:OnStartTime() <= 0 then
+	if slot3[slot4]:OnStartTime() <= 0 then
 		setText(slot2:Find("numbg/Text"), "0")
 	else
-		setText(slot2:Find("numbg/Text"), TownActivity2.GoldToShow(slot3[i]:OnStartTime()))
+		setText(slot2:Find("numbg/Text"), TownActivity2.GoldToShow(slot3[slot4]:OnStartTime()))
 	end
 end
 

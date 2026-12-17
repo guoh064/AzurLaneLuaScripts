@@ -273,7 +273,7 @@ end
 
 	slot0_0.ShowWebView = function(slot0, slot1)
 		if slot0_0.GetIsPlatform() then
-			slot1_0:ShowWebView(slot0, slot1)
+			slot1_0:ShowWebView(0, slot0, slot1)
 		end
 	end
 
@@ -328,6 +328,18 @@ end
 	slot0_0.DeleteLocalNotification = function(slot0)
 		if slot0_0.GetIsPlatform() then
 			slot1_0:DeleteLocalNotification(slot0)
+		end
+	end
+
+	slot0_0.QueryEmailBindState = function()
+		if slot0_0.GetIsPlatform() then
+			slot1_0:QueryEmailBindState()
+		end
+	end
+
+	slot0_0.ShowBindEmail = function()
+		if slot0_0.GetIsPlatform() then
+			slot1_0:ShowBindEmail()
 		end
 	end
 end)();
@@ -448,6 +460,12 @@ end)();
 		end
 	end
 
+	onQuerySkuDetailsWithDiscount_YoStar = function(slot0)
+		if slot0_0.YoStarRetCodeHandler(slot0) then
+			-- Nothing
+		end
+	end
+
 	onUserSurvey_YoStar = function(slot0)
 		if slot0_0.YoStarRetCodeHandler(slot0) then
 			-- Nothing
@@ -488,6 +506,18 @@ end)();
 	end
 
 	onSetBirthday_YoStar = function(slot0)
+		if slot0_0.YoStarRetCodeHandler(slot0) then
+			-- Nothing
+		end
+	end
+
+	onQueryEmailBindState_YoStar = function(slot0)
+		if slot0_0.YoStarRetCodeHandler(slot0) then
+			-- Nothing
+		end
+	end
+
+	onBindEmail_YoStar = function(slot0)
 		if slot0_0.YoStarRetCodeHandler(slot0) then
 			-- Nothing
 		end

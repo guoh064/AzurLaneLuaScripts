@@ -7,6 +7,10 @@ slot2_0 = 2
 slot3_0 = 3
 slot4_0 = 4
 
+slot0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
 slot0.Init = function(slot0, slot1)
 	slot0._go = nil
 	slot0._spineContent = nil
@@ -21,7 +25,7 @@ end
 
 slot0.initUI = function(slot0_1, slot1_1)
 	if slot0_1._go == nil then
-		PoolMgr.GetInstance():GetUI("ChangeSkinUI", true, function (slot0)
+		LoadAnyAsync("ui/ChangeSkinUI", "", typeof(GameObject), function (slot0)
 			slot0_1._go = slot0
 
 			slot0_1._go:SetActive(false)
@@ -42,26 +46,16 @@ slot0.preloadChangeAction = function(slot0_1, slot1, slot2_1)
 	slot3 = ShipSkin.GetChangeSkinAction(slot1)
 
 	if slot3 and slot3 ~= "" then
-		local slot4_1
 		slot0_1._isloading = true
-		slot4_1 = "changeskin/" .. slot3
 
-		PoolMgr.GetInstance():GetPrefab(slot4_1, "", true, function (slot0)
-			if slot4_1 then
-				PoolMgr.GetInstance():ReturnPrefab(slot4_1, "", slot0, false)
-			end
-
+		pg.PoolMgr.GetInstance():PreloadAsset("changeskin/" .. slot3, "", nil, true, function ()
 			if slot2_1 then
 				slot2_1()
 			end
 
 			slot0_1._isloading = false
 		end)
-
-		return
-	end
-
-	if slot2_1 then
+	elseif slot2_1 then
 		slot2_1()
 	end
 end
@@ -89,7 +83,8 @@ slot0.play = function(slot0_1, slot1, slot2_1, slot3_1, slot4_1)
 	if slot0_1.changeState == slot1_0 then
 		slot0_1._loadObjectName = "changeskin/" .. slot0_1.changAction
 
-		PoolMgr.GetInstance():GetPrefab(slot0_1._loadObjectName, "", true, function (slot0)
+		slot0_1:GetLoader():RemoveInst(slot0_1._spineContent)
+		slot0_1:GetLoader():RegisterInst(slot0_1._spineContent, slot0_1:GetLoader():GetPrefab(slot0_1._loadObjectName, "", true, function (slot0)
 			slot0_1._go:SetActive(true)
 
 			slot0_1._loadObject = slot0
@@ -117,7 +112,7 @@ slot0.play = function(slot0_1, slot1, slot2_1, slot3_1, slot4_1)
 					pg.CriMgr.GetInstance():PlaySoundEffect_V3("event:/ui/" .. slot0)
 				end
 			end)
-		end)
+		end))
 	elseif slot0_1.changeState == slot2_0 then
 		-- Nothing
 	elseif slot0_1.changeState == slot3_0 then
@@ -129,7 +124,8 @@ slot0.play = function(slot0_1, slot1, slot2_1, slot3_1, slot4_1)
 			slot0_1._loadObjectName = "changeskin/changeempty"
 		end
 
-		PoolMgr.GetInstance():GetPrefab(slot0_1._loadObjectName, "", true, function (slot0)
+		slot0_1:GetLoader():RemoveInst(slot0_1._spineContent)
+		slot0_1:GetLoader():RegisterInst(slot0_1._spineContent, slot0_1:GetLoader():GetPrefab(slot0_1._loadObjectName, "", true, function (slot0)
 			slot0_1._go:SetActive(true)
 
 			slot0_1._loadObject = slot0
@@ -164,7 +160,7 @@ slot0.play = function(slot0_1, slot1, slot2_1, slot3_1, slot4_1)
 				end
 			end)
 			slot0_1:localizationUI(slot0_1._aniamtorTf, slot0_1.changAction, slot0_1.changeIndex)
-		end)
+		end))
 	end
 end
 
@@ -186,9 +182,7 @@ slot0.finish = function(slot0_1, slot1_1)
 			slot0_1._spineAnimUI = nil
 		end
 
-		if slot0_1._loadObject then
-			PoolMgr.GetInstance():ReturnPrefab(slot0_1._loadObjectName, "", slot0_1._loadObject, true)
-		end
+		slot0_1:GetLoader():RemoveInst(slot0_1._spineContent)
 
 		slot0_1._inPlaying = false
 

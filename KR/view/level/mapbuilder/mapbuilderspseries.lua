@@ -180,7 +180,7 @@ slot0_0.UpdateView = function(slot0)
 		setText(slot0.sceneParent.chapterName, slot1[1])
 	end
 
-	slot0.sceneParent.loader:GetSpriteQuiet("chapterno", "chapter" .. slot0.contextData.map:getMapTitleNumber(), slot0.sceneParent.chapterNoTitle, true)
+	slot0._loader:GetImageSprite("chapterno", "chapter" .. slot0.contextData.map:getMapTitleNumber(), slot0.sceneParent.chapterNoTitle, true)
 
 	slot0.contextData.displayMode = slot0.contextData.displayMode or slot0_0.DISPLAY.BATTLE
 
@@ -416,7 +416,7 @@ slot0_0.UpdateMapItem = function(slot0_1, slot1, slot2)
 		local slot34_1
 		slot34_1 = slot30_1:GetComponent(typeof(CanvasGroup))
 
-		slot0_1.sceneParent.loader:GetSprite("ui/levelmainscene_atlas", slot2:GetDailyBonusIconName(), slot31)
+		slot0_1._loader:GetImageSprite("ui/levelmainscene_atlas", slot2:GetDailyBonusIconName(), slot31)
 
 		if slot32 and slot0_1.bonusPtIconPath then
 			if slot33 then

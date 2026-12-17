@@ -28,6 +28,7 @@ slot0.Ctor = function(slot0, slot1, slot2, slot3)
 	slot0._binder = slot1
 	slot0._tf = slot2
 	slot0._event = slot3
+	slot0._loader = pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
 
 	slot0:initData()
 	slot0:initUI()
@@ -208,7 +209,7 @@ slot0.showRollAnimated = function(slot0_1, slot1_1)
 		slot0_1.step = slot1_1
 
 		if slot0_1.step > 0 then
-			slot0 = GetSpriteFromAtlas("ui/activityuipage/monopolycar_atlas", slot0_1.step)
+			slot0 = LoadSprite("ui/activityuipage/monopolycar_atlas", slot0_1.step)
 
 			setActive(slot0_1.imgTouzi, true)
 
@@ -273,7 +274,7 @@ slot0.initMap = function(slot0)
 				slot16 = Vector2(slot1_0 * slot13 + slot7.x, -slot2_0 * slot13 + slot7.y)
 				slot15.localPosition = slot16
 				slot17 = pg.activity_event_monopoly_map[slot14].icon
-				findTF(slot15, "image"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/activityuipage/monopolycar_atlas", slot17)
+				findTF(slot15, "image"):GetComponent(typeof(Image)).sprite = LoadSprite("ui/activityuipage/monopolycar_atlas", slot17)
 				slot19 = findTF(slot15, "image"):GetComponent(typeof(Image))
 
 				slot19:SetNativeSize()
@@ -296,9 +297,8 @@ end
 
 slot0.initChar = function(slot0_1)
 	local slot1
-	slot1 = PoolMgr.GetInstance()
-
-	slot1:GetSpineChar(slot3_0, true, function (slot0)
+	slot1 = slot0_1._loader
+	slot0_1.reqeustCar = slot1:GetSpineChar(slot3_0, true, function (slot0)
 		slot0_1.model = slot0
 		slot0_1.model.transform.localScale = Vector3.one
 		slot0_1.model.transform.localPosition = Vector3.zero
@@ -313,10 +313,8 @@ slot0.initChar = function(slot0_1)
 			slot0_1:updataCharDirect(slot0_1.pos, false)
 		end
 	end)
-
-	slot1 = PoolMgr.GetInstance()
-
-	slot1:GetSpineChar(slot0_1.showSkinId, true, function (slot0)
+	slot1 = slot0_1._loader
+	slot0_1.reqeustGril = slot1:GetSpineChar(slot0_1.showSkinId, true, function (slot0)
 		slot0_1.showModel = slot0
 		slot0_1.showModel.transform.localScale = Vector3.one
 		slot0_1.showModel.transform.localPosition = Vector3.zero
@@ -712,8 +710,17 @@ slot0.moveCharWithPaths = function(slot0_1, slot1_1, slot2, slot3)
 end
 
 slot0.dispose = function(slot0)
-	PoolMgr.GetInstance():ReturnSpineChar(slot3_0, slot0.model)
-	PoolMgr.GetInstance():ReturnSpineChar(slot0.showSkinId, slot0.showModel)
+	if slot0.reqeustCar then
+		slot0._loader:CancelRequest(slot0.reqeustCar)
+
+		slot0.reqeustCar = nil
+	end
+
+	if slot0.reqeustGril then
+		slot0._loader:CancelRequest(slot0.reqeustGril)
+
+		slot0.reqeustGril = nil
+	end
 end
 
 return slot0

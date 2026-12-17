@@ -118,7 +118,8 @@ slot0.submitActivity = function(slot0_1, slot1_1, slot2_1, slot3_1, slot4_1)
 					slot4 = slot0_1:GetSubmitActivityTaskDone()
 
 					slot0_1:sendNotification(slot4, {
-						awards = slot1
+						awards = slot1,
+						callback = slot1_1.awardCallback
 					}, slot1_1.task_ids)
 				end
 			elseif table.contains(TotalTaskProxy.normal_task_type, slot3_1) then
@@ -139,7 +140,8 @@ slot0.submitActivity = function(slot0_1, slot1_1, slot2_1, slot3_1, slot4_1)
 				slot4 = slot0_1:GetSubmitActivityTaskDone()
 
 				slot0_1:sendNotification(slot4, {
-					awards = slot1
+					awards = slot1,
+					callback = slot1_1.awardCallback
 				}, slot1_1.task_ids)
 			end
 

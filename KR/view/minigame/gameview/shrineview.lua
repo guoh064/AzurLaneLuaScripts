@@ -263,7 +263,7 @@ end
 slot0_0.updateBuff = function(slot0, slot1)
 	local slot4
 	if slot1 then
-		setImageSprite(slot0.buffImg, GetSpriteFromAtlas("ui/shrineui_atlas", "buff_type_" .. slot1))
+		setImageSprite(slot0.buffImg, LoadSprite("ui/shrineui_atlas", "buff_type_" .. slot1))
 		setActive(slot0.buffImg, true)
 	else
 		slot3 = slot0:GetMGData():getConfig("config_data")[2]
@@ -274,7 +274,7 @@ slot0_0.updateBuff = function(slot0, slot1)
 
 			if slot4 then
 				if pg.TimeMgr.GetInstance():GetServerTime() < slot9.timestamp then
-					setImageSprite(slot0.buffImg, GetSpriteFromAtlas("ui/shrineui_atlas", "buff_type_" .. slot4))
+					setImageSprite(slot0.buffImg, LoadSprite("ui/shrineui_atlas", "buff_type_" .. slot4))
 					setActive(slot0.buffImg, true)
 
 					break

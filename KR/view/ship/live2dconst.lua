@@ -1,15 +1,70 @@
-local slot0_0
+local slot0_0, slot1_0, slot2_0, slot3_0, slot4_0, slot5_0, slot6_0, slot7_0
 slot0_0 = class("Live2dConst")
 slot0_0.l2d_bound_open = false
 slot0_0.l2d_arm_32 = false
 slot0_0.PAINTING_BGM_VOLUME = "painting_bgm_volume"
+slot1_0 = {}
+
+slot2_0 = function(slot0)
+	if slot0 == 0 or slot0 ~= slot0 or slot0 == math.huge or slot0 == -math.huge then
+		return slot0
+	end
+
+	slot1, slot2 = math.frexp(slot0)
+
+	return math.ldexp(math.floor(slot1 * 16777216 + 0.5) / 16777216, slot2)
+end
+
+slot3_0 = function(slot0)
+	return slot0 >= 0 and math.floor(slot0) or math.ceil(slot0)
+end
+
+slot4_0 = function(slot0)
+	local slot1
+	slot1 = slot1_0[slot0]
+
+	if slot1 == nil then
+		slot1 = PlayerPrefs.GetFloat(slot0)
+		slot1_0[slot0] = slot1
+	end
+
+	return slot1
+end
+
+slot5_0 = function(slot0)
+	local slot1
+	slot1 = slot1_0[slot0]
+
+	if slot1 == nil then
+		slot1 = PlayerPrefs.GetInt(slot0)
+		slot1_0[slot0] = slot1
+	end
+
+	return slot1
+end
+
+slot6_0 = function(slot0, slot1)
+	PlayerPrefs.SetFloat(slot0, slot1)
+
+	slot1_0[slot0] = slot2_0(slot1)
+end
+
+slot7_0 = function(slot0, slot1)
+	PlayerPrefs.SetInt(slot0, slot1)
+
+	slot1_0[slot0] = slot3_0(slot1)
+end
+
+slot0_0.ClearPrefsCache = function()
+	slot1_0 = {}
+end
 
 slot0_0.SaveL2dIdle = function(slot0, slot1, slot2)
-	PlayerPrefs.SetInt(slot0_0.GetL2dIdleSaveName(slot0, slot1), slot2)
+	slot7_0(slot0_0.GetL2dIdleSaveName(slot0, slot1), slot2)
 end
 
 slot0_0.SaveL2dAction = function(slot0, slot1, slot2)
-	PlayerPrefs.SetInt(slot0_0.GetL2dActionSaveName(slot0, slot1), slot2)
+	slot7_0(slot0_0.GetL2dActionSaveName(slot0, slot1), slot2)
 end
 
 slot0_0.GetL2dIdleSaveName = function(slot0, slot1)
@@ -21,15 +76,15 @@ slot0_0.GetL2dActionSaveName = function(slot0, slot1)
 end
 
 slot0_0.GetL2dSaveData = function(slot0, slot1)
-	return PlayerPrefs.GetInt(slot0_0.GetL2dIdleSaveName(slot0, slot1)), PlayerPrefs.GetInt(slot0_0.GetL2dActionSaveName(slot0, slot1))
+	return slot5_0(slot0_0.GetL2dIdleSaveName(slot0, slot1)), slot5_0(slot0_0.GetL2dActionSaveName(slot0, slot1))
 end
 
 slot0_0.SaveDragData = function(slot0, slot1, slot2, slot3)
-	PlayerPrefs.SetFloat(slot0_0.GetDragSaveName(slot0, slot1, slot2), slot3)
+	slot6_0(slot0_0.GetDragSaveName(slot0, slot1, slot2), slot3)
 end
 
 slot0_0.GetDragData = function(slot0, slot1, slot2)
-	return PlayerPrefs.GetFloat(slot0_0.GetDragSaveName(slot0, slot1, slot2))
+	return slot4_0(slot0_0.GetDragSaveName(slot0, slot1, slot2))
 end
 
 slot0_0.GetDragSaveName = function(slot0, slot1, slot2)
@@ -37,12 +92,12 @@ slot0_0.GetDragSaveName = function(slot0, slot1, slot2)
 end
 
 slot0_0.SetDragActionIndex = function(slot0, slot1, slot2, slot3)
-	PlayerPrefs.SetInt(slot0_0.GetDragActionIndexName(slot0, slot1, slot2), slot3)
+	slot7_0(slot0_0.GetDragActionIndexName(slot0, slot1, slot2), slot3)
 end
 
 slot0_0.GetDragActionIndex = function(slot0, slot1, slot2)
 	local slot4
-	slot4 = PlayerPrefs.GetInt(slot0_0.GetDragActionIndexName(slot0, slot1, slot2))
+	slot4 = slot5_0(slot0_0.GetDragActionIndexName(slot0, slot1, slot2))
 
 	if not slot4 or slot4 <= 0 then
 		slot4 = 1
@@ -70,19 +125,18 @@ slot0_0.SetRelationData = function(slot0, slot1, slot2, slot3)
 	for slot8 = 1, #slot0_0.RELATION_DRAG_NAME_LIST do
 		slot9 = slot0_0.RELATION_DRAG_NAME_LIST[slot8]
 
-		PlayerPrefs.SetFloat(slot4 .. slot9, slot3[slot9])
+		slot6_0(slot4 .. slot9, slot3[slot9])
 	end
 end
 
 slot0_0.GetRelationData = function(slot0, slot1, slot2)
-	local slot3, slot4, slot9, slot10
+	local slot3, slot4, slot9
 	slot3 = string.gsub(string.gsub(string.gsub(slot0_0.GetRelationName(), "%$1", slot0), "%$2", slot1), "%$3", slot2)
 	slot4 = {}
 
 	for slot8 = 1, #slot0_0.RELATION_DRAG_NAME_LIST do
 		slot9 = slot0_0.RELATION_DRAG_NAME_LIST[slot8]
-		slot10 = slot3 .. slot9
-		slot4[slot9] = PlayerPrefs.GetFloat(slot10) ~= nil and PlayerPrefs.GetFloat(slot10) or 0
+		slot4[slot9] = slot4_0(slot3 .. slot9)
 	end
 
 	return slot4
@@ -131,7 +185,7 @@ slot0_0.ClearLive2dSave = function(slot0, slot1)
 					slot10 = string.gsub(string.gsub(string.gsub(slot0_0.GetRelationName(), "%$1", slot7), "%$2", slot0), "%$3", slot14)
 
 					for slot14 = 1, #slot0_0.RELATION_DRAG_NAME_LIST do
-						PlayerPrefs.SetFloat(slot10 .. slot0_0.RELATION_DRAG_NAME_LIST[slot14], 0)
+						slot6_0(slot10 .. slot0_0.RELATION_DRAG_NAME_LIST[slot14], 0)
 					end
 				end
 			else
@@ -194,17 +248,17 @@ slot0_0.SaveL2dBgmVolume = function(slot0, slot1)
 		slot3 = slot3 or nil
 
 		if slot3 then
-			PlayerPrefs.SetFloat(Live2dConst.PAINTING_BGM_VOLUME .. "_" .. slot3, slot1)
+			slot6_0(Live2dConst.PAINTING_BGM_VOLUME .. "_" .. slot3, slot1)
 		end
 
-		PlayerPrefs.SetFloat(Live2dConst.PAINTING_BGM_VOLUME .. "_" .. slot0, slot1)
+		slot6_0(Live2dConst.PAINTING_BGM_VOLUME .. "_" .. slot0, slot1)
 	end
 end
 
 slot0_0.GetPaintingBgmVolume = function(slot0)
 	local slot1, slot2
 	slot1 = 1
-	slot2 = PlayerPrefs.GetFloat(Live2dConst.PAINTING_BGM_VOLUME .. "_" .. slot0)
+	slot2 = slot4_0(Live2dConst.PAINTING_BGM_VOLUME .. "_" .. slot0)
 
 	if slot2 ~= nil then
 		slot1 = slot2

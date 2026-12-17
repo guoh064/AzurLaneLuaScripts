@@ -1722,8 +1722,6 @@ slot0_0.handleNotification = function(slot0, slot1)
 	elseif slot2 == GAME.RESUME_BATTLE then
 		slot4:Resume()
 	elseif slot2 == GAME.FINISH_STAGE_ERROR then
-		gcAll(true)
-
 		slot6 = getProxy(ContextProxy)
 		slot7 = slot6:getContextByMediator(DailyLevelMediator)
 		slot8 = slot6:getContextByMediator(LevelMediator2)

@@ -6,15 +6,16 @@ slot0_0.GetOrder = function(slot0)
 end
 
 slot0_0.Update = function(slot0_1)
-	local slot1, slot2
+	local slot1, slot2, slot5
 	slot1 = slot0_1.info
 
 	if IsNil(slot0_1.go) then
 		slot0_1:PrepareBase("supply")
 
 		slot2 = slot0_1:GetLoader()
+		slot5 = slot0_1:GetLoader()
 
-		slot2:GetPrefab("leveluiview/tpl_supply", "Tpl_Supply", function (slot0)
+		slot2:RegisterInst(slot0_1.tf, slot5:GetPrefab("leveluiview/tpl_supply", "", true, function (slot0)
 			setParent(slot0, slot0_1.tf)
 
 			tf(slot0).anchoredPosition3D = Vector3(0, 30, 0)
@@ -22,7 +23,7 @@ slot0_0.Update = function(slot0_1)
 			slot0_1.supply = slot0
 
 			slot0_1:Update()
-		end)
+		end))
 	end
 
 	if slot0_1.supply then

@@ -47,7 +47,6 @@ slot0_0.OnInit = function(slot0_1)
 	slot2 = tf(slot0_1.memoryGroupList)
 	slot2 = slot2:Find("Viewport/Content")
 	slot0_1.memoryGroupsGrid = slot2:GetComponent(typeof(GridLayoutGroup))
-	slot0_1.loader = AutoLoader.New()
 	slot2 = slot0_1._tf
 	slot0_1.searchBtn = slot2:Find("ActivityToggle/search_btn/btn")
 	slot2 = slot0_1._tf
@@ -378,8 +377,8 @@ slot0_0.onUpdateMemoryGroup = function(slot0, slot1, slot2)
 	setText(tf(slot2):Find("off/title"), i18n("memory_filter_option_6"))
 	setText(tf(slot2):Find("on/title_get/title"), i18n("memory_filter_option_4"))
 	setText(tf(slot2):Find("on/count"), slot6 .. "/" .. #slot4.memories)
-	slot0.loader:GetSpriteQuiet("memoryicon/" .. slot4.icon, "", tf(slot2):Find("on/BG"))
-	slot0.loader:GetSpriteQuiet("memoryicon/" .. slot4.icon, "", tf(slot2):Find("off/BG"))
+	slot0._loader:GetImageSprite("memoryicon/" .. slot4.icon, "", tf(slot2):Find("on/BG"))
+	slot0._loader:GetImageSprite("memoryicon/" .. slot4.icon, "", tf(slot2):Find("off/BG"))
 end
 
 slot0_0.Return2MemoryGroup = function(slot0)

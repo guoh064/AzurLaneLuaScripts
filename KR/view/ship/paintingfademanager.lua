@@ -19,7 +19,7 @@ slot0.Ctor = function(slot0_1, slot1, slot2)
 	slot0_1:CreateRawImage()
 	parallelAsync({
 		function (slot0_2)
-			pg.PoolMgr.GetInstance():GetPrefab("ui/paintingopacityui", "", false, function (slot0)
+			LoadAnyAsync("ui/paintingopacityui", "", typeof(GameObject), function (slot0)
 				slot0_1._paintingOpacity = PaintingOpacity.New(slot0)
 
 				slot0_1._paintingOpacity:SetRawImage(slot0_1._rawImageCom)
@@ -28,7 +28,7 @@ slot0.Ctor = function(slot0_1, slot1, slot2)
 			end)
 		end,
 		function (slot0_2)
-			pg.PoolMgr.GetInstance():GetPrefab("ui/paintingopacityprogressui", "", false, function (slot0)
+			LoadAnyAsync("ui/paintingopacityprogressui", "", typeof(GameObject), function (slot0)
 				slot0_1._progressUI = tf(slot0)
 				slot0_1._progressText = findTF(slot0_1._progressUI, "text")
 

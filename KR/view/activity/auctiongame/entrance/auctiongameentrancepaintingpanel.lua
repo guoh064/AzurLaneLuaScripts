@@ -48,13 +48,18 @@ slot0_0.didEnter = function(slot0)
 end
 
 slot0_0.RefreshPainting = function(slot0)
-	local slot3
-	slot3 = slot0:GetPaintingName()
+	local slot1
+	slot1 = slot0:GetLoader()
 
-	setPaintingPrefabAsync(slot0.uiPaintingTf, slot3, "biandui", nil, {
-		skinID = slot0.shipVO:getSkinId(),
-		rotateZ = slot0.paintingDefaultAngle.z
-	})
+	slot1:GetPaintingPrefab({
+		slot0.uiPaintingTf,
+		slot0:GetPaintingName(),
+		"biandui",
+		[6] = {
+			skinID = slot0.shipVO:getSkinId(),
+			rotateZ = slot0.paintingDefaultAngle.z
+		}
+	}, true, nil)
 end
 
 slot0_0.SwitchDisplayPanel = function(slot0, slot1)
@@ -69,7 +74,7 @@ end
 slot0_0.willExit = function(slot0)
 	slot0:detach()
 	slot0.paintingEventCom:SetEndEvent(nil)
-	retPaintingPrefab(slot0.uiPaintingTf, slot0:GetPaintingName())
+	slot0:GetLoader():RemoveInst(slot0.uiPaintingTf)
 end
 
 return slot0_0

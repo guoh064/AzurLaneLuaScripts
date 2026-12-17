@@ -185,7 +185,7 @@ slot1_0 = function(slot0_1, slot1, slot2)
 
 	slot9_1 = slot1:Find("icon")
 
-	GetSpriteFromAtlasAsync(slot2:GetIcon(), "", function (slot0)
+	LoadSpriteAsync(slot2:GetIcon(), "", function (slot0)
 		setImageSprite(slot9_1, slot0)
 	end)
 
@@ -259,13 +259,13 @@ slot0_0.updatePanel = function(slot0)
 	slot2 = slot1:getActiveBannerByType(GAMEUI_BANNER_9)
 
 	if slot2 ~= nil then
-		LoadImageSpriteAsync("activitybanner/" .. slot2.pic, slot0.skinShopBtn)
+		LoadImageSpriteAsync("activitybanner/" .. slot2.pic, "", slot0.skinShopBtn)
 	end
 
 	slot3 = slot1:getActiveBannerByType(GAMEUI_BANNER_11)
 
 	if slot3 ~= nil then
-		LoadImageSpriteAsync("activitybanner/" .. slot3.pic, slot0.giftShopBtn:Find("BG"))
+		LoadImageSpriteAsync("activitybanner/" .. slot3.pic, "", slot0.giftShopBtn:Find("BG"))
 	end
 
 	setActive(slot0.monthCardTag, MonthCardOutDateTipPanel.GetShowMonthCardTag())

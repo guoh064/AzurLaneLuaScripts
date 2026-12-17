@@ -70,17 +70,17 @@ slot0_0.Show = function(slot0_1, slot1_1)
 end
 
 slot0_0.LoadPuzzleRes = function(slot0_1, slot1, slot2_1)
-	local slot3
-	slot3 = ResourceMgr.Inst
-
-	slot3:getAssetAsync("FeastPuzzle/" .. slot1, "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
-		local slot2, slot4
+	LoadAnyAsync("FeastPuzzle/" .. slot1, "", typeof(GameObject), function (slot0)
+		local slot2, slot3
 		if slot0_1.exited then
 			return
 		end
 
-		slot4 = slot0_1._tf
-		slot0_1.puzzleGo = Object.Instantiate(slot0, slot4:Find("container"))
+		slot3 = slot0_1._tf
+
+		setParent(slot0, slot3:Find("container"))
+
+		slot0_1.puzzleGo = slot0
 		slot2 = slot0_1.puzzleGo.transform
 		slot0_1.rect = slot2:Find("nodes")
 		slot0_1.items = {}
@@ -96,7 +96,7 @@ slot0_0.LoadPuzzleRes = function(slot0_1, slot1, slot2_1)
 			})
 		end)
 		slot2_1()
-	end), true, true)
+	end)
 end
 
 slot1_0 = function(slot0, slot1)

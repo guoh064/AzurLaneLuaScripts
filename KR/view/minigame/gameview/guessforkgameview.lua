@@ -221,7 +221,7 @@ slot0_0.initGameData = function(slot0)
 	slot2_1 = slot14_0[math.random(#slot14_0)]
 
 	eachChild(slot0.cupContainer, function (slot0_2)
-		GetSpriteFromAtlasAsync("ui/minigameui/guessforkgameui", slot2_1, function (slot0)
+		LoadSpriteAsync("ui/minigameui/guessforkgameui", slot2_1, function (slot0)
 			setImageSprite(slot0_2:Find("front"), slot0, true)
 		end)
 	end)

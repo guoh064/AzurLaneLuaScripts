@@ -41,8 +41,6 @@ slot0_0.init = function(slot0)
 	setActive(slot0.map_huiyichengbao, PLATFORM_CODE == PLATFORM_CH)
 	setActive(slot0.upper_huiyichengbao, PLATFORM_CODE == PLATFORM_CH)
 	slot0:RegisterDataResponse()
-
-	slot0.loader = AutoLoader.New()
 end
 
 slot0_0.RegisterDataResponse = function(slot0)
@@ -70,7 +68,7 @@ slot0_0.RegisterDataResponse = function(slot0)
 				return
 			end
 
-			slot0.loader:GetSpriteQuiet("ui/AmusementParkUI_atlas", "entrance_" .. slot6_1 .. slot1, slot0["map_" .. slot6_1])
+			slot0._loader:GetImageSprite("ui/AmusementParkUI_atlas", "entrance_" .. slot6_1 .. slot1, slot0["map_" .. slot6_1])
 
 			slot2 = slot0["upper_" .. slot6_1]
 
@@ -210,7 +208,7 @@ slot0_0.didEnter = function(slot0_1)
 
 	slot0_1:InitStudents(slot1 and slot1.id, 2, 3)
 	slot0_1:UpdateView()
-	slot0_1.loader:LoadPrefab("ui/houshan_caidai", "", function (slot0)
+	slot0_1._loader:GetPrefab("ui/houshan_caidai", "", true, function (slot0)
 		setParent(slot0, slot0_1._map)
 	end)
 end

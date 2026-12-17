@@ -334,13 +334,12 @@ slot0_0.UpdateChatContent = function(slot0_1, slot1_1, slot2, slot3)
 			SetActive(slot6, false)
 			SetActive(slot7, true)
 		else
-			if not slot0_1.paintingName then
-				setPaintingPrefabAsync(slot6, slot9, "pifu")
-
-				slot0_1.paintingName = slot9
-			elseif slot0_1.paintingName and slot0_1.paintingName ~= slot9 then
-				retPaintingPrefab(slot6, slot0_1.paintingName)
-				setPaintingPrefabAsync(slot6, slot9, "pifu")
+			if slot0_1.paintingName ~= slot9 then
+				slot0_1._loader:GetPaintingPrefab({
+					slot6,
+					slot9,
+					"pifu"
+				}, true, nil)
 
 				slot0_1.paintingName = slot9
 			end
@@ -352,7 +351,7 @@ slot0_0.UpdateChatContent = function(slot0_1, slot1_1, slot2, slot3)
 		SetActive(slot8, true)
 
 		if slot0_1.paintingName then
-			retPaintingPrefab(slot6, slot0_1.paintingName)
+			slot0_1._loader:RemoveInst(slot6)
 
 			slot0_1.paintingName = nil
 		end
@@ -826,34 +825,27 @@ slot0_0.SetPlayerMessageCardActive = function(slot0, slot1, slot2)
 end
 
 slot0_0.SetEmoji = function(slot0, slot1_1, slot2_1)
-	local slot3
-	slot3 = PoolMgr.GetInstance()
+	local slot3, slot6
+	slot3 = slot0._loader
+	slot6 = slot0._loader
 
-	slot3:GetPrefab("emoji/" .. slot2_1, slot2_1, true, function (slot0)
+	slot3:RegisterInst(slot1_1, slot6:GetPrefab("emoji/" .. slot2_1, slot2_1, true, function (slot0)
 		local slot1
-		if not IsNil(slot1_1) then
-			slot0.name = slot2_1
-			tf(slot0).sizeDelta = slot1_1.sizeDelta
-			tf(slot0).anchoredPosition = Vector2.zero
-			slot1 = slot0:GetComponent("Animator")
+		slot0.name = slot2_1
+		tf(slot0).sizeDelta = slot1_1.sizeDelta
+		tf(slot0).anchoredPosition = Vector2.zero
+		slot1 = slot0:GetComponent("Animator")
 
-			if slot1 then
-				slot1.enabled = true
-			end
-
-			setParent(slot0, slot1_1, false)
-		else
-			PoolMgr.GetInstance():ReturnPrefab("emoji/" .. slot2_1, slot2_1, slot0)
+		if slot1 then
+			slot1.enabled = true
 		end
-	end)
+
+		setParent(slot0, slot1_1, false)
+	end))
 end
 
 slot0_0.ClearEmoji = function(slot0, slot1)
-	eachChild(slot1, function (slot0)
-		slot1 = go(slot0)
-
-		PoolMgr.GetInstance():ReturnPrefab("emoji/" .. slot1.name, slot1.name, slot1)
-	end)
+	slot0._loader:RemoveInst(slot1)
 end
 
 slot0_0.UpdateOptionPanel = function(slot0_1, slot1_1, slot2_1)
@@ -1259,7 +1251,7 @@ slot0_0.SetBackgroundPanel = function(slot0_1, slot1_1)
 				slot3 = slot0_2[slot1_3 + 1]
 				slot4_3 = slot3.id
 
-				LoadImageSpriteAsync("herohrzicon/" .. slot3.painting, slot2_3:Find("skinMask/skin"), false)
+				LoadImageSpriteAsync("herohrzicon/" .. slot3.painting, "", slot2_3:Find("skinMask/skin"), false)
 				setScrollText(slot2_3:Find("skinMask/Panel/mask/Text"), slot3.name)
 
 				slot6_3 = getProxy(ShipSkinProxy):hasSkin(slot3.id)
@@ -1460,7 +1452,7 @@ slot0_0.UpdateRedPacketUI = function(slot0_1, slot1)
 
 						setImageSprite(slot2:Find("charaBg/chara"), LoadSprite("qicon/" .. slot6_3), false)
 					else
-						setImageSprite(slot2:Find("charaBg/chara"), GetSpriteFromAtlas("ui/InstagramUI_atlas", "txdi_3"), false)
+						setImageSprite(slot2:Find("charaBg/chara"), LoadSprite("ui/InstagramUI_atlas", "txdi_3"), false)
 					end
 
 					slot6_3 = Drop.Create(slot5)
@@ -1508,7 +1500,7 @@ slot0_0.willExit = function(slot0)
 	slot1 = slot0.rightPanel:Find("chat/paintingMask/painting")
 
 	if slot0.paintingName then
-		retPaintingPrefab(slot1, slot0.paintingName)
+		slot0._loader:RemoveInst(slot1)
 
 		slot0.paintingName = nil
 	end
@@ -1816,7 +1808,7 @@ slot0_0.UpdateCommentList = function(slot0_1, slot1)
 			if slot3:GetType() == Instagram.TYPE_PLAYER_COMMENT then
 				slot6, slot7 = slot3:GetIcon()
 
-				setImageSprite(slot2_2:Find("main/head/icon"), GetSpriteFromAtlas(slot6, slot7))
+				setImageSprite(slot2_2:Find("main/head/icon"), LoadSprite(slot6, slot7))
 			else
 				setImageSprite(slot2_2:Find("main/head/icon"), LoadSprite("qicon/" .. slot3:GetIcon()), false)
 			end

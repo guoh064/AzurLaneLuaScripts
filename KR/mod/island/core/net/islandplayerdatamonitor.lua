@@ -6,6 +6,10 @@ slot0.register = function(slot0_1)
 			return
 		end
 
+		if getProxy(IslandProxy).isSwitchMaProcess then
+			return
+		end
+
 		for slot4, slot5 in ipairs(slot0.player_list) do
 			slot0_1:HandlePlayerData(slot5)
 		end

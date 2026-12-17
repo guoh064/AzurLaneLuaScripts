@@ -141,7 +141,7 @@ slot0_0.initLeft = function(slot0_1)
 		local slot3_1
 		slot1 = pg.child_target_set[slot0_1.targetId]
 
-		LoadImageSpriteAsync("educatetarget/" .. slot1.icon, slot0_1.iconTF, true)
+		LoadImageSpriteAsync("educatetarget/" .. slot1.icon, "", slot0_1.iconTF, true)
 		setText(slot0_1.nameTF, slot1.name)
 
 		slot2 = slot1.drop_display

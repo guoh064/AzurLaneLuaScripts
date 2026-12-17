@@ -106,7 +106,7 @@ slot0_0.UpdateShipInfo = function(slot0)
 	slot2 = slot0.member
 	slot0.shipNameTxt.text = slot1:getName()
 	slot0.userNameTxt.text = slot0.playerId == slot2.id and "" or i18n("guild_ship_from") .. slot2.name
-	slot0.shipTypeIcon.sprite = GetSpriteFromAtlas("shiptype", shipType2print(pg.ship_data_statistics[slot1.configId].type))
+	slot0.shipTypeIcon.sprite = LoadSprite("shiptype", shipType2print(pg.ship_data_statistics[slot1.configId].type))
 	slot5 = slot1:getMaxStar()
 	slot6_1 = slot1:getStar()
 

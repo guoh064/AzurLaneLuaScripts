@@ -40,7 +40,7 @@ slot0_0.didEnter = function(slot0_1)
 	slot1 = ActivityConst.ISLAND_GAME_ID
 	slot0_1.itemConfig = Item.getConfigData(pg.activity_template[slot1].config_client.item_id)
 
-	LoadImageSpriteAsync(slot0_1.itemConfig.icon, findTF(slot0_1._tf, "overview/item/img"), true)
+	LoadImageSpriteAsync(slot0_1.itemConfig.icon, "", findTF(slot0_1._tf, "overview/item/img"), true)
 
 	slot0_1.hub_id = pg.activity_template[slot1].config_id
 	slot0_1.itemNums = getProxy(MiniGameProxy):GetHubByHubId(slot0_1.hub_id).count or 0

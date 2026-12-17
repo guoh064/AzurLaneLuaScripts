@@ -23,8 +23,6 @@ end
 
 slot0_0.init = function(slot0)
 	slot0:FindUI()
-
-	slot0.loader = AutoLoader.New()
 end
 
 slot0_0.FindUI = function(slot0)
@@ -145,7 +143,7 @@ slot0_0.UpdateView = function(slot0_1)
 				slot6_1 = true
 			end
 		end)
-		slot0_1.loader:GetSpriteQuiet("ui/SSSSMedalCollectionUI_atlas", slot5_1 == 2 and "point_green" or "point_red", slot0_1.slots[slot4].point)
+		slot0_1._loader:GetImageSprite("ui/SSSSMedalCollectionUI_atlas", slot5_1 == 2 and "point_green" or "point_red", slot0_1.slots[slot4].point)
 		SetCompomentEnabled(slot0_1.slots[slot4].point, typeof(Animator), false)
 		setActive(slot0_1.slots[slot4].pointEffect, slot6_1)
 
@@ -156,9 +154,9 @@ slot0_0.UpdateView = function(slot0_1)
 		setActive(slot0_1.slots[slot4].char, slot5_1 ~= 0)
 
 		if slot5_1 == 1 then
-			slot0_1.loader:GetSpriteQuiet("ui/SSSSMedalCollectionUI_atlas", "baimo_" .. slot1_0[slot7], slot0_1.slots[slot4].char)
+			slot0_1._loader:GetImageSprite("ui/SSSSMedalCollectionUI_atlas", "baimo_" .. slot1_0[slot7], slot0_1.slots[slot4].char)
 		elseif slot5_1 == 2 then
-			slot0_1.loader:GetSpriteQuiet("ui/SSSSMedalCollectionUI_atlas", "wancheng_" .. slot1_0[slot7], slot0_1.slots[slot4].char)
+			slot0_1._loader:GetImageSprite("ui/SSSSMedalCollectionUI_atlas", "wancheng_" .. slot1_0[slot7], slot0_1.slots[slot4].char)
 		end
 
 		setActive(slot0_1.slots[slot4].selected, slot4 == slot0_1.contextData.GKIndex)
@@ -191,7 +189,7 @@ slot0_0.UpdateInfo = function(slot0_1)
 		if slot1 then
 			setText(slot4:Find("Unlock/TextName"), i18n("ssssmedal_name") .. i18n("ssssmedal_name" .. slot1_1))
 			setText(slot4:Find("Unlock/TextDetail"), i18n("ssssmedal_belonging") .. i18n("ssssmedal_belonging" .. (slot1_1 == 6 and 2 or 1)))
-			slot0_1.loader:GetSpriteQuiet("ui/SSSSMedalCollectionUI_atlas", "icon_" .. slot1_0[slot1_1], slot0_1.infoIcon)
+			slot0_1._loader:GetImageSprite("ui/SSSSMedalCollectionUI_atlas", "icon_" .. slot1_0[slot1_1], slot0_1.infoIcon)
 		elseif slot3 then
 			setText(slot4:Find("Lock/BG/TextTip"), slot0_1.activityData:getConfig("config_client").unlock_desc[2 * slot1_1 - 1])
 		end
@@ -217,7 +215,6 @@ slot0_0.UpdateInfo = function(slot0_1)
 end
 
 slot0_0.willExit = function(slot0)
-	slot0.loader:Clear()
 end
 
 return slot0_0

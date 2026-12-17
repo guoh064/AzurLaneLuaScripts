@@ -139,7 +139,7 @@ end
 slot0_0.InitArea = function(slot0_1, slot1_1, slot2)
 	local slot4, slot5_1
 	slot4 = slot2:GetComponent(typeof(Image))
-	slot4.sprite = GetSpriteFromAtlas("ui/DlHandBookUI_atlas", "area" .. slot1_1)
+	slot4.sprite = LoadSprite("ui/DlHandBookUI_atlas", "area" .. slot1_1)
 
 	slot4:SetNativeSize()
 
@@ -261,7 +261,7 @@ slot0_0.InitExplore = function(slot0_1, slot1_1, slot2_1)
 	slot3 = slot3:FindMap(slot2_1)
 	slot5 = slot1_1:Find("num")
 	slot5 = slot5:GetComponent(typeof(Image))
-	slot5.sprite = GetSpriteFromAtlas("ui/DlHandBookUI_atlas", "ex_print" .. slot2_1)
+	slot5.sprite = LoadSprite("ui/DlHandBookUI_atlas", "ex_print" .. slot2_1)
 
 	slot5:SetNativeSize()
 
@@ -354,7 +354,7 @@ slot0_0.UpdateExploreObj = function(slot0, slot1, slot2, slot3)
 
 	slot8_1 = slot7:Find("icon"):GetComponent(typeof(Image))
 
-	LoadSpriteAsync("exploreObj/" .. slot4.pic, function (slot0)
+	LoadSpriteAsync("exploreObj/" .. slot4.pic, "", function (slot0)
 		slot8_1.sprite = slot0
 	end)
 

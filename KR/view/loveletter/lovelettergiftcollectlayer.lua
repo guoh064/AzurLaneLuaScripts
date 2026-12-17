@@ -40,7 +40,7 @@ slot0.init = function(slot0_1)
 					id = slot5,
 					extra = slot6
 				}))
-				setLoveLetterMedal(slot2:Find("now/medal"), getProxy(LoveLetterProxy):GetGroupData(slot0_1.giftGroupList[slot4]))
+				slot0_1._loader:GetLoveLetterMedal(slot2:Find("now/medal"), getProxy(LoveLetterProxy):GetGroupData(slot0_1.giftGroupList[slot4]))
 			end
 
 			setActive(slot2:Find("active/active_off"), not slot4)
@@ -229,16 +229,6 @@ end
 
 slot0.willExit = function(slot0)
 	slot0:UnOverlayPanel(slot0._tf)
-
-	slot1 = slot0.itemList
-
-	slot1:each(function (slot0, slot1)
-		slot0 = slot0 + 1
-
-		eachChild(slot1:Find("now/medal"), function (slot0, slot1)
-			returnLoveLetterMedal(slot0)
-		end)
-	end)
 end
 
 return slot0

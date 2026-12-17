@@ -123,7 +123,7 @@ slot0.InitPrefsBar = function(slot0_1)
 	slot0_1.prefsBar = findTF(slot0_1._tf, "PrefsBar")
 
 	setText(findTF(slot0_1.prefsBar, "Text"), i18n("setting_group_prefs_tip"))
-	setActive(slot0_1.prefsBar, true)
+	setActive(slot0_1.prefsBar, not SplitPackHelper.Inst:IsSplitPackMode())
 
 	slot1_1 = slot0_1:GetDownloadGroup()
 	slot0_1.hideTip = true

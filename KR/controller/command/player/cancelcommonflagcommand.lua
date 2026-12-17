@@ -14,7 +14,7 @@ slot0.execute = function(slot0, slot1)
 		if slot1 then
 			slot2 = slot1:getData()
 
-			slot2:CancelCommonFlag(slot3_1)
+			slot2:UpdateCommonFlag(slot3_1, false)
 			slot1:updatePlayer(slot2)
 		end
 	end)

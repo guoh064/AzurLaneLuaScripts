@@ -6,11 +6,9 @@ slot0_0.getUIName = function(slot0)
 end
 
 slot0_0.init = function(slot0)
-	slot0.loader = AutoLoader.New()
 end
 
 slot0_0.willExit = function(slot0)
-	slot0.loader:Clear()
 end
 
 slot0_0.InitFacility = function(slot0, slot1, slot2)

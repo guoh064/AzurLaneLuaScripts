@@ -57,55 +57,62 @@ slot0_0.listNotificationInterests = function(slot0)
 	}
 end
 
-slot0_0.handleNotification = function(slot0, slot1)
-	local slot2, slot3
+slot0_0.handleNotification = function(slot0_1, slot1)
+	local slot2, slot3, slot4
 	slot2 = slot1:getName()
 	slot3 = slot1:getBody()
 
 	if slot2 == GAME.REFLUX_SIGN_DONE then
-		if slot0:isCanUpdateView(slot0.viewComponent.signView) then
-			slot0.viewComponent.signView:updateUI()
-			slot0.viewComponent:emit(BaseUI.ON_ACHIEVE, slot3.awards)
+		if slot0_1:isCanUpdateView(slot0_1.viewComponent.signView) then
+			slot4 = slot0_1.viewComponent.signView
+
+			slot4:updateUI()
+
+			slot4 = slot0_1.viewComponent
+
+			slot4:emit(BaseUI.ON_ACHIEVE, slot3.awards, function ()
+				slot0_1.viewComponent:TriggerToggle(RefluxScene.Summary)
+			end)
 		end
 
-		slot0.viewComponent:updateRedPotList()
+		slot0_1.viewComponent:updateRedPotList()
 	elseif slot2 == GAME.SUBMIT_TASK_DONE then
-		if slot0:isCanUpdateView(slot0.viewComponent.taskView) and #slot3 > 0 then
-			table.insert(slot3, slot0.viewComponent.taskView:calcLastSubmitTaskPT())
-			slot0.viewComponent:emit(BaseUI.ON_ACHIEVE, slot3)
+		if slot0_1:isCanUpdateView(slot0_1.viewComponent.taskView) and #slot3 > 0 then
+			table.insert(slot3, slot0_1.viewComponent.taskView:calcLastSubmitTaskPT())
+			slot0_1.viewComponent:emit(BaseUI.ON_ACHIEVE, slot3)
 		end
 
-		if slot0:isCanUpdateView(slot0.viewComponent.ptView) then
-			slot0.viewComponent.ptView:updateUI()
+		if slot0_1:isCanUpdateView(slot0_1.viewComponent.ptView) then
+			slot0_1.viewComponent.ptView:updateUI()
 		end
 
-		slot0.viewComponent:updateRedPotList()
+		slot0_1.viewComponent:updateRedPotList()
 	elseif slot2 == TaskProxy.TASK_UPDATED or slot2 == TaskProxy.TASK_REMOVED or slot2 == TaskProxy.TASK_DELETE then
-		if slot0:isCanUpdateView(slot0.viewComponent.taskView) then
-			slot0.viewComponent.taskView:updateUI()
+		if slot0_1:isCanUpdateView(slot0_1.viewComponent.taskView) then
+			slot0_1.viewComponent.taskView:updateUI()
 		end
 
-		slot0.viewComponent:updateRedPotList()
+		slot0_1.viewComponent:updateRedPotList()
 	elseif slot2 == GAME.REFLUX_GET_PT_AWARD_DONE then
-		if slot0:isCanUpdateView(slot0.viewComponent.ptView) then
-			slot0.viewComponent:emit(BaseUI.ON_ACHIEVE, slot3.awards)
-			slot0.viewComponent.ptView:updateAfterServer()
+		if slot0_1:isCanUpdateView(slot0_1.viewComponent.ptView) then
+			slot0_1.viewComponent:emit(BaseUI.ON_ACHIEVE, slot3.awards)
+			slot0_1.viewComponent.ptView:updateAfterServer()
 		end
 
-		slot0.viewComponent:updateRedPotList()
+		slot0_1.viewComponent:updateRedPotList()
 	elseif slot2 == GAME.SHOPPING_DONE then
-		if slot0:isCanUpdateView(slot0.viewComponent.shopView) then
-			slot0.viewComponent:emit(BaseUI.ON_ACHIEVE, slot3.awards)
-			slot0.viewComponent.shopView:updateUI()
+		if slot0_1:isCanUpdateView(slot0_1.viewComponent.shopView) then
+			slot0_1.viewComponent:emit(BaseUI.ON_ACHIEVE, slot3.awards)
+			slot0_1.viewComponent.shopView:updateUI()
 		end
 	elseif slot2 == GAME.CHARGE_CONFIRM_FAILED then
 		-- Nothing
 	elseif slot2 == GAME.CHARGED_LIST_UPDATED then
-		if slot0:isCanUpdateView(slot0.viewComponent.shopView) then
-			slot0.viewComponent.shopView:updateUI()
+		if slot0_1:isCanUpdateView(slot0_1.viewComponent.shopView) then
+			slot0_1.viewComponent.shopView:updateUI()
 		end
 	elseif slot2 == GAME.ZERO_HOUR_OP_DONE then
-		slot0.viewComponent:closeView()
+		slot0_1.viewComponent:closeView()
 	end
 end
 

@@ -73,6 +73,10 @@ slot0_0.Ctor = function(slot0, slot1, slot2, slot3)
 	slot0.isClear = true
 end
 
+slot0_0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
 slot0_0.update = function(slot0_1, slot1)
 	local slot2
 	slot0_1.isClear = false
@@ -132,7 +136,7 @@ slot0_0.updateSelected = function(slot0, slot1)
 end
 
 slot0_0.flush = function(slot0_1)
-	local slot1, slot2, slot5, slot7
+	local slot1, slot2, slot5, slot7, slot10
 	slot1 = slot0_1.shipVO
 	slot2 = tobool(slot1)
 
@@ -152,7 +156,7 @@ slot0_0.flush = function(slot0_1)
 		slot5 = slot1.energy <= Ship.ENERGY_MID
 
 		if slot5 then
-			slot6_1 = GetSpriteFromAtlas("energy", slot1:getEnergyPrint())
+			slot6_1 = LoadSprite("energy", slot1:getEnergyPrint())
 
 			if not slot6_1 then
 				warning("找不到疲劳")
@@ -177,7 +181,7 @@ slot0_0.flush = function(slot0_1)
 		if slot6_1 then
 			slot0_1.iconStatusTxt.text = slot6_1[3]
 
-			GetSpriteFromAtlasAsync(slot6_1[1], slot6_1[2], function (slot0)
+			LoadSpriteAsync(slot6_1[1], slot6_1[2], function (slot0)
 				setImageSprite(slot0_1.iconStatus, slot0, true)
 				setActive(slot0_1.iconStatus, true)
 
@@ -195,23 +199,18 @@ slot0_0.flush = function(slot0_1)
 		if not LOCK_PROPOSE then
 			if slot0_1.proposeModel then
 				slot0_1.sg.enabled = slot0_1:CheckHeartState()
-			elseif slot0_1:CheckHeartState() and not slot0_1.heartLoading then
-				slot0_1.heartLoading = true
-				slot7 = pg.PoolMgr.GetInstance()
+			elseif slot0_1:CheckHeartState() and not slot0_1:GetLoader():GetInstRequest(slot0_1.proposeTF) then
+				slot7 = slot0_1:GetLoader()
+				slot10 = slot0_1:GetLoader()
 
-				slot7:GetUI("heartShipCard", false, function (slot0)
-					if slot0_1.isClear or slot0_1.proposeModel then
-						pg.PoolMgr.GetInstance():ReturnUI("heartShipCard", slot0)
-					else
-						slot0_1.proposeModel = slot0
-						slot0_1.sg = GetComponent(slot0_1.proposeModel, "SkeletonGraphic")
+				slot7:RegisterInst(slot0_1.proposeTF, slot10:GetPrefab("ui/heartShipCard", "", false, function (slot0)
+					slot0_1.proposeModel = slot0
+					slot0_1.sg = GetComponent(slot0_1.proposeModel, "SkeletonGraphic")
 
-						slot0_1.proposeModel.transform:SetParent(slot0_1.proposeTF, false)
+					slot0_1.proposeModel.transform:SetParent(slot0_1.proposeTF, false)
 
-						slot0_1.sg.enabled = slot0_1:CheckHeartState()
-						slot0_1.heartLoading = false
-					end
-				end)
+					slot0_1.sg.enabled = slot0_1:CheckHeartState()
+				end))
 			end
 		end
 
@@ -273,13 +272,7 @@ slot0_0.updateNpcTfPosY = function(slot0)
 end
 
 slot0_0.UpdateUser = function(slot0_1, slot1)
-	local slot2, slot3, slot4, slot6
-	if slot0_1.userIconFrame.childCount > 0 then
-		slot2 = slot0_1.userIconFrame:GetChild(0).gameObject
-
-		PoolMgr.GetInstance():ReturnPrefab("IconFrame/" .. slot2.name, slot2.name, slot2)
-	end
-
+	local slot2, slot3, slot4, slot6, slot9
 	slot3 = slot1
 	slot2 = tobool(slot3)
 	slot2 = slot2 and slot1.user
@@ -294,26 +287,23 @@ slot0_0.UpdateUser = function(slot0_1, slot1)
 			configId = slot2.icon
 		})
 
-		LoadSpriteAsync("qicon/" .. slot4:getPrefab(), function (slot0)
+		LoadSpriteAsync("qicon/" .. slot4:getPrefab(), "", function (slot0)
 			slot0_1.userIconTF.sprite = slot0
 		end)
 
 		slot5_1 = AttireFrame.attireFrameRes(slot2, false, AttireConst.TYPE_ICON_FRAME, slot2.propose)
-		slot6 = PoolMgr.GetInstance()
+		slot6 = slot0_1:GetLoader()
 
-		slot6:GetPrefab("IconFrame/" .. slot5_1, slot5_1, true, function (slot0)
-			if IsNil(slot0_1.tr) then
-				return
-			end
+		slot6:RemoveInst(slot0_1.userIconFrame)
 
-			if slot0_1.userIconFrame then
-				slot0.name = slot5_1
+		slot6 = slot0_1:GetLoader()
+		slot9 = slot0_1:GetLoader()
 
-				setParent(slot0, slot0_1.userIconFrame, false)
-			else
-				PoolMgr.GetInstance():ReturnPrefab("IconFrame/" .. slot5_1, slot5_1, slot0)
-			end
-		end)
+		slot6:RegisterInst(slot0_1.userIconFrame, slot9:GetPrefab("IconFrame/" .. slot5_1, "", true, function (slot0)
+			slot0.name = slot5_1
+
+			setParent(slot0, slot0_1.userIconFrame, false)
+		end))
 
 		slot0_1.userNameTF.text = slot2.name
 		slot0_1.user = slot2
@@ -539,6 +529,16 @@ slot0_0.clear = function(slot0)
 	end
 
 	slot0.isClear = true
+
+	if slot0.userIconFrame then
+		slot0:GetLoader():RemoveInst(slot0.userIconFrame)
+	end
+
+	if slot0.proposeTF then
+		slot0:GetLoader():RemoveInst(slot0.proposeTF)
+
+		slot0.proposeModel = nil
+	end
 end
 
 slot0_0.updateIntimacy = function(slot0, slot1)
@@ -581,7 +581,7 @@ slot0_0.updateIntimacyEnergy = function(slot0, slot1)
 	setActive(slot5.Find(slot6, "content/energy"), slot3 and slot1)
 
 	if slot1 and tobool(slot3) then
-		setImageSprite(slot2:Find("icon/img"), GetSpriteFromAtlas("energy", slot3:getEnergyPrint()), true)
+		setImageSprite(slot2:Find("icon/img"), LoadSprite("energy", slot3:getEnergyPrint()), true)
 		setText(slot2:Find("Text"), slot3:getEnergy())
 		setActive(slot2:Find("Text"), false)
 		setActive(slot2:Find("Text"), true)

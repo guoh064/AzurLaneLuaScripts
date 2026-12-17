@@ -132,7 +132,7 @@ slot0_0.UpdateAttr = function(slot0, slot1, slot2)
 	local slot5, slot6, slot11, slot12, slot13, slot14
 	slot4 = pg.child2_attr[slot0.attrIds[slot1 + 1]]
 
-	LoadImageSpriteAsync("neweducateicon/" .. slot4.icon, slot2:Find("icon_bg/icon"))
+	LoadImageSpriteAsync("neweducateicon/" .. slot4.icon, "", slot2:Find("icon_bg/icon"))
 	setScrollText(slot2:Find("name_mask/name"), slot4.name)
 
 	slot5 = slot0.attrIds[slot1 + 1]
@@ -166,7 +166,7 @@ slot0_0.UpdateRes = function(slot0, slot1, slot2)
 	local slot3, slot4, slot5, slot6, slot7, slot8
 	slot3 = slot0.resIds[slot1 + 1]
 
-	LoadImageSpriteAsync("neweducateicon/" .. pg.child2_resource[slot3].icon, slot2:Find("icon"))
+	LoadImageSpriteAsync("neweducateicon/" .. pg.child2_resource[slot3].icon, "", slot2:Find("icon"))
 	setText(slot2:Find("name"), pg.child2_resource[slot3].name)
 
 	slot4 = slot0.contextData.char:GetRes(slot3)
@@ -196,7 +196,7 @@ slot0_0.UpdatePlan = function(slot0, slot1, slot2)
 	setActive(slot2:Find("bg/empty"), not slot3)
 
 	if slot3 then
-		LoadImageSpriteAtlasAsync("ui/neweducatecommonui_atlas", "plan_type" .. pg.child2_plan[slot3].replace_type_show, slot2:Find("bg/icon"))
+		LoadImageSpriteAsync("ui/neweducatecommonui_atlas", "plan_type" .. pg.child2_plan[slot3].replace_type_show, slot2:Find("bg/icon"))
 	end
 
 	setActive(slot2:Find("dot"), slot1 + 1 ~= slot0.unlockPlanNum)

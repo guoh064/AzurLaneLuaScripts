@@ -26,7 +26,7 @@ slot0_0.Init = function(slot0_1)
 		id = slot1_1
 	})
 
-	setImageSprite(slot0_1.uiIconImage, GetSpriteFromAtlas(slot2:getIcon(), ""))
+	setImageSprite(slot0_1.uiIconImage, LoadSprite(slot2:getIcon(), ""))
 	onButton(slot0_1, slot0_1.uiCurrencyBtn, function ()
 		local slot0
 		slot0 = Drop.New({

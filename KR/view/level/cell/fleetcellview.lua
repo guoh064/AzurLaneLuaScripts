@@ -13,6 +13,7 @@ slot2_0.Ctor = function(slot0, slot1)
 	slot0.tfOp = slot0.tf:Find("op")
 	slot0.tfIconRecorded = nil
 	slot0.RecordedFlag = nil
+	slot0.requestDic = {}
 end
 
 slot2_0.GetOrder = function(slot0)
@@ -20,12 +21,18 @@ slot2_0.GetOrder = function(slot0)
 end
 
 slot2_0.showPoisonDamage = function(slot0_1, slot1_1)
-	local slot2, slot4, slot3_1
+	local slot2, slot5, slot3_1
 	slot2 = "dexiv4_SLG_poison"
 	slot3_1 = slot0_1.tfShip.localPosition
-	slot4 = slot0_1:GetLoader()
 
-	slot4:GetPrefab("ui/" .. slot2, slot2, function (slot0)
+	if slot0_1.requestDic.PoisonDamage then
+		slot0_1:GetLoader():CancelRequest(slot0_1.requestDic.PoisonDamage)
+
+		slot0_1.requestDic.PoisonDamage = nil
+	end
+
+	slot5 = slot0_1:GetLoader()
+	slot0_1.requestDic.PoisonDamage = slot5:GetPrefab("ui/" .. slot2, slot2, true, function (slot0)
 		local slot1
 		setParent(slot0.transform, slot0_1.tf, false)
 		LeanTween.moveY(slot0_1.tfShip, slot3_1.y - 10, 0.1):setEase(LeanTweenType.easeInOutSine):setLoopPingPong()
@@ -36,7 +43,12 @@ slot2_0.showPoisonDamage = function(slot0_1, slot1_1)
 			slot1:AddEndEvent(function ()
 				slot0_1.tfShip.localPosition = slot3_1
 
-				slot0_1.loader:ClearRequest("PoisonDamage")
+				if slot0_1.requestDic.PoisonDamage then
+					slot0_1:GetLoader():CancelRequest(slot0_1.requestDic.PoisonDamage)
+
+					slot0_1.requestDic.PoisonDamage = nil
+				end
+
 				LeanTween.cancel(slot0_1.tfShip.gameObject)
 
 				if slot1_1 then
@@ -44,34 +56,31 @@ slot2_0.showPoisonDamage = function(slot0_1, slot1_1)
 				end
 			end)
 		end
-	end, "PoisonDamage")
+	end)
 end
 
 slot2_0.SetActiveNoPassIcon = function(slot0_1, slot1)
-	local slot2, slot4, slot5
+	local slot2, slot3, slot5
 	slot2 = "NoPassIcon"
 
-	if not slot1 then
-		if slot0_1.loader then
-			slot0_1.loader:ClearRequest(slot2)
+	if tobool(slot1) ~= tobool(slot0_1.requestDic[slot2]) then
+		if slot0_1.requestDic[slot2] then
+			slot0_1:GetLoader():CancelRequest(slot0_1.requestDic[slot2])
+
+			slot0_1.requestDic[slot2] = nil
+		else
+			slot3 = "event_task_small"
+			slot5 = slot0_1:GetLoader()
+			slot0_1.requestDic[slot2] = slot5:GetPrefab("boxprefab/" .. slot3, slot3, true, function (slot0)
+				local slot1
+				setParent(slot0.transform, slot0_1.tf, false)
+
+				slot1 = 150
+
+				setLocalPosition(slot0, Vector3(0, slot1, 0))
+				LeanTween.moveY(rtf(slot0), slot1 - 10, 1):setEase(LeanTweenType.easeInOutSine):setLoopPingPong()
+			end)
 		end
-	else
-		if slot0_1:GetLoader():GetRequestPackage(slot2) then
-			return
-		end
-
-		slot4 = "event_task_small"
-		slot5 = slot0_1:GetLoader()
-
-		slot5:GetPrefabBYStopLoading("boxprefab/" .. slot4, slot4, function (slot0)
-			local slot1
-			setParent(slot0.transform, slot0_1.tf, false)
-
-			slot1 = 150
-
-			setLocalPosition(slot0, Vector3(0, slot1, 0))
-			LeanTween.moveY(rtf(slot0), slot1 - 10, 1):setEase(LeanTweenType.easeInOutSine):setLoopPingPong()
-		end, slot2)
 	end
 end
 
@@ -82,23 +91,19 @@ slot2_0.UpdateIconRecordedFlag = function(slot0, slot1)
 end
 
 slot2_0.UpdateIconRecorded = function(slot0_1)
-	local slot2
-	if not (slot0_1.RecordedFlag and slot0_1.visible) then
-		if not IsNil(slot0_1.tfIconRecorded) then
-			setActive(slot0_1.tfIconRecorded, false)
-		end
-	else
-		if IsNil(slot0_1.tfIconRecorded) then
-			slot2 = pg.PoolMgr.GetInstance()
+	local slot1, slot3
+	slot1 = slot0_1.RecordedFlag and slot0_1.visible
 
-			slot2:GetPrefab("effect/fleet_status_recorded", "", false, function (slot0)
-				slot0_1.tfIconRecorded = tf(slot0)
+	if not IsNil(slot0_1.tfIconRecorded) then
+		setActive(slot0_1.tfIconRecorded, slot1)
+	elseif slot1 and not slot0_1.requestDic.IconRecorded then
+		slot3 = slot0_1:GetLoader()
+		slot0_1.requestDic.IconRecorded = slot3:GetPrefab("effect/fleet_status_recorded", "", true, function (slot0)
+			slot0_1.tfIconRecorded = tf(slot0)
 
-				setParent(slot0, slot0_1.tf, false)
-			end)
-		end
-
-		setActive(slot0_1.tfIconRecorded, true)
+			setParent(slot0, slot0_1.tf, false)
+			setActive(slot0, slot0_1.RecordedFlag and slot0_1.visible)
+		end)
 	end
 end
 
@@ -146,6 +151,12 @@ slot2_0.OnCanvasUpDate = function(slot0)
 end
 
 slot2_0.Clear = function(slot0)
+	for slot4, slot5 in pairs(slot0.requestDic) do
+		slot0:GetLoader():CancelRequest(slot5)
+	end
+
+	slot0.requestDic = {}
+
 	slot1_0.ClearSpine(slot0)
 	slot2_0.super.Clear(slot0)
 end

@@ -28,7 +28,7 @@ slot0.init = function(slot0_1)
 		slot10_1 = (not slot9 or LaunchBallActivityMgr.CheckZhuanShuAble(ActivityConst.MINIGAME_ZUMA, slot9)) and true
 
 		setActive(findTF(slot6_1, "lock"), not slot10_1)
-		GetSpriteFromAtlasAsync("ui/launchballtaskui_atlas", "playerIcon" .. slot0_1.taskDatas[slot5].player, function (slot0)
+		LoadSpriteAsync("ui/launchballtaskui_atlas", "playerIcon" .. slot0_1.taskDatas[slot5].player, function (slot0)
 			if slot0 then
 				setImageSprite(findTF(slot6_1, "img"), slot0, true)
 			end

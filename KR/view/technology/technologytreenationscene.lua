@@ -195,10 +195,10 @@ slot0_0.updateTecItem = function(slot0_1, slot1_1)
 	slot19 = slot4:Find("PointTextBar")
 	slot21 = pg.fleet_tech_group[slot1_1].nation[1]
 
-	setImageSprite(slot4:Find("NationBG"), GetSpriteFromAtlas("TecNation", "camptec_nation_bar_" .. slot21))
-	setImageSprite(slot9, GetSpriteFromAtlas("TecNation", "camptec_nation_text_" .. slot21), true)
-	setImageSprite(slot15, GetSpriteFromAtlas("TecNation", "camp_tec_english_" .. slot21), true)
-	setImageSprite(slot17, GetSpriteFromAtlas("TecNation", "camptec_logo_" .. slot21))
+	setImageSprite(slot4:Find("NationBG"), LoadSprite("TecNation", "camptec_nation_bar_" .. slot21))
+	setImageSprite(slot9, LoadSprite("TecNation", "camptec_nation_text_" .. slot21), true)
+	setImageSprite(slot15, LoadSprite("TecNation", "camp_tec_english_" .. slot21), true)
+	setImageSprite(slot17, LoadSprite("TecNation", "camptec_logo_" .. slot21))
 	setText(slot5, pg.fleet_tech_group[slot1_1].name)
 
 	slot22, slot23_1 = nil
@@ -312,7 +312,7 @@ slot0_0.updateDetailPanel = function(slot0_1, slot1, slot2_1, slot3_1, slot4, sl
 	local slot8, slot6_1, slot9_1
 	slot6_1 = slot1:Find("TypeItemContainer")
 
-	setImageSprite(slot1:Find("BG/Logo"), GetSpriteFromAtlas("TecNation", "camptec_logo_" .. slot4))
+	setImageSprite(slot1:Find("BG/Logo"), LoadSprite("TecNation", "camptec_logo_" .. slot4))
 
 	slot8 = slot1:Find("Toggle")
 
@@ -388,7 +388,7 @@ slot0_0.updateDetailPanel = function(slot0_1, slot1, slot2_1, slot3_1, slot4, sl
 				slot4 = slot2:Find("BuffItemContainer")
 				slot5 = slot11_2[slot1 + 1]
 
-				setImageSprite(slot2:Find("TypeIcon"), GetSpriteFromAtlas("ShipType", "buffitem_tec_" .. slot5))
+				setImageSprite(slot2:Find("TypeIcon"), LoadSprite("ShipType", "buffitem_tec_" .. slot5))
 				slot0_1:upBuffList(slot2, slot10_2[slot5])
 			end
 		end)

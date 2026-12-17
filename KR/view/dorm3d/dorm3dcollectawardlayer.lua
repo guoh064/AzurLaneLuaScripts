@@ -15,7 +15,7 @@ slot0_0.getResource = function(slot0)
 end
 
 slot0_0.preload = function(slot0_1, slot1_1)
-	GetSpriteFromAtlasAsync("dorm3dcollection/" .. pg.dorm3d_collection_template[slot0_1.contextData.itemId].icon, "", function (slot0)
+	LoadSpriteAsync("dorm3dcollection/" .. pg.dorm3d_collection_template[slot0_1.contextData.itemId].icon, "", function (slot0)
 		slot0_1.iconSprite = slot0
 
 		slot1_1()
@@ -60,7 +60,7 @@ slot0_0.didEnter = function(slot0_1)
 
 	slot3 = slot0_1._tf
 
-	setImageSprite(slot3:Find("panel/icon"), GetSpriteFromAtlas("dorm3dcollection/" .. slot1.icon, ""), true)
+	setImageSprite(slot3:Find("panel/icon"), LoadSprite("dorm3dcollection/" .. slot1.icon, ""), true)
 	LeanTween.delayedCall(1.5, System.Action(function ()
 		slot0_1.isBlock = false
 	end))

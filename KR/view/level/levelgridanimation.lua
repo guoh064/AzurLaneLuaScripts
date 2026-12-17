@@ -1,5 +1,10 @@
 local slot0, slot1_0, slot2_0
 slot0 = import(".LevelGrid")
+
+slot0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetAutoLoader("level", AutoLoader)
+end
+
 slot1_0 = Vector2(-60, 84.8)
 slot2_0 = Vector2(-50, 20)
 
@@ -212,19 +217,19 @@ slot0.shakeCell = function(slot0, slot1, slot2_1)
 end
 
 slot0.PlayShellFx = function(slot0_1, slot1, slot2_1)
-	local slot4, slot5_1, slot6_1, slot7_1
+	local slot4, slot5_1, slot6_1, slot7_1, slot8_1
 	slot4 = slot0_1.cellRoot
 	slot4 = slot4:Find(ChapterCell.Line2Name(slot1.row, slot1.column))
 	slot5_1 = slot4:Find(ChapterConst.ChildAttachment)
 	slot6_1 = slot1.row * ChapterConst.PriorityPerRow + ChapterConst.CellPriorityUpperEffect
-	slot7_1 = nil
+	slot7_1, slot8_1 = nil
 
 	seriesAsync({
 		function (slot0_2)
 			local slot1
-			slot1 = slot0_1.loader
-
-			slot1:GetPrefab("effect/ATdun_full_SLG", "ATdun_full_SLG", function (slot0)
+			slot1 = slot0_1
+			slot1 = slot1:GetLoader()
+			slot8_1 = slot1:GetPrefab("effect/ATdun_full_SLG", "ATdun_full_SLG", true, function (slot0)
 				setParent(slot0, slot5_1)
 				pg.ViewUtils.SetSortingOrder(slot0, slot6_1)
 
@@ -241,7 +246,12 @@ slot0.PlayShellFx = function(slot0_1, slot1, slot2_1)
 				return
 			end
 
-			slot0_1.loader:ReturnPrefab(slot7_1)
+			if slot8_1 then
+				slot0_1:GetLoader():CancelRequest(slot8_1)
+
+				slot8_1 = nil
+			end
+
 			existCall(slot2_1)
 		end
 	})
@@ -257,10 +267,10 @@ slot0.PlayMissileExplodAnim = function(slot0_1, slot1, slot2_1)
 
 	parallelAsync({
 		function (slot0_2)
-			local slot1
-			slot1 = slot0_1.loader
-
-			slot1:GetPrefab("effect/dexiv4_SLG_missile", "dexiv4_SLG_missile", function (slot0)
+			local slot2
+			slot2 = slot0_1
+			slot2 = slot2:GetLoader()
+			slot0_1.requestEffectMissile = slot2:GetPrefab("effect/dexiv4_SLG_missile", "dexiv4_SLG_missile", true, function (slot0)
 				setParent(slot0, slot5_1)
 				setActive(slot0, false)
 				pg.ViewUtils.SetSortingOrder(slot0, slot6_1)
@@ -271,10 +281,10 @@ slot0.PlayMissileExplodAnim = function(slot0_1, slot1, slot2_1)
 			end)
 		end,
 		function (slot0_2)
-			local slot1
-			slot1 = slot0_1.loader
-
-			slot1:GetPrefab("effect/ShellHitBlue", "ShellHitBlue", function (slot0)
+			local slot2
+			slot2 = slot0_1
+			slot2 = slot2:GetLoader()
+			slot0_1.requestEffectHitFx = slot2:GetPrefab("effect/ShellHitBlue", "ShellHitBlue", true, function (slot0)
 				setParent(slot0, slot5_1)
 				setActive(slot0, false)
 				pg.ViewUtils.SetSortingOrder(slot0, slot6_1)
@@ -302,9 +312,12 @@ slot0.PlayMissileExplodAnim = function(slot0_1, slot1, slot2_1)
 			function (slot0)
 				local slot1_3
 				slot0_1.tweens[slot9_1] = nil
-				slot1_3 = slot0_1.loader
 
-				slot1_3:ReturnPrefab(slot7_1)
+				if slot0_1.requestEffectMissile then
+					slot0_1:GetLoader():CancelRequest(slot0_1.requestEffectMissile)
+
+					slot0_1.requestEffectMissile = nil
+				end
 
 				slot7_1 = nil
 
@@ -316,7 +329,12 @@ slot0.PlayMissileExplodAnim = function(slot0_1, slot1, slot2_1)
 
 				slot1_3:SetEndEvent(function (slot0)
 					slot1_3:SetEndEvent(nil)
-					slot0_1.loader:ReturnPrefab(slot8_1)
+
+					if slot0_1.requestEffectHitFx then
+						slot0_1:GetLoader():CancelRequest(slot0_1.requestEffectHitFx)
+
+						slot0_1.requestEffectHitFx = nil
+					end
 
 					slot8_1 = nil
 				end)
@@ -345,22 +363,33 @@ slot0.PlayAttachmentEffect = function(slot0, slot1, slot2, slot3, slot4, slot5)
 end
 
 slot0.PlayParticleSystem = function(slot0_1, slot1, slot2_1, slot3_1, slot4_1)
-	warning(slot1 or "NIL")
-	slot0_1.loader:GetPrefab("effect/" .. slot1, slot1, function (slot0_2)
+	local slot6, slot5_1
+	slot5_1 = nil
+	slot6 = slot0_1:GetLoader()
+	slot5_1 = slot6:GetPrefab("effect/" .. slot1, "", true, function (slot0)
 		local slot1
-		setParent(slot0_2, slot2_1)
+		setParent(slot0, slot2_1)
 
 		if slot3_1 then
-			tf(slot0_2).localPosition = slot3_1
+			tf(slot0).localPosition = slot3_1
 		end
 
-		slot0_2:GetComponent(typeof(ParticleSystem)):Play()
+		slot0:GetComponent(typeof(ParticleSystem)):Play()
 
-		slot1 = slot0_2:GetComponent(typeof(ParticleSystemEvent))
+		slot1 = slot0:GetComponent(typeof(ParticleSystemEvent))
 
 		if not IsNil(slot1) then
 			slot1:SetEndEvent(function (slot0)
-				slot0_1.loader:ReturnPrefab(slot0_2)
+				if slot0_1.exited then
+					return
+				end
+
+				if slot5_1 then
+					slot0_1:GetLoader():CancelRequest(slot5_1)
+
+					slot5_1 = nil
+				end
+
 				existCall(slot4_1)
 			end)
 		end

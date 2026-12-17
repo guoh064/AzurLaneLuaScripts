@@ -394,12 +394,31 @@ slot0_0.getPicInfoForShowByIndex = function(slot0, slot1)
 	end
 end
 
-slot0_0.sortPicInfoListForShow = function(slot0_1)
-	table.sort(slot0_1.picInfoListForShow, function (slot0, slot1)
-		if slot0_1.curPicSortValue == GalleryConst.Sort_Order_Up then
+slot0_0.sortPicInfoListForShow = function(slot0)
+	local slot1_1
+	slot1_1 = slot0.curPicSortValue == GalleryConst.Sort_Order_Up
+
+	table.sort(slot0.picInfoListForShow, function (slot0, slot1)
+		local slot2, slot3
+		slot2 = GalleryConst.isUnlocked(slot0.id)
+		slot3 = GalleryConst.isUnlocked(slot1.id)
+
+		if slot2 ~= slot3 then
+			if slot1_1 then
+				return slot2
+			else
+				return slot3
+			end
+		end
+
+		if slot0.id == slot1.id then
+			return false
+		end
+
+		if slot1_1 then
 			return slot0.id < slot1.id
-		elseif slot0_1.curPicSortValue == GalleryConst.Sort_Order_Down then
-			return slot1.id <= slot0.id
+		else
+			return slot1.id < slot0.id
 		end
 	end)
 end
@@ -410,10 +429,14 @@ slot0_0.filterPicInfoForShow = function(slot0)
 	slot0.hasMissingGalleryPic = false
 
 	for slot5, slot6 in ipairs(pg.gallery_config.all) do
-		if slot0.appreciateProxy:getPicExistStateByID(slot6) then
-			slot1[#slot1 + 1] = AppreciatePicConst.createPicInfo(AppreciatePicConst.TYPE_GALLERY, slot6)
-		else
-			slot0.hasMissingGalleryPic = true
+		if not GalleryConst.isHidden(slot6) then
+			slot7 = GalleryConst.isUnlocked(slot6)
+
+			if slot0.appreciateProxy:getPicExistStateByID(slot6) or not slot7 then
+				slot1[#slot1 + 1] = AppreciatePicConst.createPicInfo(AppreciatePicConst.TYPE_GALLERY, slot6)
+			else
+				slot0.hasMissingGalleryPic = true
+			end
 		end
 	end
 

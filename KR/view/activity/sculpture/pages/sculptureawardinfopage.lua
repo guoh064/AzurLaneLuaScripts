@@ -41,7 +41,7 @@ slot0_0.UpdateCard = function(slot0_1, slot1, slot2)
 	slot3_1 = slot0_1.activity:GetAwards(slot1)
 	slot5_1 = slot2:Find("icon/mask/image"):GetComponent(typeof(Image))
 
-	LoadSpriteAtlasAsync("SculptureRole/" .. slot0_1.activity:GetResorceName(slot1) .. "_normal", nil, function (slot0)
+	LoadSpriteAsync("SculptureRole/" .. slot0_1.activity:GetResorceName(slot1) .. "_normal", nil, function (slot0)
 		if slot0_1.exited then
 			return
 		end

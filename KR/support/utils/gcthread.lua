@@ -1,4 +1,4 @@
-local slot0_0
+local slot1, slot0_0
 GCThread = singletonClass("GCThread")
 slot0_0 = GCThread
 slot0_0.R1024 = 0.00097656
@@ -11,6 +11,8 @@ slot0_0.Ctor = function(slot0)
 	slot0.gcHandle = UpdateBeat:CreateListener(slot0.GCStep, slot0)
 	slot0.checkHandle = UpdateBeat:CreateListener(slot0.WatchStep, slot0)
 end
+
+slot1 = 0
 
 slot0_0.GC = function(slot0, slot1)
 	slot0.needUnityGC = true
@@ -43,8 +45,7 @@ slot0_0.GCFinal = function(slot0)
 		slot0.needUnityGC = false
 
 		Canvas.ForceUpdateCanvases()
-		PoolMgr.GetInstance():DestroyAllSprite()
-		ResourceMgr.Inst:ResUnloadAsync()
+		pg.PoolMgr.GetInstance():GCHandle()
 		LuaHelper.UnityGC()
 	end
 

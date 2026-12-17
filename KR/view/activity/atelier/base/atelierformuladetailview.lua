@@ -1,6 +1,5 @@
-local slot0, slot1_0, slot2_0
+local slot0, slot1_0
 slot0 = class("AtelierFormulaDetailView", import("view.base.BasePanel"))
-slot1_0 = import("Mgr.Pool.PoolPlural")
 
 slot0.Ctor = function(slot0, slot1, slot2)
 	slot0._go = slot1.gameObject
@@ -63,10 +62,10 @@ slot0.Show = function(slot0_1, slot1)
 		slot4 = slot0_1._tf
 		slot4 = slot0_1._tf
 		slot0_1.nodePools = {
-			circle = slot1_0.New(slot4:Find("CircleNode").gameObject, 100),
-			hexagon = slot1_0.New(slot4:Find("HexagonNode").gameObject, 100),
-			anyHexagon = slot1_0.New(slot4:Find("AnyHexagonNode").gameObject, 100),
-			doubleHexagon = slot1_0.New(slot4:Find("DoubleHexagonNode").gameObject, 100)
+			circle = PoolUtil.New(slot4:Find("CircleNode").gameObject, 100),
+			hexagon = PoolUtil.New(slot4:Find("HexagonNode").gameObject, 100),
+			anyHexagon = PoolUtil.New(slot4:Find("AnyHexagonNode").gameObject, 100),
+			doubleHexagon = PoolUtil.New(slot4:Find("DoubleHexagonNode").gameObject, 100)
 		}
 
 		table.Foreach(slot0_1.nodePools, function (slot0, slot1)
@@ -82,9 +81,9 @@ slot0.Show = function(slot0_1, slot1)
 		slot2 = tf(slot0.GO)
 
 		SetComponentEnabled(slot2:Find("Item"), typeof(Image), false)
-		slot0_1._parentClass.loader:ClearRequest(slot2:Find("Ring"))
+		slot0_1._parentClass._loader:RemoveInst(slot2:Find("Ring"))
 		slot0_1:CleanNodeLinks(slot0)
-		slot0_1._parentClass.loader:ClearRequest(slot2)
+		slot0_1._parentClass._loader:RemoveInst(slot2)
 
 		if not slot0_1.nodePools[slot0_1.poolNames[slot0.Data:GetType()]]:Enqueue(go(slot0.GO)) then
 			setParent(go(slot0.GO), slot0_1.pluralRoot)
@@ -383,7 +382,7 @@ slot0.FillNodeAndPlayAnim = function(slot0_1, slot1_1, slot2, slot3_1, slot4_1)
 				"ui/laisha_ui_wupinzhiru",
 				"ui/laisha_ui_baoshi"
 			}, function (slot0_3, slot1, slot2_3)
-				slot5_1[slot0_3] = slot0_1._parentClass.loader:GetPrefab(slot1, "", function (slot0)
+				slot5_1[slot0_3] = slot0_1._parentClass._loader:GetPrefab(slot1, "", true, function (slot0)
 					setParent(slot0, tf(slot1_1.GO))
 					setAnchoredPosition(slot0, Vector2.zero)
 
@@ -416,8 +415,8 @@ slot0.FillNodeAndPlayAnim = function(slot0_1, slot1_1, slot2, slot3_1, slot4_1)
 			end, 0.5, nil)
 		end,
 		function (slot0)
-			slot0_1._parentClass.loader:ClearRequest(slot5_1[1])
-			slot0_1._parentClass.loader:ClearRequest(slot5_1[2])
+			slot0_1._parentClass._loader:CancelRequest(slot5_1[1])
+			slot0_1._parentClass._loader:CancelRequest(slot5_1[2])
 			slot0_1._parentClass:LoadingOff()
 			slot0_1:RefreshBtn()
 			existCall(slot3_1)
@@ -434,9 +433,9 @@ slot0.DisPlayUnlockEffect = function(slot0_1, slot1_1, slot2_1)
 	for slot7, slot8 in ipairs(slot0_1.nodeLayer[slot1_1]) do
 		local slot9_1
 		slot9_1 = slot0_1.nodeList[slot8]
-		slot10 = slot0_1._parentClass.loader
+		slot10 = slot0_1._parentClass._loader
 
-		table.insert(slot3_1, slot10:GetPrefab("ui/" .. slot0_1.unlockEffect, "", function (slot0)
+		table.insert(slot3_1, slot10:GetPrefab("ui/" .. slot0_1.unlockEffect, "", true, function (slot0)
 			setParent(slot0, tf(slot9_1.GO))
 			setAnchoredPosition(slot0, Vector2.zero)
 		end))
@@ -451,9 +450,10 @@ slot0.DisPlayUnlockEffect = function(slot0_1, slot1_1, slot2_1)
 	slot4 = slot0_1._parentClass
 
 	slot4:managedTween(LeanTween.delayedCall, function ()
-		_.each(slot3_1, function (slot0)
-			slot0_1._parentClass.loader:ClearRequest(slot0)
-		end)
+		for slot3, slot4 in ipairs(slot3_1) do
+			slot0_1._parentClass._loader:CancelRequest(slot4)
+		end
+
 		slot0_1._parentClass:LoadingOff()
 
 		slot0_1.unLockLayerIndex = slot1_1
@@ -481,7 +481,7 @@ slot0.RefreshBtn = function(slot0)
 end
 
 slot0.UpdateNodeView = function(slot0_1, slot1_1)
-	local slot3, slot4, slot6, slot9, slot10, slot2_1, slot5_1, slot7_1, slot8_1
+	local slot3, slot4, slot6, slot9, slot10, slot12, slot2_1, slot5_1, slot7_1, slot8_1
 	slot0_1:RefreshNodeLinks(slot1_1)
 
 	slot2_1 = tf(slot1_1.GO)
@@ -493,14 +493,14 @@ slot0.UpdateNodeView = function(slot0_1, slot1_1)
 
 	if slot5_1 then
 		if slot3:GetType() ~= AtelierFormulaCircle.TYPE.ANY then
-			slot0_1._parentClass.loader:GetSpriteQuiet(slot0_1.commonBundleName, "element_" .. slot4, slot2_1:Find("Lock/Require/Icon"))
+			slot0_1._parentClass._loader:GetImageSrpte(slot0_1.commonBundleName, "element_" .. slot4, slot2_1:Find("Lock/Require/Icon"))
 		end
 
 		setText(slot2_1:Find("Lock/Require/Text"), "X" .. slot3:GetLevel())
 	end
 
 	for slot9 = 3, slot3:GetLevel() + 1, -1 do
-		slot0_1._parentClass.loader:GetSpriteQuiet(slot0_1.bundleName, "slot_BLOCKED", slot2_1:Find("Slots"):GetChild(slot9 - 1):Find("Image"))
+		slot0_1._parentClass._loader:GetImageSrpte(slot0_1.bundleName, "slot_BLOCKED", slot2_1:Find("Slots"):GetChild(slot9 - 1):Find("Image"))
 	end
 
 	slot6 = slot1_1.Instance
@@ -511,7 +511,7 @@ slot0.UpdateNodeView = function(slot0_1, slot1_1)
 			setActive(slot2_1:Find("All"), true)
 		else
 			setActive(slot2_1:Find("Icon"), true)
-			slot0_1._parentClass.loader:GetSpriteQuiet(slot0_1.bundleName, "icon_" .. slot4, slot2_1:Find("Icon"), true)
+			slot0_1._parentClass._loader:GetImageSrpte(slot0_1.bundleName, "icon_" .. slot4, slot2_1:Find("Icon"), true)
 		end
 
 		setActive(slot7_1, false)
@@ -528,7 +528,7 @@ slot0.UpdateNodeView = function(slot0_1, slot1_1)
 		end
 
 		for slot11 = 1, slot3:GetLevel() do
-			slot0_1._parentClass.loader:GetSpriteQuiet(slot0_1.bundleName, "slot_NULL", slot2_1:Find("Slots"):GetChild(slot11 - 1):Find("Image"))
+			slot0_1._parentClass._loader:GetImageSrpte(slot0_1.bundleName, "slot_NULL", slot2_1:Find("Slots"):GetChild(slot11 - 1):Find("Image"))
 		end
 	else
 		slot9 = AtelierFormulaCircle.ELEMENT_NAME[slot3:GetRingElement(slot6)]
@@ -546,12 +546,12 @@ slot0.UpdateNodeView = function(slot0_1, slot1_1)
 
 		setLocalScale(slot7_1, Vector3.New(unpack(slot10, 1, 3)))
 		setAnchoredPosition(slot7_1, Vector2.New(unpack(slot10, 4, 5)))
-		slot0_1._parentClass.loader:GetSpriteQuiet(slot6:GetIconPath(), "", slot7_1, true)
+		slot0_1._parentClass._loader:GetImageSrpte(slot6:GetIconPath(), "", slot7_1, true)
 		setActive(slot2_1:Find("Name"), true)
 		setScrollText(slot2_1:Find("Name/Rect/Text"), slot6:GetName())
 
 		for slot14 = 1, slot3:GetLevel() do
-			slot0_1._parentClass.loader:GetSpriteQuiet(slot0_1.bundleName, "slot_" .. slot9, slot2_1:Find("Slots"):GetChild(slot14 - 1):Find("Image"))
+			slot0_1._parentClass._loader:GetImageSrpte(slot0_1.bundleName, "slot_" .. slot9, slot2_1:Find("Slots"):GetChild(slot14 - 1):Find("Image"))
 		end
 	end
 
@@ -566,13 +566,13 @@ slot0.UpdateNodeView = function(slot0_1, slot1_1)
 			slot9 = nil
 		end
 
+		slot0_1._parentClass._loader:RemoveInst(slot8_1)
+
 		if slot0_1.ringEffect[slot9] then
-			slot0_1._parentClass.loader:GetPrefab("ui/" .. slot0_1.ringEffect[slot9] .. (slot1_1.Data:GetType() == AtelierFormulaCircle.TYPE.BASE and "_o" or "_6"), "", function (slot0)
+			slot0_1._parentClass._loader:RegisterInst(slot8_1, slot0_1._parentClass._loader:GetPrefab("ui/" .. slot0_1.ringEffect[slot9] .. (slot1_1.Data:GetType() == AtelierFormulaCircle.TYPE.BASE and "_o" or "_6"), "", true, function (slot0)
 				setParent(slot0, slot8_1)
 				setAnchoredPosition(slot0, Vector2.zero)
-			end, slot8_1)
-		else
-			slot0_1._parentClass.loader:ClearRequest(slot8_1)
+			end))
 		end
 
 		slot0_1:RefreshNodeLinkEffects(slot2_1, slot1_1, slot5_1)
@@ -581,15 +581,16 @@ slot0.UpdateNodeView = function(slot0_1, slot1_1)
 	end
 
 	if slot1_1.ChangeInstance then
-		if slot6 then
-			slot9 = slot0_1._parentClass.loader
+		slot0_1._parentClass._loader:RemoveInst(slot2_1)
 
-			slot9:GetPrefab("ui/" .. slot0_1.deployEffect, "", function (slot0)
+		if slot6 then
+			slot9 = slot0_1._parentClass._loader
+			slot12 = slot0_1._parentClass._loader
+
+			slot9:RegisterInst(slot2_1, slot12:GetPrefab("ui/" .. slot0_1.deployEffect, "", true, function (slot0)
 				setParent(slot0, slot7_1)
 				setAnchoredPosition(slot0, Vector2.zero)
-			end, slot2_1)
-		else
-			slot0_1._parentClass.loader:ClearRequest(slot2_1)
+			end))
 		end
 
 		slot1_1.ChangeInstance = nil
@@ -704,7 +705,7 @@ slot0.SetCirclePanel = function(slot0)
 	setSizeDelta(slot0.viewContent, (slot0.viewMax + Vector2.New(slot1, slot1)) * 2)
 end
 
-slot2_0 = {
+slot1_0 = {
 	{
 		0,
 		1
@@ -743,7 +744,7 @@ slot0.SetCirclePosition = function(slot0_1, slot1_1, slot2_1)
 		local slot1, slot3, slot5, slot6, slot2_2
 		slot1 = slot0[1]
 		slot2_2 = slot0[2]
-		slot3 = slot2_0[slot1]
+		slot3 = slot1_0[slot1]
 		slot5 = _.detect(slot0_1.nodeList, function (slot0)
 			return slot0.Data:GetConfigID() == slot2_2
 		end)
@@ -778,7 +779,7 @@ end
 
 slot0.RefreshNodeLinkEffects = function(slot0_1, slot1_1, slot2, slot3_1)
 	table.Foreach(slot2.links, function (slot0, slot1)
-		local slot3, slot4, slot2_2
+		local slot3, slot4, slot7, slot2_2
 		slot2_2 = slot1_1:Find("Links/" .. slot0)
 		slot3 = slot0_1.lineEffect[3]
 
@@ -788,18 +789,23 @@ slot0.RefreshNodeLinkEffects = function(slot0_1, slot1_1, slot2, slot3_1)
 			slot3 = slot0_1.lineEffect[2]
 		end
 
-		slot4 = slot0_1._parentClass.loader
+		slot4 = slot0_1._parentClass._loader
 
-		slot4:GetPrefab("ui/" .. slot3, "", function (slot0)
+		slot4:RemoveInst(slot2_2)
+
+		slot4 = slot0_1._parentClass._loader
+		slot7 = slot0_1._parentClass._loader
+
+		slot4:RegisterInst(slot2_2, slot7:GetPrefab("ui/" .. slot3, "", true, function (slot0)
 			setParent(slot0, slot2_2:Find("Link"))
 			setAnchoredPosition(slot0, Vector2.New(0, -15))
-		end, slot2_2)
+		end))
 	end)
 end
 
 slot0.CleanNodeLinks = function(slot0_1, slot1)
 	table.Foreach(slot1.links, function (slot0)
-		slot0_1._parentClass.loader:ClearRequest(nodeTF:Find("Links/" .. slot0))
+		slot0_1._parentClass._loader:RemoveInst(nodeTF:Find("Links/" .. slot0))
 	end)
 end
 

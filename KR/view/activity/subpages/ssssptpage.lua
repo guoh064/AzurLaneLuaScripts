@@ -1,4 +1,4 @@
-local slot0_0, slot1_0, slot2_0, slot3_0, slot4_0, slot5_0, slot6_0, slot7_0, slot8_0, slot9_0
+local slot9, slot0_0, slot1_0, slot2_0, slot3_0, slot4_0, slot5_0, slot6_0, slot7_0, slot8_0
 slot0_0 = class("SSSSPtPage", import(".TemplatePage.PtTemplatePage"))
 slot1_0 = {
 	{
@@ -25,7 +25,7 @@ slot5_0 = 0.75
 slot6_0 = 3
 slot7_0 = 0.75
 slot8_0 = 5
-slot9_0 = "he"
+slot9 = "he"
 
 slot0_0.OnInit = function(slot0)
 	slot0_0.super.OnInit(slot0)
@@ -269,12 +269,6 @@ slot0_0.OnDestroy = function(slot0)
 		slot0.monsterTimer:Stop()
 
 		slot0.monsterTimer = nil
-	end
-
-	if slot0.model then
-		PoolMgr.GetInstance():ReturnSpineChar(slot9_0, slot0.model)
-
-		slot0.model = nil
 	end
 end
 

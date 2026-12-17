@@ -9,7 +9,7 @@ slot0.Ctor = function(slot0, slot1)
 end
 
 slot0.changeImage = function(slot0_1)
-	GetSpriteFromAtlasAsync(RollingBallConst.ui_atlas, "grid_" .. slot0_1.type, function (slot0)
+	LoadSpriteAsync(RollingBallConst.ui_atlas, "grid_" .. slot0_1.type, function (slot0)
 		setImageSprite(slot0_1.gridTf, slot0, true)
 	end)
 end

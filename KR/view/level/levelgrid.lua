@@ -1,7 +1,10 @@
-local slot0_0, slot1_0, slot2_0, slot3_0, slot4_0, slot5_0
+local slot0_0, slot1_0, slot2_0, slot3_0, slot4_0
 slot0_0 = class("LevelGrid", import("..base.BasePanel"))
-slot1_0 = require("Mgr/Pool/PoolPlural")
 slot0_0.MapDefaultPos = Vector3(420, -1000, -1000)
+
+slot0_0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetAutoLoader("level", AutoLoader)
+end
 
 slot0_0.init = function(slot0)
 	slot0_0.super.init(slot0)
@@ -30,7 +33,6 @@ slot0_0.init = function(slot0)
 	slot0.cellEdges = {}
 	slot0.walls = {}
 	slot0.material_Add = LoadAny("artresource/effect/common/material/add", "", typeof(Material))
-	slot0.loader = AutoLoader.New()
 end
 
 slot0_0.ExtendItem = function(slot0, slot1, slot2)
@@ -40,7 +42,7 @@ slot0_0.ExtendItem = function(slot0, slot1, slot2)
 end
 
 slot0_0.getFleetPool = function(slot0, slot1)
-	local slot2, slot3, slot4
+	local slot2, slot3
 	slot2 = "fleet_" .. slot1
 
 	if not slot0.pools[slot2] then
@@ -52,7 +54,7 @@ slot0_0.getFleetPool = function(slot0, slot1)
 			slot4 = slot0.transportTpl
 		end
 
-		slot3 = slot1_0.New(slot4.gameObject, 2)
+		slot3 = PoolUtil.New(slot4.gameObject, 2)
 		slot0.pools[slot2] = slot3
 	end
 
@@ -60,7 +62,7 @@ slot0_0.getFleetPool = function(slot0, slot1)
 end
 
 slot0_0.getChampionPool = function(slot0, slot1)
-	local slot2, slot3, slot4
+	local slot2, slot3
 	slot2 = "champion_" .. slot1
 
 	if not slot0.pools[slot2] then
@@ -72,7 +74,7 @@ slot0_0.getChampionPool = function(slot0, slot1)
 			slot4 = slot0.enemyTpl
 		end
 
-		slot3 = slot1_0.New(slot4.gameObject, 3)
+		slot3 = PoolUtil.New(slot4.gameObject, 3)
 		slot0.pools[slot2] = slot3
 	end
 
@@ -87,7 +89,7 @@ slot0_0.AddEdgePool = function(slot0_1, slot1_1, slot2_1, slot3_1, slot4_1, slot
 
 	slot6 = GameObject.New(slot1_1)
 	slot6:AddComponent(typeof(Image)).enabled = false
-	slot0_1.edgePools[slot1_1] = slot1_0.New(slot6, 32)
+	slot0_1.edgePools[slot1_1] = PoolUtil.New(slot6, 32)
 	slot7_1 = nil
 
 	parallelAsync({
@@ -99,9 +101,10 @@ slot0_0.AddEdgePool = function(slot0_1, slot1_1, slot2_1, slot3_1, slot4_1, slot
 				return
 			end
 
-			slot1 = slot0_1.loader
+			slot1 = slot0_1
+			slot1 = slot1:GetLoader()
 
-			slot1:LoadReference(slot2_1, slot3_1, typeof(Sprite), function (slot0)
+			slot1:GetAsset(slot2_1, slot3_1, typeof(Sprite), true, function (slot0)
 				slot7_1 = slot0
 
 				slot0_2()
@@ -109,6 +112,10 @@ slot0_0.AddEdgePool = function(slot0_1, slot1_1, slot2_1, slot3_1, slot4_1, slot
 		end
 	}, function ()
 		local slot0, slot1
+		if not slot0_1.edgePools then
+			return
+		end
+
 		slot0 = function(slot0)
 			local slot1, slot2
 			slot1 = go(slot0):GetComponent(typeof(Image))
@@ -226,7 +233,6 @@ slot0_0.clearAll = function(slot0)
 	end
 
 	table.clear(slot0.tweens)
-	slot0.loader:Clear()
 
 	if not IsNil(slot0.cellRoot) then
 		slot0:clearFleets()
@@ -270,13 +276,15 @@ slot0_0.clearAll = function(slot0)
 		end
 
 		table.clear(slot0.walls)
+		slot0:GetLoader():RemoveInst(slot0.cellRoot)
+		slot0:GetLoader():RemoveInst(slot0.quadRoot)
 		slot0:clearPlane()
 	end
 
 	slot0.material_Add = nil
 
 	for slot4, slot5 in pairs(slot0.edgePools) do
-		slot5:Clear()
+		slot5:ClearItems()
 	end
 
 	slot0.edgePools = nil
@@ -297,7 +305,7 @@ slot0_0.clearAll = function(slot0)
 	LeanTween.cancel(slot0._tf)
 end
 
-slot2_0 = 640
+slot1_0 = 640
 
 slot0_0.initDrag = function(slot0_1)
 	local slot2, slot3, slot4, slot5, slot6, slot9, slot11, slot12, slot13, slot14, slot15, slot16, slot17, slot18, slot19, slot1_1, slot7_1
@@ -310,7 +318,7 @@ slot0_0.initDrag = function(slot0_1)
 	slot1_1 = slot1_1 * math.clamp((slot6 - Vector3.Dot(Vector3(0, -math.sin(slot7_1), -math.cos(slot7_1)), slot9)) / slot6, 0, 1)
 	slot11 = slot0_1.plane
 	slot12 = slot11:Find("display").anchoredPosition
-	slot13 = slot2_0 - slot9.x - slot12.x
+	slot13 = slot1_0 - slot9.x - slot12.x
 	slot14 = slot0_0.MapDefaultPos.y - slot9.y - slot12.y
 	slot15, slot16, slot17, slot18 = slot4:getDragExtend()
 	slot0_1.leftBound = slot13 - slot16
@@ -336,11 +344,14 @@ slot0_0.initPlane = function(slot0_1)
 	slot1 = slot0_1.contextData.chapterVO
 	slot2 = slot1.theme
 	slot0_1.levelCam.fieldOfView = slot2.fov
+
+	assert(not slot0_1:GetLoader():GetInstRequest(slot0_1._tf))
+
 	slot3_1 = nil
 
-	PoolMgr.GetInstance():GetPrefab("chapter/plane", "", false, function (slot0)
+	slot0_1:GetLoader():RegisterInst(slot0_1._tf, slot0_1:GetLoader():GetPrefab("chapter/plane", "", false, function (slot0)
 		slot3_1 = slot0.transform
-	end)
+	end))
 
 	slot0_1.plane = slot3_1
 	slot3_1.name = ChapterConst.PlaneName
@@ -377,9 +388,9 @@ slot0_0.initPlane = function(slot0_1)
 				return
 			end
 
-			slot11 = slot0_1.loader
+			slot11 = slot0_1:GetLoader()
 
-			slot11:GetPrefab("effect/" .. slot9, slot9, function (slot0)
+			slot11:GetPrefab("effect/" .. slot9, slot9, true, function (slot0)
 				setParent(slot0, slot0_1.UIFXList)
 
 				if slot10_1.offset then
@@ -570,21 +581,15 @@ slot0_0.clearPlane = function(slot0)
 	slot0:killPresentTws()
 	slot0:ClearEdges()
 	slot0:hideQuadMark()
-	removeAllChildren(slot0.cellRoot)
-	removeAllChildren(slot0.quadRoot)
-	removeAllChildren(slot0.bottomMarkRoot)
-	removeAllChildren(slot0.topMarkRoot)
-	removeAllChildren(slot0.restrictMap)
 
 	slot0.cellRoot = nil
 	slot0.quadRoot = nil
 	slot0.bottomMarkRoot = nil
 	slot0.topMarkRoot = nil
 	slot0.restrictMap = nil
-	slot1 = slot0._tf:Find(ChapterConst.PlaneName)
 
-	clearImageSprite(slot1:Find("display/seaBase/sea"))
-	pg.PoolMgr.GetInstance():ReturnPrefab("chapter/plane", "", slot1.gameObject)
+	clearImageSprite(slot0._tf:Find(ChapterConst.PlaneName):Find("display/seaBase/sea"))
+	slot0:GetLoader():RemoveInst(slot0._tf)
 end
 
 slot0_0.initFleets = function(slot0_1, slot1)
@@ -1223,11 +1228,12 @@ slot0_0.initCell = function(slot0_1, slot1, slot2)
 		slot7_1 = nil
 
 		if slot4_1:IsWalkable() then
-			slot8 = PoolMgr.GetInstance()
+			slot8 = slot0_1:GetLoader()
+			slot11 = slot0_1:GetLoader()
 
-			slot8:GetPrefab("chapter/cell_quad", "", false, function (slot0)
+			slot8:RegisterInst(slot0_1.quadRoot, slot11:GetPrefab("chapter/cell_quad", "", false, function (slot0)
 				slot7_1 = slot0.transform
-			end)
+			end))
 
 			slot7_1.name = slot6
 
@@ -1250,9 +1256,9 @@ slot0_0.initCell = function(slot0_1, slot1, slot2)
 		slot8 = ChapterCell.Line2Name(slot1, slot2)
 		slot9_1 = nil
 
-		PoolMgr.GetInstance():GetPrefab("chapter/cell", "", false, function (slot0)
+		slot0_1:GetLoader():RegisterInst(slot0_1.cellRoot, slot0_1:GetLoader():GetPrefab("chapter/cell", "", false, function (slot0)
 			slot9_1 = slot0.transform
-		end)
+		end))
 
 		slot9_1.name = slot8
 
@@ -1270,7 +1276,6 @@ slot0_0.initCell = function(slot0_1, slot1, slot2)
 
 		slot11 = ItemCell.New(slot10, slot1, slot2)
 		slot0_1.itemCells[ChapterCell.Line2Name(slot1, slot2)] = slot11
-		slot11.loader = slot0_1.loader
 
 		slot11:Init(slot4_1)
 
@@ -1279,14 +1284,10 @@ slot0_0.initCell = function(slot0_1, slot1, slot2)
 end
 
 slot0_0.clearCell = function(slot0, slot1, slot2)
-	local slot4, slot5, slot6
+	local slot4, slot6
 	slot4 = ChapterCell.Line2QuadName(slot1, slot2)
 	slot5 = slot0.cellRoot:Find(ChapterCell.Line2Name(slot1, slot2))
 	slot6 = slot0.quadRoot:Find(slot4)
-
-	if not IsNil(slot5) then
-		PoolMgr.GetInstance():ReturnPrefab("chapter/cell", "", slot5.gameObject)
-	end
 
 	if not IsNil(slot6) then
 		if slot0.quadTws[slot4] then
@@ -1296,10 +1297,8 @@ slot0_0.clearCell = function(slot0, slot1, slot2)
 		end
 
 		slot7 = slot6:Find("grid"):GetComponent(typeof(Image))
-		slot7.sprite = GetSpriteFromAtlas("chapter/pic/cellgrid", "cell_grid")
+		slot7.sprite = LoadSprite("chapter/pic/cellgrid", "cell_grid")
 		slot7.material = nil
-
-		PoolMgr.GetInstance():ReturnPrefab("chapter/cell_quad", "", slot6.gameObject)
 	end
 end
 
@@ -1648,7 +1647,7 @@ slot0_0.InitWalls = function(slot0)
 	end
 end
 
-slot3_0 = {
+slot2_0 = {
 	[ChapterConst.ForbiddenUp] = {
 		-1,
 		0
@@ -1679,7 +1678,7 @@ slot0_0.InitWallDirection = function(slot0, slot1, slot2)
 		return
 	end
 
-	slot4 = slot3_0[slot2]
+	slot4 = slot2_0[slot2]
 	slot5 = 2 * slot1.row + slot4[1]
 	slot6 = 2 * slot1.column + slot4[2]
 	slot7 = slot3:GetRawChapterCell(slot1.row + slot4[1], slot1.column + slot4[2])
@@ -1823,8 +1822,8 @@ slot0_0.updateQuadBase = function(slot0_1)
 
 		if slot6 and slot6.flag == ChapterConst.CellFlagActive and slot6.trait ~= ChapterConst.TraitLurk and slot1_1:getChampionVisibility(slot6) and not slot1_1:existFleet(FleetType.Transport, slot1, slot2) then
 			slot0_1:startQuadTween(slot3, slot4)
-			setImageSprite(slot4, GetSpriteFromAtlas("chapter/pic/cellgrid", "cell_enemy"))
-			setImageSprite(slot4:Find("grid"), GetSpriteFromAtlas("chapter/pic/cellgrid", "cell_enemy_grid"))
+			setImageSprite(slot4, LoadSprite("chapter/pic/cellgrid", "cell_enemy"))
+			setImageSprite(slot4:Find("grid"), LoadSprite("chapter/pic/cellgrid", "cell_enemy_grid"))
 
 			slot5.material = slot0_1.material_Add
 
@@ -1838,7 +1837,7 @@ slot0_0.updateQuadBase = function(slot0_1)
 
 			if slot8 then
 				slot0_1:startQuadTween(slot3, slot4)
-				setImageSprite(slot4, GetSpriteFromAtlas("chapter/pic/cellgrid", slot8))
+				setImageSprite(slot4, LoadSprite("chapter/pic/cellgrid", slot8))
 
 				return
 			end
@@ -1851,16 +1850,16 @@ slot0_0.updateQuadBase = function(slot0_1)
 				slot0_1:startQuadTween(slot3, slot4)
 
 				if slot9 == "cell_enemy" then
-					setImageSprite(slot4:Find("grid"), GetSpriteFromAtlas("chapter/pic/cellgrid", "cell_enemy_grid"))
+					setImageSprite(slot4:Find("grid"), LoadSprite("chapter/pic/cellgrid", "cell_enemy_grid"))
 
 					slot5.material = slot0_1.material_Add
 				else
-					setImageSprite(slot4:Find("grid"), GetSpriteFromAtlas("chapter/pic/cellgrid", "cell_grid"))
+					setImageSprite(slot4:Find("grid"), LoadSprite("chapter/pic/cellgrid", "cell_grid"))
 
 					slot5.material = nil
 				end
 
-				setImageSprite(slot4, GetSpriteFromAtlas("chapter/pic/cellgrid", slot9))
+				setImageSprite(slot4, LoadSprite("chapter/pic/cellgrid", slot9))
 
 				return
 			end
@@ -1868,8 +1867,8 @@ slot0_0.updateQuadBase = function(slot0_1)
 
 		slot0_1:cancelQuadTween(slot3, slot4)
 		setImageAlpha(slot4, ChapterConst.CellEaseOutAlpha)
-		setImageSprite(slot4, GetSpriteFromAtlas("chapter/pic/cellgrid", "cell_normal"))
-		setImageSprite(slot4:Find("grid"), GetSpriteFromAtlas("chapter/pic/cellgrid", "cell_grid"))
+		setImageSprite(slot4, LoadSprite("chapter/pic/cellgrid", "cell_normal"))
+		setImageSprite(slot4:Find("grid"), LoadSprite("chapter/pic/cellgrid", "cell_grid"))
 
 		slot5.material = nil
 	end
@@ -1907,10 +1906,10 @@ slot0_0.UpdateQuadStateNormal = function(slot0_1)
 		slot2 = slot0_1.quadRoot:Find(slot1)
 
 		slot0_1:cancelQuadTween(slot1, slot2)
-		setImageSprite(slot2, GetSpriteFromAtlas("chapter/pic/cellgrid", "cell_normal"))
+		setImageSprite(slot2, LoadSprite("chapter/pic/cellgrid", "cell_normal"))
 
 		slot3 = slot2:Find("grid"):GetComponent(typeof(Image))
-		slot3.sprite = GetSpriteFromAtlas("chapter/pic/cellgrid", "cell_grid")
+		slot3.sprite = LoadSprite("chapter/pic/cellgrid", "cell_grid")
 		slot3.material = nil
 
 		setImageAlpha(slot2, slot1_1:getRound() == ChapterConst.RoundPlayer and 1 or ChapterConst.CellEaseOutAlpha)
@@ -1943,10 +1942,10 @@ slot0_0.UpdateQuadStateBarrierSetting = function(slot0_1)
 		slot2 = slot0_1.quadRoot:Find(slot1)
 
 		slot0_1:cancelQuadTween(slot1, slot2)
-		setImageSprite(slot2, GetSpriteFromAtlas("chapter/pic/cellgrid", "cell_barrier_select"))
+		setImageSprite(slot2, LoadSprite("chapter/pic/cellgrid", "cell_barrier_select"))
 
 		slot3 = slot2:Find("grid"):GetComponent(typeof(Image))
-		slot3.sprite = GetSpriteFromAtlas("chapter/pic/cellgrid", "cell_grid")
+		slot3.sprite = LoadSprite("chapter/pic/cellgrid", "cell_grid")
 		slot3.material = nil
 
 		setImageAlpha(slot2, 1)
@@ -2170,41 +2169,56 @@ slot0_0.ShowPathInArrows = function(slot0, slot1)
 end
 
 slot0_0.ShowMissileAimingMarks = function(slot0_1, slot1)
-	_.each(slot1, function (slot0_2)
-		local slot1
-		slot1 = slot0_1.loader
+	slot0_1.groupRequest = slot0_1.groupRequest or {}
 
-		slot1:GetPrefabBYGroup("ui/miaozhun02", "miaozhun02", function (slot0)
+	_.each(slot1, function (slot0_2)
+		table.insert(slot0_1.groupRequest, slot0_1:GetLoader():GetPrefab("ui/miaozhun02", "miaozhun02", true, function (slot0)
 			local slot3, slot4
 			setParent(slot0, slot0_1.restrictMap)
 
 			slot3 = slot0_1.contextData.chapterVO.theme:GetLinePosition(slot0_2.row, slot0_2.column)
 			slot4 = slot0_1.restrictMap.anchoredPosition
 			tf(slot0).anchoredPosition = Vector2(slot3.x - slot4.x, slot3.y - slot4.y)
-		end, "MissileAimingMarks")
+		end))
 	end)
 end
 
 slot0_0.HideMissileAimingMarks = function(slot0)
-	slot0.loader:ReturnGroup("MissileAimingMarks")
+	slot1 = ipairs
+	slot2 = slot0.groupRequest or {}
+
+	for slot4, slot5 in slot1(slot2) do
+		slot0:GetLoader():CancelRequest(slot5)
+	end
+
+	slot0.groupRequest = {}
 end
 
 slot0_0.ShowMissileAimingMark = function(slot0_1, slot1_1)
 	local slot2
-	slot2 = slot0_1.loader
+	if slot0_1.MissileAimingMark then
+		slot0_1:GetLoader():CancelRequest(slot0_1.MissileAimingMark)
 
-	slot2:GetPrefab("ui/miaozhun02", "miaozhun02", function (slot0)
+		slot0_1.MissileAimingMark = nil
+	end
+
+	slot2 = slot0_1:GetLoader()
+	slot0_1.MissileAimingMark = slot2:GetPrefab("ui/miaozhun02", "miaozhun02", true, function (slot0)
 		local slot2, slot3
 		setParent(slot0, slot0_1.restrictMap)
 
 		slot2 = slot0_1.contextData.chapterVO.theme:GetLinePosition(slot1_1.row, slot1_1.column)
 		slot3 = slot0_1.restrictMap.anchoredPosition
 		tf(slot0).anchoredPosition = Vector2(slot2.x - slot3.x, slot2.y - slot3.y)
-	end, "MissileAimingMark")
+	end)
 end
 
 slot0_0.HideMissileAimingMark = function(slot0)
-	slot0.loader:ClearRequest("MissileAimingMark")
+	if slot0.MissileAimingMark then
+		slot0:GetLoader():CancelRequest(slot0.MissileAimingMark)
+
+		slot0.MissileAimingMark = nil
+	end
 end
 
 slot0_0.OnMissileAiming = function(slot0, slot1)
@@ -2216,20 +2230,29 @@ end
 
 slot0_0.ShowAirSupportAimingMark = function(slot0_1, slot1_1)
 	local slot2
-	slot2 = slot0_1.loader
+	if slot0_1.AirSupportAimingMark then
+		slot0_1:GetLoader():CancelRequest(slot0_1.AirSupportAimingMark)
 
-	slot2:GetPrefab("ui/miaozhun03", "miaozhun03", function (slot0)
+		slot0_1.AirSupportAimingMark = nil
+	end
+
+	slot2 = slot0_1:GetLoader()
+	slot0_1.AirSupportAimingMark = slot2:GetPrefab("ui/miaozhun03", "miaozhun03", true, function (slot0)
 		local slot2, slot3
 		setParent(slot0, slot0_1.restrictMap)
 
 		slot2 = slot0_1.contextData.chapterVO.theme:GetLinePosition(slot1_1.row - 0.5, slot1_1.column)
 		slot3 = slot0_1.restrictMap.anchoredPosition
 		tf(slot0).anchoredPosition = Vector2(slot2.x - slot3.x, slot2.y - slot3.y)
-	end, "AirSupportAimingMark")
+	end)
 end
 
 slot0_0.HideAirSupportAimingMark = function(slot0)
-	slot0.loader:ClearRequest("AirSupportAimingMark")
+	if slot0.AirSupportAimingMark then
+		slot0:GetLoader():CancelRequest(slot0.AirSupportAimingMark)
+
+		slot0.AirSupportAimingMark = nil
+	end
 end
 
 slot0_0.OnAirSupportAiming = function(slot0, slot1)
@@ -2240,7 +2263,7 @@ slot0_0.OnAirSupportAiming = function(slot0, slot1)
 end
 
 slot0_0.ShowAirExpelAimingMark = function(slot0_1)
-	local slot6, slot1_1, slot2_1, slot4_1, slot5_1
+	local slot1_1, slot2_1, slot4_1, slot5_1
 	slot1_1 = slot0_1.airSupportTarget
 
 	if not slot1_1 or not slot1_1.source then
@@ -2248,8 +2271,7 @@ slot0_0.ShowAirExpelAimingMark = function(slot0_1)
 	end
 
 	slot2_1 = slot1_1.source
-	slot4_1 = slot0_1.cellRoot
-	slot4_1 = slot4_1:Find(ChapterCell.Line2Name(slot2_1.row, slot2_1.column))
+	slot4_1 = slot0_1.cellRoot:Find(ChapterCell.Line2Name(slot2_1.row, slot2_1.column))
 
 	slot5_1 = function(slot0, slot1)
 		setParent(slot0, slot4_1)
@@ -2263,15 +2285,12 @@ slot0_0.ShowAirExpelAimingMark = function(slot0_1)
 		tf(slot0).localEulerAngles = Vector3(-slot0_1.contextData.chapterVO.theme.angle, 0, 0)
 	end
 
-	slot6 = slot0_1.loader
+	slot0_1.AirExpelAimingMark = slot0_1.AirExpelAimingMark or {}
 
-	slot6:GetPrefabBYGroup("leveluiview/tpl_airsupportmark", "tpl_airsupportmark", function (slot0)
+	table.insert(slot0_1.AirExpelAimingMark, slot0_1:GetLoader():GetPrefab("leveluiview/tpl_airsupportmark", "tpl_airsupportmark", true, function (slot0)
 		slot5_1(slot0, true)
-	end, "AirExpelAimingMark")
-
-	slot6 = slot0_1.loader
-
-	slot6:GetPrefabBYGroup("leveluiview/tpl_airsupportdirection", "tpl_airsupportdirection", function (slot0)
+	end))
+	table.insert(slot0_1.AirExpelAimingMark, slot0_1:GetLoader():GetPrefab("leveluiview/tpl_airsupportdirection", "tpl_airsupportdirection", true, function (slot0)
 		local slot1, slot2, slot8
 		slot5_1(slot0)
 
@@ -2300,11 +2319,18 @@ slot0_0.ShowAirExpelAimingMark = function(slot0_1)
 
 			setActive(tf(slot0):Find(slot6), slot8 and slot1:considerAsStayPoint(ChapterConst.SubjectChampion, slot2_1.row + slot2[slot6][1], slot2_1.column + slot2[slot6][2]))
 		end
-	end, "AirExpelAimingMark")
+	end))
 end
 
 slot0_0.HideAirExpelAimingMark = function(slot0)
-	slot0.loader:ReturnGroup("AirExpelAimingMark")
+	slot1 = ipairs
+	slot2 = slot0.AirExpelAimingMark or {}
+
+	for slot4, slot5 in slot1(slot2) do
+		slot0:GetLoader():CancelRequest(slot5)
+	end
+
+	slot0.AirExpelAimingMark = {}
 end
 
 slot0_0.OnAirExpelSelect = function(slot0_1, slot1)
@@ -2745,7 +2771,7 @@ slot0_0.CellToScreen = function(slot0, slot1, slot2)
 	return Vector3(slot8.rect.width * (slot11.x - 0.5), slot8.rect.height * (slot11.y - 0.5))
 end
 
-slot4_0 = {
+slot3_0 = {
 	{
 		1,
 		0
@@ -2763,7 +2789,7 @@ slot4_0 = {
 		1
 	}
 }
-slot5_0 = {
+slot4_0 = {
 	{
 		1,
 		1
@@ -2789,7 +2815,7 @@ slot0_0.AddCellEdge = function(slot0, slot1, slot2_1, ...)
 
 	for slot8_1 = 1, 4 do
 		if not _.any(slot1, function (slot0)
-			return slot0.row == slot2_1.row + slot4_0[slot8_1][1] and slot0.column == slot2_1.column + slot4_0[slot8_1][2]
+			return slot0.row == slot2_1.row + slot3_0[slot8_1][1] and slot0.column == slot2_1.column + slot3_0[slot8_1][2]
 		end) then
 			slot3 = bit.bor(slot3, slot4)
 		end
@@ -2812,10 +2838,10 @@ slot0_0.AddOutlines = function(slot0, slot1, slot2, slot3, slot4, slot5)
 	for slot11, slot12_1 in ipairs(slot1) do
 		for slot16_1 = 1, 4 do
 			if not underscore.any(slot1, function (slot0)
-				return slot0.row == slot12_1.row + slot4_0[slot16_1][1] and slot0.column == slot12_1.column + slot4_0[slot16_1][2]
+				return slot0.row == slot12_1.row + slot3_0[slot16_1][1] and slot0.column == slot12_1.column + slot3_0[slot16_1][2]
 			end) then
-				slot17 = 2 * slot12_1.row + slot4_0[slot16_1][1]
-				slot18 = 2 * slot12_1.column + slot4_0[slot16_1][2]
+				slot17 = 2 * slot12_1.row + slot3_0[slot16_1][1]
+				slot18 = 2 * slot12_1.column + slot3_0[slot16_1][2]
 
 				assert(not slot6[slot17 .. "_" .. slot18], "Multiple outline")
 
@@ -2827,11 +2853,11 @@ slot0_0.AddOutlines = function(slot0, slot1, slot2, slot3, slot4, slot5)
 			end
 
 			if not underscore.any(slot1, function (slot0)
-				return slot0.row == slot12_1.row + slot5_0[slot16_1][1] and slot0.column == slot12_1.column + slot5_0[slot16_1][2]
+				return slot0.row == slot12_1.row + slot4_0[slot16_1][1] and slot0.column == slot12_1.column + slot4_0[slot16_1][2]
 			end) and underscore.any(slot1, function (slot0)
-				return slot0.row == slot12_1.row and slot0.column == slot12_1.column + slot5_0[slot16_1][2]
+				return slot0.row == slot12_1.row and slot0.column == slot12_1.column + slot4_0[slot16_1][2]
 			end) and underscore.any(slot1, function (slot0)
-				return slot0.row == slot12_1.row + slot5_0[slot16_1][1] and slot0.column == slot12_1.column
+				return slot0.row == slot12_1.row + slot4_0[slot16_1][1] and slot0.column == slot12_1.column
 			end) then
 				slot7[slot12_1.row .. "_" .. slot12_1.column .. "_" .. slot16_1] = {
 					row = slot12_1.row,
@@ -2999,7 +3025,7 @@ slot0_0.ShowTopQuadMark = function(slot0, slot1, slot2, slot3, slot4, slot5, slo
 end
 
 slot0_0.ShowAnyQuadMark = function(slot0_1, slot1, slot2_1, slot3, slot4, slot5, slot6, slot7)
-	local slot8, slot14, slot17
+	local slot8, slot14, slot17, slot20
 	slot8 = slot0_1.contextData.chapterVO
 
 	for slot12, slot13 in pairs(slot1) do
@@ -3012,12 +3038,13 @@ slot0_0.ShowAnyQuadMark = function(slot0_1, slot1, slot2_1, slot3, slot4, slot5,
 			slot16_1 = slot0_1.markQuads[slot2_1][slot15_1]
 
 			if not slot16_1 then
-				slot17 = PoolMgr.GetInstance()
+				slot17 = slot0_1:GetLoader()
+				slot20 = slot0_1:GetLoader()
 
-				slot17:GetPrefab("chapter/cell_quad_mark", "", false, function (slot0)
+				slot17:RegisterInst(slot0_1.markQuads[slot2_1], slot20:GetPrefab("chapter/cell_quad_mark", "", false, function (slot0)
 					slot16_1 = slot0.transform
 					slot0_1.markQuads[slot2_1][slot15_1] = slot16_1
-				end)
+				end))
 			else
 				slot0_1:cancelMarkTween(slot15_1, slot16_1, 1)
 			end
@@ -3033,7 +3060,7 @@ slot0_0.ShowAnyQuadMark = function(slot0_1, slot1, slot2_1, slot3, slot4, slot5,
 			slot16_1:SetAsLastSibling()
 
 			slot17 = slot16_1:GetComponent(typeof(Image))
-			slot17.sprite = GetSpriteFromAtlas("chapter/pic/cellgrid", slot3)
+			slot17.sprite = LoadSprite("chapter/pic/cellgrid", slot3)
 			slot17.material = slot5
 			slot16_1.sizeDelta = slot4
 
@@ -3058,11 +3085,11 @@ slot0_0.hideQuadMark = function(slot0, slot1)
 
 				slot6[slot10]:GetComponent(typeof(Image)).material = nil
 				slot6[slot10] = nil
-
-				PoolMgr.GetInstance():ReturnPrefab("chapter/cell_quad_mark", "", slot11.gameObject)
 			end
 
-			table.clear(slot0.markQuads[slot5])
+			slot0:GetLoader():RemoveInst(slot6)
+
+			slot0.markQuads[slot5] = nil
 		end
 	end
 end
@@ -3179,7 +3206,7 @@ slot0_0.CreateOutlines = function(slot0, slot1, slot2, slot3, slot4, slot5)
 
 		slot3 = slot3 or 0
 		slot4 = slot4 or 3
-		slot17 = slot4_0[slot12.normal][1] ~= 0
+		slot17 = slot3_0[slot12.normal][1] ~= 0
 		slot18 = slot17 and slot7.x
 		slot18 = slot18 or slot7.y
 		slot19 = slot4
@@ -3187,31 +3214,31 @@ slot0_0.CreateOutlines = function(slot0, slot1, slot2, slot3, slot4, slot5)
 		slot21 = slot12.normal % 4 + 1
 		slot22 = (slot12.normal + 2) % 4 + 1
 		slot23 = {
-			slot12.row + slot4_0[slot21][1],
-			slot12.column + slot4_0[slot21][2]
+			slot12.row + slot3_0[slot21][1],
+			slot12.column + slot3_0[slot21][2]
 		}
-		slot24 = slot1[slot23[1] + slot4_0[slot12.normal][1] .. "_" .. slot23[2] + slot4_0[slot12.normal][2]]
-		slot24 = slot24 or slot1[slot23[1] - slot4_0[slot12.normal][1] .. "_" .. slot23[2] - slot4_0[slot12.normal][2]]
+		slot24 = slot1[slot23[1] + slot3_0[slot12.normal][1] .. "_" .. slot23[2] + slot3_0[slot12.normal][2]]
+		slot24 = slot24 or slot1[slot23[1] - slot3_0[slot12.normal][1] .. "_" .. slot23[2] - slot3_0[slot12.normal][2]]
 		slot25 = {
-			slot12.row + slot4_0[slot22][1],
-			slot12.column + slot4_0[slot22][2]
+			slot12.row + slot3_0[slot22][1],
+			slot12.column + slot3_0[slot22][2]
 		}
-		slot26 = slot1[slot25[1] + slot4_0[slot12.normal][1] .. "_" .. slot25[2] + slot4_0[slot12.normal][2]]
-		slot26 = slot26 or slot1[slot25[1] - slot4_0[slot12.normal][1] .. "_" .. slot25[2] - slot4_0[slot12.normal][2]]
+		slot26 = slot1[slot25[1] + slot3_0[slot12.normal][1] .. "_" .. slot25[2] + slot3_0[slot12.normal][2]]
+		slot26 = slot26 or slot1[slot25[1] - slot3_0[slot12.normal][1] .. "_" .. slot25[2] - slot3_0[slot12.normal][2]]
 
 		if slot24 then
-			slot27 = slot12.row + slot4_0[slot12.normal][1] == slot24.row + slot4_0[slot24.normal][1] or slot12.column + slot4_0[slot12.normal][2] == slot24.column + slot4_0[slot24.normal][2]
+			slot27 = slot12.row + slot3_0[slot12.normal][1] == slot24.row + slot3_0[slot24.normal][1] or slot12.column + slot3_0[slot12.normal][2] == slot24.column + slot3_0[slot24.normal][2]
 			slot18 = slot27 and slot18 + slot3 or slot18 - slot3
 			slot20 = slot27 and slot20 + slot3 or slot20 - slot3
 		end
 
 		if slot26 then
-			slot18 = (slot12.row + slot4_0[slot12.normal][1] == slot26.row + slot4_0[slot26.normal][1] or slot12.column + slot4_0[slot12.normal][2] == slot26.column + slot4_0[slot26.normal][2]) and slot18 + slot3 or slot18 - slot3
+			slot18 = (slot12.row + slot3_0[slot12.normal][1] == slot26.row + slot3_0[slot26.normal][1] or slot12.column + slot3_0[slot12.normal][2] == slot26.column + slot3_0[slot26.normal][2]) and slot18 + slot3 or slot18 - slot3
 		end
 
 		slot16.sizeDelta = Vector2.New(slot18, slot19)
 		slot16.pivot = Vector2.New(slot20 / slot18, 0)
-		slot16.anchoredPosition = Vector2.New(slot4_0[slot12.normal][2] * -slot3 + slot14.x, slot4_0[slot12.normal][1] * slot3 + slot14.y)
+		slot16.anchoredPosition = Vector2.New(slot3_0[slot12.normal][2] * -slot3 + slot14.x, slot3_0[slot12.normal][1] * slot3 + slot14.y)
 		slot16.localRotation = Quaternion.Euler(0, 0, (5 - slot12.normal) * 90)
 
 		if slot2 then
@@ -3228,7 +3255,7 @@ slot0_0.CreateOutlineCorners = function(slot0, slot1, slot2, slot3, slot4, slot5
 
 	for slot10, slot11 in pairs(slot1) do
 		slot12 = slot0:GetEdgePool(slot5)
-		slot13 = slot6.theme:GetLinePosition(slot11.row + slot5_0[slot11.corner][1] * 0.5, slot11.column + slot5_0[slot11.corner][2] * 0.5)
+		slot13 = slot6.theme:GetLinePosition(slot11.row + slot4_0[slot11.corner][1] * 0.5, slot11.column + slot4_0[slot11.corner][2] * 0.5)
 
 		assert(slot5, "Missing key, Please PM Programmer")
 
@@ -3244,7 +3271,7 @@ slot0_0.CreateOutlineCorners = function(slot0, slot1, slot2, slot3, slot4, slot5
 		slot4 = slot4 or 3
 		slot15.sizeDelta = Vector2.New(slot4, slot4)
 		slot15.pivot = Vector2.New(1, 0)
-		slot15.anchoredPosition = Vector2.New(slot5_0[slot11.corner][2] * -slot3 + slot13.x, slot5_0[slot11.corner][1] * slot3 + slot13.y)
+		slot15.anchoredPosition = Vector2.New(slot4_0[slot11.corner][2] * -slot3 + slot13.x, slot4_0[slot11.corner][1] * slot3 + slot13.y)
 		slot15.localRotation = Quaternion.Euler(0, 0, (5 - slot11.corner) * 90)
 
 		if slot2 then

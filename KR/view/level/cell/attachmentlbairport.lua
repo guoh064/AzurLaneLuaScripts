@@ -17,28 +17,54 @@ slot0_0.Update = function(slot0_1)
 
 	if table.contains(slot1, ChapterConst.StatusAirportOutControl) and slot0_1.state ~= slot0_0.StateOutControl then
 		slot0_1.state = slot0_0.StateOutControl
+
+		if slot0_1.requestDead then
+			slot0_1:GetLoader():CancelRequest(slot0_1.requestDead)
+
+			slot0_1.requestDead = nil
+		end
+
+		if slot0_1.requestEnemy then
+			slot0_1:GetLoader():CancelRequest(slot0_1.requestEnemy)
+
+			slot0_1.requestEnemy = nil
+		end
+
 		slot2 = slot0_1:GetLoader()
+		slot0_1.requestEnemy = slot2:GetPrefab("chapter/dexiv3_2x2_2", "dexiv3_2x2_2", true, function (slot0)
+			if slot0_1.requestDead then
+				slot0_1:GetLoader():CancelRequest(slot0_1.requestDead)
 
-		slot2:ClearRequest("Dead", AutoLoader.PartLoading)
+				slot0_1.requestDead = nil
+			end
 
-		slot2 = slot0_1:GetLoader()
-
-		slot2:GetPrefab("chapter/dexiv3_2x2_2", "dexiv3_2x2_2", function (slot0)
-			slot0_1:GetLoader():ClearRequest("Dead")
 			setParent(slot0, slot0_1.tf)
-		end, "Enemy")
+		end)
 	elseif table.contains(slot1, ChapterConst.StatusAirportUnderControl) and slot0_1.state ~= slot0_0.StateUnderControl then
 		slot0_1.state = slot0_0.StateUnderControl
+
+		if slot0_1.requestDead then
+			slot0_1:GetLoader():CancelRequest(slot0_1.requestDead)
+
+			slot0_1.requestDead = nil
+		end
+
+		if slot0_1.requestEnemy then
+			slot0_1:GetLoader():CancelRequest(slot0_1.requestEnemy)
+
+			slot0_1.requestEnemy = nil
+		end
+
 		slot2 = slot0_1:GetLoader()
+		slot0_1.requestDead = slot2:GetPrefab("chapter/dexiv3_2x2_1", "dexiv3_2x2_1", true, function (slot0)
+			if slot0_1.requestEnemy then
+				slot0_1:GetLoader():CancelRequest(slot0_1.requestEnemy)
 
-		slot2:ClearRequest("Enemy", AutoLoader.PartLoading)
+				slot0_1.requestEnemy = nil
+			end
 
-		slot2 = slot0_1:GetLoader()
-
-		slot2:GetPrefab("chapter/dexiv3_2x2_1", "dexiv3_2x2_1", function (slot0)
-			slot0_1:GetLoader():ClearRequest("Enemy")
 			setParent(slot0, slot0_1.tf)
-		end, "Dead")
+		end)
 	end
 end
 

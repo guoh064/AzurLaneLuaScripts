@@ -65,12 +65,12 @@ slot0_0.Show = function(slot0_1, slot1, slot2)
 	slot6_1 = "CombatHPBar" .. slot4_1
 	slot7_1, slot8_1, slot9_1 = nil
 
-	seriesAsync({
+	parallelAsync({
 		function (slot0_2)
 			local slot1
-			slot1 = PoolMgr.GetInstance()
+			slot1 = slot0_1._loader
 
-			slot1:GetUI(slot6_1, true, function (slot0)
+			slot1:GetPrefab("ui/" .. slot6_1, "", true, function (slot0)
 				slot8_1 = slot0
 
 				slot0_2()
@@ -78,9 +78,9 @@ slot0_0.Show = function(slot0_1, slot1, slot2)
 		end,
 		function (slot0_2)
 			local slot1
-			slot1 = PoolMgr.GetInstance()
+			slot1 = slot0_1._loader
 
-			slot1:GetUI(slot6_1, true, function (slot0)
+			slot1:GetPrefab("ui/" .. slot6_1, "", true, function (slot0)
 				slot9_1 = slot0
 
 				slot0_2()
@@ -88,9 +88,9 @@ slot0_0.Show = function(slot0_1, slot1, slot2)
 		end,
 		function (slot0_2)
 			local slot1
-			slot1 = PoolMgr.GetInstance()
+			slot1 = slot0_1._loader
 
-			slot1:GetUI(slot5_1, true, function (slot0)
+			slot1:GetPrefab("ui/" .. slot5_1, "", true, function (slot0)
 				slot7_1 = slot0
 
 				slot0_2()

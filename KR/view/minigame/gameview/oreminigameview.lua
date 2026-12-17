@@ -39,7 +39,7 @@ slot0_0.initPageUI = function(slot0_1)
 	slot1 = slot0_1.rtTitlePage
 	slot1 = slot1:Find("main/res_bar")
 
-	LoadImageSpriteAsync(Item.getConfigData(pg.activity_template[ActivityConst.ISLAND_GAME_ID].config_client.item_id).icon, slot1:Find("icon"), true)
+	LoadImageSpriteAsync(Item.getConfigData(pg.activity_template[ActivityConst.ISLAND_GAME_ID].config_client.item_id).icon, "", slot1:Find("icon"), true)
 	setText(slot1:Find("num"), slot0_1:GetMGHubData().count)
 	onButton(slot0_1, slot1, function ()
 		slot0_1:emit(BaseMiniGameMediator.OPEN_SUB_LAYER, {

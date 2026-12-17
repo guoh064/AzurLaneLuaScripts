@@ -22,7 +22,7 @@ slot0_0.didEnter = function(slot0_1, slot1_1)
 	setText(slot0_1.uiLevelText, slot1_1.level)
 	LoadSpriteAsync("qicon/" .. Ship.New({
 		configId = slot1_1.icon
-	}):getPrefab(), function (slot0)
+	}):getPrefab(), "", function (slot0)
 		slot0_1.uiIcon.sprite = slot0
 	end)
 

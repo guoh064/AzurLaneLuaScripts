@@ -579,7 +579,7 @@ slot0_0.CreateCell = function(slot0_1, slot1_1, slot2_1, slot3_1)
 	slot5_1 = slot0_1.startPos.x + (slot2_1 - 1) * (slot0_1.width + slot0_1.offset.x)
 	slot6_1 = slot0_1.startPos.y - (slot1_1 - 1) * (slot0_1.height + slot0_1.offset.y)
 
-	LoadSpriteAtlasAsync("ui/WorldInPicture_atlas", "view_" .. slot3_1 - 1, function (slot0)
+	LoadSpriteAsync("ui/WorldInPicture_atlas", "view_" .. slot3_1 - 1, function (slot0)
 		local slot1
 		if slot0_1.exited then
 			return
@@ -748,7 +748,7 @@ slot0_0.CreateAnimal = function(slot0_1, slot1, slot2, slot3, slot4_1)
 	slot7_1 = slot7_1:GetDrawAnimData(slot1, slot2)
 	slot8 = Vector2(slot7_1[2], slot7_1[3])
 
-	LoadSpriteAtlasAsync("ui/WorldInPicture_atlas", slot7_1[1], function (slot0)
+	LoadSpriteAsync("ui/WorldInPicture_atlas", slot7_1[1], function (slot0)
 		local slot1
 		if slot0_1.exited then
 			return
@@ -837,16 +837,14 @@ slot0_0.GetRedPacket = function(slot0)
 end
 
 slot0_0.LoadEffect = function(slot0_1, slot1, slot2_1)
-	local slot3
-	slot3 = ResourceMgr.Inst
-
-	slot3:getAssetAsync("UI/" .. slot1, "", UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+	LoadAnyAsync("UI/" .. slot1, "", nil, function (slot0)
 		if slot0_1.exited then
 			return
 		end
 
-		slot2_1(Object.Instantiate(slot0, slot0_1._tf).transform)
-	end), true, true)
+		setParent(slot0, slot0_1._tf)
+		slot2_1(slot0.transform)
+	end)
 end
 
 slot0_0.willExit = function(slot0)

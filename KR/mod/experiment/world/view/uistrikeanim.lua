@@ -10,7 +10,9 @@ slot0_0.Fields = {
 	onTrigger = "function",
 	onStart = "function",
 	onEnd = "function",
+	requestPainting = "table",
 	skelegraph = "userdata",
+	requestLoad = "table",
 	shipVO = "table"
 }
 slot0_0.EventLoaded = "UIStrikeAnim.EventLoaded"
@@ -27,46 +29,35 @@ slot0_0.LoadBack = function(slot0)
 	end
 end
 
-slot0_0.Load = function(slot0_1)
-	local slot1_1, slot2_1
-	slot1_1 = slot0_1.prefab
-	slot2_1 = PoolMgr.GetInstance()
-
-	slot2_1:GetUI(slot1_1, true, function (slot0)
-		if slot1_1 == slot0_1.prefab then
-			slot0_1.transform = slot0.transform
-
-			slot0_1:LoadBack()
-		else
-			slot2_1:ReturnUI(slot1_1, slot0)
-		end
-	end)
-	slot0_1:ReloadShip(slot0_1.shipVO)
+slot0_0.Load = function(slot0)
+	slot0_0.super.Load(slot0)
+	slot0:ReloadShip(slot0.shipVO)
 end
 
 slot0_0.ReloadShip = function(slot0_1, slot1_1)
-	local slot3
+	local slot2
 	slot0_1.shipVO = slot1_1
 	slot0_1.aniEvent = nil
 	slot0_1.painting = nil
 	slot0_1.char = nil
-	slot3 = PoolMgr.GetInstance().GetInstance()
 
-	slot3:GetPainting(slot1_1:getPainting(), true, function (slot0)
+	assert(not slot0_1.requestPainting)
+
+	slot2 = slot0_1:GetLoader()
+	slot0_1.requestPainting = slot2:GetPainting(slot1_1:getPainting(), true, function (slot0)
 		slot0_1.painting = slot0
 
 		ShipExpressionHelper.SetExpression(slot0_1.painting, slot1_1:getPainting())
 		slot0_1:LoadBack()
 	end)
-
 	slot0_1.char = SpineAnimChar.New()
-	slot3 = slot0_1.char
+	slot2 = slot0_1.char
 
-	slot3:SetPaint(slot1_1:getPrefab())
+	slot2:SetPaint(slot1_1:getPrefab())
 
-	slot3 = slot0_1.char
+	slot2 = slot0_1.char
 
-	slot3:Load(true, function (slot0)
+	slot2:Load(true, function (slot0)
 		slot0_1.char = slot0
 
 		slot0_1.char:SetLocalScale(Vector3.one)
@@ -75,7 +66,14 @@ slot0_0.ReloadShip = function(slot0_1, slot1_1)
 end
 
 slot0_0.UnloadShipVO = function(slot0)
-	retPaintingPrefab(slot0.transform:Find("mask/painting"), slot0.shipVO:getPainting())
+	slot1 = slot0.shipVO
+
+	if slot0.requestPainting then
+		slot0:GetLoader():CancelRequest(slot0.requestPainting)
+
+		slot0.requestPainting = nil
+	end
+
 	slot0.char:Dispose()
 
 	slot0.shipVO = nil

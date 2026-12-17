@@ -48,7 +48,7 @@ slot0.OnInit = function(slot0_1)
 			slot3 = pg.island_manage_rank[slot0_1.rankIds[slot1 + 1]]
 			slot2.name = slot3.id
 
-			LoadImageSpriteAsync("island/islandrestaurant/" .. slot3.icon, slot2:Find("icon"))
+			LoadImageSpriteAsync("island/islandrestaurant/" .. slot3.icon, "", slot2:Find("icon"))
 			setActive(slot2:Find("dot/silder"), slot1 + 1 ~= #slot0_1.rankIds)
 		elseif slot0 == UIItemList.EventUpdate then
 			slot0_1:UpdataItem(slot1, slot2)

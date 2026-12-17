@@ -1,5 +1,9 @@
 slot0 = class("GuildMemberCard")
 
+slot0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
 slot0.Ctor = function(slot0, slot1)
 	slot0.go = slot1
 	slot0.tf = tf(slot1)
@@ -34,7 +38,7 @@ slot0.Update = function(slot0_1, slot1, slot2_1)
 		configId = slot1.icon,
 		skin_id = slot1.skinId,
 		propose = slot1.proposeTime
-	}):getPainting(), function (slot0)
+	}):getPainting(), "", function (slot0)
 		if not IsNil(slot0_1.iconTF) then
 			slot0_1.iconTF.sprite = slot0
 		end
@@ -42,18 +46,14 @@ slot0.Update = function(slot0_1, slot1, slot2_1)
 
 	slot5_1 = AttireFrame.attireFrameRes(slot1, slot1.id == getProxy(PlayerProxy):getRawData().id, AttireConst.TYPE_ICON_FRAME, slot1.propose)
 
-	PoolMgr.GetInstance():GetPrefab("IconFrame/" .. slot5_1, slot5_1, true, function (slot0)
-		if slot0_1.circle and not slot0_1.exited then
-			slot0.name = slot5_1
-			findTF(slot0.transform, "icon"):GetComponent(typeof(Image)).raycastTarget = false
+	slot0_1:GetLoader():RegisterInst(slot0_1.circle, slot0_1:GetLoader():GetPrefab("IconFrame/" .. slot5_1, slot5_1, true, function (slot0)
+		slot0.name = slot5_1
+		findTF(slot0.transform, "icon"):GetComponent(typeof(Image)).raycastTarget = false
 
-			setParent(slot0, slot0_1.circle, false)
-		else
-			PoolMgr.GetInstance():ReturnPrefab("IconFrame/" .. slot5_1, slot5_1, slot0)
-		end
-	end)
+		setParent(slot0, slot0_1.circle, false)
+	end))
 
-	slot0_1.dutyTF.sprite = GetSpriteFromAtlas("dutyicon", slot1.duty)
+	slot0_1.dutyTF.sprite = LoadSprite("dutyicon", slot1.duty)
 	slot7 = slot0_1.starsTF.childCount
 
 	for slot11 = slot7, slot3.star - 1 do
@@ -111,12 +111,7 @@ slot0.AddTimer = function(slot0, slot1)
 end
 
 slot0.Clear = function(slot0)
-	if slot0.circle.childCount > 0 then
-		slot1 = slot0.circle:GetChild(0)
-		slot2 = slot1.gameObject.name
-
-		PoolMgr.GetInstance():ReturnPrefab("IconFrame/" .. slot2, slot2, slot1.gameObject)
-	end
+	slot0:GetLoader():RemoveInst(slot0.circle)
 
 	if slot0.timer then
 		slot0.timer:Stop()

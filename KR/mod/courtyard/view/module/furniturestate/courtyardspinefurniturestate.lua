@@ -5,6 +5,7 @@ slot0.Ctor = function(slot0, slot1, slot2, slot3, slot4, slot5)
 	slot0.rectTF = slot2
 	slot0.rootTF = slot0._tf.parent
 	slot0.furnitureSpineStateSkeletonGraphic = slot0._tf:GetComponent("Spine.Unity.SkeletonGraphic")
+	slot0.furnitureSpineStateSkeletonAnimation = slot0._tf:GetComponent("Spine.Unity.SkeletonAnimation")
 	slot0.furnitureSpineStateAnim = slot0._tf:GetComponent(typeof(Animation))
 	slot0.selectedMat = slot3
 	slot0.canPlaceMat = slot4
@@ -12,35 +13,36 @@ slot0.Ctor = function(slot0, slot1, slot2, slot3, slot4, slot5)
 end
 
 slot0.Init = function(slot0_1, slot1_1, slot2)
-	local slot3, slot6
+	local slot3, slot5
 	slot3 = pg.UIMgr.GetInstance()
 
 	slot3:LoadingOn(false)
 	setActive(slot0_1._tf, false)
 
-	slot3 = ResourceMgr.Inst
-	slot6 = slot2:GetFirstSlot()
+	slot5 = slot2:GetFirstSlot()
 
-	slot3:getAssetAsync("sfurniture/" .. slot6:GetName(), "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
-		pg.UIMgr.GetInstance():LoadingOff()
+	LoadAnyAsync("sfurniture/" .. slot5:GetName(), "", typeof(GameObject), function (slot0_2)
+		onNextTick(function ()
+			pg.UIMgr.GetInstance():LoadingOff()
 
-		if slot0_1.exited then
-			return
-		end
+			if slot0_1.exited then
+				return
+			end
 
-		slot0_1._tf.pivot = slot0.transform.pivot
-		slot0_1._tf.sizeDelta = slot0.transform.sizeDelta
-		slot0_1._tf.localPosition = slot1_1:GetSpinePoint()
-		slot0_1.furnitureSpineStateSkeletonGraphic.skeletonDataAsset = slot0.transform:Find("spine"):GetComponent("Spine.Unity.SkeletonGraphic").skeletonDataAsset
+			slot0_1._tf.pivot = slot0_2.transform.pivot
+			slot0_1._tf.sizeDelta = slot0_2.transform.sizeDelta
+			slot0_1._tf.localPosition = slot1_1:GetSpinePoint()
+			slot0_1.furnitureSpineStateSkeletonGraphic.skeletonDataAsset = slot0_2.transform:Find("spine"):GetComponent("Spine.Unity.SkeletonGraphic").skeletonDataAsset
 
-		slot0_1.furnitureSpineStateSkeletonGraphic:Initialize(true)
-		setActive(slot0_1._tf, true)
+			slot0_1.furnitureSpineStateSkeletonGraphic:Initialize(true)
+			setActive(slot0_1._tf, true)
 
-		slot0_1.furnitureSpineStateAnimUI = GetOrAddComponent(slot0_1._tf, typeof(SpineAnimUI))
+			slot0_1.furnitureSpineStateAnimUI = GetOrAddComponent(slot0_1._tf, typeof(SpineAnimUI))
 
-		slot0_1:OnUpdateScale(slot1_1)
-		slot0_1:OnReset(slot1_1)
-	end), true, true)
+			slot0_1:OnUpdateScale(slot1_1)
+			slot0_1:OnReset(slot1_1)
+		end)
+	end)
 end
 
 slot0.OnInit = function(slot0, slot1, slot2)

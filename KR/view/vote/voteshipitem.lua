@@ -40,7 +40,7 @@ slot0.flush = function(slot0_1)
 	local slot3
 	slot3 = slot0_1.voteShip
 
-	LoadSpriteAsync("ShipYardIcon/" .. slot3:getPainting(), function (slot0)
+	LoadSpriteAsync("ShipYardIcon/" .. slot3:getPainting(), "", function (slot0)
 		if IsNil(slot0_1.icon) then
 			return
 		end

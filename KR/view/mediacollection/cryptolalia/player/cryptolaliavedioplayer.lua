@@ -274,25 +274,22 @@ slot11_0 = function(slot0)
 end
 
 slot0.LoadVedioPlayer = function(slot0_1, slot1_1, slot2_1)
-	local slot3
-	slot3 = ResourceMgr.Inst
+	LoadAnyAsync("Cryptolalia/" .. slot1_1, "", nil, function (slot0)
+		setParent(slot0, slot0_1.root)
 
-	slot3:getAssetAsync("Cryptolalia/" .. slot1_1, "", UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
-		local slot1
-		slot1 = Object.Instantiate(slot0, slot0_1.root)
-		slot0_1.text = slot1.transform:Find("Text"):GetComponent(typeof(Text))
+		slot0_1.text = slot0.transform:Find("Text"):GetComponent(typeof(Text))
 		slot0_1.subtileBackUp = slot11_0(slot1_1)
-		slot0_1.player = slot1.transform:Find("cpk"):GetComponent(typeof(CriManaCpkUI))
-		slot0_1.playBtn = slot1.transform:Find("play")
-		slot0_1.backBtn = slot1.transform:Find("back")
-		slot0_1.bottom = slot1.transform:Find("bottom")
-		slot0_1.nowTime = slot1.transform:Find("bottom/nowTime")
-		slot0_1.endTime = slot1.transform:Find("bottom/endTime")
-		slot0_1.progress = slot1.transform:Find("bottom/progress")
-		slot0_1.loop = slot1.transform:Find("bottom/loop")
-		slot0_1.loopOff = slot1.transform:Find("bottom/loop/off")
-		slot0_1.loopOn = slot1.transform:Find("bottom/loop/on")
-		slot0_1._go = slot1
+		slot0_1.player = slot0.transform:Find("cpk"):GetComponent(typeof(CriManaCpkUI))
+		slot0_1.playBtn = slot0.transform:Find("play")
+		slot0_1.backBtn = slot0.transform:Find("back")
+		slot0_1.bottom = slot0.transform:Find("bottom")
+		slot0_1.nowTime = slot0.transform:Find("bottom/nowTime")
+		slot0_1.endTime = slot0.transform:Find("bottom/endTime")
+		slot0_1.progress = slot0.transform:Find("bottom/progress")
+		slot0_1.loop = slot0.transform:Find("bottom/loop")
+		slot0_1.loopOff = slot0.transform:Find("bottom/loop/off")
+		slot0_1.loopOn = slot0.transform:Find("bottom/loop/on")
+		slot0_1._go = slot0
 
 		slot0_1.player:SetCpkTotalTimeCallback(function (slot0)
 			slot0_1.totalTime = math.ceil(slot0)
@@ -301,7 +298,7 @@ slot0.LoadVedioPlayer = function(slot0_1, slot1_1, slot2_1)
 		end)
 		slot0_1:_Play()
 		slot2_1()
-	end), true, true)
+	end)
 end
 
 slot0.OnPlayEnd = function(slot0)

@@ -585,7 +585,7 @@ slot0_0.createShipItem = function(slot0, slot1_1)
 
 			if slot0_2.shipBluePrintVO.id > 0 then
 				local slot4_2
-				LoadSpriteAsync("shipdesignicon/" .. slot0_2.shipBluePrintVO:getShipVO():getPainting(), function (slot0)
+				LoadSpriteAsync("shipdesignicon/" .. slot0_2.shipBluePrintVO:getShipVO():getPainting(), "", function (slot0)
 					if slot0_2.shipBluePrintVO.id > 0 and string.find(slot0.name, slot0_2.shipBluePrintVO:getShipVO():getPainting()) then
 						setImageSprite(slot0_2.icon, slot0)
 					end
@@ -629,7 +629,7 @@ slot0_0.createShipItem = function(slot0, slot1_1)
 				return
 			end
 
-			LoadSpriteAsync("shipdesignicon/empty", function (slot0)
+			LoadSpriteAsync("shipdesignicon/empty", "", function (slot0)
 				if slot0_2.shipBluePrintVO.id < 0 then
 					setImageSprite(slot0_2.icon, slot0)
 				end
@@ -1899,7 +1899,7 @@ slot0_0.updateInfo = function(slot0)
 		setActive(slot12:Find("empty_star_tpl"), true)
 	end
 
-	slot8 = GetSpriteFromAtlas("shiptype", slot2:getShipType())
+	slot8 = LoadSprite("shiptype", slot2:getShipType())
 
 	if not slot8 then
 		warning("找不到船形, shipConfigId: " .. slot2.configId)
@@ -2020,12 +2020,16 @@ slot0_0.updatePainting = function(slot0)
 	end
 
 	if slot0.lastPaintingName and slot0.lastPaintingName ~= slot3 then
-		retPaintingPrefab(slot0.painting, slot0.lastPaintingName)
+		slot0._loader:RemoveInst(slot0.painting)
 	end
 
 	slot0.lastPaintingName = slot3
 
-	setPaintingPrefab(slot0.painting, slot3, "tuzhi")
+	slot0._loader:GetPaintingPrefab({
+		slot0.painting,
+		slot3,
+		"tuzhi"
+	}, false, nil)
 	slot0:paintBreath()
 end
 
@@ -2054,7 +2058,7 @@ slot0_0.updateProperty = function(slot0_1)
 			local slot14_1
 			slot14_1 = getSkillConfig(slot4[slot9])
 
-			LoadImageSpriteAsync("skillicon/" .. slot14_1.icon, slot12)
+			LoadImageSpriteAsync("skillicon/" .. slot14_1.icon, "", slot12)
 			onButton(slot0_1, slot10, function ()
 				local slot0
 				slot0 = slot0_1
@@ -2768,7 +2772,7 @@ slot0_0.willExit = function(slot0)
 	LeanTween.cancel(go(slot0.fittingAttrPanel))
 
 	if slot0.lastPaintingName then
-		retPaintingPrefab(slot0.painting, slot0.lastPaintingName)
+		slot0._loader:RemoveInst(slot0.painting)
 	end
 
 	slot1 = pairs
@@ -2805,24 +2809,57 @@ slot0_0.paintBreath = function(slot0)
 	LeanTween.moveY(rtf(slot0.painting), slot5_0, slot6_0):setLoopPingPong():setEase(LeanTweenType.easeInOutCubic):setFrom(0)
 end
 
-slot0_0.buildStartAni = function(slot0_1, slot1, slot2_1)
-	local slot4, slot5, slot3_1
-	if slot1 == "researchStartWindow" then
+slot0_0.buildStartAni = function(slot0_1, slot1_1, slot2_1)
+	local slot3, slot4
+	if slot1_1 == "researchStartWindow" then
 		slot0_1.progressPanel.localScale = Vector3(0, 1, 1)
 
 		LeanTween.scale(slot0_1.progressPanel, Vector3(1, 1, 1), 0.2):setDelay(2)
 	end
 
-	slot3_1 = function()
-		local slot0_2
-		slot0_1.awakenAni:SetActive(true)
+	slot3 = {}
+	slot4 = slot0_1._tf:Find(slot1_1 .. "(Clone)")
+
+	if slot4 then
+		slot0_1.awakenAni = go(slot4)
+	end
+
+	if not slot0_1.awakenAni then
+		table.insert(slot3, function (slot0_2)
+			local slot2
+			if slot0_1.requestAwaken then
+				slot0_1._loader:CancelRequest(slot0_1.requestAwaken)
+
+				slot0_1.requestAwaken = nil
+			end
+
+			slot2 = slot0_1._loader
+			slot0_1.requestAwaken = slot2:GetPrefab("ui/" .. slot1_1, "", true, function (slot0)
+				slot0:SetActive(true)
+
+				slot0_1.awakenAni = slot0
+
+				slot0_2()
+			end)
+		end)
+	end
+
+	seriesAsync(slot3, function ()
+		local slot1, slot0_2
+		slot0_2 = slot0_1.awakenAni
+
+		slot0_2:SetActive(true)
 
 		slot0_1.awakenPlay = true
 		slot0_2 = tf(slot0_1.awakenAni)
+		slot1 = pg.UIMgr.GetInstance()
 
-		pg.UIMgr.GetInstance():BlurPanel(slot0_2)
+		slot1:BlurPanel(slot0_2)
 		slot0_2:SetAsLastSibling()
-		slot0_2:GetComponent("DftAniEvent"):SetEndEvent(function (slot0)
+
+		slot1 = slot0_2:GetComponent("DftAniEvent")
+
+		slot1:SetEndEvent(function (slot0)
 			if not IsNil(slot0_1.awakenAni) then
 				pg.UIMgr.GetInstance():UnOverlayPanel(slot0_2, slot0_1.blurPanel)
 				slot0_1.awakenAni:SetActive(false)
@@ -2834,26 +2871,7 @@ slot0_0.buildStartAni = function(slot0_1, slot1, slot2_1)
 				end
 			end
 		end)
-	end
-
-	slot4 = slot0_1._tf
-	slot5 = slot4
-	slot4 = slot4.Find(slot5, slot1 .. "(Clone)")
-	slot0_1.awakenAni = slot4 and go(slot4)
-
-	if not slot0_1.awakenAni then
-		slot5 = PoolMgr.GetInstance()
-
-		slot5:GetUI(slot1, true, function (slot0)
-			slot0:SetActive(true)
-
-			slot0_1.awakenAni = slot0
-
-			slot3_1()
-		end)
-	else
-		slot3_1()
-	end
+	end)
 end
 
 slot0_0.showFittingMsgPanel = function(slot0, slot1_1)

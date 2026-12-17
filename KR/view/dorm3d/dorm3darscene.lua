@@ -61,8 +61,7 @@ end
 slot0_0.Ctor = function(slot0, ...)
 	slot0_0.super.Ctor(slot0, ...)
 
-	slot0.loader = AutoLoader.New()
-	slot0.hxHelper = Dorm3dHxHelper.New(slot0.loader)
+	slot0.hxHelper = Dorm3dHxHelper.New()
 end
 
 slot0_0.preload = function(slot0_1, slot1)
@@ -124,7 +123,7 @@ slot0_0.LoadCharacter = function(slot0_1, slot1, slot2)
 
 		assert(slot13_1)
 		table.insert(slot3, function (slot0)
-			slot0_1.hxHelper:LoadMaterials(slot8_1, slot0)
+			slot0_1.hxHelper:LoadMaterials(slot0_1._loader, slot8_1, slot0)
 		end)
 
 		slot9_1.skinId = slot12_1
@@ -134,9 +133,9 @@ slot0_0.LoadCharacter = function(slot0_1, slot1, slot2)
 
 		table.insert(slot3, function (slot0_2)
 			local slot2
-			slot2 = slot0_1.loader
+			slot2 = slot0_1._loader
 
-			slot2:GetPrefab(string.format("dorm3d/character/%s/prefabs/%s", slot11_1, slot13_1), "", function (slot0)
+			slot2:GetPrefab(string.format("dorm3d/character/%s/prefabs/%s", slot11_1, slot13_1), "", true, function (slot0)
 				slot9_1.ladyGameObject = slot0
 
 				setActive(slot0.transform, false)
@@ -396,8 +395,6 @@ end
 
 slot0_0.willExit = function(slot0)
 	local slot1, slot2, slot3
-	slot0.loader:Clear()
-
 	slot0.hxHelper = nil
 
 	if slot0.ARCheck then

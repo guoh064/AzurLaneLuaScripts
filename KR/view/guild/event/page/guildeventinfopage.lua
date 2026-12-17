@@ -111,7 +111,7 @@ slot0.OnShow = function(slot0)
 	local slot1, slot2, slot3
 	slot0.gevent = slot0.extraData.gevent
 	slot1 = slot0.gevent
-	slot0.icon.sprite = GetSpriteFromAtlas("guildevent/i_" .. slot1.id, "")
+	slot0.icon.sprite = LoadSprite("guildevent/i_" .. slot1.id, "")
 
 	setActive(slot0.icon.gameObject, true)
 
@@ -177,7 +177,7 @@ slot0.UpdateMissions = function(slot0, slot1)
 
 	slot0.missionList:make(function (slot0, slot1, slot2)
 		if slot0 == UIItemList.EventUpdate then
-			slot2:GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("GuildEventIcon", slot2_1[slot1 + 1])
+			slot2:GetComponent(typeof(Image)).sprite = LoadSprite("GuildEventIcon", slot2_1[slot1 + 1])
 		end
 	end)
 	slot0.missionList:align(#slot2_1)

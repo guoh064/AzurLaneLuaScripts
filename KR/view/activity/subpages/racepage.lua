@@ -187,7 +187,7 @@ slot0.updateRankFaceTf = function(slot0, slot1_1, slot2, slot3)
 		propose = slot2.proposeTime
 	})
 
-	LoadSpriteAsync("qicon/" .. slot5:getPainting(), function (slot0)
+	LoadSpriteAsync("qicon/" .. slot5:getPainting(), "", function (slot0)
 		slot1_1:Find("mask/icon"):GetComponent(typeof(Image)).sprite = slot0
 	end)
 end

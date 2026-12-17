@@ -14,7 +14,7 @@ slot0_0.getUIName = function(slot0)
 end
 
 slot0_0.Preload = function(slot0, slot1)
-	pg.PoolMgr.GetInstance():PreloadUI("IslandSeasonActivityPanel", slot1)
+	pg.PoolMgr.GetInstance():PreloadAsset("ui/IslandSeasonActivityPanel", "", nil, true, slot1)
 end
 
 slot0_0.OnLoaded = function(slot0_1)

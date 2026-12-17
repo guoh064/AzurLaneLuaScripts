@@ -1,6 +1,10 @@
 local slot0_0
 slot0_0 = class("AsideStoryPlayer", import(".StoryPlayer"))
 
+slot0_0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
 slot0_0.Ctor = function(slot0, slot1)
 	slot0_0.super.Ctor(slot0, slot1)
 
@@ -53,25 +57,24 @@ slot0_0.OnInit = function(slot0_1, slot1_1, slot2, slot3)
 end
 
 slot0_0.LoadPainting = function(slot0_1, slot1, slot2_1)
-	local slot3_1
-	slot3_1 = slot1:GetPainting()
+	local slot3, slot4
+	slot3 = slot1:GetPainting()
 
-	if not slot3_1 or slot3_1 == "" then
+	if not slot3 or slot3 == "" then
 		slot2_1()
 
 		return
 	end
 
-	slot0_1.paitingName = slot3_1
+	slot0_1.paitingName = slot3
+	slot4 = slot0_1:GetLoader()
 
-	setPaintingPrefabAsync(slot0_1.meshImagePaintingContainer, slot3_1, "duihua", function (slot0)
+	slot4:GetPaintingPrefab({
+		slot0_1.meshImagePaintingContainer,
+		slot3,
+		"duihua"
+	}, true, function (slot0)
 		slot0_1.rtPaint = slot0
-
-		if slot0_1.paitingName == nil then
-			retPaintingPrefab(slot0_1.rtPaint, slot3_1)
-
-			return
-		end
 
 		slot2_1()
 	end)
@@ -272,9 +275,7 @@ slot0_0.OnWillClear = function(slot0, slot1, slot2, slot3)
 	slot0.padding = nil
 	slot0.spacing = nil
 
-	if slot0.paitingName and slot0.rtPaint then
-		retPaintingPrefab(slot0.meshImagePaintingContainer, slot0.paitingName)
-	end
+	slot0:GetLoader():RemoveInst(slot0.meshImagePaintingContainer)
 
 	slot0.paitingName = nil
 	slot0.rtPaint = nil

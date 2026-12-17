@@ -71,10 +71,7 @@ slot0.Work = function(slot0_1, slot1_1, slot2)
 end
 
 slot4_0 = function(slot0_1, slot1_1, slot2, slot3_1)
-	local slot4
-	slot4 = ResourceMgr.Inst
-
-	slot4:getAssetAsync("furnitrues/" .. slot2:GetPicture(), "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+	LoadAnyAsync("furnitrues/" .. slot2:GetPicture(), "", typeof(GameObject), function (slot0)
 		local slot1
 		if slot0_1:IsStop() or IsNil(slot1_1) or IsNil(slot0) then
 			slot0_1:OnStop()
@@ -92,7 +89,7 @@ slot4_0 = function(slot0_1, slot1_1, slot2, slot3_1)
 
 		slot0_1:AdjustModel(slot1_1, slot1.sizeDelta, slot1.pivot)
 		slot3_1()
-	end), true, true)
+	end)
 end
 
 slot5_0 = function(slot0_1, slot1_1, slot2, slot3)
@@ -101,10 +98,7 @@ slot5_0 = function(slot0_1, slot1_1, slot2, slot3)
 
 	for slot9_1, slot10_1 in pairs(slot2:GetMaskNames()) do
 		table.insert(slot5, function (slot0_2)
-			local slot1
-			slot1 = ResourceMgr.Inst
-
-			slot1:getAssetAsync("furnitrues/" .. slot10_1, "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+			LoadAnyAsync("furnitrues/" .. slot10_1, "", typeof(GameObject), function (slot0)
 				local slot1
 				if slot0_1:IsStop() or IsNil(slot1_1) or IsNil(slot0) then
 					slot0_1:OnStop()
@@ -120,7 +114,7 @@ slot5_0 = function(slot0_1, slot1_1, slot2, slot3)
 				slot1.transform:SetSiblingIndex(2)
 				setActive(slot1, false)
 				slot0_2()
-			end), true, true)
+			end)
 		end)
 	end
 
@@ -137,7 +131,7 @@ slot6_0 = function(slot0, slot1, slot2, slot3)
 		slot11.sizeDelta = slot10.size
 
 		if slot10.img then
-			slot11:GetComponent(typeof(Image)).sprite = ResourceMgr.Inst:getAssetSync("furnitrues/" .. slot10.img, "", true, true):GetComponent(typeof(Image)).sprite
+			slot11:GetComponent(typeof(Image)).sprite = LoadAny("furnitrues/" .. slot10.img, "", nil):GetComponent(typeof(Image)).sprite
 		end
 	end
 
@@ -145,7 +139,7 @@ slot6_0 = function(slot0, slot1, slot2, slot3)
 end
 
 slot7_0 = function(slot0_1, slot1_1, slot2, slot3_1)
-	local slot5, slot6
+	local slot5
 	if slot2:GetType() == Furniture.TYPE_ARCH then
 		slot5 = slot2:GetArchMask()
 
@@ -155,9 +149,7 @@ slot7_0 = function(slot0_1, slot1_1, slot2, slot3_1)
 			return
 		end
 
-		slot6 = ResourceMgr.Inst
-
-		slot6:getAssetAsync("furnitrues/" .. slot5, "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+		LoadAnyAsync("furnitrues/" .. slot5, "", typeof(GameObject), function (slot0)
 			local slot1
 			if slot0_1:IsStop() or IsNil(slot1_1) or IsNil(slot0) then
 				slot0_1:OnStop()
@@ -171,18 +163,17 @@ slot7_0 = function(slot0_1, slot1_1, slot2, slot3_1)
 			slot1.transform.anchorMax = slot1.transform.pivot
 
 			slot3_1()
-		end), true, true)
+		end)
 	else
 		slot3_1()
 	end
 end
 
 slot8_0 = function(slot0_1, slot1_1, slot2, slot3_1)
-	local slot4, slot5
+	local slot4
 	slot4 = slot2:GetFirstSlot()
-	slot5 = ResourceMgr.Inst
 
-	slot5:getAssetAsync("sfurniture/" .. slot4:GetName(), "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+	LoadAnyAsync("sfurniture/" .. slot4:GetName(), "", typeof(GameObject), function (slot0)
 		local slot1
 		if slot0_1:IsStop() or IsNil(slot1_1) or IsNil(slot0) then
 			slot0_1:OnStop()
@@ -199,7 +190,7 @@ slot8_0 = function(slot0_1, slot1_1, slot2, slot3_1)
 
 		slot1.transform:SetSiblingIndex(1)
 		slot3_1()
-	end), true, true)
+	end)
 end
 
 slot9_0 = function(slot0_1, slot1_1, slot2, slot3)
@@ -208,10 +199,7 @@ slot9_0 = function(slot0_1, slot1_1, slot2, slot3)
 
 	for slot9_1, slot10_1 in ipairs(slot2:GetMaskNames()) do
 		table.insert(slot5, function (slot0_2)
-			local slot1
-			slot1 = ResourceMgr.Inst
-
-			slot1:getAssetAsync("sfurniture/" .. slot10_1, "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+			LoadAnyAsync("sfurniture/" .. slot10_1, "", typeof(GameObject), function (slot0)
 				local slot1
 				if slot0_1:IsStop() or IsNil(slot1_1) or IsNil(slot0) then
 					slot0_1:OnStop()
@@ -225,7 +213,7 @@ slot9_0 = function(slot0_1, slot1_1, slot2, slot3)
 
 				setActive(slot1, false)
 				slot0_2()
-			end), true, true)
+			end)
 		end)
 	end
 
@@ -251,10 +239,7 @@ slot10_0 = function(slot0_1, slot1_1, slot2, slot3)
 		slot12_1 = slot10.value
 
 		table.insert(slot5, function (slot0_2)
-			local slot1
-			slot1 = ResourceMgr.Inst
-
-			slot1:getAssetAsync("sfurniture/" .. slot12_1, "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+			LoadAnyAsync("sfurniture/" .. slot12_1, "", typeof(GameObject), function (slot0)
 				local slot1, slot3
 				if slot0_1:IsStop() or IsNil(slot1_1) or IsNil(slot0) then
 					slot0_1:OnStop()
@@ -268,7 +253,7 @@ slot10_0 = function(slot0_1, slot1_1, slot2, slot3)
 
 				setActive(slot3, false)
 				slot0_2()
-			end), true, true)
+			end)
 		end)
 	end
 
@@ -291,6 +276,9 @@ slot0.Load = function(slot0_1, slot1_1, slot2_1, slot3, slot4_1)
 		end,
 		function (slot0)
 			slot7_0(slot0_1, slot1_1.transform, slot2_1, slot0)
+		end,
+		function (slot0)
+			onNextTick(slot0)
 		end
 	}, slot3)
 end
@@ -313,6 +301,9 @@ slot0.LoadSpine = function(slot0_1, slot1_1, slot2_1, slot3, slot4_1)
 		end,
 		function (slot0)
 			slot10_0(slot0_1, slot1_1, slot2_1, slot0)
+		end,
+		function (slot0)
+			onNextTick(slot0)
 		end
 	}, slot3)
 end

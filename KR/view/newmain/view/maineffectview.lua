@@ -65,10 +65,7 @@ slot0.LoadEffect = function(slot0_1, slot1_1, slot2_1)
 		setActive(slot3, true)
 		slot2_1(slot3)
 	else
-		slot3 = ResourceMgr.Inst
-
-		slot3:getAssetAsync("Effect/" .. slot1_1, "", UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
-			local slot1
+		LoadAnyAsync("Effect/" .. slot1_1, "", nil, function (slot0)
 			if slot0_1.exited then
 				return
 			end
@@ -79,11 +76,12 @@ slot0.LoadEffect = function(slot0_1, slot1_1, slot2_1)
 				return
 			end
 
-			slot1 = Object.Instantiate(slot0, slot0_1.tr)
-			slot0_1.caches[slot1_1] = slot1
+			setParent(slot0, slot0_1.tr)
 
-			slot2_1(slot1)
-		end), true, true)
+			slot0_1.caches[slot1_1] = slot0
+
+			slot2_1(slot0)
+		end)
 	end
 end
 

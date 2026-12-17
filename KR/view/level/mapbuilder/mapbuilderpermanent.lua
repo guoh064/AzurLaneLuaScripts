@@ -48,7 +48,7 @@ slot0_0.UpdateMapItems = function(slot0_1)
 			slot9_1 = slot8_1:GetComponent(typeof(Image))
 			slot9_1.enabled = false
 
-			GetSpriteFromAtlasAsync("clouds/cloud_" .. slot6_1 .. "_" .. slot2, "", function (slot0)
+			LoadSpriteAsync("clouds/cloud_" .. slot6_1 .. "_" .. slot2, "", function (slot0)
 				if slot0_1:CheckState(slot0_0.STATES.DESTROY) then
 					return
 				end

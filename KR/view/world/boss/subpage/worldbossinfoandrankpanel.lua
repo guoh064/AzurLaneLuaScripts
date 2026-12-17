@@ -60,7 +60,7 @@ slot0.FlushInfo = function(slot0)
 		if slot0 == UIItemList.EventUpdate then
 			slot3 = slot1_1[slot1 + 1]
 
-			GetSpriteFromAtlasAsync("ui/WorldBossUI_atlas", "color_" .. slot3[2], function (slot0)
+			LoadSpriteAsync("ui/WorldBossUI_atlas", "color_" .. slot3[2], function (slot0)
 				slot2_2:Find("color"):GetComponent(typeof(Image)).sprite = slot0
 			end)
 			setText(slot2_2:Find("color/Text"), slot3[1])

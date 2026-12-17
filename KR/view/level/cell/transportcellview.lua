@@ -32,7 +32,7 @@ slot0_0.LoadIcon = function(slot0, slot1, slot2)
 
 	slot0.lastPrefab = slot1
 
-	slot0:GetLoader():GetSpriteQuiet("enemies/" .. slot1, slot1, slot0.tfIcon)
+	slot0:GetLoader():GetImageSprite("enemies/" .. slot1, slot1, slot0.tfIcon)
 	existCall(slot2)
 end
 

@@ -27,7 +27,7 @@ slot1_0 = function(slot0)
 			slot4_1.text = "X" .. slot0.count
 			slot5_1.text = slot0.capacity
 
-			LoadSpriteAsync("island/IslandFurnitureIcon/" .. slot0.icon, function (slot0)
+			LoadSpriteAsync("island/IslandFurnitureIcon/" .. slot0.icon, "", function (slot0)
 				slot2_1.sprite = slot0
 			end)
 		end

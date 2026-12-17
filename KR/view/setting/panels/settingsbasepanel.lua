@@ -12,6 +12,10 @@ slot0.Ctor = function(slot0, slot1)
 	slot0.state = slot1_0
 end
 
+slot0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
 slot0.Init = function(slot0, slot1)
 	if slot0.state == slot1_0 then
 		slot0:Load(slot1)
@@ -32,17 +36,11 @@ slot0.Load = function(slot0_1, slot1)
 			SplitPackConst.DownloadByLuaArr(slot0_1:getResource(), slot0)
 		end,
 		function (slot0_2)
-			local slot1, slot3
-			slot1 = PoolMgr.GetInstance()
-			slot3 = slot0_1
-
-			slot1:GetUI(slot3:GetUIName(), true, function (slot0)
-				if slot0_1.exited then
-					PoolMgr.GetInstance():ReturnUI(slot0_1:GetUIName(), slot0)
-
-					return
-				end
-
+			local slot2, slot5
+			slot2 = slot0_1
+			slot2 = slot2:GetLoader()
+			slot5 = slot0_1
+			slot0_1.requestUI = slot2:GetPrefab("ui/" .. slot5:GetUIName(), "", true, function (slot0)
 				slot0_1.state = slot3_0
 				slot0_1._go = slot0
 				slot0_1._tf = slot0.transform
@@ -68,8 +66,10 @@ slot0.Dispose = function(slot0)
 
 	pg.DelegateInfo.Dispose(slot0)
 
-	if slot3_0 <= slot0.state then
-		PoolMgr.GetInstance():ReturnUI(slot0:GetUIName(), slot0._go)
+	if slot0.requestUI then
+		slot0:GetLoader():CancelRequest(slot0.requestUI)
+
+		slot0.requestUI = nil
 	end
 end
 

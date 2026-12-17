@@ -16,19 +16,22 @@ slot0.Update = function(slot0_1)
 	slot3_1 = ItemCell.TransformItemAsset(slot0_1.chapter, slot3_1 and #slot3_1 > 0 and slot3_1 .. "_2" or nil)
 
 	if slot0_1.assetName ~= slot3_1 then
-		if slot3_1 == nil then
-			slot0_1:GetLoader():ClearRequest("ItemAsset")
+		if slot0_1.requestItemAsset then
+			slot0_1:GetLoader():CancelRequest(slot0_1.requestItemAsset)
 
+			slot0_1.requestItemAsset = nil
+		end
+
+		if slot3_1 == nil then
 			slot0_1.assetName = slot3_1
 		else
 			slot4 = slot0_1:GetLoader()
-
-			slot4:GetPrefab("ui/" .. slot3_1, slot3_1, function (slot0)
+			slot0_1.requestItemAsset = slot4:GetPrefab("ui/" .. slot3_1, slot3_1, true, function (slot0)
 				setParent(slot0, slot0_1.tf)
 				slot0_1:ResetCanvasOrder()
 
 				slot0_1.assetName = slot3_1
-			end, "ItemAsset")
+			end)
 		end
 	end
 
@@ -39,10 +42,15 @@ slot0.Update = function(slot0_1)
 		slot6 = slot5.animation
 
 		if slot6 and #slot6 > 0 then
+			if slot0_1.requestDisapperAnim then
+				slot0_1:GetLoader():CancelRequest(slot0_1.requestDisapperAnim)
+
+				slot0_1.requestDisapperAnim = nil
+			end
+
 			slot7 = slot0_1:GetLoader()
 			slot8 = slot7
-
-			slot7.GetPrefab(slot8, "ui/" .. slot6, slot6, function (slot0)
+			slot0_1.requestDisapperAnim = slot7.GetPrefab(slot8, "ui/" .. slot6, slot6, true, function (slot0)
 				local slot1
 				setParent(slot0.transform, slot0_1.tf, false)
 				slot0_1:ResetCanvasOrder()
@@ -51,15 +59,18 @@ slot0.Update = function(slot0_1)
 
 				if not IsNil(slot1) then
 					slot1:SetEndEvent(function ()
-						slot0_1:GetLoader():ClearRequest("DisapperAnim")
+						if slot0_1.requestDisapperAnim then
+							slot0_1:GetLoader():CancelRequest(slot0_1.requestDisapperAnim)
+
+							slot0_1.requestDisapperAnim = nil
+						end
 
 						slot0_1.playingAnim = false
 
 						slot0_1:Update()
 					end)
 				end
-			end, "DisapperAnim")
-
+			end)
 			slot0_1.disappearAnim = true
 			slot0_1.playingAnim = true
 		end

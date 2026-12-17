@@ -38,7 +38,7 @@ slot0_0.Init = function(slot0)
 	slot3 = slot0.goodsVO:getConfig("goods_rarity")
 	slot3 = slot3 or ItemRarity.Gray
 
-	setImageSprite(slot0.itemIconBgTF, GetSpriteFromAtlas("weaponframes", "bg" .. ItemRarity.Rarity2Print(slot3)))
+	setImageSprite(slot0.itemIconBgTF, LoadSprite("weaponframes", "bg" .. ItemRarity.Rarity2Print(slot3)))
 	setImageColor(slot0.itemIconFrameTF, Color.NewHex(ItemRarity.Rarity2FrameHexColor(slot3)))
 	setActive(slot0.groupLocked, not slot0.goodsVO:Selectable() and slot0.itemTF:Find("group_locked").gameObject.activeSelf)
 end

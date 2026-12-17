@@ -90,7 +90,7 @@ slot0_0.UpdateShip = function(slot0, slot1, slot2)
 		slot6 = UIItemList.New(slot3:Find("stars"), slot3:Find("stars/star_tpl"))
 		slot7 = slot3:Find("lv"):GetComponent(typeof(Text))
 		slot3:Find("name"):GetComponent(typeof(Text)).text = shortenString(slot2:getName(), 6)
-		slot5.sprite = GetSpriteFromAtlas("shiptype", shipType2print(pg.ship_data_statistics[slot2.configId].type))
+		slot5.sprite = LoadSprite("shiptype", shipType2print(pg.ship_data_statistics[slot2.configId].type))
 		slot9 = slot2:getMaxStar()
 		slot10_1 = slot2:getStar()
 

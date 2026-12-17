@@ -448,11 +448,11 @@ slot0_0.LoadCommanderBaseAnimator = function(slot0_1)
 
 	slot3 = IslandAssetLoadDispatcher.Instance
 
-	slot3:Enqueue(slot2, "", typeof(RuntimeAnimatorController), UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+	slot3:Enqueue(slot2, "", typeof(RuntimeAnimatorController), function (slot0)
 		slot0_0.CommanderBaseRuntimeController = slot0
 
 		existCall(slot0_1, slot0)
-	end), true, true)
+	end)
 end
 
 slot0_0.BuildCommanderCustomParts = function(slot0_1, slot1_1, slot2, slot3_1)
@@ -561,7 +561,7 @@ slot0_0.LoadDressObjectItem = function(slot0_1, slot1_1, slot2_1, slot3_1)
 	slot4_1 = pg.island_dress_template[slot2_1]
 	slot6_1 = slot0_1.shipId
 
-	table.insert(slot0_1.loadingIdList or {}, IslandAssetLoadDispatcher.Instance:Enqueue(slot4_1.model, "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+	table.insert(slot0_1.loadingIdList or {}, IslandAssetLoadDispatcher.Instance:Enqueue(slot4_1.model, "", typeof(GameObject), function (slot0)
 		local slot1, slot3, slot2_2
 		if IsNil(slot0_1.roleTF) then
 			return
@@ -674,7 +674,6 @@ slot0_0.LoadDressObjectItem = function(slot0_1, slot1_1, slot2_1, slot3_1)
 				slot2_2.transform.rotation = slot1
 				slot2 = GetOrAddComponent(slot2_2, typeof(DressFlow))
 				slot3 = pg.island_set.island_dress_follow_param.key_value_varchar
-				slot2.target = slot0_1.roleTF
 				slot2.delayTime = slot3[1]
 				slot2.lerpSpeed = slot3[2]
 				slot2.recordInterval = slot3[3]
@@ -692,7 +691,7 @@ slot0_0.LoadDressObjectItem = function(slot0_1, slot1_1, slot2_1, slot3_1)
 		slot0_1.pageDressTFDic[slot2_1] = slot2_2
 
 		existCall(slot3_1, slot2_2)
-	end), true, true))
+	end))
 end
 
 slot0_0.ChangeDressObject = function(slot0, slot1, slot2, slot3)
@@ -953,7 +952,7 @@ slot0_0.ApplyAnimatorOverride = function(slot0_1, slot1, slot2_1)
 
 	slot8 = IslandAssetLoadDispatcher.Instance
 
-	slot8:Enqueue(slot7, "", typeof(UnityEngine.RuntimeAnimatorController), UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+	slot8:Enqueue(slot7, "", typeof(UnityEngine.RuntimeAnimatorController), function (slot0)
 		local slot1
 		if IsNil(slot0_1.roleTF) then
 			existCall(slot2_1)
@@ -980,7 +979,7 @@ slot0_0.ApplyAnimatorOverride = function(slot0_1, slot1, slot2_1)
 		end
 
 		existCall(slot2_1)
-	end), true, true)
+	end)
 end
 
 slot0_0.Destroy = function(slot0)

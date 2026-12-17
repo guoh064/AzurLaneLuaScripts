@@ -3,6 +3,9 @@ slot0 = class("AttireFramePanel", import("...base.BaseSubView"))
 slot0.Card = function(slot0_1)
 	local slot1, slot3_1
 	slot1 = {
+		GetLoader = function (slot0)
+			return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+		end,
 		isEmpty = function (slot0)
 			return not slot0.attireFrame or slot0.attireFrame.id == -1
 		end
@@ -41,50 +44,26 @@ slot0.Card = function(slot0_1)
 	end
 
 	slot1.LoadPrefab = function(slot0_2, slot1_2, slot2_2)
-		local slot6, slot3_2, slot5_2
-		slot3_2 = slot1_2:getType()
+		local slot3, slot6, slot9, slot5_2
+		slot3 = slot1_2:getType()
 		slot5_2 = slot1_2:getPrefabName()
-		slot6 = PoolMgr.GetInstance()
+		slot6 = slot0_2:GetLoader()
+		slot9 = slot0_2:GetLoader()
 
-		slot6:GetPrefab(slot1_2:getIcon(), slot5_2, true, function (slot0)
-			local slot1, slot2
-			if not slot0_2.icon then
-				slot1 = nil
+		slot6:RegisterInst(slot0_2.icon, slot9:GetPrefab(slot1_2:getIcon(), slot5_2, true, function (slot0)
+			local slot2
+			slot0.name = slot5_2
 
-				if slot3_2 == AttireConst.TYPE_ICON_FRAME then
-					slot1 = IconFrame.GetIcon(slot5_2)
-				elseif slot3_2 == AttireConst.TYPE_CHAT_FRAME then
-					slot1 = ChatFrame.GetIcon(slot5_2)
-				end
+			setParent(slot0, slot0_2.icon, false)
 
-				PoolMgr.GetInstance():ReturnPrefab(slot1, slot5_2, slot0)
-			else
-				slot0.name = slot5_2
+			slot2 = slot1_2:getState() == AttireFrame.STATE_LOCK
 
-				setParent(slot0, slot0_2.icon, false)
-
-				slot2 = slot1_2:getState() == AttireFrame.STATE_LOCK
-
-				slot2_2(slot0)
-			end
-		end)
+			slot2_2(slot0)
+		end))
 	end
 
-	slot1.ReturnIconFrame = function(slot0, slot1_2)
-		eachChild(slot0.icon, function (slot0)
-			local slot1, slot2
-			slot1 = slot0.gameObject.name
-			slot2 = nil
-
-			if slot1_2 == AttireConst.TYPE_ICON_FRAME then
-				slot2 = IconFrame.GetIcon(slot1)
-			elseif slot1_2 == AttireConst.TYPE_CHAT_FRAME then
-				slot2 = ChatFrame.GetIcon(slot1)
-			end
-
-			assert(slot2)
-			PoolMgr.GetInstance():ReturnPrefab(slot2, slot1, slot0.gameObject)
-		end)
+	slot1.ReturnIconFrame = function(slot0, slot1)
+		slot0:GetLoader():RemoveInst(slot0.icon)
 	end
 
 	slot1.UpdateSelected = function(slot0, slot1)

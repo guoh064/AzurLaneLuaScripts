@@ -30,7 +30,7 @@ slot0_0.init = function(slot0_1)
 end
 
 slot0_0.didEnter = function(slot0_1)
-	local slot1, slot2, slot3, slot4, slot5, slot7, slot8, slot11
+	local slot1, slot2, slot3, slot4, slot5, slot6, slot7, slot8, slot11
 	slot0_1:OverlayPanel(slot0_1.uiAdaptTf, {
 		pbList = {
 			slot0_1.uiInfoTf
@@ -55,12 +55,17 @@ slot0_0.didEnter = function(slot0_1)
 		configId = slot4.icon,
 		skin_id = slot4.skinId
 	})
-	slot8 = slot5:getPainting()
+	slot6 = slot0_1._loader
 
-	setPaintingPrefabAsync(slot0_1.uiPaintingTf, slot8, "chuanwu", nil, {
-		skinID = slot5:getSkinId(),
-		rotateZ = slot0_1.paintingDefaultAngle.z
-	})
+	slot6:GetPaintingPrefab({
+		slot0_1.uiPaintingTf,
+		slot5:getPainting(),
+		"chuanwu",
+		[6] = {
+			skinID = slot5:getSkinId(),
+			rotateZ = slot0_1.paintingDefaultAngle.z
+		}
+	}, true, nil)
 
 	slot0_1.shipVO = slot5
 
@@ -92,7 +97,7 @@ slot0_0.didEnter = function(slot0_1)
 		id = slot8:getConfig("config_client").itemID
 	})
 
-	LoadSpriteAsync(slot11:getIcon(), function (slot0)
+	LoadSpriteAsync(slot11:getIcon(), "", function (slot0)
 		if not IsNil(slot0_1.uiCurrencyIcon) then
 			slot0_1.uiCurrencyIcon.sprite = slot0
 		end
@@ -149,7 +154,7 @@ slot0_0.willExit = function(slot0)
 		slot0:disconnect(slot5)
 	end
 
-	retPaintingPrefab(slot0.uiPaintingTf, slot0.shipVO:getPainting())
+	slot0._loader:RemoveInst(slot0.uiPaintingTf)
 	slot0.storeView:willExit()
 
 	slot0.storeView = nil

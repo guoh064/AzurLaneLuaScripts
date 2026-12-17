@@ -18,7 +18,7 @@ slot0.SetAsLastSibling = function(slot0)
 end
 
 slot0.Init = function(slot0_1)
-	LoadImageSpriteAtlasAsync("island/islandbtnicon", slot0_1.config.icon, slot0_1.iconTF, true)
+	LoadImageSpriteAsync("island/islandbtnicon", slot0_1.config.icon, slot0_1.iconTF, true)
 
 	slot0_1._tf.name = slot0_1.config.btn_name
 

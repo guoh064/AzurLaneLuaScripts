@@ -49,7 +49,7 @@ slot0_0.Show = function(slot0_1, slot1_1)
 	slot0_1.name.text = slot1_1:GetName()
 	slot0_1.shipname.text = slot1_1:GetShipName()
 
-	LoadSpriteAtlasAsync("CryptolaliaShip/" .. slot1_1:GetShipGroupId(), "cd", function (slot0)
+	LoadSpriteAsync("CryptolaliaShip/" .. slot1_1:GetShipGroupId(), "cd", function (slot0)
 		if slot0_1.exited then
 			return
 		end

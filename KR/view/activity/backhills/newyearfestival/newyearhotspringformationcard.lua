@@ -3,6 +3,10 @@ slot1 = 0
 slot2 = 1
 slot3 = 2
 
+slot0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
 slot0.Ctor = function(slot0, slot1)
 	slot0.go = slot1
 	slot0.tr = slot1.transform
@@ -23,8 +27,6 @@ slot0.Ctor = function(slot0, slot1)
 
 	setActive(slot0.propsTr1, false)
 	setActive(slot0.shipState, false)
-
-	slot0.loader = AutoLoader.New()
 end
 
 slot0.update = function(slot0, slot1)
@@ -55,12 +57,17 @@ slot0.flush = function(slot0)
 	setScrollText(slot0.nameTxt, slot1:getName())
 	slot0:updateProps({})
 
-	slot6 = slot1:getPainting()
+	slot4 = slot0:GetLoader()
 
-	setPaintingPrefabAsync(slot0.paintingTr, slot6, "biandui", nil, {
-		skinID = slot1:getSkinId(),
-		rotateZ = slot0.paintingDefaultAngle.z
-	})
+	slot4:GetPaintingPrefab({
+		slot0.paintingTr,
+		slot1:getPainting(),
+		"biandui",
+		[6] = {
+			skinID = slot1:getSkinId(),
+			rotateZ = slot0.paintingDefaultAngle.z
+		}
+	}, true, nil)
 
 	slot4 = slot0.shipVO:rarity2bgPrint()
 
@@ -70,7 +77,7 @@ slot0.flush = function(slot0)
 
 	setRectShipCardFrame(slot0.frame, slot4, slot5)
 	setFrameEffect(slot0.otherBg, slot6)
-	setImageSprite(slot0.shipType, GetSpriteFromAtlas("shiptype", shipType2print(slot0.shipVO:getShipType())))
+	setImageSprite(slot0.shipType, LoadSprite("shiptype", shipType2print(slot0.shipVO:getShipType())))
 end
 
 slot0.updateProps = function(slot0, slot1)
@@ -106,14 +113,7 @@ slot0.updateProps1 = function(slot0, slot1)
 end
 
 slot0.clear = function(slot0)
-	local slot1
-	slot1 = slot0.shipVO
-
-	if slot1 then
-		retPaintingPrefab(slot0.paintingTr, slot1:getPainting())
-	end
-
-	slot0.loader:Clear()
+	slot0:GetLoader():RemoveInst(slot0.paintingTr)
 end
 
 return slot0

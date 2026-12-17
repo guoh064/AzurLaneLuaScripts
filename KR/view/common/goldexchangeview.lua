@@ -12,13 +12,16 @@ slot0_0.gemNum = {
 	[2.0] = 450
 }
 
+slot0_0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
 slot0_0.Ctor = function(slot0_1)
 	local slot1
 	pg.DelegateInfo.New(slot0_1)
 
-	slot1 = PoolMgr.GetInstance()
-
-	slot1:GetUI("GoldExchangeWindow", false, function (slot0)
+	slot1 = slot0_1:GetLoader()
+	slot0_1.requestUI = slot1:GetPrefab("ui/GoldExchangeWindow", "", false, function (slot0)
 		slot0.transform:SetParent(pg.UIMgr.GetInstance().UIMain.transform, false)
 
 		slot0_1._go = slot0
@@ -39,7 +42,12 @@ end
 slot0_0.exit = function(slot0)
 	pg.DelegateInfo.Dispose(slot0)
 	slot0:overLayMyself(false)
-	PoolMgr.GetInstance():ReturnUI("GoldExchangeWindow", slot0._go)
+
+	if slot0.requestUI then
+		slot0:GetLoader():CancelRequest(slot0.requestUI)
+
+		slot0.requestUI = nil
+	end
 
 	pg.goldExchangeMgr = nil
 end

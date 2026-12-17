@@ -112,7 +112,7 @@ slot0_0.LoadNavigationMesh = function(slot0_1, slot1_1, slot2_1)
 	end
 
 	slot3 = IslandAssetLoadDispatcher.Instance
-	slot0_1.navMeshLoadingId = slot3:Enqueue("island/Navmesh/" .. slot1_1, "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+	slot0_1.navMeshLoadingId = slot3:Enqueue("island/Navmesh/" .. slot1_1, "", typeof(GameObject), function (slot0)
 		local slot2
 		assert(slot0, "导航网格不能为空>>>>>" .. slot1_1)
 
@@ -120,7 +120,7 @@ slot0_0.LoadNavigationMesh = function(slot0_1, slot1_1, slot2_1)
 		slot0_1.navMeshInstId = slot2:EnqueueInstantiate(slot0, function (slot0)
 			slot2_1()
 		end)
-	end), true, true)
+	end)
 end
 
 slot0_0.UnLoad = function(slot0, slot1)

@@ -13,9 +13,9 @@ end
 slot0_0.LoadUI = function(slot0_1, slot1_1)
 	local slot2
 	slot2 = IslandAssetLoadDispatcher.Instance
-	slot0_1.loadingId = slot2:Enqueue("UI/" .. slot0_1:GetUIName(), "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+	slot0_1.loadingId = slot2:Enqueue("UI/" .. slot0_1:GetUIName(), "", typeof(GameObject), function (slot0)
 		slot0_1.insId = FrameAsyncInstantiateManager.Instance:EnqueueInstantiateUI(slot0, slot0_1:GetUIParent(), Vector3.zero, slot1_1)
-	end), true, true)
+	end)
 end
 
 slot0_0.DoInit = function(slot0, slot1, slot2)

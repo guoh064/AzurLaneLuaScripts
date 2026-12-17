@@ -17,7 +17,7 @@ slot0.updateView = function(slot0_1)
 	setText(slot0_1.scoreText, slot0_1.contextData.score .. "   + " .. setColorStr(slot1, "#3068E6FF"))
 	slot0_1.orderList:make(function (slot0, slot1, slot2)
 		if slot0 == UIItemList.EventUpdate then
-			setImageSprite(slot2:Find("SnackImg"), GetSpriteFromAtlas("ui/minigameui/newyearsnackui_atlas", "snack_" .. slot0_1.contextData.orderIDList[slot1 + 1]))
+			setImageSprite(slot2:Find("SnackImg"), LoadSprite("ui/minigameui/newyearsnackui_atlas", "snack_" .. slot0_1.contextData.orderIDList[slot1 + 1]))
 		end
 	end)
 	slot0_1.orderList:align(#slot0_1.contextData.orderIDList)
@@ -26,7 +26,7 @@ slot0.updateView = function(slot0_1)
 		if slot0 == UIItemList.EventUpdate then
 			slot3 = slot0_1.contextData.selectedIDList[slot1 + 1]
 
-			setImageSprite(slot2:Find("SnackImg"), GetSpriteFromAtlas("ui/minigameui/newyearsnackui_atlas", "snack_" .. slot3))
+			setImageSprite(slot2:Find("SnackImg"), LoadSprite("ui/minigameui/newyearsnackui_atlas", "snack_" .. slot3))
 
 			slot5 = slot0_1.contextData.orderIDList[slot1 + 1]
 			slot6 = slot2:Find("ErrorImg")

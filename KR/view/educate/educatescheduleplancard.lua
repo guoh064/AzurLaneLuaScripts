@@ -81,7 +81,7 @@ slot0.updateLimitItem = function(slot0, slot1, slot2)
 	slot3 = slot0.limitCfg[slot1 + 1]
 	slot4 = slot3[2]
 
-	LoadImageSpriteAtlasAsync("ui/educatecommonui_atlas", "attr_" .. slot4, findTF(slot2, "icon_bg/icon"), true)
+	LoadImageSpriteAsync("ui/educatecommonui_atlas", "attr_" .. slot4, findTF(slot2, "icon_bg/icon"), true)
 	setText(findTF(slot2, "value"), slot3[3])
 	setText(findTF(slot2, "name"), pg.child_attr[slot4].name)
 
@@ -94,7 +94,7 @@ end
 slot0.updateCostItem = function(slot0, slot1, slot2)
 	slot3 = slot0.costCfg[slot1 + 1]
 
-	LoadImageSpriteAtlasAsync("ui/educatecommonui_atlas", "res_" .. slot3.id, findTF(slot2, "icon"), true)
+	LoadImageSpriteAsync("ui/educatecommonui_atlas", "res_" .. slot3.id, findTF(slot2, "icon"), true)
 	setText(findTF(slot2, "value"), "-" .. slot3.num)
 	setText(findTF(slot2, "name"), pg.child_resource[slot3.id].name)
 end
@@ -113,7 +113,7 @@ slot0.update = function(slot0_1, slot1_1, slot2)
 	local slot3, slot5, slot6, slot7, slot10, slot4_1
 	setActive(slot0_1.selectedTF, slot1_1.id == slot2)
 	GetImageSpriteFromAtlasAsync("ui/educatescheduleui_atlas", slot1_1:GetIconBgName(), slot0_1.iconBgTF, true)
-	LoadImageSpriteAsync("educateprops/" .. slot1_1:getConfig("icon"), slot0_1.iconTF, true)
+	LoadImageSpriteAsync("educateprops/" .. slot1_1:getConfig("icon"), "", slot0_1.iconTF, true)
 
 	slot3 = slot1_1:getConfig("pre_next")
 

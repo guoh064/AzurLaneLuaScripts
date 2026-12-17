@@ -1,4 +1,4 @@
-local slot0_0, slot1_0, slot2_0, slot3_0, slot4_0, slot5_0, slot6_0, slot7_0, slot8_0, slot9_0, slot10_0, slot11_0, slot12_0, slot13_0, slot14_0, slot15_0, slot16_0
+local slot0_0, slot1_0, slot2_0, slot3_0, slot4_0, slot5_0, slot6_0, slot7_0, slot8_0, slot9_0, slot10_0, slot11_0, slot12_0, slot13_0, slot14_0, slot15_0
 slot0_0 = class("AtelierCompositeScene", import("view.base.BaseUI"))
 
 slot0_0.getUIName = function(slot0)
@@ -7,14 +7,7 @@ end
 
 slot1_0 = import("model.vo.AtelierFormula")
 slot2_0 = import("model.vo.AtelierFormulaCircle")
-slot3_0 = import("Mgr.Pool.PoolPlural")
 slot0_0.FilterAll = bit.bor(1, 2, 4)
-
-slot0_0.Ctor = function(slot0, ...)
-	slot0_0.super.Ctor(slot0, ...)
-
-	slot0.loader = AutoLoader.New()
-end
 
 slot0_0.init = function(slot0_1)
 	local slot2
@@ -83,15 +76,15 @@ slot0_0.SetActivity = function(slot0, slot1)
 	slot0.activity = slot1
 end
 
-slot4_0 = "ui/AtelierCompositeUI_atlas"
-slot5_0 = "ui/AtelierCommonUI_atlas"
+slot3_0 = "ui/AtelierCompositeUI_atlas"
+slot4_0 = "ui/AtelierCommonUI_atlas"
 
 slot0_0.preload = function(slot0_1, slot1)
 	table.ParallelIpairsAsync({
-		slot4_0,
-		slot5_0
+		slot3_0,
+		slot4_0
 	}, function (slot0, slot1, slot2)
-		slot0_1.loader:LoadBundle(slot1, slot2)
+		slot0_1._loader:StoreBundle(slot1, slot2)
 	end, slot1)
 end
 
@@ -100,8 +93,8 @@ slot0_0.getResource = function(slot0)
 	slot1 = slot0_0.super.getResource(slot0)
 
 	for slot6, slot7 in ipairs({
+		slot3_0,
 		slot4_0,
-		slot5_0,
 		"ui/laisha_ui_huo_o",
 		"ui/laisha_ui_huo_6",
 		"ui/laisha_ui_bing_o",
@@ -393,7 +386,7 @@ slot0_0.UpdateFormulaList = function(slot0)
 	slot0.formulaRect:SetTotalCount(#slot0.filterFormulas)
 end
 
-slot6_0 = {
+slot5_0 = {
 	[slot1_0.TYPE.EQUIP] = "ryza_word_equip",
 	[slot1_0.TYPE.ITEM] = "word_item",
 	[slot1_0.TYPE.TOOL] = "word_tool",
@@ -416,7 +409,7 @@ slot0_0.UpdateFormulaItem = function(slot0_1, slot1, slot2)
 
 	setActive(slot3:Find("Lock"), slot7_1)
 	setActive(slot3:Find("BG"), not slot7_1)
-	setText(slot3:Find("BG/Type"), i18n(slot6_0[slot4_1:GetType()]))
+	setText(slot3:Find("BG/Type"), i18n(slot5_0[slot4_1:GetType()]))
 	setScrollText(slot3:Find("BG/Name/Text"), slot4_1:GetName())
 
 	slot8 = nil
@@ -475,7 +468,7 @@ slot0_0.UpdateRyzaDrop = function(slot0_1, slot1, slot2_1, slot3)
 		slot5 = slot5 .. "_small"
 	end
 
-	slot0_1.loader:GetSpriteQuiet(slot5_0, slot5, slot1)
+	slot0_1._loader:GetImageSprite(slot4_0, slot5, slot1)
 
 	if slot2_1.type == DROP_TYPE_EQUIP or slot2_1.type == DROP_TYPE_SPWEAPON then
 		onButton(slot0_1, slot1, function ()
@@ -486,7 +479,7 @@ slot0_0.UpdateRyzaDrop = function(slot0_1, slot1, slot2_1, slot3)
 	end
 end
 
-slot7_0 = {
+slot6_0 = {
 	[slot2_0.TYPE.BASE] = "circle",
 	[slot2_0.TYPE.NORMAL] = "hexagon",
 	[slot2_0.TYPE.SAIREN] = "doubleHexagon",
@@ -507,10 +500,10 @@ slot0_0.ShowFormulaDetail = function(slot0_1, slot1)
 		slot4 = slot0_1.layerFormulaDetail
 		slot4 = slot0_1.layerFormulaDetail
 		slot0_1.nodePools = {
-			circle = slot3_0.New(slot4:Find("CircleNode").gameObject, 100),
-			hexagon = slot3_0.New(slot4:Find("HexagonNode").gameObject, 100),
-			anyHexagon = slot3_0.New(slot4:Find("AnyHexagonNode").gameObject, 100),
-			doubleHexagon = slot3_0.New(slot4:Find("DoubleHexagonNode").gameObject, 100)
+			circle = PoolUtil.New(slot4:Find("CircleNode").gameObject, 100),
+			hexagon = PoolUtil.New(slot4:Find("HexagonNode").gameObject, 100),
+			anyHexagon = PoolUtil.New(slot4:Find("AnyHexagonNode").gameObject, 100),
+			doubleHexagon = PoolUtil.New(slot4:Find("DoubleHexagonNode").gameObject, 100)
 		}
 
 		table.Foreach(slot0_1.nodePools, function (slot0, slot1)
@@ -522,17 +515,9 @@ slot0_0.ShowFormulaDetail = function(slot0_1, slot1)
 	slot0_1.nodeList = slot0_1.nodeList or {}
 
 	_.each(slot0_1.nodeList, function (slot0)
-		local slot2_2
-		slot2_2 = tf(slot0.GO)
+		SetCompomentEnabled(tf(slot0.GO):Find("Item"), typeof(Image), false)
 
-		SetCompomentEnabled(slot2_2:Find("Item"), typeof(Image), false)
-		slot0_1.loader:ClearRequest(slot2_2:Find("Ring"))
-		table.Foreach(slot0.links, function (slot0)
-			slot0_1.loader:ClearRequest(slot2_2:Find("Links/" .. slot0))
-		end)
-		slot0_1.loader:ClearRequest(slot2_2)
-
-		if not slot0_1.nodePools[slot7_0[slot0.Data:GetType()]]:Enqueue(go(slot0.GO)) then
+		if not slot0_1.nodePools[slot6_0[slot0.Data:GetType()]]:Enqueue(go(slot0.GO)) then
 			setParent(go(slot0.GO), slot0_1.pluralRoot)
 			setActive(go(slot0.GO), false)
 		end
@@ -555,7 +540,7 @@ slot0_0.HideFormulaDetail = function(slot0)
 	return true
 end
 
-slot8_0 = {
+slot7_0 = {
 	{
 		0,
 		1
@@ -581,7 +566,7 @@ slot8_0 = {
 		0
 	}
 }
-slot9_0 = {
+slot8_0 = {
 	[slot1_0.TYPE.EQUIP] = "text_equip",
 	[slot1_0.TYPE.ITEM] = "text_item",
 	[slot1_0.TYPE.TOOL] = "text_other",
@@ -592,9 +577,9 @@ slot0_0.InitFormula = function(slot0_1, slot1_1)
 	local slot2, slot3, slot4, slot6, slot7, slot5_1, slot8_1, slot11_1, slot9_1, slot10_1
 	slot0_1.contextData.formulaId = slot1_1:GetConfigID()
 	slot2 = slot0_1.layerFormulaOverlay:Find("Description")
-	slot3 = slot0_1.loader
+	slot3 = slot0_1._loader
 
-	slot3:GetSpriteQuiet(slot4_0, slot9_0[slot1_1:GetType()], slot2:Find("Type"))
+	slot3:GetImageSprite(slot3_0, slot8_0[slot1_1:GetType()], slot2:Find("Type"))
 	slot0_1:UpdateRyzaDrop(slot2:Find("Icon"), {
 		type = slot1_1:GetProduction()[1],
 		id = slot1_1:GetProduction()[2]
@@ -619,7 +604,7 @@ slot0_0.InitFormula = function(slot0_1, slot1_1)
 		slot1 = slot2_0.New({
 			configId = slot0
 		})
-		slot2 = slot0_1.nodePools[slot7_0[slot1:GetType()]]:Dequeue()
+		slot2 = slot0_1.nodePools[slot6_0[slot1:GetType()]]:Dequeue()
 		slot2.name = slot0
 
 		setActive(slot2, true)
@@ -649,7 +634,7 @@ slot0_0.InitFormula = function(slot0_1, slot1_1)
 			local slot1, slot3, slot5, slot6, slot2_3
 			slot1 = slot0[1]
 			slot2_3 = slot0[2]
-			slot3 = slot8_0[slot1]
+			slot3 = slot7_0[slot1]
 			slot5 = _.detect(slot0_1.nodeList, function (slot0)
 				return slot0.Data:GetConfigID() == slot2_3
 			end)
@@ -902,23 +887,23 @@ slot0_0.UpdateFormulaDetail = function(slot0_1)
 	setActive(slot0_1.layerFormulaDetail:Find("Composite/Disabled"), slot2_1 < slot1_1)
 end
 
-slot10_0 = {
+slot9_0 = {
 	[slot2_0.ELEMENT_TYPE.PYRO] = "laisha_ui_huo",
 	[slot2_0.ELEMENT_TYPE.CRYO] = "laisha_ui_bing",
 	[slot2_0.ELEMENT_TYPE.ELECTRO] = "laisha_ui_lei",
 	[slot2_0.ELEMENT_TYPE.ANEMO] = "laisha_ui_feng",
 	[slot2_0.ELEMENT_TYPE.SAIREN] = "laisha_ui_sairen"
 }
-slot11_0 = "laisha_ui_wupinshanguang"
-slot12_0 = "laisha_ui_jiesuo"
-slot13_0 = {
+slot10_0 = "laisha_ui_wupinshanguang"
+slot11_0 = "laisha_ui_jiesuo"
+slot12_0 = {
 	"laisha_ui_lianjie01",
 	"laisha_ui_lianjie02",
 	"laisha_ui_lianjie_qiehuan"
 }
 
 slot0_0.UpdateNodeView = function(slot0_1, slot1_1)
-	local slot4, slot6, slot9, slot2_1, slot3_1, slot5_1, slot7_1, slot8_1
+	local slot4, slot6, slot9, slot12, slot2_1, slot3_1, slot5_1, slot7_1, slot8_1
 	slot2_1 = tf(slot1_1.GO)
 
 	for slot6 = 1, 6 do
@@ -938,14 +923,14 @@ slot0_0.UpdateNodeView = function(slot0_1, slot1_1)
 
 	if slot5_1 then
 		if slot3_1:GetType() ~= slot2_0.TYPE.ANY then
-			slot0_1.loader:GetSpriteQuiet(slot5_0, "element_" .. slot4, slot2_1:Find("Lock/Require/Icon"))
+			slot0_1._loader:GetImageSprite(slot4_0, "element_" .. slot4, slot2_1:Find("Lock/Require/Icon"))
 		end
 
 		setText(slot2_1:Find("Lock/Require/Text"), "X" .. slot3_1:GetLevel())
 	end
 
 	for slot9 = 3, slot3_1:GetLevel() + 1, -1 do
-		slot0_1.loader:GetSpriteQuiet(slot4_0, "slot_BLOCKED", slot2_1:Find("Slots"):GetChild(slot9 - 1):Find("Image"))
+		slot0_1._loader:GetImageSprite(slot3_0, "slot_BLOCKED", slot2_1:Find("Slots"):GetChild(slot9 - 1):Find("Image"))
 	end
 
 	slot6 = slot1_1.Instance
@@ -955,7 +940,7 @@ slot0_0.UpdateNodeView = function(slot0_1, slot1_1)
 			setActive(slot2_1:Find("All"), true)
 		else
 			setActive(slot2_1:Find("Icon"), true)
-			slot0_1.loader:GetSpriteQuiet(slot4_0, "icon_" .. slot4, slot2_1:Find("Icon"), true)
+			slot0_1._loader:GetImageSprite(slot3_0, "icon_" .. slot4, slot2_1:Find("Icon"), true)
 		end
 
 		setActive(slot2_1:Find("Item"), false)
@@ -972,7 +957,7 @@ slot0_0.UpdateNodeView = function(slot0_1, slot1_1)
 		end
 
 		for slot10 = 1, slot3_1:GetLevel() do
-			slot0_1.loader:GetSpriteQuiet(slot4_0, "slot_NULL", slot2_1:Find("Slots"):GetChild(slot10 - 1):Find("Image"))
+			slot0_1._loader:GetImageSprite(slot3_0, "slot_NULL", slot2_1:Find("Slots"):GetChild(slot10 - 1):Find("Image"))
 		end
 	else
 		slot8_1 = slot2_0.ELEMENT_NAME[slot3_1:GetRingElement(slot6)]
@@ -990,12 +975,12 @@ slot0_0.UpdateNodeView = function(slot0_1, slot1_1)
 
 		setLocalScale(slot2_1:Find("Item"), Vector3.New(unpack(slot9, 1, 3)))
 		setAnchoredPosition(slot2_1:Find("Item"), Vector2.New(unpack(slot9, 4, 5)))
-		slot0_1.loader:GetSpriteQuiet(slot6:GetIconPath(), "", slot2_1:Find("Item"), true)
+		slot0_1._loader:GetImageSprite(slot6:GetIconPath(), "", slot2_1:Find("Item"), true)
 		setActive(slot2_1:Find("Name"), true)
 		setScrollText(slot2_1:Find("Name/Rect/Text"), slot6:GetName())
 
 		for slot13 = 1, slot3_1:GetLevel() do
-			slot0_1.loader:GetSpriteQuiet(slot4_0, "slot_" .. slot8_1, slot2_1:Find("Slots"):GetChild(slot13 - 1):Find("Image"))
+			slot0_1._loader:GetImageSprite(slot3_0, "slot_" .. slot8_1, slot2_1:Find("Slots"):GetChild(slot13 - 1):Find("Image"))
 		end
 	end
 
@@ -1010,32 +995,37 @@ slot0_0.UpdateNodeView = function(slot0_1, slot1_1)
 			slot8_1 = nil
 		end
 
-		if slot10_0[slot8_1] then
-			slot0_1.loader:GetPrefab("ui/" .. slot10_0[slot8_1] .. (slot1_1.Data:GetType() == slot2_0.TYPE.BASE and "_o" or "_6"), "", function (slot0)
+		slot0_1._loader:RemoveInst(slot7_1)
+
+		if slot9_0[slot8_1] then
+			slot0_1._loader:RegisterInst(slot7_1, slot0_1._loader:GetPrefab("ui/" .. slot9_0[slot8_1] .. (slot1_1.Data:GetType() == slot2_0.TYPE.BASE and "_o" or "_6"), "", true, function (slot0)
 				setParent(slot0, slot7_1)
 				setAnchoredPosition(slot0, Vector2.zero)
-			end, slot7_1)
-		else
-			slot0_1.loader:ClearRequest(slot7_1)
+			end))
 		end
 
 		table.Foreach(slot1_1.links, function (slot0, slot1)
-			local slot3, slot4, slot2_2
+			local slot3, slot4, slot7, slot2_2
 			slot2_2 = slot2_1:Find("Links/" .. slot0)
-			slot3 = slot13_0[3]
+			slot3 = slot12_0[3]
 
 			if slot1.Lock and slot5_1 then
-				slot3 = slot13_0[1]
+				slot3 = slot12_0[1]
 			elseif not slot1.Lock and not slot5_1 then
-				slot3 = slot13_0[2]
+				slot3 = slot12_0[2]
 			end
 
-			slot4 = slot0_1.loader
+			slot4 = slot0_1._loader
 
-			slot4:GetPrefab("ui/" .. slot3, "", function (slot0)
+			slot4:RemoveInst(slot7_1)
+
+			slot4 = slot0_1._loader
+			slot7 = slot0_1._loader
+
+			slot4:RegisterInst(slot7_1, slot7:GetPrefab("ui/" .. slot3, "", true, function (slot0)
 				setParent(slot0, slot2_2:Find("Link"))
 				setAnchoredPosition(slot0, Vector2.New(0, -15))
-			end, slot2_2)
+			end))
 		end)
 
 		slot1_1.Change = nil
@@ -1044,15 +1034,16 @@ slot0_0.UpdateNodeView = function(slot0_1, slot1_1)
 	if slot1_1.ChangeInstance then
 		slot8_1 = slot2_1:Find("Item")
 
-		if slot6 then
-			slot9 = slot0_1.loader
+		slot0_1._loader:RemoveInst(slot2_1)
 
-			slot9:GetPrefab("ui/" .. slot11_0, "", function (slot0)
+		if slot6 then
+			slot9 = slot0_1._loader
+			slot12 = slot0_1._loader
+
+			slot9:RegisterInst(slot2_1, slot12:GetPrefab("ui/" .. slot10_0, "", true, function (slot0)
 				setParent(slot0, slot8_1)
 				setAnchoredPosition(slot0, Vector2.zero)
-			end, slot2_1)
-		else
-			slot0_1.loader:ClearRequest(slot2_1)
+			end))
 		end
 
 		slot1_1.ChangeInstance = nil
@@ -1112,7 +1103,7 @@ slot0_0.FillNodeAndPlayAnim = function(slot0_1, slot1_1, slot2, slot3_1, slot4_1
 				"ui/laisha_ui_wupinzhiru",
 				"ui/laisha_ui_baoshi"
 			}, function (slot0_3, slot1, slot2_3)
-				slot5_1[slot0_3] = slot0_1.loader:GetPrefab(slot1, "", function (slot0)
+				slot5_1[slot0_3] = slot0_1._loader:GetPrefab(slot1, "", true, function (slot0)
 					setParent(slot0, tf(slot1_1.GO))
 					setAnchoredPosition(slot0, Vector2.zero)
 
@@ -1143,8 +1134,8 @@ slot0_0.FillNodeAndPlayAnim = function(slot0_1, slot1_1, slot2, slot3_1, slot4_1
 			end, 0.5, nil)
 		end,
 		function (slot0)
-			slot0_1.loader:ClearRequest(slot5_1[1])
-			slot0_1.loader:ClearRequest(slot5_1[2])
+			slot0_1._loader:CancelRequest(slot5_1[1])
+			slot0_1._loader:CancelRequest(slot5_1[2])
 			slot0_1:LoadingOff()
 			existCall(slot3_1)
 		end
@@ -1186,9 +1177,9 @@ slot0_0.DisPlayUnlockEffect = function(slot0_1, slot1_1)
 				slot0.prevLink[2].Change = true
 			end
 
-			slot2 = slot0_1.loader
+			slot2 = slot0_1._loader
 
-			table.insert(slot2_1, slot2:GetPrefab("ui/" .. slot12_0, "", function (slot0)
+			table.insert(slot2_1, slot2:GetPrefab("ui/" .. slot11_0, "", true, function (slot0)
 				setParent(slot0, slot1_2)
 				setAnchoredPosition(slot0, Vector2.zero)
 			end))
@@ -1201,7 +1192,7 @@ slot0_0.DisPlayUnlockEffect = function(slot0_1, slot1_1)
 	end, 0.7, nil)
 	slot0_1:managedTween(LeanTween.delayedCall, function ()
 		_.each(slot2_1, function (slot0)
-			slot0_1.loader:ClearRequest(slot0)
+			slot0_1._loader:CancelRequest(slot0)
 		end)
 		slot0_1:LoadingOff()
 		existCall(slot1_1)
@@ -1354,8 +1345,8 @@ slot0_0.UpdateRyzaItem = function(slot0, slot1, slot2, slot3)
 		slot4 = slot4 .. "_small"
 	end
 
-	slot0.loader:GetSpriteQuiet(slot5_0, slot4, slot1)
-	slot0.loader:GetSpriteQuiet(slot2:GetIconPath(), "", slot1:Find("Icon"))
+	slot0._loader:GetImageSprite(slot4_0, slot4, slot1)
+	slot0._loader:GetImageSprite(slot2:GetIconPath(), "", slot1:Find("Icon"))
 
 	if not IsNil(slot1:Find("Lv")) then
 		setText(slot1:Find("Lv/Text"), slot2:GetLevel())
@@ -1364,7 +1355,7 @@ slot0_0.UpdateRyzaItem = function(slot0, slot1, slot2, slot3)
 	slot5 = slot2:GetProps()
 
 	for slot10, slot11 in ipairs(CustomIndexLayer.Clone2Full(slot1:Find("List"), #slot5)) do
-		slot0.loader:GetSpriteQuiet(slot5_0, "element_" .. slot2_0.ELEMENT_NAME[slot5[slot10]], slot11)
+		slot0._loader:GetImageSprite(slot4_0, "element_" .. slot2_0.ELEMENT_NAME[slot5[slot10]], slot11)
 	end
 
 	if not IsNil(slot1:Find("Text")) then
@@ -1376,8 +1367,8 @@ slot0_0.ShowItemDetail = function(slot0, slot1)
 	slot0:emit(AtelierMaterialDetailMediator.SHOW_DETAIL, slot1)
 end
 
-slot14_0 = 41
-slot15_0 = 5
+slot13_0 = 41
+slot14_0 = 5
 
 slot0_0.ShowCompositeConfirmWindow = function(slot0_1)
 	local slot4, slot5, slot6, slot7, slot10, slot14, slot1_1, slot2_1, slot3_1, slot9_1, slot11_1, slot12_1
@@ -1436,7 +1427,7 @@ slot0_0.ShowCompositeConfirmWindow = function(slot0_1)
 		slot14 = slot14:Find("Window/Icon")
 
 		setAnchoredPosition(slot14, {
-			y = slot14_0
+			y = slot13_0
 		})
 
 		slot13_1 = function()
@@ -1488,7 +1479,7 @@ slot0_0.ShowCompositeConfirmWindow = function(slot0_1)
 	slot14 = slot0_1.layerCompositeConfirm:Find("Window/Icon")
 
 	setAnchoredPosition(slot14, {
-		y = slot15_0
+		y = slot14_0
 	})
 	setText(slot0_1.layerCompositeConfirm:Find("Window/Text"), i18n("ryza_composite_confirm_single", slot12_1, slot1_1))
 end
@@ -1504,7 +1495,7 @@ slot0_0.HideCompositeConfirmWindow = function(slot0)
 	return true
 end
 
-slot16_0 = "laisha_lianjin"
+slot15_0 = "laisha_lianjin"
 
 slot0_0.OnCompositeResult = function(slot0_1, slot1_1)
 	local slot4, slot2_1, slot3_1
@@ -1516,9 +1507,15 @@ slot0_0.OnCompositeResult = function(slot0_1, slot1_1)
 
 	slot2_1 = 1.5
 	slot3_1 = 0.5
-	slot4 = slot0_1.loader
 
-	slot4:GetPrefab("ui/" .. slot16_0, "", function (slot0_2)
+	if slot0_1.CompositeResult then
+		slot0_1._loader:CancelRequest(slot0_1.CompositeResult)
+
+		slot0_1.CompositeResult = nil
+	end
+
+	slot4 = slot0_1._loader
+	slot0_1.CompositeResult = slot4:GetPrefab("ui/" .. slot15_0, "", true, function (slot0_2)
 		local slot1
 		slot1 = pg.UIMgr.GetInstance()
 
@@ -1584,10 +1581,15 @@ slot0_0.OnCompositeResult = function(slot0_1, slot1_1)
 			slot0:managedTween(LeanTween.delayedCall, function ()
 				slot0_1:LoadingOff()
 				pg.UIMgr.GetInstance():UnOverlayPanel(tf(slot0_2), slot0_1._tf)
-				slot0_1.loader:ClearRequest("CompositeResult")
+
+				if slot0_1.CompositeResult then
+					slot0_1._loader:CancelRequest(slot0_1.CompositeResult)
+
+					slot0_1.CompositeResult = nil
+				end
 			end, go(slot0_1.layerCompositeResult), slot3_1, nil)
 		end, go(slot0_1.layerCompositeResult), slot2_1, nil)
-	end, "CompositeResult")
+	end)
 end
 
 slot0_0.ShowCompositeResult = function(slot0, slot1)
@@ -1970,7 +1972,6 @@ slot0_0.LoadingOff = function(slot0)
 end
 
 slot0_0.willExit = function(slot0)
-	slot0.loader:Clear()
 	slot0:LoadingOff()
 	slot0:HideChat()
 	slot0:ClearSound()

@@ -43,7 +43,7 @@ slot0_0.GetPaintingName = function(slot0)
 end
 
 slot0_0.OnLoad = function(slot0_1, slot1_1)
-	local slot2_1
+	local slot3, slot2_1
 	slot2_1 = slot0_1:GetPaintingName()
 
 	slot0_1:ClearScalePart()
@@ -52,7 +52,13 @@ slot0_0.OnLoad = function(slot0_1, slot1_1)
 		return
 	end
 
-	LoadPaintingPrefabAsync(slot0_1.container, slot0_1.paintingName, slot2_1, "mainNormal", function (slot0)
+	slot3 = slot0_1:GetLoader()
+
+	slot3:GetPaintingPrefab({
+		slot0_1.container,
+		slot2_1,
+		"mainNormal"
+	}, true, function (slot0)
 		if slot0_1:IsExited() then
 			slot0_1:Unload()
 
@@ -202,7 +208,7 @@ slot0_0.SwitchToVariant = function(slot0_1, slot1_1)
 	slot2:SwitchMainPaintingVariantFlag(slot0_1.paintingName)
 	seriesAsync({
 		function (slot0)
-			PoolMgr.GetInstance():PreloadPainting(slot0_1:GetPaintingName(), slot0)
+			pg.PoolMgr.GetInstance():PreloadAsset("painting/" .. slot0_1:GetPaintingName(), "", nil, true, slot0)
 		end,
 		function (slot0)
 			slot0_1:PlayVariantEffect(slot1_1, slot0)
@@ -229,11 +235,18 @@ slot0_0.SwitchToVariant = function(slot0_1, slot1_1)
 end
 
 slot0_0.PlayVariantEffect = function(slot0_1, slot1_1, slot2_1)
-	local slot4_1, slot5_1
+	local slot6, slot4_1, slot5_1
 	slot4_1 = getProxy(SettingsProxy):GetMainPaintingVariantFlag(slot0_1.paintingName) == slot0_0.PAINTING_VARIANT_EX
 	slot5_1 = slot4_1 and "lihui_qiehuan01" or "lihui_qiehuan02"
 
-	pg.PoolMgr.GetInstance():GetPrefab("ui/" .. slot5_1, "", true, function (slot0)
+	if slot0_1.effectRequest then
+		slot0_1:GetLoader():CancelRequest(slot0_1.effectRequest)
+
+		slot0_1.effectRequest = nil
+	end
+
+	slot6 = slot0_1:GetLoader()
+	slot0_1.effectRequest = slot6:GetPrefab("ui/" .. slot5_1, "", true, function (slot0)
 		pg.ViewUtils.SetLayer(slot0.transform, Layer.UI)
 
 		slot0_1.effectGo = slot0
@@ -266,10 +279,10 @@ slot0_0.ClearEffect = function(slot0)
 		slot0.effectTimer = nil
 	end
 
-	if slot0.effectGo then
-		pg.PoolMgr.GetInstance():ReturnPrefab("ui/" .. slot0.effectGo.name, "", slot0.effectGo)
+	if slot0.effectRequest then
+		slot0:GetLoader():CancelRequest(slot0.effectRequest)
 
-		slot0.effectGo = nil
+		slot0.effectRequest = nil
 	end
 end
 
@@ -456,7 +469,7 @@ slot0_0.OnUnload = function(slot0)
 		slot1 = slot0._paintingGO.transform.parent.parent
 
 		if slot1 then
-			retPaintingPrefab(slot1, slot0.loadPaintingName)
+			slot0:GetLoader():RemoveInst(slot1)
 		else
 			Destroy(slot0._paintingGO)
 		end

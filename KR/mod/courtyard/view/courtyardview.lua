@@ -26,6 +26,9 @@ slot0.Init = function(slot0_1)
 		end,
 		function (slot0)
 			slot0_1:InitObjPool(slot0)
+		end,
+		function (slot0)
+			onNextTick(slot0)
 		end
 	}, function ()
 		slot0_1.storeyModule = slot1_1.New(slot0_1.storey, slot2_1)
@@ -38,23 +41,23 @@ slot0.IsInit = function(slot0)
 end
 
 slot0.LoadUI = function(slot0_1, slot1, slot2_1)
-	local slot3
 	slot0_1.resName = slot1
-	slot3 = ResourceMgr.Inst
 
-	slot3:getAssetAsync("UI/" .. slot0_1.resName, "", UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
-		local slot1, slot2
+	LoadAnyAsync("UI/" .. slot0_1.resName, "", nil, function (slot0)
+		local slot1
 		slot1 = nil
-		slot2 = Object.Instantiate(slot0, (slot0_1.storey:GetStyle() ~= CourtYardConst.STYLE_PREVIEW or pg.UIMgr.GetInstance().OverlayMain:Find("BackYardInterActionPreview(Clone)/frame/view")) and pg.UIMgr.GetInstance().UIMain:Find(slot0_1.name .. "(Clone)"))
-		slot0_1._go = slot2
 
-		slot2.transform:SetSiblingIndex(1)
-		setActive(slot2, true)
+		setParent(slot0, (slot0_1.storey:GetStyle() ~= CourtYardConst.STYLE_PREVIEW or pg.UIMgr.GetInstance().OverlayMain:Find("BackYardInterActionPreview(Clone)/frame/view")) and pg.UIMgr.GetInstance().UIMain:Find(slot0_1.name .. "(Clone)"))
 
-		slot0_1.poolRoot = slot2.transform:Find("root")
+		slot0_1._go = slot0
 
-		slot2_1(slot2)
-	end), true, true)
+		slot0.transform:SetSiblingIndex(1)
+		setActive(slot0, true)
+
+		slot0_1.poolRoot = slot0.transform:Find("root")
+
+		slot2_1(slot0)
+	end)
 end
 
 slot0.GetRect = function(slot0)

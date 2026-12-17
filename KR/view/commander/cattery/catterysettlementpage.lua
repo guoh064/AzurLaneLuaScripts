@@ -59,12 +59,16 @@ slot0_0.GetFlagShip = function(slot0)
 end
 
 slot0_0.SetPainting = function(slot0)
-	slot0:ReturnPainting()
-
 	slot2 = slot0:GetFlagShip():getPainting()
 	slot0.paintingName = slot2
 
-	setPaintingPrefabAsync(slot0.painting, slot2, "jiesuan")
+	slot0._loader:GetPaintingPrefab({
+		slot0.painting,
+		slot2,
+		"jiesuan",
+		nil,
+		"commanderpainting/"
+	}, true, nil)
 end
 
 slot0_0.UpdateCommanders = function(slot0)
@@ -114,17 +118,7 @@ slot0_0.UpdateDialogue = function(slot0)
 	slot0.expTxt.text = slot3
 end
 
-slot0_0.ReturnPainting = function(slot0)
-	if slot0.paintingName then
-		retPaintingPrefab(slot0.painting, slot0.paintingName)
-
-		slot0.paintingName = nil
-	end
-end
-
 slot0_0.OnDestroy = function(slot0)
-	slot0:ReturnPainting()
-
 	for slot4, slot5 in pairs(slot0.cards) do
 		slot5:Dispose()
 	end

@@ -24,6 +24,10 @@ slot0_0.didEnter = function(slot0_1)
 	onButton(slot0_1, slot0_1._tf, function ()
 		slot0_1:emit(slot0_0.ON_CLOSE)
 	end, SFX_CANCEL)
+
+	if slot0_1.contextData.newShip and slot0_1.contextData.oldShip then
+		slot0_1:updateStatistics()
+	end
 end
 
 slot1_0 = {
@@ -35,7 +39,7 @@ slot1_0 = {
 }
 
 slot0_0.updateStatistics = function(slot0_1)
-	local slot1, slot2, slot3, slot4, slot5, slot6, slot7, slot8, slot9, slot10, slot11, slot12, slot13, slot14, slot16, slot18, slot20, slot21, slot25, slot26, slot15_1, slot19_1, slot23_1
+	local slot1, slot2, slot3, slot4, slot5, slot6, slot7, slot8, slot9, slot10, slot11, slot12, slot13, slot14, slot16, slot18, slot20, slot21, slot23, slot25, slot26, slot15_1, slot19_1
 	slot1 = slot0_1.contextData.newShip
 	slot2 = slot0_1.contextData.oldShip
 	slot3 = intProperties(slot1:getShipProperties())
@@ -89,8 +93,16 @@ slot0_0.updateStatistics = function(slot0_1)
 		setActive(slot14:GetChild(slot18 - 1), true)
 	end
 
-	setPaintingPrefabAsync(slot0_1.paintContain, slot1:getPainting(), "chuanwu")
-	setPaintingPrefabAsync(slot0_1._paintingShadowTF, slot1:getPainting(), "chuanwu", function ()
+	slot0_1._loader:GetPaintingPrefab({
+		slot0_1.paintContain,
+		slot1:getPainting(),
+		"chuanwu"
+	}, true, nil)
+	slot0_1._loader:GetPaintingPrefab({
+		slot0_1._paintingShadowTF,
+		slot1:getPainting(),
+		"chuanwu"
+	}, true, function ()
 		local slot0, slot2, slot3
 		slot0 = findTF(slot0_1._paintingShadowTF, "fitter"):GetChild(0)
 		slot0:GetComponent("Image").color = Color.New(0, 0, 0)
@@ -126,7 +138,7 @@ slot0_0.updateStatistics = function(slot0_1)
 		slot0:SetParent(slot0_1.qCharaContain)
 		slot0:SetAction("stand", 0)
 	end)
-	GetSpriteFromAtlasAsync("newshipbg/bg_" .. slot1:rarity2bgPrintForGet(), "", function (slot0)
+	LoadSpriteAsync("newshipbg/bg_" .. slot1:rarity2bgPrintForGet(), "", function (slot0)
 		setImageSprite(slot0_1._tf, slot0, false)
 	end)
 
@@ -142,30 +154,29 @@ slot0_0.updateStatistics = function(slot0_1)
 		LeanTween.scale(rtf(slot0_1._chat), Vector3.New(1, 1, 1), 0.3):setEase(LeanTweenType.easeOutBack)
 		slot0_1:voice(slot19_1)
 	end)).id
-	slot23_1 = slot1
-	slot25 = slot23_1:isMetaShip()
+	slot23 = slot1
+	slot25 = slot23:isMetaShip()
 
-	GetSpriteFromAtlasAsync("newshipbg/bg_" .. slot23_1:rarity2bgPrintForGet(), "", function (slot0)
+	LoadSpriteAsync("newshipbg/bg_" .. slot23:rarity2bgPrintForGet(), "", function (slot0)
 		setImageSprite(slot0_1._bg, slot0)
 	end)
 
-	if slot23_1:isBluePrintShip() then
+	if slot23:isBluePrintShip() then
 		if slot0_1.metaBg then
 			setActive(slot0_1.metaBg, false)
 		end
 
-		if slot0_1.designBg and slot0_1.designName ~= "raritydesign" .. slot23_1:getRarity() then
-			PoolMgr.GetInstance():ReturnUI(slot0_1.designName, slot0_1.designBg)
+		if not slot0_1.requestDesign or slot0_1.designName ~= "raritydesign" .. slot23:getRarity() then
+			if slot0_1.requestDesign then
+				slot0_1._loader:CancelRequest(slot0_1.requestDesign)
 
-			slot0_1.designBg = nil
-		end
+				slot0_1.requestDesign = nil
+			end
 
-		if not slot0_1.designBg then
-			slot26 = PoolMgr.GetInstance()
-
-			slot26:GetUI("raritydesign" .. slot23_1:getRarity(), true, function (slot0)
+			slot0_1.designName = "raritydesign" .. slot23:getRarity()
+			slot26 = slot0_1._loader
+			slot0_1.requestDesign = slot26:GetPrefab("ui/" .. slot0_1.designName, "", true, function (slot0)
 				slot0_1.designBg = slot0
-				slot0_1.designName = "raritydesign" .. slot23_1:getRarity()
 
 				slot0.transform:SetParent(slot0_1._shake, false)
 
@@ -175,7 +186,7 @@ slot0_0.updateStatistics = function(slot0_1)
 				slot0.transform:SetSiblingIndex(1)
 				setActive(slot0, true)
 			end)
-		else
+		elseif slot0_1.designBg then
 			setActive(slot0_1.designBg, true)
 		end
 	elseif slot25 then
@@ -183,18 +194,17 @@ slot0_0.updateStatistics = function(slot0_1)
 			setActive(slot0_1.designBg, false)
 		end
 
-		if slot0_1.metaBg and slot0_1.metaName ~= "raritymeta" .. slot23_1:getRarity() then
-			PoolMgr.GetInstance():ReturnUI(slot0_1.metaName, slot0_1.metaBg)
+		if not slot0_1.requestMeta or slot0_1.metaName ~= "raritymeta" .. slot23:getRarity() then
+			if slot0_1.requestMeta then
+				slot0_1._loader:CancelRequest(slot0_1.requestMeta)
 
-			slot0_1.metaBg = nil
-		end
+				slot0_1.requestMeta = nil
+			end
 
-		if not slot0_1.metaBg then
-			slot26 = PoolMgr.GetInstance()
-
-			slot26:GetUI("raritymeta" .. slot23_1:getRarity(), true, function (slot0)
+			slot0_1.metaName = "raritymeta" .. slot23:getRarity()
+			slot26 = slot0_1._loader
+			slot0_1.requestMeta = slot26:GetPrefab("ui/" .. slot0_1.metaName, "", true, function (slot0)
 				slot0_1.metaBg = slot0
-				slot0_1.metaName = "raritymeta" .. slot23_1:getRarity()
 
 				slot0.transform:SetParent(slot0_1._shake, false)
 
@@ -204,7 +214,7 @@ slot0_0.updateStatistics = function(slot0_1)
 				slot0.transform:SetSiblingIndex(1)
 				setActive(slot0, true)
 			end)
-		else
+		elseif slot0_1.metaBg then
 			setActive(slot0_1.metaBg, true)
 		end
 	else
@@ -217,7 +227,7 @@ slot0_0.updateStatistics = function(slot0_1)
 		end
 	end
 
-	PoolMgr.GetInstance():GetUI("tupo_" .. slot23_1:getRarity(), true, function (slot0)
+	slot0_1._loader:GetPrefab("ui/tupo_" .. slot23:getRarity(), "", true, function (slot0)
 		slot0.transform:SetParent(slot0_1._tf, false)
 
 		slot0.transform.localPosition = Vector3(1, 1, 1)
@@ -227,9 +237,9 @@ slot0_0.updateStatistics = function(slot0_1)
 		setActive(slot0, true)
 	end)
 
-	slot26 = PoolMgr.GetInstance()
+	slot26 = slot0_1._loader
 
-	slot26:GetUI(slot23_1:isMetaShip() and "tupo_meta" or "tupo", true, function (slot0)
+	slot26:GetPrefab("ui/" .. (slot23:isMetaShip() and "tupo_meta" or "tupo"), "", true, function (slot0)
 		slot0.transform:SetParent(slot0_1._tf, false)
 
 		slot0.transform.localPosition = Vector3(1, 1, 1)
@@ -274,15 +284,6 @@ slot0_0.willExit = function(slot0)
 	end
 
 	slot0:recycleSpineChar()
-
-	if slot0.designBg then
-		PoolMgr.GetInstance():ReturnUI(slot0.designName, slot0.designBg)
-	end
-
-	if slot0.metaBg then
-		PoolMgr.GetInstance():ReturnUI(slot0.metaName, slot0.metaBg)
-	end
-
 	slot0:stopVoice()
 
 	if slot0.loadedCVBankName then

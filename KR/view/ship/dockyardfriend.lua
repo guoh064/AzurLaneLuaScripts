@@ -65,7 +65,7 @@ slot0_0.flush = function(slot0_1)
 	if slot0_1.shipVO then
 		slot1 = pg.ship_data_statistics[slot0_1.shipVO.configId]
 
-		LoadSpriteAsync("qicon/" .. slot0_1.shipVO:getPainting(), function (slot0)
+		LoadSpriteAsync("qicon/" .. slot0_1.shipVO:getPainting(), "", function (slot0)
 			slot0_1.iconTF.sprite = slot0
 		end)
 		setActive(slot0_1.propose, slot0_1.shipVO:ShowPropose())

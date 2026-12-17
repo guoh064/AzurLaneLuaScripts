@@ -45,17 +45,17 @@ end
 slot0.MakeAttachments = function(slot0_1, slot1_1, slot2, slot3_1)
 	local slot4
 	if slot2:GetShipType() == CourtYardConst.SHIP_TYPE_FEAST then
-		slot4 = ResourceMgr.Inst
-
-		slot4:getAssetAsync("ui/CourtYardFeastAttachments", "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+		LoadAnyAsync("ui/CourtYardFeastAttachments", "", typeof(GameObject), function (slot0)
 			if slot0_1.exited then
 				return
 			end
 
-			Object.Instantiate(slot0, slot1_1.transform).name = "feastAttachments"
+			setParent(slot0, slot1_1.transform)
+
+			slot0.name = "feastAttachments"
 
 			slot3_1()
-		end), true, true)
+		end)
 	elseif slot2:GetShipType() == CourtYardConst.SHIP_TYPE_REVERSE_PACMAN then
 		slot4 = ResourceMgr.Inst
 

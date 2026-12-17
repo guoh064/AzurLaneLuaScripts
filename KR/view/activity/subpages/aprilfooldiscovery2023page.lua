@@ -16,10 +16,9 @@ slot0_0.OnInit = function(slot0)
 	slot0.tip = slot0.bg:Find("tip")
 	slot0.slider = slot0.bg:Find("slider")
 	slot0.leftTime = slot0.slider:Find("time")
-	slot0.loader = AutoLoader.New()
 
 	for slot5 = 1, #slot1_0 do
-		slot0.loader:GetSprite("ui/activityuipage/aprilfooldiscovery2023page_atlas", string.sub(slot1_0, slot5, slot5), slot0.items[slot5]:Find("character"))
+		slot0._loader:GetImageSprite("ui/activityuipage/aprilfooldiscovery2023page_atlas", string.sub(slot1_0, slot5, slot5), slot0.items[slot5]:Find("character"))
 	end
 
 	slot0._funcsLink = {}

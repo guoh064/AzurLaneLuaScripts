@@ -88,7 +88,7 @@ slot0.InitImage = function(slot0_1, slot1_1)
 
 	slot0_1.imgName = slot2
 
-	LoadSpriteAtlasAsync(slot0_1:ResPath() .. "/" .. slot2, "", function (slot0)
+	LoadSpriteAsync(slot0_1:ResPath() .. "/" .. slot2, "", function (slot0)
 		if IsNil(slot0_1.image) then
 			return
 		end

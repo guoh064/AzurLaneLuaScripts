@@ -45,6 +45,10 @@ slot0_0.getUIName = function(slot0)
 	return nil
 end
 
+slot0_0.loaderInfo = function(slot0)
+	return nil, AutoLoader
+end
+
 slot0_0.getGroupName = function(slot0)
 	return slot0.contextData.groupName or slot0.__cname
 end
@@ -120,16 +124,18 @@ slot0_0.setLayerMgrRegister = function(slot0, slot1)
 	end
 end
 
-slot0_0.preload = function(slot0, slot1)
-	slot1()
+slot0_0.setAutoLoaderRegister = function(slot0, slot1)
+	slot2, slot3 = slot0:loaderInfo()
+
+	if slot1 then
+		slot0._loader = slot0._loader or pg.AutoLoaderMgr.GetInstance():GetAutoLoader(slot2, slot3)
+	else
+		pg.AutoLoaderMgr.GetInstance():ReleaseAutoLoader(slot2 or tostring(slot0._loader))
+	end
 end
 
-slot0_0.loadUISync = function(slot0, slot1)
-	slot2 = LoadAndInstantiateSync("UI", slot1, true, false)
-
-	slot2.transform:SetParent(pg.UIMgr.GetInstance().UIMain.transform, false)
-
-	return slot2
+slot0_0.preload = function(slot0, slot1)
+	slot1()
 end
 
 slot0_0.GCWhenAwake = function(slot0)
@@ -139,6 +145,7 @@ end
 slot0_0.load = function(slot0_1)
 	local slot1_1, slot2_1, slot3_1
 	slot0_1:setLayerMgrRegister(true)
+	slot0_1:setAutoLoaderRegister(true)
 
 	slot1_1 = nil
 	slot2_1 = Time.realtimeSinceStartup
@@ -169,7 +176,7 @@ slot0_0.load = function(slot0_1)
 		slot0_1:SetUIParent(slot1_1)
 
 		if slot0_1:CheckTempCache() then
-			PoolMgr.GetInstance():KeepUICache(slot3_1, true)
+			pg.PoolMgr.GetInstance():KeepAssetCache(string.lower("ui/" .. slot3_1), "", true)
 		end
 
 		slot0_1:onUILoaded(slot1_1)
@@ -181,7 +188,7 @@ slot0_0.SetUIParent = function(slot0, slot1)
 end
 
 slot0_0.LoadUIFromPool = function(slot0, slot1, slot2)
-	PoolMgr.GetInstance():GetUI(slot1, true, slot2)
+	slot0._loader:GetPrefab("ui/" .. slot1, "", true, slot2)
 end
 
 slot0_0.getBGM = function(slot0, slot1)
@@ -456,6 +463,7 @@ slot0_0.exit = function(slot0)
 	slot0:DelFromOverlay(slot0:getDefaultUI())
 	slot0:setLayerMgrRegister(false)
 	slot0:detach()
+	slot0:setAutoLoaderRegister(false)
 
 	if slot0:forceRatio() then
 		pg.CameraFixMgr.GetInstance():SetForceRatio(nil)
@@ -496,7 +504,6 @@ slot0_0.ClearTweens = function(slot0, slot1)
 end
 
 slot0_0.detach = function(slot0, slot1)
-	local slot3
 	slot0._isLoaded = false
 
 	pg.DynamicBgMgr.GetInstance():ClearBg(slot0:getUIName())
@@ -504,14 +511,6 @@ slot0_0.detach = function(slot0, slot1)
 	slot0:ClearTweens(false)
 
 	slot0._tf = nil
-	slot2 = PoolMgr.GetInstance()
-	slot3 = slot0:getUIName()
-
-	if slot0._go ~= nil and slot3 then
-		slot2:ReturnUI(slot3, slot0._go)
-
-		slot0._go = nil
-	end
 end
 
 slot0_0.getTpl = function(slot0, slot1, slot2)

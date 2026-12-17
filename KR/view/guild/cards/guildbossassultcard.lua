@@ -16,6 +16,10 @@ slot0.Ctor = function(slot0, slot1)
 	slot0.tag = findTF(slot0._tr, "tag")
 end
 
+slot0.GetLoader = function(slot0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
 slot0.Flush = function(slot0_1, slot1, slot2)
 	local slot3, slot5, slot6, slot4_1
 	slot0_1.shipNameTxt.text = slot2:getName()
@@ -34,7 +38,7 @@ slot0.Flush = function(slot0_1, slot1, slot2)
 
 	slot0_1.userNameTxt.text = i18n("guild_ship_from") .. slot1.name
 
-	LoadSpriteAsync("shipYardIcon/" .. slot2:getPainting(), function (slot0)
+	LoadSpriteAsync("shipYardIcon/" .. slot2:getPainting(), "", function (slot0)
 		if slot0_1._tr then
 			slot0_1.icon.sprite = slot0
 		end
@@ -53,7 +57,7 @@ slot0.Flush = function(slot0_1, slot1, slot2)
 
 	slot0_1:LoadMetaEffect(slot6)
 
-	slot0_1.mask.sprite = GetSpriteFromAtlas("ui/GuildBossAssultUI_atlas", slot5)
+	slot0_1.mask.sprite = LoadSprite("ui/GuildBossAssultUI_atlas", slot5)
 
 	setActive(slot0_1.recommendBtnMark, slot2.guildRecommand)
 	setActive(slot0_1.tag, slot2.guildRecommand)
@@ -72,9 +76,8 @@ slot0.LoadMetaEffect = function(slot0_1, slot1)
 
 	if slot1 and not slot0_1.metaEffect then
 		slot0_1.loading = true
-		slot2 = PoolMgr.GetInstance()
-
-		slot2:GetUI(slot1_0, true, function (slot0)
+		slot2 = slot0_1:GetLoader()
+		slot0_1.requestEffect = slot2:GetPrefab("ui/" .. slot1_0, "", true, function (slot0)
 			slot0_1.loading = nil
 
 			if slot0_1.destoryMetaEffect then
@@ -97,9 +100,13 @@ end
 
 slot0.RemoveMetaEffect = function(slot0)
 	if slot0.metaEffect then
-		PoolMgr.GetInstance():ReturnUI(slot1_0, slot0.metaEffect)
-
 		slot0.metaEffect = nil
+	end
+
+	if slot0.requestEffect then
+		slot0:GetLoader():CancelRequest(slot0.requestEffect)
+
+		slot0.requestEffect = nil
 	end
 end
 

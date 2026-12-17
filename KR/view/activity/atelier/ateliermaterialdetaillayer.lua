@@ -7,7 +7,6 @@ end
 
 slot0.init = function(slot0)
 	slot0.layerItemDetail = slot0._tf
-	slot0.loader = AutoLoader.New()
 end
 
 slot0.didEnter = function(slot0_1)
@@ -126,8 +125,8 @@ slot0.UpdateRyzaItem = function(slot0, slot1, slot2, slot3)
 		slot4 = slot4 .. "_small"
 	end
 
-	slot0.loader:GetSpriteQuiet(slot1_0, slot4, slot1)
-	slot0.loader:GetSpriteQuiet(slot2:GetIconPath(), "", slot1:Find("Icon"))
+	slot0._loader:GetImageSprite(slot1_0, slot4, slot1)
+	slot0._loader:GetImageSprite(slot2:GetIconPath(), "", slot1:Find("Icon"))
 
 	if not IsNil(slot1:Find("Lv")) then
 		setText(slot1:Find("Lv/Text"), slot2:GetLevel())
@@ -136,7 +135,7 @@ slot0.UpdateRyzaItem = function(slot0, slot1, slot2, slot3)
 	slot5 = slot2:GetProps()
 
 	for slot10, slot11 in ipairs(CustomIndexLayer.Clone2Full(slot1:Find("List"), #slot5)) do
-		slot0.loader:GetSpriteQuiet(slot1_0, "element_" .. AtelierFormulaCircle.ELEMENT_NAME[slot5[slot10]], slot11)
+		slot0._loader:GetImageSprite(slot1_0, "element_" .. AtelierFormulaCircle.ELEMENT_NAME[slot5[slot10]], slot11)
 	end
 
 	if not IsNil(slot1:Find("Text")) then
@@ -146,7 +145,6 @@ end
 
 slot0.willExit = function(slot0)
 	pg.UIMgr.GetInstance():UnOverlayPanel(slot0.layerItemDetail)
-	slot0.loader:Clear()
 end
 
 return slot0

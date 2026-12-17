@@ -56,7 +56,7 @@ slot0_0.update = function(slot0_1, slot1, slot2, slot3)
 		setActive(slot0_1.priceIcon, not slot1:IsLocalPrice())
 	end
 
-	LoadSpriteAsync("chargeicon/" .. slot1:getConfig("picture"), function (slot0)
+	LoadSpriteAsync("chargeicon/" .. slot1:getConfig("picture"), "", function (slot0)
 		if slot0 and not IsNil(slot0_1.iconImg) then
 			setImageSprite(slot0_1.iconImg, slot0, true)
 		end

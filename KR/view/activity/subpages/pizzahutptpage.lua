@@ -51,16 +51,7 @@ end
 slot0_0.OnDestroy = function(slot0)
 	if slot0.spine then
 		slot0.spine.transform.localScale = Vector3.one
-
-		pg.PoolMgr.GetInstance():ReturnSpineChar("chuixue_6", slot0.spine)
-
 		slot0.spine = nil
-	end
-
-	if slot0.shareGo then
-		PoolMgr.GetInstance():ReturnUI("PizzahutSharePage", slot0.shareGo)
-
-		slot0.shareGo = nil
 	end
 end
 
@@ -683,9 +674,8 @@ end
 
 slot0_0.share = function(slot0_1)
 	local slot1
-	slot1 = PoolMgr.GetInstance()
-
-	slot1:GetUI("PizzahutSharePage", false, function (slot0)
+	slot1 = slot0_1._loader
+	slot0_1.requestShare = slot1:GetPrefab("ui/PizzahutSharePage", "", false, function (slot0)
 		local slot3, slot7, slot8, slot9, slot12, slot13
 		SetParent(slot0, GameObject.Find("UICamera/Canvas/UIMain"), false)
 
@@ -715,18 +705,22 @@ slot0_0.share = function(slot0_1)
 		})
 		pg.ShareMgr.GetInstance():Share(pg.ShareMgr.TypePizzahut)
 
-		if slot0_1.shareGo then
-			PoolMgr.GetInstance():ReturnUI("PizzahutSharePage", slot0_1.shareGo)
+		if slot0_1.requestShare then
+			slot0_1._loader:CancelRequest(slot0_1.requestShare)
 
-			slot0_1.shareGo = nil
+			slot0_1.requestShare = nil
 		end
 	end)
 end
 
 slot0_0.initSD = function(slot0_1)
-	slot0_1.sdContainer = slot0_1.bg:Find("sdcontainer")
+	local slot1
+	slot1 = slot0_1.bg
+	slot0_1.sdContainer = slot1:Find("sdcontainer")
 	slot0_1.spine = nil
-	slot0_1.spineLRQ = GetSpineRequestPackage.New("chuixue_6", function (slot0)
+	slot1 = slot0_1._loader
+
+	slot1:GetSpine("chuixue_6", function (slot0)
 		local slot1
 		SetParent(slot0, slot0_1.sdContainer)
 
@@ -737,10 +731,7 @@ slot0_0.initSD = function(slot0_1)
 		if slot1 then
 			slot1:SetAction("stand", 0)
 		end
-
-		slot0_1.spineLRQ = nil
-	end):Start()
-
+	end)
 	setActive(slot0_1.sdContainer, true)
 end
 

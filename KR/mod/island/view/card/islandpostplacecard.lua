@@ -89,7 +89,7 @@ slot0.UpdateSlotItem = function(slot0_1, slot1_1, slot2)
 				count = 0,
 				type = DROP_TYPE_ISLAND_ITEM,
 				id = pg.island_formula[slot4].commission_product[1][1]
-			}):getConfigTable().icon, slot2:Find("unlock/formula/icon"))
+			}):getConfigTable().icon, "", slot2:Find("unlock/formula/icon"))
 		end
 
 		slot5 = slot3:GetSlotRoleData()
@@ -126,7 +126,7 @@ slot0.UpdateSlotShip = function(slot0_1, slot1_1, slot2)
 		setActive(slot2:Find("unlock/ship"), slot4)
 
 		if slot4 then
-			LoadImageSpriteAsync("squareicon/" .. IslandShip.StaticGetPrefab(slot4.ship_id), slot2:Find("unlock/ship/mask/icon"))
+			LoadImageSpriteAsync("squareicon/" .. IslandShip.StaticGetPrefab(slot4.ship_id), "", slot2:Find("unlock/ship/mask/icon"))
 		end
 
 		onButton(slot0_1, slot2, function ()

@@ -1,6 +1,4 @@
-local slot0, slot1_0
 slot0 = class("AtelierFormulaDetailYumiaView", import("view.activity.Atelier.base.AtelierFormulaDetailView"))
-slot1_0 = import("Mgr.Pool.PoolPlural")
 
 slot0.InitCustom = function(slot0)
 	slot0.atelierFormulaOverlayView = AtelierFormulaOverlayYumiaView.New(slot0.layerFormulaDescriptionPanel, slot0._parentClass)
@@ -56,8 +54,8 @@ slot0.Show = function(slot0_1, slot1)
 		slot4 = slot0_1._tf
 		slot4 = slot0_1._tf
 		slot0_1.nodePools = {
-			core = slot1_0.New(slot4:Find("coreNode").gameObject, 100),
-			material = slot1_0.New(slot4:Find("materialNode").gameObject, 100)
+			core = PoolUtil.New(slot4:Find("coreNode").gameObject, 100),
+			material = PoolUtil.New(slot4:Find("materialNode").gameObject, 100)
 		}
 
 		table.Foreach(slot0_1.nodePools, function (slot0, slot1)
@@ -69,7 +67,7 @@ slot0.Show = function(slot0_1, slot1)
 	slot0_1.nodeList = slot0_1.nodeList or {}
 
 	_.each(slot0_1.nodeList, function (slot0)
-		slot0_1._parentClass.loader:ClearRequest(tf(slot0.GO))
+		slot0_1._parentClass._loader:RemoveInst(tf(slot0.GO))
 
 		if not slot0_1.nodePools[slot0.GoType]:Enqueue(go(slot0.GO)) then
 			setParent(go(slot0.GO), slot0_1.pluralRoot)
@@ -213,7 +211,7 @@ slot0.FillNodeAndPlayAnim = function(slot0_1, slot1_1, slot2, slot3_1, slot4_1)
 				"ui/laisha_ui_wupinzhiru",
 				"ui/laisha_ui_baoshi"
 			}, function (slot0_3, slot1, slot2_3)
-				slot5_1[slot0_3] = slot0_1._parentClass.loader:GetPrefab(slot1, "", function (slot0)
+				slot5_1[slot0_3] = slot0_1._parentClass._loader:GetPrefab(slot1, "", true, function (slot0)
 					setParent(slot0, tf(slot1_1.GO))
 					setAnchoredPosition(slot0, Vector2.zero)
 
@@ -247,8 +245,8 @@ slot0.FillNodeAndPlayAnim = function(slot0_1, slot1_1, slot2, slot3_1, slot4_1)
 			end, 0.5, nil)
 		end,
 		function (slot0)
-			slot0_1._parentClass.loader:ClearRequest(slot5_1[1])
-			slot0_1._parentClass.loader:ClearRequest(slot5_1[2])
+			slot0_1._parentClass._loader:CancelRequest(slot5_1[1])
+			slot0_1._parentClass._loader:CancelRequest(slot5_1[2])
 			slot0_1._parentClass:LoadingOff()
 			slot0_1:RefreshBtn()
 			existCall(slot3_1)

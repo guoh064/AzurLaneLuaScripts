@@ -42,7 +42,7 @@ slot0_0.Init = function(slot0_1, slot1_1)
 	slot0_1.sceneRecords = {}
 	slot0_1.state = slot2_0
 
-	LoadAndInstantiateAsync("ui", "NewGuideUI", function (slot0)
+	LoadAnyAsync("ui/NewGuideUI", "", typeof(GameObject), function (slot0)
 		slot0_1._go = slot0
 		slot0_1._tf = slot0_1._go.transform
 
@@ -63,7 +63,7 @@ slot0_0.Init = function(slot0_1, slot1_1)
 
 		slot9_0(slot0_1, slot0_1._tf)
 		slot1_1()
-	end, true, true)
+	end)
 end
 
 slot0_0.PlayNothing = function(slot0)

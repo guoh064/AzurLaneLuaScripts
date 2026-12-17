@@ -46,20 +46,19 @@ slot0_0.Play = function(slot0_1, slot1, slot2_1, slot3)
 
 	if checkABExist("educateanim/" .. slot4) then
 		LoadAnyAsync("educateanim/" .. slot4, "", nil, function (slot0)
-			local slot1, slot2, slot3
-			slot1 = Object.Instantiate(slot0, slot0_1.cpkParentTF)
-
+			local slot1, slot2
+			setParent(slot0, slot0_1.root)
 			setActive(slot0_1.bgTF, true)
 
-			slot3 = slot1.transform
-			slot3 = slot3:Find("usm")
-			slot0_1.player = slot3:GetComponent(typeof(CriManaCpkUI))
+			slot2 = slot0.transform
+			slot2 = slot2:Find("usm")
+			slot0_1.player = slot2:GetComponent(typeof(CriManaCpkUI))
 			slot0_1.time = slot5_1
-			slot2 = slot0_1.cpkTF
-			slot0_1.cpkTF = slot1
-			slot3 = slot0_1.player
+			slot1 = slot0_1.cpkTF
+			slot0_1.cpkTF = slot0
+			slot2 = slot0_1.player
 
-			slot3:SetPlayEndHandler(function ()
+			slot2:SetPlayEndHandler(function ()
 				if slot2_1 then
 					slot2_1()
 				end
@@ -80,8 +79,8 @@ slot0_0.Play = function(slot0_1, slot1, slot2_1, slot3)
 			slot0_1.player:PlayerManualUpdate()
 			slot0_1.player:PlayCpk()
 
-			if not IsNil(slot2) then
-				Destroy(slot2)
+			if not IsNil(slot1) then
+				Destroy(slot1)
 			end
 		end)
 	elseif slot2_1 then

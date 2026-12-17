@@ -9,12 +9,6 @@ slot0_0.getGroupName = function(slot0)
 	return "BattleScene"
 end
 
-slot0_0.Ctor = function(slot0, ...)
-	slot0_0.super.Ctor(slot0, ...)
-
-	slot0.loader = AutoLoader.New()
-end
-
 slot0_0.GetAtalsName = function(slot0)
 	return "ui/battleresult_atlas"
 end
@@ -29,7 +23,7 @@ slot0_0.getResource = function(slot0)
 end
 
 slot0_0.preload = function(slot0, slot1)
-	slot0.loader:LoadBundle(slot0:GetAtalsName())
+	slot0._loader:StoreBundle(slot0:GetAtalsName())
 	existCall(slot1)
 end
 
@@ -235,7 +229,7 @@ slot0_0.didEnter = function(slot0_1)
 
 			slot5 = slot2:Find("result/mask/icon")
 
-			setImageSprite(slot2:Find("result/type"), GetSpriteFromAtlas("shiptype", shipType2print(slot4:getShipType())), true)
+			setImageSprite(slot2:Find("result/type"), LoadSprite("shiptype", shipType2print(slot4:getShipType())), true)
 			setImageSprite(slot5, LoadSprite("herohrzicon/" .. slot4:getPainting()))
 
 			slot10_3 = slot4:getStar()
@@ -308,7 +302,7 @@ slot0_0.didEnter = function(slot0_1)
 
 			slot5 = slot2:Find("result/mask/icon")
 
-			setImageSprite(slot2:Find("result/type"), GetSpriteFromAtlas("shiptype", shipType2print(slot4:getShipType())), true)
+			setImageSprite(slot2:Find("result/type"), LoadSprite("shiptype", shipType2print(slot4:getShipType())), true)
 			setImageSprite(slot5, LoadSprite("herohrzicon/" .. slot4:getPainting()))
 
 			slot10_3 = slot4:getStar()
@@ -379,21 +373,21 @@ slot0_0.didEnter = function(slot0_1)
 			setActive(slot0, slot0.name == slot11_2)
 
 			if slot0.name == slot11_2 then
-				slot0_1.loader:GetSprite(slot9_2, "", slot0)
+				slot0_1._loader:GetImageSprite(slot9_2, "", slot0)
 			end
 		end)
 		eachChild(slot5, function (slot0)
 			setActive(slot0, slot0.name == slot10_2)
 
 			if slot0.name == slot10_2 then
-				slot0_1.loader:GetSprite(slot8_2, "", slot0)
+				slot0_1._loader:GetImageSprite(slot8_2, "", slot0)
 			end
 		end)
 
 		slot12 = 0
 		slot12 = not slot2 and 3 or ys.Battle.BattleConst.BattleScore.C < slot2._battleScore and 1 or 2
 
-		slot0_1.loader:GetSprite(slot0_1:GetAtalsName(), slot1_0[slot12], slot0:Find("Title"))
+		slot0_1._loader:GetImageSprite(slot0_1:GetAtalsName(), slot1_0[slot12], slot0:Find("Title"))
 		setImageColor(slot0:Find("BG"), SummerFeastScene.TransformColor(slot2_0[slot12]))
 		setText(slot0:Find("Title/Name"), pg.expedition_data_template[slot4_1[slot3]].name)
 		setText(slot0:Find("BG/FleetName/Text"), i18n("series_enemy_fleet_prefix", GetRomanDigit(slot1.index)))
@@ -525,7 +519,6 @@ end
 
 slot0_0.willExit = function(slot0)
 	slot0:UnOverlayPanel(slot0._tf)
-	slot0.loader:Clear()
 
 	if slot0.contextData.OnClose then
 		slot0.contextData.OnClose()

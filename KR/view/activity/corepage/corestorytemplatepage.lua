@@ -9,8 +9,6 @@ slot0_0.OnInit = function(slot0)
 
 	slot0.scenario:SetCoreStoryPage(slot0)
 
-	slot0.loader = AutoLoader.New()
-	slot0.mapGroup = {}
 	slot0.currentBG = nil
 end
 
@@ -34,32 +32,21 @@ slot0_0.OnShowFlush = function(slot0)
 	end
 end
 
-slot0_0.SwitchBG = function(slot0_1, slot1, slot2, slot3)
-	local slot4
+slot0_0.SwitchBG = function(slot0, slot1, slot2, slot3)
 	if not slot1 or #slot1 <= 0 then
 		existCall(slot2)
 
 		return
 	elseif slot3 then
 		-- Nothing
-	elseif table.equal(slot0_1.currentBG, slot1) then
+	elseif table.equal(slot0.currentBG, slot1) then
 		return
 	end
 
-	slot0_1.currentBG = slot1
+	slot0.currentBG = slot1
 
-	for slot7, slot8 in ipairs(slot0_1.mapGroup) do
-		slot0_1.loader:ClearRequest(slot8)
-	end
-
-	table.clear(slot0_1.mapGroup)
-
-	slot4 = slot0_1.loader
-
-	table.insert(slot0_1.mapGroup, slot4:GetSpriteDirect("bg/" .. slot1[1].BG, "", function (slot0)
-		setImageSprite(slot0_1.bg, slot0)
-		SetActive(slot0_1.bg, true)
-	end))
+	SetActive(slot0.bg, true)
+	slot0._loader:GetImageSprite("bg/" .. slot1[1].BG, "", slot0.bg, false)
 end
 
 slot0_0.ShowScenarioLayer = function(slot0, slot1)

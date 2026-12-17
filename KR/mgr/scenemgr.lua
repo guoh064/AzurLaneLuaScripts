@@ -1,12 +1,12 @@
-local slot0, slot1, slot2_0, slot3_0
+local slot1, slot0_0, slot2_0, slot3_0
 pg = pg or {}
-slot0 = pg
-slot0.SceneMgr = singletonClass("SceneMgr")
-slot1 = slot0.SceneMgr
+slot0_0 = pg
+slot0_0.SceneMgr = singletonClass("SceneMgr")
+slot1 = slot0_0.SceneMgr
 
 slot1.Ctor = function(slot0)
 	slot0._cacheUI = {}
-	slot0._gcLimit = 7
+	slot0._gcLimit = 15
 	slot0._gcCounter = 0
 end
 
@@ -32,22 +32,8 @@ slot3_0 = function(slot0, slot1)
 	print(slot2_1)
 
 	slot3, slot4 = pcall(function ()
-		local slot1
-		slot1 = typeof(ResourceMgr)
-
-		ReflectionHelp.RefCallMethod(slot1, "WriteMarkedShortPathLog", ResourceMgr.Inst, {
-			typeof("System.String")
-		}, {
-			slot2_1
-		})
-
-		slot1 = typeof(ResourceMgr)
-
-		ReflectionHelp.RefCallMethod(slot1, "WriteExtraShortPathFilterLog", ResourceMgr.Inst, {
-			typeof("System.String")
-		}, {
-			slot2_1
-		})
+		ResourceMgr.Inst:WriteMarkedShortPathLog(slot2_1)
+		ResourceMgr.Inst:WriteExtraShortPathFilterLog(slot2_1)
 	end)
 
 	if not slot3 then
@@ -228,7 +214,7 @@ slot1.removeLayer = function(slot0_1, slot1, slot2, slot3)
 end
 
 slot1.removeLayerMediator = function(slot0, slot1, slot2, slot3)
-	local slot4, slot6, slot7, slot12, slot13, slot14
+	local slot4, slot5, slot6, slot7, slot12, slot13, slot14
 	slot4 = {
 		slot2
 	}
@@ -259,7 +245,7 @@ slot1.removeLayerMediator = function(slot0, slot1, slot2, slot3)
 			slot14 = slot13:getViewComponent()
 
 			if slot14:CheckTempCache() then
-				PoolMgr.GetInstance():KeepUICache(slot14:getUIName(), false)
+				slot0_0.PoolMgr.GetInstance():KeepAssetCache(string.lower("ui/" .. slot14:getUIName()), "", false)
 			end
 
 			table.insert(slot7, {

@@ -253,7 +253,7 @@ slot0.UpdateAttrs = function(slot0, slot1_1)
 		local slot3
 		if slot0 == UIItemList.EventUpdate then
 			slot3 = IslandShipAttr.ATTRS[slot1 + 1]
-			slot2:Find("grade_bg"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/IslandShipUI_atlas", IslandShipAttr.Grade2Img(slot1_1:GetAttrGrade(slot3))[2])
+			slot2:Find("grade_bg"):GetComponent(typeof(Image)).sprite = LoadSprite("ui/IslandShipUI_atlas", IslandShipAttr.Grade2Img(slot1_1:GetAttrGrade(slot3))[2])
 
 			setText(slot2:Find("name"), IslandShipAttr.ToChinese(slot3))
 			setText(slot2:Find("value"), "+" .. (slot2_1[slot3] or 0))

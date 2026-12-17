@@ -25,7 +25,7 @@ slot0.Update = function(slot0_1, slot1)
 
 	LoadSpriteAsync("qicon/" .. Ship.New({
 		configId = slot1.icon
-	}):getPrefab(), function (slot0)
+	}):getPrefab(), "", function (slot0)
 		slot0_1.iconTr.sprite = slot0
 	end)
 

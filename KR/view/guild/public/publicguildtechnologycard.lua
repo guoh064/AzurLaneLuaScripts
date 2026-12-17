@@ -6,7 +6,7 @@ slot0.Update = function(slot0_1, slot1)
 	slot3 = slot1.group
 	slot4_1 = slot1:getConfig("name")
 	slot0_1.titleImg.text = slot4_1
-	slot0_1.iconImag.sprite = GetSpriteFromAtlas("GuildTechnology", slot2_1)
+	slot0_1.iconImag.sprite = LoadSprite("GuildTechnology", slot2_1)
 	slot5_1 = slot1:GetMaxLevel()
 	slot6_1 = slot1:GetLevel()
 

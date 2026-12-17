@@ -32,13 +32,13 @@ slot0_0.OnFirstFlush = function(slot0_1)
 		slot2 = #slot0_1.picNameList
 	end
 
-	LoadSpriteAtlasAsync("ui/activityuipage/hololiveptpage", slot0_1.picNameList[slot2], function (slot0)
+	LoadSpriteAsync("ui/activityuipage/hololiveptpage", slot0_1.picNameList[slot2], function (slot0)
 		setImageSprite(slot0_1.charImg, slot0)
 	end)
-	LoadSpriteAtlasAsync("ui/activityuipage/hololiveptpage", "#" .. slot2, function (slot0)
+	LoadSpriteAsync("ui/activityuipage/hololiveptpage", "#" .. slot2, function (slot0)
 		setImageSprite(slot0_1.numImg, slot0)
 	end)
-	LoadSpriteAtlasAsync("ui/activityuipage/hololiveptpage", "jiaobiao_" .. slot2, function (slot0)
+	LoadSpriteAsync("ui/activityuipage/hololiveptpage", "jiaobiao_" .. slot2, function (slot0)
 		setImageSprite(slot0_1.chapterImg, slot0)
 	end)
 
@@ -47,7 +47,7 @@ slot0_0.OnFirstFlush = function(slot0_1)
 
 	slot5:LoadingOn()
 
-	slot5 = PoolMgr.GetInstance()
+	slot5 = slot0_1._loader
 
 	slot5:GetSpineChar(slot4_1, true, function (slot0)
 		pg.UIMgr.GetInstance():LoadingOff()
@@ -69,8 +69,6 @@ slot0_0.OnDestroy = function(slot0)
 	end
 
 	if slot0.prefab and slot0.model then
-		PoolMgr.GetInstance():ReturnSpineChar(slot0.prefab, slot0.model)
-
 		slot0.prefab = nil
 		slot0.model = nil
 	end

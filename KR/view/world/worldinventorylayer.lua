@@ -161,7 +161,7 @@ slot0_0.addListener = function(slot0_1)
 		slot6 = slot6 or cloneTplTo(slot0_1.sortTpl, slot0_1.sortContain)
 
 		setActive(slot6, true)
-		setImageSprite(findTF(slot6, "Image"), GetSpriteFromAtlas("ui/equipmentui_atlas", slot5_1.spr), true)
+		setImageSprite(findTF(slot6, "Image"), LoadSprite("ui/equipmentui_atlas", slot5_1.spr), true)
 		onToggle(slot0_1, slot6, function (slot0)
 			if slot0 then
 				slot0_1.contextData.sortData = slot5_1
@@ -541,14 +541,42 @@ slot0_0.activeResetExchange = function(slot0, slot1)
 end
 
 slot0_0.PlayOpenBox = function(slot0_1, slot1_1, slot2_1)
-	local slot4, slot5, slot3_1
+	local slot3, slot4
 	if not slot1_1 or slot1_1 == "" then
 		slot2_1()
 
 		return
 	end
 
-	slot3_1 = function()
+	slot3 = {}
+	slot4 = slot0_1._tf:Find(slot1_1 .. "(Clone)")
+
+	if slot4 then
+		slot0_1[slot1_1] = go(slot4)
+	end
+
+	if not slot0_1[slot1_1] then
+		table.insert(slot3, function (slot0_2)
+			local slot2, slot1_2
+			slot1_2 = nil
+			slot2 = slot0_1._loader
+			slot1_2 = slot2:GetPrefab("ui/" .. string.lower(slot1_1), "", true, function (slot0)
+				if slot0_1[slot1_1] then
+					slot0_1._loader:CancelRequest(slot1_2)
+
+					return
+				end
+
+				slot0:SetActive(true)
+
+				slot0_1[slot1_1] = slot0
+
+				slot0_2()
+			end)
+		end)
+	end
+
+	seriesAsync(slot3, function ()
 		local slot0, slot1
 		if slot0_1.playing or not slot0_1[slot1_1] then
 			return
@@ -576,27 +604,7 @@ slot0_0.PlayOpenBox = function(slot0_1, slot1_1, slot2_1)
 			end
 		end)
 		pg.CriMgr.GetInstance():PlaySoundEffect_V3(SFX_UI_EQUIPMENT_OPEN)
-	end
-
-	slot4 = slot0_1._tf:Find(slot1_1 .. "(Clone)")
-
-	if slot4 then
-		slot0_1[slot1_1] = go(slot4)
-	end
-
-	if not slot0_1[slot1_1] then
-		slot5 = PoolMgr.GetInstance()
-
-		slot5:GetPrefab("ui/" .. string.lower(slot1_1), "", true, function (slot0)
-			slot0:SetActive(true)
-
-			slot0_1[slot1_1] = slot0
-
-			slot3_1()
-		end)
-	else
-		slot3_1()
-	end
+	end)
 end
 
 slot0_0.setEquipments = function(slot0, slot1)
@@ -742,7 +750,7 @@ slot0_0.filterEquipment = function(slot0)
 	end
 
 	slot0:updateEquipmentCount()
-	setImageSprite(slot0.sortBtn:Find("Image"), GetSpriteFromAtlas("ui/equipmentui_atlas", slot1.spr), true)
+	setImageSprite(slot0.sortBtn:Find("Image"), LoadSprite("ui/equipmentui_atlas", slot1.spr), true)
 	setActive(slot0.downOrderTF, not slot0.contextData.asc)
 	setActive(slot0.upOrderTF, slot0.contextData.asc)
 end

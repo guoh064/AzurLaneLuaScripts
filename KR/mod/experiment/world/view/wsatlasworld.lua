@@ -78,20 +78,24 @@ slot0_0.LoadModel = function(slot0_1, slot1_1)
 
 	if not slot0_1.tfModel then
 		table.insert(slot2, function (slot0_2)
-			local slot1_2
-			slot1_2 = PoolMgr.GetInstance()
+			local slot1, slot4
+			slot1 = slot0_1
+			slot1 = slot1:GetLoader()
 
-			slot1_2:GetPrefab("model/worldmapmodel", "WorldMapModel", true, function (slot0)
-				if slot0_1.transform then
-					slot0_1.tfModel = tf(slot0)
+			slot1:RemoveInst(slot0_1.tfMapModel)
 
-					setParent(slot0_1.tfModel, slot0_1.tfMapModel, false)
-				else
-					slot1_2:ReturnPrefab("model/worldmapmodel", "WorldMapModel", slot0, true)
-				end
+			slot1 = slot0_1
+			slot1 = slot1:GetLoader()
+			slot4 = slot0_1
+			slot4 = slot4:GetLoader()
+
+			slot1:RegisterInst(slot0_1.tfMapModel, slot4:GetPrefab("model/worldmapmodel", "WorldMapModel", true, function (slot0)
+				slot0_1.tfModel = tf(slot0)
+
+				setParent(slot0_1.tfModel, slot0_1.tfMapModel, false)
 
 				return slot0_2()
-			end)
+			end))
 		end)
 	end
 
@@ -101,15 +105,11 @@ slot0_0.LoadModel = function(slot0_1, slot1_1)
 end
 
 slot0_0.ReturnModel = function(slot0)
-	if slot0.tfModel then
-		PoolMgr.GetInstance():ReturnPrefab("model/worldmapmodel", "WorldMapModel", go(slot0.tfModel), true)
-	end
+	slot0:GetLoader():RemoveInst(slot0.tfMapModel)
 end
 
 slot0_0.LoadScene = function(slot0_1, slot1_1)
 	local slot2
-	gcAll(true)
-
 	slot2 = SceneOpMgr.Inst
 
 	slot2:LoadSceneAsync("scenes/worldmap3d", "WorldMap3D", LoadSceneMode.Additive, function (slot0, slot1)

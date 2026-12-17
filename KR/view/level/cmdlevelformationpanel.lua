@@ -123,7 +123,7 @@ slot0_0.updateCommander = function(slot0_1, slot1, slot2_1, slot3)
 			setText(slot8, slot3:getName())
 		end
 
-		setImageSprite(slot7, GetSpriteFromAtlas("weaponframes", "commander_" .. Commander.rarity2Frame(slot3:getRarity())))
+		setImageSprite(slot7, LoadSprite("weaponframes", "commander_" .. Commander.rarity2Frame(slot3:getRarity())))
 	end
 
 	onButton(slot0_1, slot5, function ()

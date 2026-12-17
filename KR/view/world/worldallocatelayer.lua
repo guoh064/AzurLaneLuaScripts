@@ -244,7 +244,7 @@ slot0_0.tweenTabArrow = function(slot0, slot1)
 end
 
 slot0_0.setFleet = function(slot0, slot1)
-	local slot2, slot4, slot6, slot8, slot11, slot13
+	local slot2, slot4, slot6, slot11, slot13
 	slot0:updateFleetButton(slot1)
 
 	slot2 = slot0.itemVO:getWorldItemType()
@@ -252,9 +252,7 @@ slot0_0.setFleet = function(slot0, slot1)
 	for slot6, slot7 in pairs(slot0._shipTFList) do
 		slot8 = slot7:Find("buff/bg/levelup(Clone)")
 
-		if not IsNil(slot8) then
-			PoolMgr.GetInstance():ReturnUI("levelup", slot8)
-		end
+		slot0._loader:RemoveInst(slot7)
 	end
 
 	removeAllChildren(slot0.shipsContainer)
@@ -345,13 +343,13 @@ slot0_0.OnUpdateShipHP = function(slot0)
 	slot0._preSelectedList = nil
 end
 
-slot0_0.OnUpdateShipBuff = function(slot0_1)
-	local slot1, slot2, slot9, slot10, slot11, slot12, slot13
-	slot1 = slot0_1.fleetList[slot0_1.currentFleetIndex]
-	slot2 = slot0_1.itemVO:getItemBuffID()
+slot0_0.OnUpdateShipBuff = function(slot0)
+	local slot1, slot2, slot9, slot10, slot11, slot12, slot13, slot16
+	slot1 = slot0.fleetList[slot0.currentFleetIndex]
+	slot2 = slot0.itemVO:getItemBuffID()
 
-	for slot6, slot7_1 in pairs(slot0_1._shipTFList) do
-		if slot0_1._preSelectedList[slot6] then
+	for slot6, slot7_1 in pairs(slot0._shipTFList) do
+		if slot0._preSelectedList[slot6] then
 			slot9 = slot1:GetShip(slot6)
 			slot10 = slot9:GetBuff(slot2):GetFloor()
 			slot11 = slot9:IsBuffMax(slot2)
@@ -361,23 +359,22 @@ slot0_0.OnUpdateShipBuff = function(slot0_1)
 			if slot11 then
 				triggerButton(slot7_1)
 			else
-				slot0_1:updateSelectShipBuff(slot7_1, true)
+				slot0:updateSelectShipBuff(slot7_1, true)
 			end
 
 			slot12 = slot7_1:Find("buff/bg/levelup(Clone)")
 
 			if IsNil(slot12) then
-				slot13 = PoolMgr.GetInstance()
+				if not slot0._loader:GetInstRequest(slot7_1) then
+					slot13 = slot0._loader
+					slot16 = slot0._loader
 
-				slot13:GetUI("levelup", true, function (slot0)
-					if IsNil(slot0_1._tf) then
-						PoolMgr.GetInstance():ReturnUI("levelup", slot0)
-					else
+					slot13:RegisterInst(slot7_1, slot16:GetPrefab("ui/levelup", "", true, function (slot0)
 						setParent(slot0, slot7_1:Find("buff/bg"))
 						setActive(slot0, false)
 						setActive(slot0, true)
-					end
-				end)
+					end))
+				end
 			else
 				setActive(slot12, false)
 				setActive(slot12, true)
@@ -385,7 +382,7 @@ slot0_0.OnUpdateShipBuff = function(slot0_1)
 		end
 	end
 
-	slot0_1._preSelectedList = nil
+	slot0._preSelectedList = nil
 end
 
 slot0_0.updateSelectShipHP = function(slot0, slot1, slot2, slot3)

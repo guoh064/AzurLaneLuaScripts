@@ -135,7 +135,7 @@ slot0_0.SetClueGroup = function(slot0_1, slot1_1, slot2_1)
 	setText(slot2_1:Find("title/Text"), slot3.title)
 	setActive(slot2_1:Find("title/Text"), slot6[1] or slot6[2] or slot6[3])
 	setActive(slot2_1:Find("title/lock"), not slot6[1] and not slot6[2] and not slot6[3])
-	LoadImageSpriteAsync("cluepictures/" .. slot3.pic, slot2_1:Find("picture"), false)
+	LoadImageSpriteAsync("cluepictures/" .. slot3.pic, "", slot2_1:Find("picture"), false)
 	setActive(slot2_1:Find("picture/lock"), not slot6[1] and not slot6[2] and not slot6[3])
 
 	slot8 = false

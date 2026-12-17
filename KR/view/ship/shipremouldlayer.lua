@@ -251,7 +251,7 @@ slot0_0.updateGridTF = function(slot0, slot1)
 
 	slot4_1 = slot2:Find("icon"):GetComponent(typeof(Image))
 
-	GetSpriteFromAtlasAsync("modicon", slot3.icon, function (slot0)
+	LoadSpriteAsync("modicon", slot3.icon, function (slot0)
 		if not IsNil(slot4_1) then
 			slot4_1.sprite = slot0
 		end
