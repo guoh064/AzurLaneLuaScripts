@@ -34,7 +34,7 @@ slot0_0.GetCurGraphApi = function()
 end
 
 slot0_0.IsUsingVulkan = function()
-	return string.find(string.lower(slot0_0.GetCurGraphApi()), "vulkan")
+	return string.find(string.lower(slot0_0.GetCurGraphApi()), "vulkan", 1, true) ~= nil
 end
 
 slot0_0.IsUsingOpenGL = function()

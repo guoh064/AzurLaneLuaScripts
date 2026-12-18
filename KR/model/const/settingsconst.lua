@@ -62,7 +62,7 @@ slot0_0.GetConfigSettingsEnable = function(slot0)
 end
 
 slot0_0.GetConfigSettingsActivate = function(slot0)
-	local slot5, slot1_1, slot2_1
+	local slot3, slot5, slot1_1, slot2_1
 	if not slot0_0.GetConfigSettingsEnable(slot0) then
 		return false
 	end
@@ -102,8 +102,7 @@ slot0_0.GetConfigSettingsActivate = function(slot0)
 			return nil
 		end
 	}))
-
-	return defaultValue(defaultValue(slot5, switch(slot1_1.type, {
+	slot3 = defaultValue(defaultValue(slot5, switch(slot1_1.type, {
 		[slot0_0.TypeLocal] = function ()
 			return PlayerPrefs.GetInt(slot2_1, slot1_1.default) > 0
 		end,
@@ -124,6 +123,12 @@ slot0_0.GetConfigSettingsActivate = function(slot0)
 			return nil
 		end
 	})), slot1_1.default)
+
+	if type(slot3) == "number" then
+		return slot3 > 0
+	end
+
+	return slot3 == true
 end
 
 slot0_0.SetConfigSettingsActivate = function(slot0, slot1_1)

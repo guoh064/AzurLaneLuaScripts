@@ -626,7 +626,8 @@ slot0_0.didEnter = function(slot0_1)
 			return
 		end
 
-		SettingsOtherPanel.OnCommonSwitchByKey(DISPLAY_SHIP_GET_EFFECT, slot0)
+		PlayerPrefs.SetInt(DISPLAY_SHIP_GET_EFFECT, slot0 and 1 or 0)
+		PlayerPrefs.Save()
 
 		if slot0 then
 			pg.TipsMgr.GetInstance():ShowTips(i18n("trun_on_display_ship_get_repeat"))

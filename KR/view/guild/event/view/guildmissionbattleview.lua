@@ -86,13 +86,17 @@ slot0.configUI = function(slot0_1, slot1, slot2)
 end
 
 slot0.load = function(slot0_1, slot1_1, slot2_1)
-	local slot3_1
+	local slot5, slot3_1
 	ys.Battle.BattleVariable.Init(true)
 
 	slot3_1 = ys.Battle.BattleResourceManager.GetInstance()
 
 	slot3_1:Init()
 	slot3_1:AddPreloadResource(slot3_1.GetMapResource(slot1_1))
+
+	slot5 = pg.UIMgr.GetInstance()
+
+	slot5:LoadingOn()
 	slot3_1:StartPreload(function ()
 		pg.UIMgr.GetInstance():LoadingOff()
 
@@ -108,7 +112,6 @@ slot0.load = function(slot0_1, slot1_1, slot2_1)
 			onNextTick(slot2_1)
 		end
 	end, nil)
-	pg.UIMgr.GetInstance():LoadingOn()
 end
 
 slot0.LoadShip = function(slot0_1, slot1_1, slot2, slot3_1, slot4_1)
