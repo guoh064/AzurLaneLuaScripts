@@ -5,6 +5,7 @@ slot0_0.SELECT_CHAR_LIGHT_FADE_TIME = 0.3
 slot0_0.Ctor = function(slot0_1, slot1_1, slot2_1)
 	local slot3
 	slot0_0.super.Ctor(slot0_1)
+	slot0_1:setAutoLoaderRegister(true)
 
 	slot3 = slot0_1._loader
 
@@ -252,6 +253,7 @@ slot0_0.getMaxNum = function(slot0, slot1)
 end
 
 slot0_0.willExit = function(slot0)
+	slot0:setAutoLoaderRegister(false)
 end
 
 slot0_0.getShipBluePrintCurExp = function(slot0, slot1)

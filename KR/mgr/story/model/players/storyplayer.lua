@@ -830,10 +830,10 @@ slot0_0.PlayOptionEffect = function(slot0_1, slot1_1, slot2_1, slot3_1, slot4_1,
 	slot13_1 = slot11[1]
 	slot14_1 = slot11[2]
 	slot16 = slot12 == StoryStep.OPTION_ANIM_ONLY_ICON or slot12 == StoryStep.OPTION_ANIM_BOTH
-	slot17_1 = PoolMgr.GetInstance()
+	slot17_1 = pg.PoolMgr.GetInstance()
 
 	slot18_1 = function(slot0_2, slot1_2, slot2_2)
-		slot17_1:GetUI(slot0_2, true, function (slot0_3)
+		slot17_1:LoadPoolAssetAsync("ui/" .. slot0_2, "", typeof(GameObject), function (slot0_3)
 			local slot1, slot2_3
 			slot1 = slot0_3.transform
 
@@ -843,7 +843,7 @@ slot0_0.PlayOptionEffect = function(slot0_1, slot1_1, slot2_1, slot3_1, slot4_1,
 
 			slot2_3:SetEndEvent(function ()
 				slot2_3:SetEndEvent(nil)
-				slot17_1:ReturnUI(slot0_2, slot0_3)
+				slot17_1:ReturnPoolAsset(slot0_2, "", slot0_3)
 				slot2_2()
 			end)
 			setActive(slot1, true)

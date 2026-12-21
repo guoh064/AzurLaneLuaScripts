@@ -86,7 +86,7 @@ slot1_0 = {
 }
 
 slot0_0.display = function(slot0_1, slot1)
-	local slot2, slot3, slot5, slot7, slot13, slot14, slot15, slot4_1
+	local slot2, slot3, slot5, slot7, slot13, slot14, slot15, slot19, slot4_1
 	if slot0_1.contextData.parent then
 		setParent(slot0_1._tf, slot0_1.contextData.parent)
 	else
@@ -146,13 +146,17 @@ slot0_0.display = function(slot0_1, slot1)
 			slot14 = slot1.displayTrophyList[slot12]
 
 			if Trophy.IsLoveLetterID(slot14) then
-				slot0_1._loader:GetLoveLetterMedal(slot13, LoveLetterTrophy.New({
+				slot19 = LoveLetterTrophy.New({
 					id = slot14
-				}), {
-					hideMark = true
 				})
+
+				slot0_1._loader:GetLoveLetterMedal(slot13, slot19, {
+					hideMark = true,
+					position = Vector3(0, -31, 0)
+				})
+				setActive(slot13:Find("icon"), false)
 			else
-				slot0_1._loader:GetImageSprite("medal/" .. pg.medal_template[slot1.displayTrophyList[slot12]].icon, slot13:Find("icon"), true)
+				slot0_1._loader:GetImageSprite("medal/" .. pg.medal_template[slot1.displayTrophyList[slot12]].icon, "", slot13:Find("icon"), true)
 			end
 		end
 	end

@@ -168,7 +168,7 @@ slot0.GetLoveLetterMedal = function(slot0_1, slot1_1, slot2_1, slot3_1)
 			end)
 		end
 	}, function ()
-		local slot2
+		local slot0, slot2
 		setImageSprite(slot5_1:Find("mask/icon"), slot6_1, false)
 		SetComponentEnabled(slot5_1:Find("mask/icon"), typeof(Image), true)
 		setText(slot5_1:Find("front/mark/Text"), slot2_1:GetDisplayLevelMark())
@@ -180,6 +180,11 @@ slot0.GetLoveLetterMedal = function(slot0_1, slot1_1, slot2_1, slot3_1)
 
 		if slot3_1 and slot3_1.hideMark then
 			setActive(slot5_1:Find("front/mark"), false)
+		end
+
+		if slot3_1 and slot3_1.position then
+			slot0 = slot3_1.position
+			slot5_1.localPosition = Vector3(slot0.x or slot5_1.localPosition.x, slot0.y or slot5_1.localPosition.y, slot0.z or slot5_1.localPosition.z)
 		end
 	end)
 	slot0_1:RegisterInst(slot1_1, slot4_1.prefab, slot4_1.sprite)
