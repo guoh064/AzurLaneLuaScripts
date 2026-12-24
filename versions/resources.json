@@ -1,7 +1,7 @@
 {
   "CN": {
     "files": {
-      "scripts32": "6b9476b2787ed4cf15793f966a4bd15e",
+      "scripts32": "295bce71468eeefdbff36adb319a8d68",
       "sharecfgdata/activity_coloring_template": "7699510a503539e64ad8c89c6f56c6b0",
       "sharecfgdata/aircraft_template": "a3dd34ce83d64f2dc787f16da6153dad",
       "sharecfgdata/barrage_template_1": "f1c61087b39e30cf0137544a82d4426f",
@@ -36,7 +36,7 @@
       "sharecfgdata/world_event_data": "2b370bd5d995dbcb6c24eb01859e8576"
     },
     "image": "e1c7554166dcc4684a9680d1f81c28bdd76e01e6",
-    "sha256": "ae301c1fe0abd0aaf3c0b856e48ddbcea0c13b408d616d4a89c54c9676733e11",
+    "sha256": "5d389ed87f1413fb45d99261d1ae4de64b41562aa91d3fc082d5524c7c971a95",
     "version": "9.8.174"
   },
   "EN": {

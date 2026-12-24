@@ -1,4 +1,4 @@
-local slot0_0, slot1_0, slot2_0, slot3_0
+local slot0_0, slot1_0, slot2_0, slot3_0, slot4_0
 slot0_0 = {
 	DormGroupName = "DORM",
 	DormMgr = nil
@@ -308,12 +308,48 @@ slot0_0.DelDir = function(slot0)
 	end
 end
 
-slot0_0.GetDelRoomSize = function(slot0, slot1)
-	local slot2
-	slot2 = 0
+slot4_0 = function(slot0, slot1)
+	local slot2, slot3, slot5, slot12
+	if not slot1 or #slot1 == 0 then
+		return 0
+	end
 
-	for slot6, slot7 in ipairs(slot1) do
-		slot2 = slot2 + slot0_0.GetDormMgr():GetCacheFileSize(slot0_0.GetFilePathList(slot1_0[slot7] .. slot0))
+	slot2 = slot0.cachedHashPath
+
+	if not slot2 or not PathMgr.FileExists(slot2) then
+		return 0
+	end
+
+	slot3 = {}
+
+	for slot8, slot9 in ipairs(PathMgr.ReadAllLines(slot2):ToTable()) do
+		slot10, slot11 = string.match(slot9, "^([^,]+),([^,]+)")
+
+		if slot10 then
+			slot12 = tonumber(slot11)
+
+			if slot12 then
+				slot3[slot10] = slot12
+			end
+		end
+	end
+
+	slot5 = 0
+
+	for slot9, slot10 in ipairs(slot1) do
+		slot5 = slot5 + (slot3[slot10] or 0)
+	end
+
+	return slot5
+end
+
+slot0_0.GetDelRoomSize = function(slot0, slot1)
+	local slot2, slot3
+	slot2 = 0
+	slot3 = slot0_0.GetDormMgr()
+
+	for slot7, slot8 in ipairs(slot1) do
+		slot2 = slot2 + slot4_0(slot3, slot0_0.GetFilePathList(slot1_0[slot8] .. slot0))
 	end
 
 	return HashUtil.BytesToString(slot2)
