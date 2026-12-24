@@ -74,6 +74,7 @@ end
 slot0_0.SetParent = function(slot0, slot1, slot2)
 	if not slot0:isComplete() then
 		slot0.loadedParent = slot1
+		slot0.loadedParentFlag = slot2
 
 		return
 	end
@@ -229,6 +230,7 @@ slot0_0.Dispose = function(slot0)
 end
 
 slot0_0.start = function(slot0, slot1)
+	local slot2, slot3
 	slot0.state = slot0_0.state_complete
 	slot0._model = slot1
 	slot0._animUI = slot1:GetComponent(typeof(SpineAnimUI))
@@ -236,21 +238,26 @@ slot0_0.start = function(slot0, slot1)
 	slot0._skeletonAnimation = slot1:GetComponent("SkeletonAnimation")
 
 	if slot0.loadedParent then
-		slot0:setParent(slot1, slot0.parent)
-
+		slot2 = slot0.loadedParent
+		slot3 = slot0.loadedParentFlag
 		slot0.loadedParent = nil
+		slot0.loadedParentFlag = nil
+
+		slot0:SetParent(slot2, slot3)
 	end
 
 	if slot0.loadedScale then
-		slot0:setScale(slot0.loadedScale)
-
+		slot2 = slot0.loadedScale
 		slot0.loadedScale = nil
+
+		slot0:SetLocalScale(slot2)
 	end
 
 	if slot0.loadedPosition then
-		slot0:setPosition(slot0.loadedPosition)
-
+		slot2 = slot0.loadedPosition
 		slot0.loadedPosition = nil
+
+		slot0:SetLocalPosition(slot2)
 	end
 end
 

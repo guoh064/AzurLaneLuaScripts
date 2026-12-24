@@ -41,7 +41,7 @@
   },
   "EN": {
     "files": {
-      "scripts32": "c5c10e80137dd623094f1bff54fee924",
+      "scripts32": "f8b46031704847fceba6170f1322f4e3",
       "sharecfgdata/activity_coloring_template": "7699510a503539e64ad8c89c6f56c6b0",
       "sharecfgdata/aircraft_template": "a3dd34ce83d64f2dc787f16da6153dad",
       "sharecfgdata/barrage_template_1": "f1c61087b39e30cf0137544a82d4426f",
@@ -56,17 +56,17 @@
       "sharecfgdata/equip_data_statistics": "f1384361644fc62bd0c0e2cd921bdb1d",
       "sharecfgdata/equip_data_template": "b4428eb9a32b68856481fd09ed82e2d1",
       "sharecfgdata/expedition_data_template": "16bafb9a7fe78da1318437bc9dc0a83a",
-      "sharecfgdata/gametip": "737298d650d8b37a468456d7b3540c37",
+      "sharecfgdata/gametip": "25d7f414d35e6379d2afe1867db98461",
       "sharecfgdata/item_data_statistics": "b5742a50fe0c6073f6e84d7e2a85b07f",
       "sharecfgdata/item_virtual_data_statistics": "b77a35f2ac1e680379169f09cc1d5dc8",
       "sharecfgdata/ship_data_breakout": "7ff13a18ef608d02b16a9f981bc0fefa",
       "sharecfgdata/ship_data_statistics": "540eeb05a757e112abf2c63a512134cf",
       "sharecfgdata/ship_data_template": "9cca309282be18de3b05d833b534dc3d",
-      "sharecfgdata/ship_skin_template": "63e48b81483189fa0c6dfc0a7e4d6600",
-      "sharecfgdata/ship_skin_words": "bc0a891963a13bcc6dc86a8cac84c10a",
+      "sharecfgdata/ship_skin_template": "9334bd4d1fc75d038c4c8e6b2d4cf842",
+      "sharecfgdata/ship_skin_words": "e58bd60b524dbfb663b5156035a063e3",
       "sharecfgdata/shop_template": "a406960c877cdcb39c394c2b49757b62",
       "sharecfgdata/spweapon_data_statistics": "dd56a07bb3fd512ba03e65adc98d93f7",
-      "sharecfgdata/task_data_template": "46d7d75ebd76bb8e9d75428c580b6884",
+      "sharecfgdata/task_data_template": "c88627add718b289879e621fa3ce5252",
       "sharecfgdata/weapon_name": "7cb1acee7b1006623f16162be7a54bd0",
       "sharecfgdata/weapon_property_1": "8c6ba1650521864aa48d96d42503d127",
       "sharecfgdata/weapon_property_2": "c81bc9398cd8167ac7ee32a83d8dcaa8",
@@ -76,8 +76,8 @@
       "sharecfgdata/world_event_data": "e5490cbad1be14e277ab02424bd9cf3a"
     },
     "image": "e1c7554166dcc4684a9680d1f81c28bdd76e01e6",
-    "sha256": "1f6ef52398de9459800060c4e0cbd4243bb1b4a8ab9e36c140085ebd7508f4c8",
-    "version": "9.4.87"
+    "sha256": "b75d77fdb60b1b8f750d83a52485d570f3bff0d799e694b4636485acf97fd853",
+    "version": "9.4.88"
   },
   "JP": {
     "files": {

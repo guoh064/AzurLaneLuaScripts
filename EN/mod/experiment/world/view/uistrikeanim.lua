@@ -23,15 +23,26 @@ slot0_0.Setup = function(slot0, slot1, slot2)
 end
 
 slot0_0.LoadBack = function(slot0)
-	if slot0.transform and slot0.painting and slot0.char then
+	if slot0.transform and slot0.painting and slot0.char and slot0.char:isComplete() then
 		slot0:Init()
 		slot0:DispatchEvent(slot0_0.EventLoaded)
 	end
 end
 
-slot0_0.Load = function(slot0)
-	slot0_0.super.Load(slot0)
-	slot0:ReloadShip(slot0.shipVO)
+slot0_0.Load = function(slot0_1)
+	if slot0_1.requestLoad then
+		slot0_1:GetLoader():CancelRequest(slot0_1.requestLoad)
+
+		slot0_1.requestLoad = nil
+	end
+
+	slot0_1.requestLoad = slot0_1:GetLoader():GetPrefab("ui/" .. slot0_1.prefab, "", true, function (slot0)
+		slot0_1.transform = slot0.transform
+
+		slot0_1:LoadBack()
+	end)
+
+	slot0_1:ReloadShip(slot0_1.shipVO)
 end
 
 slot0_0.ReloadShip = function(slot0_1, slot1_1)
