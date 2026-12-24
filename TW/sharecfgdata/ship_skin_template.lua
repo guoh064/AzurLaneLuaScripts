@@ -23037,7 +23037,7 @@ _G.pg.base.ship_skin_template[102134] = {
 
 
 _G.pg.base.ship_skin_template[102139] = {
-	name = "聖路易斯·改",
+	name = "聖路易斯.改",
 	shop_offset = "",
 	change_skin = "",
 	illustrator2 = -1,

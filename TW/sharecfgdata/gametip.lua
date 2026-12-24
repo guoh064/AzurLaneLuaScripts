@@ -32795,7 +32795,7 @@ _G.pg.base.gametip.commander_unsel_lock_flag_tip = {
 
 
 _G.pg.base.gametip.skin_discount_timelimit = {
-	tip = "道具$1將於$2維護後到期，請即時前往換裝商店使用"
+	tip = "道具$1將於$2 23:59後到期，請即時前往換裝商店使用"
 }
 
 
@@ -36973,7 +36973,7 @@ _G.pg.base.gametip.help_starLightAlbum = {
  ※ 活動進行時，指揮官可在<color=#92fc63>活動頁面或回憶介面</color>通過指定入口進入「紀念貼紙」收集頁面；
  ※ 活動結束後指揮官將只能通過<color=#92fc63>回憶介面</color>指定入口進入「紀念貼紙」收集頁面；
  ※ 「紀念貼紙」可以通過完成對應活動任務獲取；
- ※ 獎勵領取介面將延長至12月23日24時；]]
+ ※ 獎勵領取介面將延長至27年1月20日24時；]]
 		}
 	}
 }
@@ -51400,12 +51400,12 @@ _G.pg.base.gametip.cg_skin_shop_buy_time_out = {
 
 
 _G.pg.base.gametip.cg_skin_toggle_item = {
-	tip = "映像"
+	tip = "影像"
 }
 
 
 _G.pg.base.gametip.cg_skin_title = {
-	tip = "映像"
+	tip = "影像"
 }
 
 
