@@ -444,9 +444,18 @@ slot0_0.GetNameColorCode = function(slot0)
 end
 
 slot0_0.GetCustomActorName = function(slot0)
+	local slot1
 	if type(slot0.actorName) == "number" and slot0.actorName == 0 and getProxy(PlayerProxy) then
 		return getProxy(PlayerProxy):getRawData().name
 	elseif type(slot0.actorName) == "number" then
+		if slot0:ShouldReplaceDorm() then
+			slot1 = pg.dorm3d_dorm_template[slot0.actorName]
+
+			if slot1 and slot1.name then
+				return slot1.name
+			end
+		end
+
 		return ShipGroup.getDefaultShipNameByGroupID(slot0.actorName)
 	elseif type(slot0.actorName) == "string" then
 		return slot0.actorName

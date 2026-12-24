@@ -1,4 +1,4 @@
-local slot3, slot0_0, slot1_0, slot2_0, slot4_0, slot5_0, slot6_0, slot7_0, slot8_0, slot9_0, slot10_0, slot11_0, slot12_0, slot13_0, slot14_0, slot15_0, slot16_0, slot17_0, slot18_0, slot19_0, slot20_0, slot21_0, slot22_0, slot23_0, slot24_0, slot25_0, slot26_0, slot27_0, slot28_0, slot29_0, slot30_0, slot31_0
+local slot3, slot0_0, slot1_0, slot2_0, slot4_0, slot5_0, slot6_0, slot7_0, slot8_0, slot9_0, slot10_0, slot11_0, slot12_0, slot13_0, slot14_0, slot15_0, slot16_0, slot17_0, slot18_0, slot19_0, slot20_0, slot21_0, slot22_0, slot23_0, slot24_0, slot25_0, slot26_0, slot27_0, slot28_0, slot29_0, slot30_0
 slot0_0 = UnityEngine
 
 flog = function(slot0, slot1)
@@ -3497,33 +3497,33 @@ end
 
 slot20_0, slot21_0, slot22_0, slot23_0, slot24_0, slot25_0 = nil
 
-slot26_0 = function(slot0, slot1)
-	local slot2, slot3, slot5, slot6, slot11, slot18, slot20, slot21, slot22, slot28, slot29, slot30, slot4_1, slot7_1, slot8_1, slot9_1, slot10_1, slot12_1, slot13_1, slot14_1, slot15_1, slot16_1, slot17_1, slot19_1
-	slot2 = slot0:GetComponent(typeof(Text))
-	slot3 = slot1 and tostring(slot1)
-	slot3 = slot3 or ""
-	slot4_1 = slot2.font
-	slot5 = pg.FontMgr
-	slot6 = slot5.CheckTextFontHaveHan(slot4_1, slot3)
-	slot7_1 = slot0:Find("__font_runs")
+setTextWithFontRuns = function(slot0, slot1, slot2)
+	local slot3, slot4, slot6, slot7, slot12, slot19, slot21, slot22, slot23, slot29, slot30, slot31, slot5_1, slot8_1, slot9_1, slot10_1, slot11_1, slot13_1, slot14_1, slot15_1, slot16_1, slot17_1, slot18_1, slot20_1
+	slot3 = slot0:GetComponent(typeof(Text))
+	slot4 = slot1 and tostring(slot1)
+	slot4 = slot4 or ""
+	slot5_1 = slot3.font
+	slot6 = pg.FontMgr
+	slot7 = slot6.CheckTextFontHaveHan(slot5_1, slot4)
+	slot8_1 = slot0:Find("__font_runs")
 
-	if slot6 then
-		slot8_1 = slot5.GetDefaultFont()
+	if slot7 then
+		slot9_1 = slot6.GetDefaultFont()
 
-		if not slot8_1 then
-			slot8_1 = nil
+		if not slot9_1 then
+			slot9_1 = nil
 		end
 	end
 
-	if not slot6 or not slot8_1 or IsNil(slot8_1) then
-		if slot7_1 then
-			setActive(slot7_1, false)
+	if not slot7 or not slot9_1 or IsNil(slot9_1) then
+		if slot8_1 then
+			setActive(slot8_1, false)
 
 			slot0:GetComponent(typeof(LayoutElement)).enabled = false
 		end
 
-		slot2.enabled = true
-		slot2.text = slot3
+		slot3.enabled = true
+		slot3.text = slot4
 
 		return
 	end
@@ -3533,12 +3533,12 @@ slot26_0 = function(slot0, slot1)
 		slot25_0 = ReflectionHelp.RefGetField(typeof("UnityEngine.VerticalWrapMode"), "Overflow")
 	end
 
-	slot9_1 = slot0.gameObject.layer
+	slot10_1 = slot0.gameObject.layer
 
-	slot10_1 = function(slot0, slot1)
+	slot11_1 = function(slot0, slot1)
 		local slot2, slot3
 		slot2 = GameObject.New(slot0)
-		slot2.layer = slot9_1
+		slot2.layer = slot10_1
 		slot3 = GetOrAddComponent(slot2, typeof(RectTransform))
 
 		setParent(slot3, slot1)
@@ -3546,54 +3546,54 @@ slot26_0 = function(slot0, slot1)
 		return slot3, slot2
 	end
 
-	slot11 = nil
+	slot12 = nil
 
-	if not slot7_1 then
-		slot7_1 = slot10_1("__font_runs", slot0)
-		slot7_1.anchorMin = Vector2.zero
-		slot7_1.anchorMax = Vector2.one
-		slot7_1.offsetMin = Vector2.zero
-		slot7_1.offsetMax = Vector2.zero
-		slot11 = GetOrAddComponent(slot0, typeof(LayoutElement))
+	if not slot8_1 then
+		slot8_1 = slot11_1("__font_runs", slot0)
+		slot8_1.anchorMin = Vector2.zero
+		slot8_1.anchorMax = Vector2.one
+		slot8_1.offsetMin = Vector2.zero
+		slot8_1.offsetMax = Vector2.zero
+		slot12 = GetOrAddComponent(slot0, typeof(LayoutElement))
 	else
-		slot11 = slot0:GetComponent(typeof(LayoutElement))
+		slot12 = slot0:GetComponent(typeof(LayoutElement))
 	end
 
-	setActive(slot7_1, true)
+	setActive(slot8_1, true)
 
-	slot2.text = slot3
-	slot2.enabled = false
-	slot12_1 = slot2.fontSize
-	slot13_1 = slot2.fontStyle
-	slot14_1 = slot2.color
-	slot15_1 = slot2.lineSpacing
-	slot16_1 = slot2.supportRichText
-	slot17_1 = slot2.maskable
-	slot18 = nil
-	slot18 = (not string.find(slot3, "[\r\n]") or {
+	slot3.text = slot4
+	slot3.enabled = false
+	slot13_1 = slot3.fontSize
+	slot14_1 = slot3.fontStyle
+	slot15_1 = slot3.color
+	slot16_1 = slot3.lineSpacing
+	slot17_1 = slot3.supportRichText
+	slot18_1 = slot3.maskable
+	slot19 = nil
+	slot19 = (not string.find(slot4, "[\r\n]") or {
 		{
 			useHanFont = true,
-			text = slot3
+			text = slot4
 		}
-	}) and slot5.SplitTextFontRuns(slot3, slot16_1)
+	}) and slot6.SplitTextFontRuns(slot4, slot17_1, slot2)
 
-	if #slot18 == 1 then
-		slot19_1 = slot2.alignment
+	if #slot19 == 1 then
+		slot20_1 = slot3.alignment
 
-		if not slot19_1 then
-			slot19_1 = TextAnchor.MiddleLeft
+		if not slot20_1 then
+			slot20_1 = TextAnchor.MiddleLeft
 		end
 	end
 
-	slot20 = function(slot0, slot1)
+	slot21 = function(slot0, slot1)
 		local slot2, slot3, slot4, slot5, slot6, slot7
 		slot2 = "run_" .. slot0
-		slot3 = slot7_1:Find(slot2)
+		slot3 = slot8_1:Find(slot2)
 		slot4 = nil
 
 		if not slot3 then
 			slot5 = nil
-			slot3, slot7 = slot10_1(slot2, slot7_1)
+			slot3, slot7 = slot11_1(slot2, slot8_1)
 			slot4 = slot7:AddComponent(typeof(Text))
 			slot6 = Vector2.New(0, 0.5)
 			slot3.anchorMin = slot6
@@ -3608,43 +3608,43 @@ slot26_0 = function(slot0, slot1)
 
 		setActive(slot3, true)
 
-		slot5 = slot1.useHanFont and slot8_1
-		slot4.font = slot5 or slot4_1
-		slot4.fontSize = slot12_1
-		slot4.fontStyle = slot13_1
-		slot4.color = slot14_1
-		slot4.lineSpacing = slot15_1
-		slot4.supportRichText = slot16_1
-		slot4.alignment = slot19_1
-		slot4.maskable = slot17_1
+		slot5 = slot1.useHanFont and slot9_1
+		slot4.font = slot5 or slot5_1
+		slot4.fontSize = slot13_1
+		slot4.fontStyle = slot14_1
+		slot4.color = slot15_1
+		slot4.lineSpacing = slot16_1
+		slot4.supportRichText = slot17_1
+		slot4.alignment = slot20_1
+		slot4.maskable = slot18_1
 		slot4.text = slot1.text
 
 		return slot3, math.ceil(slot4.preferredWidth), math.ceil(slot4.preferredHeight)
 	end
 
-	slot21 = 0
 	slot22 = 0
+	slot23 = 0
 
-	for slot26, slot27 in ipairs(slot18) do
-		slot28, slot29, slot30 = slot20(slot26, slot27)
-		slot28.sizeDelta = Vector2.New(slot29, slot30)
-		slot28.anchoredPosition = Vector2.New(slot21, 0)
-		slot21 = slot21 + slot29
-		slot22 = math.max(slot22, slot30)
+	for slot27, slot28 in ipairs(slot19) do
+		slot29, slot30, slot31 = slot21(slot27, slot28)
+		slot29.sizeDelta = Vector2.New(slot30, slot31)
+		slot29.anchoredPosition = Vector2.New(slot22, 0)
+		slot22 = slot22 + slot30
+		slot23 = math.max(slot23, slot31)
 	end
 
-	for slot26 = #slot18, slot7_1.childCount - 1 do
-		setActive(slot7_1:GetChild(slot26), false)
+	for slot27 = #slot19, slot8_1.childCount - 1 do
+		setActive(slot8_1:GetChild(slot27), false)
 	end
 
-	slot11.enabled = true
-	slot11.preferredWidth = slot21
-	slot11.preferredHeight = slot22
-	slot0.sizeDelta = Vector2.New(slot21, slot22)
+	slot12.enabled = true
+	slot12.preferredWidth = slot22
+	slot12.preferredHeight = slot23
+	slot0.sizeDelta = Vector2.New(slot22, slot23)
 end
 
 slot20_0 = function(slot0, slot1, slot2)
-	local slot3, slot4, slot5, slot6, slot8, slot9
+	local slot3
 	slot3 = slot0:Find("base")
 	slot4, slot5, slot6 = Equipment.GetInfoTrans(slot1, slot2)
 
@@ -3663,7 +3663,7 @@ slot20_0 = function(slot0, slot1, slot2)
 		slot5 = slot5 .. ("<color=#afff72>(+" .. ys.Battle.BattleConst.UltimateBonus.AuxBoostValue * 100 .. "%)</color>")
 	end
 
-	slot26_0(slot3:Find("value"), slot5)
+	setTextWithFontRuns(slot3:Find("value"), slot5)
 	setActive(slot3:Find("value/up"), slot1.compare and slot1.compare > 0)
 	setActive(slot3:Find("value/down"), slot1.compare and slot1.compare < 0)
 	triggerToggle(slot3, slot1.lock_open)
@@ -4013,7 +4013,7 @@ DropResultIntegration = function(slot0)
 	}))
 end
 
-slot27_0 = function()
+slot26_0 = function()
 	local slot0, slot1, slot3, slot7, slot8, slot10, slot2_1
 	slot0 = {}
 	slot1 = pg.TimeMgr.GetInstance():GetServerTime()
@@ -4100,7 +4100,7 @@ getLoginConfig = function()
 	end
 
 	slot1 = pg.TimeMgr.GetInstance():GetServerTime()
-	slot2 = slot27_0()
+	slot2 = slot26_0()
 	slot3 = pg.login[slot2].login_static
 	slot3 = slot3 ~= "" and slot3 or "login"
 	slot4 = pg.login[slot2].login_cri
@@ -4175,21 +4175,21 @@ setIntimacyIcon = function(slot0_1, slot1_1, slot2_1)
 	})
 end
 
-slot28_0 = nil
+slot27_0 = nil
 
 nowWorld = function()
 	local slot0
-	slot0 = slot28_0
-	slot28_0 = slot0 or getProxy(WorldProxy)
+	slot0 = slot27_0
+	slot27_0 = slot0 or getProxy(WorldProxy)
 
-	return slot28_0 and slot28_0.world
+	return slot27_0 and slot27_0.world
 end
 
 removeWorld = function()
-	slot28_0.world:Dispose()
+	slot27_0.world:Dispose()
 
-	slot28_0.world = nil
-	slot28_0 = nil
+	slot27_0.world = nil
+	slot27_0 = nil
 end
 
 switch = function(slot0, slot1, slot2, ...)
@@ -4212,7 +4212,7 @@ parseTimeConfig = function(slot0)
 	end
 end
 
-slot29_0 = {
+slot28_0 = {
 	__add = function (slot0, slot1)
 		return NewPos(slot0.x + slot1.x, slot0.y + slot1.y)
 	end,
@@ -4241,7 +4241,7 @@ NewPos = function(slot0, slot1)
 	slot2 = setmetatable({
 		x = slot0,
 		y = slot1
-	}, slot29_0)
+	}, slot28_0)
 
 	slot2.SqrMagnitude = function(slot0)
 		return slot0.x * slot0.x + slot0.y * slot0.y
@@ -4261,12 +4261,12 @@ NewPos = function(slot0, slot1)
 	return slot2
 end
 
-slot30_0 = nil
+slot29_0 = nil
 
 Timekeeping = function()
-	warning(Time.realtimeSinceStartup - (slot30_0 or Time.realtimeSinceStartup), Time.realtimeSinceStartup)
+	warning(Time.realtimeSinceStartup - (slot29_0 or Time.realtimeSinceStartup), Time.realtimeSinceStartup)
 
-	slot30_0 = Time.realtimeSinceStartup
+	slot29_0 = Time.realtimeSinceStartup
 end
 
 GetRomanDigit = function(slot0)
@@ -4571,7 +4571,7 @@ CheckShipExpOverflow = function(slot0)
 	return true
 end
 
-slot31_0 = {
+slot30_0 = {
 	[11.0] = "equip_skin_detail_tip",
 	[17.0] = "item_type17_tip2",
 	[16.0] = "item_type16_tip2",
@@ -4639,12 +4639,12 @@ RegisterDetailButton = function(slot0_1, slot1_1, slot2_1)
 					slot0 = slot2_1:getConfig(slot2_2)
 				end
 
-				if slot31_0[slot0] then
+				if slot30_0[slot0] then
 					slot1_2 = {
 						item2Row = true
 					}
 					slot2_2 = i18n
-					slot2_2 = slot2_2(slot31_0[slot0])
+					slot2_2 = slot2_2(slot30_0[slot0])
 					slot1_2.content = slot2_2
 					slot2_2 = underscore
 					slot2_2 = slot2_2.map
@@ -4669,7 +4669,7 @@ RegisterDetailButton = function(slot0_1, slot1_1, slot2_1)
 					end
 				end
 
-				setActive(slot1_1, tobool(slot31_0[slot0]))
+				setActive(slot1_1, tobool(slot30_0[slot0]))
 			end
 		end,
 		[DROP_TYPE_EQUIP] = function ()
@@ -4705,12 +4705,12 @@ RegisterNewStyleDetailButton = function(slot0_1, slot1_1, slot2_1)
 			local slot0
 			slot0 = getProxy(TechnologyProxy):getItemCanUnlockBluePrint(slot2_1.id) and "tech" or slot2_1:getConfig("type")
 
-			if slot31_0[slot0] then
+			if slot30_0[slot0] then
 				local slot1_2
 				slot1_2 = {
 					useDeepShow = true,
 					showOwn = slot0 == 11,
-					content = i18n(slot31_0[slot0]),
+					content = i18n(slot30_0[slot0]),
 					itemList = underscore.map(slot2_1:getConfig("display_icon"), function (slot0)
 						return Drop.Create(slot0)
 					end)
@@ -4721,7 +4721,7 @@ RegisterNewStyleDetailButton = function(slot0_1, slot1_1, slot2_1)
 				end, SFX_PANEL)
 			end
 
-			setActive(slot1_1, tobool(slot31_0[slot0]))
+			setActive(slot1_1, tobool(slot30_0[slot0]))
 		end
 	}, function ()
 		setActive(slot1_1, false)

@@ -18,6 +18,9 @@ slot0.WrapContext = function(slot0, slot1_1)
 		GetLadyGO = function ()
 			return slot1_1.ladyGO
 		end,
+		GetExtraProps = function ()
+			return slot1_1.extraProps
+		end,
 		GetGameConfig = function ()
 			return slot1_1.contextData.gameConfig
 		end,
@@ -25,7 +28,7 @@ slot0.WrapContext = function(slot0, slot1_1)
 			return slot1_1.contextData
 		end,
 		GetLoader = function ()
-			return slot1_1._loader
+			return slot1_1.dormLoader
 		end,
 		GetHxHelper = function ()
 			return slot1_1.hxHelper
@@ -54,6 +57,10 @@ end
 
 slot0.GetLadyGO = function(slot0)
 	return slot0.context:GetLadyGO()
+end
+
+slot0.GetExtraProps = function(slot0)
+	return slot0.context:GetExtraProps()
 end
 
 slot0.GetGameConfig = function(slot0)

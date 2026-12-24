@@ -1,12 +1,11 @@
-local slot0_0
-slot0_0 = class("WinterFestival2025ShrinePage", import("view.activity.CorePage.CoreActivityPage"))
-slot0_0.GO_MINI_GAME_ID = 80
+slot0 = class("WinterFestival2025ShrinePage", import("view.activity.CorePage.CoreActivityPage"))
+slot0.GO_MINI_GAME_ID = 80
 
-slot0_0.getUIName = function(slot0)
+slot0.getUIName = function(slot0)
 	return "WinterFestival2025ShrinePage"
 end
 
-slot0_0.OnInit = function(slot0)
+slot0.OnInit = function(slot0)
 	slot1 = slot0._tf:Find("AD")
 	slot0.progressTpl = slot1:Find("progress_tpl")
 	slot0.progressTplContainer = slot1:Find("progress")
@@ -23,26 +22,26 @@ slot0_0.OnInit = function(slot0)
 	setActive(slot0.gotBtn, false)
 end
 
-slot0_0.OnDataSetting = function(slot0)
-	local slot1, slot2, slot8
+slot0.OnDataSetting = function(slot0)
+	local slot2, slot3, slot9
 	slot0.isAchieved = slot0.activity.data1
 	slot0.playCount = slot0.activity.data2
 	slot0.startTimestamp = slot0.activity.data3
-	slot0.maxDay = slot0.activity:getConfig("config_id")
+	slot0.maxDay = pg.activity_event_count[slot0.activity:getConfig("config_id")].total_num
 	slot0.dayFromStart = pg.TimeMgr.GetInstance():DiffDay(slot0.startTimestamp, pg.TimeMgr.GetInstance():GetServerTime()) + 1
 	slot0.curDay = math.clamp(slot0.dayFromStart, 1, slot0.maxDay)
 	slot0.storyIDTable = {}
-	slot1 = slot0.activity:getConfig("config_client")
+	slot2 = slot0.activity:getConfig("config_client")
 
-	if slot1 and type(slot1) == "table" then
-		slot2 = slot1.story
+	if slot2 and type(slot2) == "table" then
+		slot3 = slot2.story
 
-		if slot2 then
-			for slot6, slot7 in ipairs(slot2) do
-				slot8 = slot7[1]
+		if slot3 then
+			for slot7, slot8 in ipairs(slot3) do
+				slot9 = slot8[1]
 
-				if slot8 then
-					slot0.storyIDTable[slot6] = slot8
+				if slot9 then
+					slot0.storyIDTable[slot7] = slot9
 				end
 			end
 		end
@@ -51,7 +50,7 @@ slot0_0.OnDataSetting = function(slot0)
 	print(tostring(slot0.isAchieved), tostring(slot0.playCount), tostring(slot0.curDay))
 end
 
-slot0_0.OnFirstFlush = function(slot0_1)
+slot0.OnFirstFlush = function(slot0_1)
 	local slot4, slot1_1, slot2_1, slot3_1
 	slot1_1 = math.clamp(slot0_1.playCount, 0, slot0_1.maxDay)
 	slot2_1 = slot0_1.progressUIItemList
@@ -80,7 +79,7 @@ slot0_0.OnFirstFlush = function(slot0_1)
 		end
 	end, SFX_PANEL)
 	onButton(slot0_1, slot0_1.goBtn, function ()
-		pg.m02:sendNotification(GAME.GO_MINI_GAME, slot0_0.GO_MINI_GAME_ID, {})
+		pg.m02:sendNotification(GAME.GO_MINI_GAME, slot0_1.GO_MINI_GAME_ID, {})
 	end, SFX_PANEL)
 
 	slot2_1 = {}
@@ -103,7 +102,7 @@ slot0_0.OnFirstFlush = function(slot0_1)
 	end)
 end
 
-slot0_0.OnUpdateFlush = function(slot0)
+slot0.OnUpdateFlush = function(slot0)
 	setActive(slot0.gotTag, slot0.isAchieved > 0)
 	setActive(slot0.goBtnRedDot, Shrine2022View.IsNeedShowTipForShipCount())
 
@@ -125,4 +124,4 @@ slot0_0.OnUpdateFlush = function(slot0)
 	end
 end
 
-return slot0_0
+return slot0

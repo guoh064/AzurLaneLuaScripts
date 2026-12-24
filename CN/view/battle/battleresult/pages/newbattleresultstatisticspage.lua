@@ -613,7 +613,7 @@ slot0.UpdateFailedPainting = function(slot0_1, slot1_1)
 
 		slot1 = slot0
 
-		setParent(slot1.transform, slot0_1.paintingTr, true)
+		setParent(slot1.transform, slot0_1.paintingTr)
 		slot1.transform:SetAsFirstSibling()
 		slot1_1()
 	end)

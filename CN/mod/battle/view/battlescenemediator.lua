@@ -674,7 +674,17 @@ end
 slot7_0.AddBullet = function(slot0, slot1)
 	local slot2, slot3
 	slot2 = slot1:GetBulletData()
+
+	if slot1.__name == slot0_0.Battle.BattleScaleBullet.__name then
+		slot1:TraceLifecycle("scene.add.begin", slot0)
+	end
+
 	slot0._bulletList[slot2:GetUniqueID()] = slot1
+
+	if slot1.__name == slot0_0.Battle.BattleScaleBullet.__name then
+		slot1:TraceLifecycle("scene.add.registered", slot0)
+	end
+
 	slot3 = slot1:GetGO()
 
 	if slot3 and slot3:GetComponent(typeof(ParticleSystem)) then
@@ -691,12 +701,20 @@ slot7_0.RemoveBullet = function(slot0, slot1)
 	slot2 = slot0._bulletList[slot1]
 
 	if slot2 then
+		if slot2.__name == slot0_0.Battle.BattleScaleBullet.__name then
+			slot2:TraceLifecycle("scene.remove.begin", slot0)
+		end
+
 		slot0._particleBulletList[slot2] = nil
 
 		slot2:GetFactory():RemoveBullet(slot2)
 	end
 
 	slot0._bulletList[slot1] = nil
+
+	if slot2 and slot2.__name == slot0_0.Battle.BattleScaleBullet.__name then
+		slot2:TraceLifecycle("scene.remove.end", slot0)
+	end
 end
 
 slot7_0.GetBulletRoot = function(slot0)

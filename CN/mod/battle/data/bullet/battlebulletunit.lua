@@ -141,6 +141,7 @@ end
 slot11_0.Ctor = function(slot0, slot1, slot2)
 	slot0_0.EventDispatcher.AttachEventDispatcher(slot0)
 
+	slot0._disposed = false
 	slot0._battleProxy = slot0_0.Battle.BattleDataProxy.GetInstance()
 	slot0._uniqueID = slot1
 	slot0._speedExemptKey = "bullet_" .. slot1
@@ -158,6 +159,10 @@ end
 
 slot11_0.Update = function(slot0, slot1)
 	local slot2
+	if slot0._disposed then
+		return
+	end
+
 	slot2 = slot0:GetSpeedRatio()
 
 	slot0:updateSpeed(slot1)
@@ -190,6 +195,10 @@ slot11_0.SetStartTimeStamp = function(slot0, slot1)
 end
 
 slot11_0.Hit = function(slot0, slot1, slot2)
+	if slot0._disposed or not slot0._battleProxy:GetBulletList()[slot0._uniqueID] then
+		return
+	end
+
 	slot0._collidedList[slot1] = true
 
 	slot0:DispatchEvent(slot0_0.Event.New(slot1_0.HIT, {
@@ -199,6 +208,10 @@ slot11_0.Hit = function(slot0, slot1, slot2)
 end
 
 slot11_0.Intercepted = function(slot0)
+	if slot0._disposed or not slot0._battleProxy:GetBulletList()[slot0._uniqueID] then
+		return
+	end
+
 	slot0:DispatchEvent(slot0_0.Event.New(slot1_0.INTERCEPTED, {}))
 end
 
@@ -741,6 +754,7 @@ slot11_0.IsAutoRotate = function(slot0)
 end
 
 slot11_0.Dispose = function(slot0)
+	slot0._disposed = true
 	slot0._dataProxy = nil
 
 	slot0_0.EventDispatcher.DetachEventDispatcher(slot0)
@@ -881,6 +895,10 @@ slot11_0.SetOutRangeCallback = function(slot0, slot1)
 end
 
 slot11_0.OutRange = function(slot0)
+	if slot0._disposed or not slot0._battleProxy:GetBulletList()[slot0._uniqueID] then
+		return
+	end
+
 	slot0:DispatchEvent(slot0_0.Event.New(slot1_0.OUT_RANGE, {}))
 	slot0:_outRangeFunc()
 end

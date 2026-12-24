@@ -114,12 +114,12 @@ slot1_0.SplitTextAtFirstHan = function(slot0)
 	return string.sub(slot0, 1, slot1 - 1), string.sub(slot0, slot1), slot1
 end
 
-slot1_0.SplitTextFontRuns = function(slot0, slot1)
-	local slot6, slot7, slot8, slot9, slot10, slot11, slot12, slot13, slot14, slot15, slot16, slot17, slot2_1, slot3_1, slot4_1, slot5_1
-	slot2_1 = {}
+slot1_0.SplitTextFontRuns = function(slot0, slot1, slot2)
+	local slot7, slot8, slot9, slot10, slot11, slot12, slot13, slot14, slot15, slot16, slot17, slot18, slot3_1, slot4_1, slot5_1, slot6_1
 	slot3_1 = {}
-	slot4_1, slot5_1 = nil
-	slot6 = {
+	slot4_1 = {}
+	slot5_1, slot6_1 = nil
+	slot7 = {
 		i = true,
 		color = true,
 		size = true,
@@ -127,82 +127,83 @@ slot1_0.SplitTextFontRuns = function(slot0, slot1)
 		b = true
 	}
 
-	slot7 = function()
-		if not slot4_1 then
+	slot8 = function()
+		if not slot5_1 then
 			return
 		end
 
-		for slot3 = #slot3_1, 1, -1 do
-			slot4_1[#slot4_1 + 1] = "</" .. slot3_1[slot3].name .. ">"
+		for slot3 = #slot4_1, 1, -1 do
+			slot5_1[#slot5_1 + 1] = "</" .. slot4_1[slot3].name .. ">"
 		end
 
-		slot2_1[#slot2_1 + 1] = {
-			text = table.concat(slot4_1),
-			useHanFont = slot5_1
+		slot3_1[#slot3_1 + 1] = {
+			text = table.concat(slot5_1),
+			useHanFont = slot6_1
 		}
-		slot4_1 = nil
+		slot5_1 = nil
 	end
 
-	slot8 = 1
-	slot9 = #slot0
+	slot9 = 1
+	slot10 = #slot0
 
-	while slot8 <= slot9 do
-		slot10, slot11, slot12, slot13 = nil
+	while slot9 <= slot10 do
+		slot11, slot12, slot13, slot14 = nil
 
-		if slot1 and string.byte(slot0, slot8) == 60 then
-			slot14, slot15, slot16, slot17 = string.find(slot0, "<(/?)(%a+)[^>]*>", slot8)
+		if slot1 and string.byte(slot0, slot9) == 60 then
+			slot15, slot16, slot17, slot18 = string.find(slot0, "<(/?)(%a+)[^>]*>", slot9)
 
-			if slot14 == slot8 and slot6[slot17] then
-				slot12 = slot17
-				slot11 = slot16 == "/"
-				slot10 = slot15
-				slot13 = string.sub(slot0, slot8, slot15)
+			if slot15 == slot9 and slot7[slot18] then
+				slot13 = slot18
+				slot12 = slot17 == "/"
+				slot11 = slot16
+				slot14 = string.sub(slot0, slot9, slot16)
 			end
 		end
 
-		if slot10 then
-			if slot4_1 then
-				slot4_1[#slot4_1 + 1] = slot13
+		if slot11 then
+			if slot5_1 then
+				slot5_1[#slot5_1 + 1] = slot14
 			end
 
-			if slot11 then
-				if slot3_1[#slot3_1] and slot3_1[#slot3_1].name == slot12 then
-					slot3_1[#slot3_1] = nil
+			if slot12 then
+				if slot4_1[#slot4_1] and slot4_1[#slot4_1].name == slot13 then
+					slot4_1[#slot4_1] = nil
 				end
 			else
-				slot3_1[#slot3_1 + 1] = {
-					name = slot12,
-					token = slot13
+				slot4_1[#slot4_1 + 1] = {
+					name = slot13,
+					token = slot14
 				}
 			end
 
-			slot8 = slot10 + 1
+			slot9 = slot11 + 1
 		else
-			slot14 = string.byte(slot0, slot8)
-			slot15 = slot14 >= 128
+			slot15 = string.byte(slot0, slot9)
+			slot16 = slot15 < 192 and 1 or slot15 < 224 and 2 or slot15 < 240 and 3 or 4
+			slot17 = string.sub(slot0, slot9, slot9 + slot16 - 1)
+			slot18 = slot15 >= 128 and (not slot2 or slot1_0.FindFirstHanPosition(slot17) ~= nil)
 
-			if slot4_1 and slot5_1 ~= slot15 then
-				slot7()
+			if slot5_1 and slot6_1 ~= slot18 then
+				slot8()
 			end
 
-			if not slot4_1 then
-				slot5_1 = slot15
-				slot4_1 = {}
+			if not slot5_1 then
+				slot6_1 = slot18
+				slot5_1 = {}
 
-				for slot19, slot20 in ipairs(slot3_1) do
-					slot4_1[#slot4_1 + 1] = slot20.token
+				for slot22, slot23 in ipairs(slot4_1) do
+					slot5_1[#slot5_1 + 1] = slot23.token
 				end
 			end
 
-			slot16 = slot14 < 192 and 1 or slot14 < 224 and 2 or slot14 < 240 and 3 or 4
-			slot4_1[#slot4_1 + 1] = string.sub(slot0, slot8, slot8 + slot16 - 1)
-			slot8 = slot8 + slot16
+			slot5_1[#slot5_1 + 1] = slot17
+			slot9 = slot9 + slot16
 		end
 	end
 
-	slot7()
+	slot8()
 
-	return slot2_1
+	return slot3_1
 end
 
 slot1_0.CheckTextFontHaveHan = function(slot0, slot1)

@@ -22,11 +22,18 @@ slot0.GetBgName = function(slot0)
 end
 
 slot0.GetShipName = function(slot0)
-	slot1 = ShipGroup.getDefaultShipConfig(slot0.shipGroup)
+	local slot1
+	slot1 = pg.dorm3d_dorm_template[slot0.shipGroup]
 
-	assert(slot1, "shipGroup not found:" .. slot0.shipGroup)
+	if slot1 and slot1.name then
+		return slot1.name
+	end
 
-	return slot1.name
+	slot2 = ShipGroup.getDefaultShipConfig(slot0.shipGroup)
+
+	assert(slot2, "shipGroup not found:" .. slot0.shipGroup)
+
+	return slot2.name
 end
 
 slot0.MarkSkip = function(slot0)

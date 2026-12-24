@@ -19,6 +19,7 @@ end
 
 slot0.OnClickItem = function(slot0, slot1)
 	slot0.msgBox:ExecuteAction("Show", {
+		show_type = Msgbox4LinkCollectGuide.SHOW_TYPE_LIMIT,
 		drop_type = slot1.config.type,
 		drop_id = slot1.config.drop_id,
 		count = slot1.count,
@@ -66,6 +67,7 @@ slot0.AddSpecialBtnListener = function(slot0_1)
 
 		onButton(slot0_1, slot0_1.equipSkinBoxBtn, function ()
 			slot0_1.msgBox:ExecuteAction("Show", {
+				show_type = Msgbox4LinkCollectGuide.SHOW_TYPE_NORMAL,
 				drop_type = slot1_1.equipskin_box_link.drop_type,
 				drop_id = slot1_1.equipskin_box_link.drop_id,
 				count = slot2_1,

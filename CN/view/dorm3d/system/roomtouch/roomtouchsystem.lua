@@ -14,7 +14,8 @@ slot0_0.UPDATE_TOUCH_PANEL = "RoomTouchSystem.UPDATE_TOUCH_PANEL"
 slot0_0.UPDATE_TOUCH_COUNT = "RoomTouchSystem.UPDATE_TOUCH_COUNT"
 slot0_0.UPDATE_TOUCH_LEVEL = "RoomTouchSystem.UPDATE_TOUCH_LEVEL"
 slot0_0.UPDATE_TOUCH_DISPLAY = "RoomTouchSystem.UPDATE_TOUCH_DISPLAY"
-slot0_0.GET_TOUCH_GAME_STATE = "RoomTouchSystem.GET_TOUCH_GAME_STATE"
+slot0_0.SUSPEND_TOUCH_PANEL = "RoomTouchSystem.SUSPEND_TOUCH_PANEL"
+slot0_0.RESUME_TOUCH_PANEL = "RoomTouchSystem.RESUME_TOUCH_PANEL"
 slot0_0.SET_TOUCH_EXIT_CALL = "RoomTouchSystem.SET_TOUCH_EXIT_CALL"
 slot0_0.TRIGGER_CLICK = slot1_0.TRIGGER_CLICK
 slot0_0.TRIGGER_LONG_PRESS = slot1_0.TRIGGER_LONG_PRESS
@@ -71,10 +72,14 @@ slot0_0.RegisterEvents = function(slot0_1)
 	slot0_1:Bind(RoomIKSystem.ON_IK_LAYER_ACTION, function (slot0, slot1, slot2, slot3, slot4)
 		slot0_1:TouchModeAction(slot1, slot2, unpack(slot3))(slot4)
 	end)
-	slot0_1:Bind(slot0_0.GET_TOUCH_GAME_STATE, function (slot0, slot1)
-		if slot1 then
-			slot1.inTouchGame = slot0_1.inTouchGame
+	slot0_1:Bind(slot0_0.SUSPEND_TOUCH_PANEL, function (slot0, slot1)
+		if slot0_1.inTouchGame then
+			slot0_1:Emit(slot0_0.UPDATE_TOUCH_PANEL, false)
+			existCall(slot1)
 		end
+	end)
+	slot0_1:Bind(slot0_0.RESUME_TOUCH_PANEL, function ()
+		slot0_1:Emit(slot0_0.UPDATE_TOUCH_PANEL, slot0_1.inTouchGame)
 	end)
 	slot0_1:Bind(slot0_0.SET_TOUCH_EXIT_CALL, function (slot0, slot1)
 		slot0_1.touchExitCall = slot1

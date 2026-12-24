@@ -25,9 +25,16 @@ slot0_0.Show = function(slot0_1, slot1_1)
 	UpdateOwnDisplay(slot0_1.ownTF, slot2)
 	changeToScrollText(slot0_1.title, slot2.cfg.name)
 	setText(slot0_1.desc, slot2.desc)
-	setActive(slot0_1.owner, false)
-	setActive(slot0_1.ownerLimit, true)
-	setText(slot0_1.ownerLimit:Find("Text"), slot1_1.count .. "/" .. (slot1_1.count_limit or 0))
+
+	if slot1_1.show_type == Msgbox4LinkCollectGuide.SHOW_TYPE_NORMAL then
+		setActive(slot0_1.owner, true)
+		setActive(slot0_1.ownerLimit, false)
+		setText(slot0_1.owner:Find("Text"), slot1_1.count)
+	elseif slot1_1.show_type == Msgbox4LinkCollectGuide.SHOW_TYPE_LIMIT then
+		setActive(slot0_1.owner, false)
+		setActive(slot0_1.ownerLimit, true)
+		setText(slot0_1.ownerLimit:Find("Text"), slot1_1.count .. "/" .. (slot1_1.count_limit or 0))
+	end
 
 	slot4 = #slot1_1.skipable_list
 

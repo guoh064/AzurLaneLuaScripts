@@ -28,7 +28,7 @@ slot0_0.handleNotification = function(slot0, slot1)
 end
 
 slot0_0.onRegister = function(slot0_1)
-	local slot1_1, slot2_1, slot3_1
+	local slot1_1, slot2_1, slot3_1, slot4_1
 	slot0_1.event = {}
 
 	slot0_1:bind(BaseUI.ON_BACK_PRESSED, function (slot0, slot1)
@@ -253,6 +253,32 @@ slot0_0.onRegister = function(slot0_1)
 		end
 	end
 
+	slot4_1 = function(slot0, slot1)
+		local slot2_2
+		slot2_2 = {}
+
+		for slot6, slot7 in ipairs(slot0) do
+			if slot7.type == DROP_TYPE_CG and slot7.isNew and not table.contains(slot2_2, slot7.id) then
+				table.insert(slot2_2, slot7.id)
+			end
+		end
+
+		if #slot2_2 == 0 then
+			return
+		end
+
+		table.insert(slot1, function (slot0)
+			slot0_1:addSubLayers(Context.New({
+				mediator = NewCgSkinMediator,
+				viewComponent = NewCgSkinLayer,
+				data = {
+					cg_list = slot2_2
+				},
+				onRemoved = slot0
+			}))
+		end)
+	end
+
 	slot0_1:bind(BaseUI.ON_ACHIEVE, function (slot0, slot1_2, slot2)
 		local slot3_2
 		slot3_2 = {}
@@ -267,6 +293,7 @@ slot0_0.onRegister = function(slot0_1)
 			table.insert(slot3_2, function (slot0)
 				slot1_1(slot1_2, slot3_2)
 				slot2_1(slot1_2, slot3_2)
+				slot4_1(slot1_2, slot3_2)
 				slot3_1(slot1_2, slot3_2)
 				slot0()
 			end)
@@ -292,6 +319,7 @@ slot0_0.onRegister = function(slot0_1)
 			table.insert(slot4_2, function (slot0)
 				slot1_1(slot1_2, slot4_2)
 				slot2_1(slot1_2, slot4_2)
+				slot4_1(slot1_2, slot4_2)
 				slot3_1(slot1_2, slot4_2)
 				slot0()
 			end)
@@ -315,6 +343,7 @@ slot0_0.onRegister = function(slot0_1)
 			table.insert(slot2_2, function (slot0)
 				slot1_1(slot3_2, slot2_2)
 				slot2_1(slot3_2, slot2_2)
+				slot4_1(slot3_2, slot2_2)
 				slot3_1(slot3_2, slot2_2)
 				slot0()
 			end)
