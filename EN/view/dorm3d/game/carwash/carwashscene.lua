@@ -36,6 +36,7 @@ slot0_0.loadingQueue = function(slot0)
 end
 
 slot0_0.preload = function(slot0_1, slot1)
+	slot0_1.dormLoader = Dorm3dLoader.New(slot0_1)
 	slot0_1.sceneInfo = {
 		{
 			name = "map_carwash_01",
@@ -50,7 +51,7 @@ slot0_0.preload = function(slot0_1, slot1)
 
 	seriesAsync({
 		function (slot0)
-			slot0_1.hxHelper:LoadMaterials(slot0_1._loader, slot0_1.contextData.groupId, slot0)
+			slot0_1.hxHelper:LoadMaterials(slot0_1.dormLoader, slot0_1.contextData.groupId, slot0)
 		end,
 		function (slot0_2)
 			local slot1
@@ -71,18 +72,111 @@ slot0_0.preload = function(slot0_1, slot1)
 		end,
 		function (slot0_2)
 			local slot2
-			slot2 = slot0_1._loader
+			slot2 = slot0_1.dormLoader
 
 			slot2:GetPrefab(pg.dorm3d_carwash[slot0_1.contextData.groupId].character_prefab, "", true, function (slot0)
 				slot0_1.ladyGO = slot0
 
 				slot0_2()
 			end)
+		end,
+		function (slot0)
+			local slot1
+			slot0_1.extraProps = {}
+			slot1 = slot0_1:CollectExtraPropABPaths()
+
+			if #slot1 == 0 then
+				slot0()
+
+				return
+			end
+
+			parallelAsync(underscore.map(slot1, function (slot0_3)
+				return function (slot0_4)
+					local slot1
+					slot1 = slot0_1.dormLoader
+
+					slot1:GetPrefab(slot0_3, "", true, function (slot0)
+						local slot1
+						setActive(slot0, false)
+
+						slot1 = slot0:GetComponent(typeof(Animator))
+						slot1 = slot1 or slot0:GetComponentInChildren(typeof(Animator), true)
+
+						assert(slot1, "CarWash extra prop Animator not found: " .. tostring(slot0_3))
+
+						slot0_1.extraProps[slot0_3] = {
+							ab = slot0_3,
+							go = slot0,
+							tf = slot0.transform,
+							animator = slot1
+						}
+
+						slot0_4()
+					end)
+				end
+			end), slot0)
 		end
 	}, slot1)
 end
 
+slot0_0.CollectExtraPropABPaths = function(slot0)
+	local slot1, slot4, slot5, slot6, slot7, slot11, slot12, slot13, slot17, slot2_1, slot3_1
+	slot1 = pg.dorm3d_carwash[slot0.contextData.groupId]
+	slot2_1 = {}
+	slot3_1 = {}
+
+	slot4 = function(slot0)
+		local slot1
+		if type(slot0) ~= "table" or not slot0[1] or slot0[1] == "" then
+			return
+		end
+
+		slot1 = slot0[1]
+
+		if not slot3_1[slot1] then
+			slot3_1[slot1] = true
+
+			table.insert(slot2_1, slot1)
+		end
+	end
+
+	slot5 = {}
+	slot6 = ipairs
+	slot7 = slot1.pos or {}
+
+	for slot9, slot10 in slot6(slot7) do
+		table.insert(slot5, slot10)
+	end
+
+	if slot1.pos_phase2 and slot1.pos_phase2 ~= 0 then
+		table.insert(slot5, slot1.pos_phase2)
+	end
+
+	for slot9, slot10 in ipairs(slot5) do
+		slot11 = pg.dorm3d_carwash_pos[slot10]
+
+		if slot11 then
+			slot4(slot11.extra_item)
+
+			slot12 = ipairs
+			slot13 = slot11.fury_anim or {}
+
+			for slot15, slot16 in slot12(slot13) do
+				slot17 = pg.dorm3d_carwash_animation[slot16]
+
+				if slot17 then
+					slot4(slot17.extra_item)
+				end
+			end
+		end
+	end
+
+	return slot2_1
+end
+
 slot0_0.willExit = function(slot0)
+	local slot1
 	slot0_0.super.willExit(slot0)
 
 	if slot0.updateHandler then
@@ -90,6 +184,10 @@ slot0_0.willExit = function(slot0)
 
 		slot0.updateHandler = nil
 	end
+
+	slot1 = slot0.dormLoader
+
+	slot1:Dispose()
 
 	slot0.hxHelper = nil
 

@@ -32,7 +32,10 @@ slot0.WrapContext = function(slot0, slot1_1)
 			return slot1_1:GetIKPointByName(slot0)
 		end,
 		GetLoader = function ()
-			return slot1_1._loader
+			return slot1_1.dormLoader
+		end,
+		MoveObjectToBaseScene = function (slot0)
+			slot1_1:MoveObjectToBaseScene(slot0)
 		end,
 		GetRoom = function ()
 			return slot1_1.room
@@ -253,6 +256,10 @@ end
 
 slot0.GetLoader = function(slot0)
 	return slot0.context.GetLoader()
+end
+
+slot0.MoveObjectToBaseScene = function(slot0, slot1)
+	slot0.context.MoveObjectToBaseScene(slot1)
 end
 
 slot0.GetRoom = function(slot0)

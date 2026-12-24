@@ -50,23 +50,34 @@ slot1_0.Init = function(slot0_1, slot1)
 end
 
 slot1_0.InitCri = function(slot0_1, slot1_1)
-	local slot2
+	local slot2, slot3_1
 	slot2 = GameObject.Find("CRIWARE")
 
-	slot2:AddComponent(typeof(CriWareMgr))
+	GetOrAddComponent(slot2, typeof(CriWareMgr))
 
 	slot0_1.criInitializer = slot2:GetComponent(typeof(CriWare.CriWareInitializer))
-	slot0_1.criInitializer.fileSystemConfig.numberOfLoaders = 128
-	slot0_1.criInitializer.manaConfig.numberOfDecoders = 128
-	slot0_1.criInitializer.atomConfig.useRandomSeedWithTime = true
-	slot0_1.criInitializer.DecrypterConfig.key = "621561580448882"
 
-	slot0_1.criInitializer:Initialize()
+	if not CriWare.CriWareInitializer.IsInitialized() then
+		slot0_1.criInitializer.fileSystemConfig.numberOfLoaders = 128
+		slot0_1.criInitializer.manaConfig.numberOfDecoders = 128
+		slot0_1.criInitializer.atomConfig.useRandomSeedWithTime = true
+		slot0_1.criInitializer.DecrypterConfig.key = "621561580448882"
 
-	slot0_1.criInst = CriWareMgr.Inst
+		slot0_1.criInitializer:Initialize()
+	end
 
-	slot0_1.criInst:Init(function ()
+	slot3_1 = CriWareMgr.Inst
+
+	slot3_1:Init(function ()
 		local slot0
+		if slot0_1.criInst == slot3_1 and not IsNil(slot0_1.bgmWaveAnalyzer) then
+			slot1_1()
+
+			return
+		end
+
+		slot0_1.criInst = slot3_1
+
 		slot0_1:ResetAllVolume()
 
 		slot0 = slot0_1.criInst:GetChannelData(slot1_0.C_VOICE)

@@ -1075,6 +1075,12 @@ slot0_0.ExistCgChar = function(slot0)
 	return slot0.cgCharacter > 0
 end
 
+slot0_0.AddCgChar = function(slot0, slot1)
+	if not slot0:ExistCgId(slot1) then
+		table.insert(slot0.cgList, slot1)
+	end
+end
+
 slot0_0.GetEducateCharacter = function(slot0)
 	return slot0.educateCharacter
 end

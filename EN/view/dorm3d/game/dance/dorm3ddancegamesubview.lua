@@ -95,7 +95,7 @@ end
 
 slot0.Flush = function(slot0)
 	local slot2, slot3, slot7
-	setText(slot0._tf:Find("main/hint"), i18n("dorm3d_cafe_minigame2", ShipGroup.getDefaultShipNameByGroupID(slot0.contextData.groupId)))
+	setText(slot0._tf:Find("main/hint"), i18n("dorm3d_cafe_minigame2", Apartment.GetName(slot0.contextData.groupId)))
 
 	slot2 = #slot0.contextData.photoData
 	slot3 = Dorm3dDanceConst.PHOTO_TIMES <= slot2

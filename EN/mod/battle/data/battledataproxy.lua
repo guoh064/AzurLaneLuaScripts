@@ -1735,16 +1735,13 @@ slot9_0.SpawnAirFighter = function(slot0_1, slot1_1)
 	}
 
 	slot5_1 = function(slot0)
-		local slot1, slot2
+		local slot1
 		slot1 = slot4_1.currentNumber
 
 		if slot1 < slot4_1.totalNumber then
 			slot4_1.currentNumber = slot1 + 1
-			slot2 = slot0_1:CreateAirFighter(slot1_1)
 
-			slot2:SetFormationOffset(slot3_1[slot0])
-			slot2:SetFormationIndex(slot0)
-			slot2:SetDeadCallBack(function ()
+			slot0_1:CreateAirFighter(slot1_1, slot3_1[slot0], slot0, function ()
 				slot4_1.totalNumber = slot4_1.totalNumber - 1
 				slot4_1.currentNumber = slot4_1.currentNumber - 1
 
@@ -1752,8 +1749,7 @@ slot9_0.SpawnAirFighter = function(slot0_1, slot1_1)
 					index = slot2_1
 				}))
 				slot0_1:DispatchEvent(slot0_0.Event.New(slot1_0.UPDATE_AIR_SUPPORT_LABEL, {}))
-			end)
-			slot2:SetLiveCallBack(function ()
+			end, function ()
 				slot4_1.currentNumber = slot4_1.currentNumber - 1
 			end)
 		end
@@ -1860,14 +1856,18 @@ slot9_0.CreateAircraft = function(slot0, slot1, slot2, slot3, slot4)
 	return slot6
 end
 
-slot9_0.CreateAirFighter = function(slot0, slot1)
-	local slot2, slot3
-	slot2 = slot0:GenerateAircraftID()
-	slot3 = slot5_0.CreateAirFighterUnit(slot2, slot1)
+slot9_0.CreateAirFighter = function(slot0, slot1, slot2, slot3, slot4, slot5)
+	local slot6, slot7
+	slot6 = slot0:GenerateAircraftID()
+	slot7 = slot5_0.CreateAirFighterUnit(slot6, slot1)
 
-	slot0:doCreateAirUnit(slot2, slot3, slot3_0.UnitType.AIRFIGHTER_UNIT, true)
+	slot7:SetDeadCallBack(slot4)
+	slot7:SetLiveCallBack(slot5)
+	slot7:SetFormationOffset(slot2)
+	slot7:SetFormationIndex(slot3)
+	slot0:doCreateAirUnit(slot6, slot7, slot3_0.UnitType.AIRFIGHTER_UNIT, true)
 
-	return slot3
+	return slot7
 end
 
 slot9_0.doCreateAirUnit = function(slot0, slot1, slot2, slot3, slot4)
@@ -1961,9 +1961,11 @@ slot9_0.RemoveBulletUnit = function(slot0, slot1)
 	local slot2
 	slot2 = slot0._bulletList[slot1]
 
-	if slot2 == nil then
+	if slot2 == nil or slot2._removing then
 		return
 	end
+
+	slot2._removing = true
 
 	slot2:DamageUnitListWriteback()
 

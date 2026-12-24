@@ -121,13 +121,12 @@ slot4_0.doCLS = function(slot0_1, slot1_1)
 		end
 
 		slot0_1:generateArea(slot1_1, slot1_0.AOEField.SURFACE, function (slot0)
-			local slot7, slot9, slot10
+			local slot7, slot10
 			for slot4, slot5 in ipairs(slot0) do
 				if slot5.Active then
 					slot7 = slot2_1:GetUnitList()[slot5.UID]
-					slot9 = math.floor(slot0_1._damageDiveDMGRate[slot7:GetCurrentOxyState()] * slot8_1)
 
-					slot2_1:HandleDirectDamage(slot7, slot8_1)
+					slot2_1:HandleDirectDamage(slot7, math.floor(slot0_1._damageDiveDMGRate[slot7:GetCurrentOxyState()] * slot8_1))
 					slot0_0.Battle.PlayBattleSFX(slot0_1._damageSFX)
 
 					if slot0_1._damageBuffID and slot7:IsAlive() then

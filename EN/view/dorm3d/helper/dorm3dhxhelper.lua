@@ -89,15 +89,15 @@ slot0_0.LoadMaterials = function(slot0_1, slot1_1, slot2_1, slot3)
 			local slot1
 			slot1 = slot1_1
 
-			slot1:StoreBundle(slot10_1, function ()
-				local slot5, slot6, slot7
-				for slot3, slot4 in ipairs(slot11_1) do
-					slot5, slot6 = unpack(slot4)
-					slot7 = AssetBundleHelper.LoadAsset(slot10_1, slot6, typeof(Material))
+			slot1:StoreBundle(slot10_1, function (slot0)
+				local slot6, slot7, slot8
+				for slot4, slot5 in ipairs(slot11_1) do
+					slot6, slot7 = unpack(slot5)
+					slot8 = slot0(slot7, typeof(Material))
 
-					assert(not IsNil(slot7), string.format("Failed to load Dorm3D HX material: skin=%s bundle=%s asset=%s", slot5, slot10_1, slot6))
+					assert(not IsNil(slot8), string.format("Failed to load Dorm3D HX material: skin=%s bundle=%s asset=%s", slot6, slot10_1, slot7))
 
-					slot4_1[slot5][slot2_0(slot7.name)] = slot7
+					slot4_1[slot6][slot2_0(slot8.name)] = slot8
 				end
 
 				slot0_2()
@@ -322,8 +322,12 @@ slot0_0.ShowHolyLight = function(slot0, slot1, slot2_1)
 		slot5.axisThreshold = slot5.defaultAxisThreshold
 		slot5.rotationOffset = Vector3(unpack(slot4_2.rotation_offset))
 
-		LoadSpriteAsync(slot4_2.texture, "", function (slot0)
+		Dorm3dLoader.LoadSpriteAsync(slot4_2.texture, "", function (slot0)
 			local slot1
+			if IsNil(slot2_2) then
+				return
+			end
+
 			slot1 = slot2_2:GetComponent(typeof(Image))
 			slot1.sprite = slot0
 			slot1.color = Color.New(unpack(slot4_2.color))

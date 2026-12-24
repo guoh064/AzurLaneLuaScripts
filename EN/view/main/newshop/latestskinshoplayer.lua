@@ -166,6 +166,10 @@ slot0_0.init = function(slot0)
 	slot0.showOwnBtn = slot0.adapt:Find("bottom/showOwnBtn")
 	slot0.filterBtn = slot0.adapt:Find("bottom/filterBtn")
 	slot0.search = slot0.adapt:Find("bottom/search")
+	slot0.buySkinGiveGiftTag = slot0.adapt:Find("bottom/buy_skin_give_gift_tag")
+
+	setActive(slot0.buySkinGiveGiftTag, false)
+
 	slot0.scrollrect = slot0.adapt:Find("bottom/scroll/content"):GetComponent("LScrollRect")
 	slot0.sdTg = slot0.adapt:Find("right/sdTg")
 	slot0.hideUITg = slot0.adapt:Find("right/hideUITg")
@@ -980,6 +984,7 @@ slot0_0.UpdateMainView = function(slot0, slot1)
 	slot0:SwitchPreview(slot1, slot0.isPreviewFurniture)
 	slot0:FlushPaintingToggle(slot1)
 	slot0:FlushTag()
+	slot0:FlushBuySkinGiveGiftTag()
 	slot0:FlushBG(slot1)
 	slot0:FlushPainting(slot1)
 	slot0:FlushPrice(slot1)
@@ -988,6 +993,23 @@ slot0_0.UpdateMainView = function(slot0, slot1)
 	setActive(slot0.npcFlag, slot0.shipSkin:AvailableForNpc())
 
 	slot0.showingCommodity = slot1
+end
+
+slot0_0.FlushBuySkinGiveGiftTag = function(slot0)
+	slot1 = false
+	slot5 = ActivityConst.ACTIVITY_TYPE_BUY_SKIN_GIVE_GIFT
+
+	for slot5, slot6 in ipairs(getProxy(ActivityProxy):getActivitiesByType(slot5)) do
+		if slot0.skinId and slot6:ShouldShowSkinTag(slot0.skinId) then
+			slot1 = true
+
+			setText(slot0.buySkinGiveGiftTag:Find("Text"), i18n("main_buy_skin_give_gift_tip", slot6:GetOwnedSkinCount(), slot6:GetTargetCount()))
+
+			break
+		end
+	end
+
+	setActive(slot0.buySkinGiveGiftTag, slot1)
 end
 
 slot0_0.FlushChangeSkin = function(slot0, slot1)
@@ -1413,7 +1435,7 @@ slot0_0.ClearPainting = function(slot0, slot1)
 end
 
 slot0_0.LoadMeshPainting = function(slot0_1, slot1_1, slot2)
-	local slot4, slot7, slot3_1, slot5_1, slot6_1
+	local slot4, slot9, slot3_1, slot5_1, slot6_1, slot7_1, slot8_1
 	slot3_1 = findTF(slot0_1.paintingTF, "fitter")
 	slot4 = GetOrAddComponent(slot3_1, "PaintingScaler")
 	slot4.FrameName = "chuanwu"
@@ -1438,14 +1460,29 @@ slot0_0.LoadMeshPainting = function(slot0_1, slot1_1, slot2)
 		slot5_1 = slot5_1 .. "_shop"
 	end
 
-	slot7 = pg.UIMgr.GetInstance()
+	slot7_1 = true
 
-	slot7:LoadingOn()
+	slot8_1 = function()
+		if not slot7_1 then
+			return
+		end
+
+		slot7_1 = false
+
+		pg.UIMgr.GetInstance():LoadingOff()
+	end
+
+	slot9 = pg.UIMgr.GetInstance()
+
+	slot9:LoadingOn()
+
+	slot0_1.requestPaintStop = slot8_1
+
 	assert(not slot0_1.requestPaint)
 
-	slot7 = slot0_1._loader
-	slot0_1.requestPaint = slot7:GetPainting(slot5_1, true, function (slot0)
-		pg.UIMgr.GetInstance():LoadingOff()
+	slot9 = slot0_1._loader
+	slot0_1.requestPaint = slot9:GetPainting(slot5_1, true, function (slot0)
+		slot8_1()
 		setParent(slot0, slot3_1, false)
 		ShipExpressionHelper.SetExpression(slot0, slot6_1)
 
@@ -1453,6 +1490,8 @@ slot0_0.LoadMeshPainting = function(slot0_1, slot1_1, slot2)
 
 		if slot0_1.paintingState and slot0_1.paintingState.id ~= slot1_1.id then
 			slot0_1:ClearMeshPainting()
+
+			return
 		end
 
 		slot0_1:CheckShowShopHx(slot0.transform:Find("shop_hx"))
@@ -1479,6 +1518,12 @@ slot0_0.ClearMeshPainting = function(slot0_1, slot1)
 		slot0_1.paintingName = nil
 
 		if slot0_1.requestPaint then
+			if slot0_1.requestPaintStop then
+				slot0_1.requestPaintStop()
+
+				slot0_1.requestPaintStop = nil
+			end
+
 			slot0_1._loader:CancelRequest(slot0_1.requestPaint)
 
 			slot0_1.requestPaint = nil
@@ -1501,7 +1546,7 @@ slot0_0.ClearMeshPainting = function(slot0_1, slot1)
 end
 
 slot0_0.LoadL2dPainting = function(slot0_1, slot1_1)
-	local slot2, slot4, slot5
+	local slot2, slot4, slot5, slot6_1, slot7_1
 	slot2 = slot0_1.skinId
 	slot4 = nil
 	slot4 = (pg.ship_skin_template[slot2].skin_type ~= ShipSkin.SKIN_TYPE_TB or VirtualEducateCharShip.New(NewEducateHelper.GetSecIdBySkinId(slot2))) and Ship.New({
@@ -1516,19 +1561,34 @@ slot0_0.LoadL2dPainting = function(slot0_1, slot1_1)
 		offset = slot4:GetSkinConfig().shop_offset
 	})
 	slot5.shopPreView = true
+	slot6_1 = true
+
+	slot7_1 = function()
+		if not slot6_1 then
+			return
+		end
+
+		slot6_1 = false
+
+		pg.UIMgr.GetInstance():LoadingOff()
+	end
 
 	pg.UIMgr.GetInstance():LoadingOn()
 
+	slot0_1.l2dLoadingStop = slot7_1
 	slot0_1.live2dChar = Live2DPainting.New(slot5, function (slot0)
 		slot0:IgonreReactPos(true)
 		slot0_1:CheckShowShopHxForL2d(slot0, slot1_1)
 
 		if slot0_1.paintingState and slot0_1.paintingState.id ~= slot1_1.id then
 			slot0_1:ClearL2dPainting()
+			slot7_1()
+
+			return
 		end
 
 		slot0:setSortingLayer(LayerWeightConst.L2D_DEFAULT_LAYER)
-		pg.UIMgr.GetInstance():LoadingOff()
+		slot7_1()
 
 		if slot0_1._paintingManager then
 			slot0_1._paintingManager:SetOpacityPainting(slot0:GetLive2dTransform(), slot0_1.live2dContainer, PaintingFadeManager.PAINTING_TYPE.LIVE2D)
@@ -1541,6 +1601,12 @@ slot0_0.ClearL2dPainting = function(slot0_1, slot1)
 	local slot2
 	slot2 = function()
 		if slot0_1.live2dChar then
+			if slot0_1.l2dLoadingStop then
+				slot0_1.l2dLoadingStop()
+
+				slot0_1.l2dLoadingStop = nil
+			end
+
 			slot0_1:RevertShopHxForL2d(slot0_1.live2dChar)
 			slot0_1.live2dChar:Dispose()
 
@@ -1556,7 +1622,7 @@ slot0_0.ClearL2dPainting = function(slot0_1, slot1)
 end
 
 slot0_0.LoadSpinePainting = function(slot0_1, slot1_1)
-	local slot2, slot4, slot5
+	local slot2, slot4, slot5, slot6_1, slot7_1
 	slot2 = slot0_1.skinId
 	slot4 = nil
 	slot4 = (pg.ship_skin_template[slot2].skin_type ~= ShipSkin.SKIN_TYPE_TB or VirtualEducateCharShip.New(NewEducateHelper.GetSecIdBySkinId(slot2))) and Ship.New({
@@ -1571,19 +1637,33 @@ slot0_0.LoadSpinePainting = function(slot0_1, slot1_1)
 		effectParent = slot0_1.spBg,
 		offset = slot4:GetSkinConfig().shop_offset
 	})
+	slot6_1 = true
+
+	slot7_1 = function()
+		if not slot6_1 then
+			return
+		end
+
+		slot6_1 = false
+
+		pg.UIMgr.GetInstance():LoadingOff()
+	end
 
 	pg.UIMgr.GetInstance():LoadingOn()
 
+	slot0_1.spineLoadingStop = slot7_1
 	slot0_1.spinePainting = SpinePainting.New(slot5, function (slot0_2)
-		slot0_2:SetShopHx(true)
+		slot7_1()
 
 		if slot0_1.paintingState and slot0_1.paintingState.id ~= slot1_1.id then
 			slot0_1:ClearSpinePainting()
+
+			return
 		end
 
+		slot0_2:SetShopHx(true)
 		slot0_1:CheckShowShopHx(slot0_2._tf:Find("shop_hx"))
 		slot0_1:CheckShowShopHx(slot0_2._tf:Find("shop_hx_ch" .. pg.SdkMgr.GetInstance():GetChannelUIDIncludeHarmony()))
-		pg.UIMgr.GetInstance():LoadingOff()
 
 		if slot0_1._paintingManager then
 			slot0_1._paintingManager:SetOpacityPainting(slot0_2:GetSpineTransform(), slot0_1.spTF, PaintingFadeManager.PAINTING_TYPE.SPINE)
@@ -1597,11 +1677,17 @@ end
 slot0_0.ClearSpinePainting = function(slot0_1, slot1)
 	local slot2
 	slot2 = function()
-		local slot0
-		if slot0_1.spinePainting and slot0_1.spinePainting._tf then
-			slot0 = slot0_1.spinePainting._tf:Find("shop_hx")
+		if slot0_1.spinePainting then
+			if slot0_1.spineLoadingStop then
+				slot0_1.spineLoadingStop()
 
-			slot0_1:RevertShopHx(slot0_1.shopHx)
+				slot0_1.spineLoadingStop = nil
+			end
+
+			if slot0_1.spinePainting._tf then
+				slot0_1:RevertShopHx(slot0_1.shopHx)
+			end
+
 			slot0_1.spinePainting:Dispose()
 
 			slot0_1.spinePainting = nil
@@ -2858,12 +2944,6 @@ slot0_0.willExit = function(slot0)
 
 	ClearLScrollrect(slot0.scrollrect)
 	pg.DynamicBgMgr.GetInstance():ClearBg(slot0:getUIName())
-
-	if slot0.live2dChar then
-		slot0.live2dChar:Dispose()
-
-		slot0.live2dChar = nil
-	end
 
 	if slot0.voucherMsgBox then
 		slot0.voucherMsgBox:Destroy()

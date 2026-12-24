@@ -9,7 +9,7 @@ slot0_0.Ctor = function(slot0, slot1)
 end
 
 slot0_0.GetName = function(slot0)
-	return ShipGroup.getDefaultShipNameByGroupID(slot0.groupId)
+	return Apartment.GetName(slot0.groupId)
 end
 
 slot0_0.GetFurnitureNum = function(slot0)
