@@ -278,6 +278,7 @@ slot0_0.clearAll = function(slot0)
 		table.clear(slot0.walls)
 		slot0:GetLoader():RemoveInst(slot0.cellRoot)
 		slot0:GetLoader():RemoveInst(slot0.quadRoot)
+		slot0:GetLoader():RemoveInst(slot0.UIFXList)
 		slot0:clearPlane()
 	end
 
@@ -389,8 +390,9 @@ slot0_0.initPlane = function(slot0_1)
 			end
 
 			slot11 = slot0_1:GetLoader()
+			slot14 = slot0_1:GetLoader()
 
-			slot11:GetPrefab("effect/" .. slot9, slot9, true, function (slot0)
+			slot11:RegisterInst(slot0_1.UIFXList, slot14:GetPrefab("effect/" .. slot9, slot9, true, function (slot0)
 				setParent(slot0, slot0_1.UIFXList)
 
 				if slot10_1.offset then
@@ -400,7 +402,7 @@ slot0_0.initPlane = function(slot0_1)
 				if slot10_1.rotation then
 					tf(slot0).localRotation = Quaternion.Euler(unpack(slot10_1.rotation))
 				end
-			end)
+			end))
 		end
 	end
 

@@ -19,9 +19,9 @@ slot0.Update = function(slot0_1)
 
 			tf(slot0_2).anchoredPosition3D = Vector3(0, 30, 0)
 
-			slot0_1:GetLoader():GetPrefab("boxprefab/gangkou", "gangkou", true, function (slot0)
+			slot0_1:GetLoader():RegisterInst(slot0_1.tf, slot0_1:GetLoader():GetPrefab("boxprefab/gangkou", "gangkou", true, function (slot0)
 				tf(slot0):SetParent(tf(slot0_2):Find("icon"), false)
-			end)
+			end))
 
 			slot0_1.box = slot0_2
 

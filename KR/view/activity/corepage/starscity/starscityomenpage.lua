@@ -61,10 +61,6 @@ slot0_0.OnFirstFlush = function(slot0_1)
 	end, SFX_PANEL)
 end
 
-slot0_0.OnShowFlush = function(slot0)
-	slot0_0.super.OnShowFlush(slot0)
-end
-
 slot0_0.ShowScenarioLayer = function(slot0, slot1)
 	if slot1 then
 		slot0.coreActivityUI:ActiveScenarioLayer(true)

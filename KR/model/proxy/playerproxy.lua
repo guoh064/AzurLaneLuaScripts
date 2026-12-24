@@ -54,7 +54,9 @@ slot0_0.register = function(slot0_1)
 	end)
 	slot0_1:on(10999, function (slot0)
 		if slot0.reason == LOGOUT_NEW_VERSION then
-			getProxy(SettingsProxy).lastRequestVersionTime = nil
+			originalPrint("new version kick flag")
+
+			getProxy(SettingsProxy).newVersionKickFlag = true
 		else
 			slot0_1:sendNotification(GAME.LOGOUT, {
 				code = slot0.reason

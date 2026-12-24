@@ -503,7 +503,11 @@ slot0.overrideSkeletonShader = function(slot0, slot1)
 		return
 	end
 
-	slot2 = Shader.Find(slot11_0)
+	slot2 = pg.ShaderMgr.GetInstance():GetShader(slot11_0)
+
+	if IsNil(slot2) then
+		slot2 = Shader.Find(slot11_0)
+	end
 
 	if IsNil(slot2) then
 		warning("CombatUIPreviewer: shader not found " .. slot11_0)
@@ -533,6 +537,8 @@ slot0.overrideSkeletonShader = function(slot0, slot1)
 					slot17 = Material.New(slot16)
 					slot17.shader = slot2
 
+					slot17:SetFloat("_StraightAlphaInput", 1)
+					slot17:EnableKeyword("_STRAIGHT_ALPHA_INPUT")
 					slot4:set_Item(slot16, slot17)
 					table.insert(slot0.overrideMaterials, slot17)
 				end

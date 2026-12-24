@@ -1,10 +1,11 @@
-slot0 = class("WinterFestival2025Scene", import("...PSS.Hei5.PSSHei5Scene"))
+local slot0_0
+slot0_0 = class("WinterFestival2025Scene", import("...PSS.Hei5.PSSHei5Scene"))
 
-slot0.getUIName = function(slot0)
+slot0_0.getUIName = function(slot0)
 	return "WinterFestival2025UI"
 end
 
-slot0.initTplVar = function(slot0)
+slot0_0.initTplVar = function(slot0)
 	slot0.helpBtnTip = "battlepass_main_help_1211"
 	slot0.awardPageCls = WinterFestival2025AwardPage
 	slot0.taskPageCls = WinterFestival2025TaskPage
@@ -18,4 +19,14 @@ slot0.initTplVar = function(slot0)
 	setText(slot0._tf:Find("frame/phase/AwardTipText"), i18n("winter_cruise_pay_reward"))
 end
 
-return slot0
+slot0_0.didEnter = function(slot0)
+	slot0_0.super.didEnter(slot0)
+	slot0:OverlayPanel(slot0._tf)
+end
+
+slot0_0.willExit = function(slot0)
+	slot0_0.super.willExit(slot0)
+	slot0:UnOverlayPanel(slot0._tf, slot0._parentTf)
+end
+
+return slot0_0

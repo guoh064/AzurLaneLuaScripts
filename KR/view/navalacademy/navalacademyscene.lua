@@ -268,7 +268,7 @@ slot0_0.GetEffect = function(slot0_1, slot1, slot2_1)
 			return
 		end
 
-		slot2_1(Instantiate(slot0))
+		slot2_1(slot0)
 	end)
 end
 

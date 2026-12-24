@@ -604,13 +604,17 @@ slot0.UpdateFailedPainting = function(slot0_1, slot1_1)
 	slot2 = slot0_1.contextData.oldMainShips
 
 	LoadAnyAsync("BattleResultItems/FailedPainting", "", nil, function (slot0)
+		local slot1
 		if slot0_1.exited or IsNil(slot0) then
 			slot1_1()
 
 			return
 		end
 
-		Object.Instantiate(slot0, slot0_1.paintingTr).transform:SetAsFirstSibling()
+		slot1 = slot0
+
+		setParent(slot1.transform, slot0_1.paintingTr, true)
+		slot1.transform:SetAsFirstSibling()
 		slot1_1()
 	end)
 	slot0_1:DisplayShipDialogue(slot2[math.random(#slot2)])
@@ -772,34 +776,20 @@ slot0.UpdateCommanders = function(slot0_1, slot1)
 	slot1()
 end
 
-slot0.LoadCommanderTpls = function(slot0_1, slot1_1, slot2)
+slot0.LoadCommanderTpls = function(slot0_1, slot1, slot2)
 	local slot3
 	slot3 = {}
 
-	if slot1_1 > #slot0_1.commaderTpls then
+	for slot7 = 1, slot1 do
 		table.insert(slot3, function (slot0_2)
-			LoadAnyAsync("BattleResultItems/Commander", "", nil, function (slot0)
-				if slot0_1.exited then
-					slot0_2()
+			local slot1
+			slot1 = slot0_1._loader
 
-					return
-				end
-
-				slot0_2(slot0)
+			slot1:GetPrefab("BattleResultItems/Commander", "", true, function (slot0)
+				setParent(slot0, slot0_1.commmanderContainer, false)
+				table.insert(slot0_1.commaderTpls, slot0.transform)
+				slot0_2()
 			end)
-		end)
-		table.insert(slot3, function (slot0, slot1)
-			if not slot1 then
-				slot0()
-
-				return
-			end
-
-			for slot5 = #slot0_1.commaderTpls + 1, slot1_1 do
-				table.insert(slot0_1.commaderTpls, Object.Instantiate(slot1, slot0_1.commmanderContainer).transform)
-			end
-
-			slot0()
 		end)
 	end
 

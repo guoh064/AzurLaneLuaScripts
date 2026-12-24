@@ -48,6 +48,11 @@ slot7_0.Init = function(slot0)
 	slot0._arrowVector = Vector3.zero
 	slot0._arrowAngleVector = Vector3.zero
 	slot0._blinkDict = {}
+	slot0._blinkList = {}
+	slot0._blinkSeq = 0
+	slot0._blinkTweenId = nil
+	slot0._instantBlink = false
+	slot0._blinkCurColor = nil
 	slot0._coverSpineHPBarOffset = 0
 	slot0._shaderType = nil
 	slot0._color = nil
@@ -240,7 +245,6 @@ slot7_0.onAddBuffClock = function(slot0, slot1)
 end
 
 slot7_0.AddBlink = function(slot0, slot1, slot2, slot3, slot4, slot5, slot6, slot7)
-	local slot8
 	if slot0._unitData:GetDiveInvisible() then
 		return nil
 	end
@@ -253,26 +257,154 @@ slot7_0.AddBlink = function(slot0, slot1, slot2, slot3, slot4, slot5, slot6, slo
 	slot5 = slot5 or 0.1
 	slot6 = slot6 or false
 	slot7 = slot7 or 0.18
-	slot8 = SpineAnim.CharBlink(slot0._go, slot1, slot2, slot3, slot7, slot4, slot5, slot6)
+	slot8 = {
+		r = slot1,
+		g = slot2,
+		b = slot3,
+		a = slot7,
+		peroid = slot4,
+		duration = slot5
+	}
+	slot9 = -1
 
 	if not slot6 then
-		slot0._blinkDict[slot8] = {
-			r = slot1,
-			g = slot2,
-			b = slot3,
-			a = slot7,
-			peroid = slot4,
-			duration = slot5
-		}
+		slot9 = slot0:pushBlinkData(slot8)
 	end
 
-	return slot8
+	slot0:setBlink(Color.New(slot1, slot2, slot3, slot7), slot4, slot5, slot6)
+
+	return slot9
 end
 
 slot7_0.RemoveBlink = function(slot0, slot1)
-	slot0._blinkDict[slot1] = nil
+	local slot2, slot3
+	slot2 = slot0._blinkDict[slot1]
 
-	SpineAnim.RemoveBlink(slot0._go, slot1)
+	if slot2 then
+		slot0._blinkDict[slot1] = nil
+
+		for slot6 = #slot0._blinkList, 1, -1 do
+			if slot0._blinkList[slot6] == slot2 then
+				table.remove(slot0._blinkList, slot6)
+
+				break
+			end
+		end
+	end
+
+	slot3 = #slot0._blinkList
+
+	if slot3 == 0 then
+		if slot0._blinkTweenId and LeanTween.isTweening(slot0._blinkTweenId) and slot0._instantBlink then
+			return
+		end
+
+		slot0:cancelBlinkTween()
+		slot0:setBlinkColor(Color.New(0, 0, 0, 0))
+
+		slot0._instantBlink = false
+	else
+		slot4 = slot0._blinkList[slot3]
+
+		slot0:setBlink(Color.New(slot4.r, slot4.g, slot4.b, slot4.a), slot4.peroid, slot4.duration, false)
+	end
+end
+
+slot7_0.pushBlinkData = function(slot0, slot1)
+	slot2 = slot0._blinkSeq
+	slot0._blinkSeq = slot0._blinkSeq + 1
+	slot0._blinkDict[slot2] = slot1
+
+	table.insert(slot0._blinkList, slot1)
+
+	return slot2
+end
+
+slot7_0.getSpineRenderer = function(slot0)
+	if not slot0._go then
+		return nil
+	end
+
+	if slot0._blinkRendererGo ~= slot0._go then
+		slot0._blinkRendererGo = slot0._go
+		slot0._blinkRenderer = slot0._go:GetComponent(typeof(Renderer))
+	end
+
+	return slot0._blinkRenderer
+end
+
+slot7_0.setBlinkColor = function(slot0, slot1)
+	local slot2, slot3, slot8
+	slot0._blinkCurColor = slot1
+	slot2 = slot0:getSpineRenderer()
+
+	if not slot2 then
+		return
+	end
+
+	slot3 = slot2.sharedMaterials
+
+	for slot7 = 0, slot3.Length - 1 do
+		slot8 = slot3[slot7]
+
+		if slot8 and slot8:HasProperty("_Color") then
+			slot8:SetColor("_Color", slot1)
+		end
+	end
+end
+
+slot7_0.cancelBlinkTween = function(slot0)
+	if slot0._blinkTweenId and LeanTween.isTweening(slot0._blinkTweenId) then
+		LeanTween.cancel(slot0._blinkTweenId)
+	end
+
+	slot0._blinkTweenId = nil
+end
+
+slot7_0.setBlink = function(slot0_1, slot1, slot2, slot3, slot4)
+	local slot5, slot6_1, slot7_1
+	if not slot0_1._go then
+		return
+	end
+
+	slot5 = true
+	slot6_1 = Color.New(0, 0, 0, 0)
+
+	if slot0_1._blinkTweenId and LeanTween.isTweening(slot0_1._blinkTweenId) then
+		if slot0_1._instantBlink and slot4 then
+			LeanTween.cancel(slot0_1._blinkTweenId)
+		elseif not slot0_1._instantBlink then
+			LeanTween.cancel(slot0_1._blinkTweenId)
+
+			slot6_1 = slot0_1._blinkCurColor or slot6_1
+		else
+			slot5 = false
+		end
+	end
+
+	if not slot5 then
+		return
+	end
+
+	slot0_1._instantBlink = slot4
+	slot7_1 = slot1
+	slot0_1._blinkTweenId = LeanTween.value(slot0_1._go, 0, 1, slot2):setLoopPingPong(math.floor(slot3 / slot2 + 0.0001)):setOnUpdate(System.Action_float(function (slot0)
+		slot0_1:setBlinkColor(Color.Lerp(slot6_1, slot7_1, slot0))
+	end)):setOnComplete(System.Action(function ()
+		local slot0, slot1
+		slot0_1._blinkTweenId = nil
+		slot0 = #slot0_1._blinkList
+
+		if slot0 == 0 then
+			slot0_1:setBlinkColor(Color.New(0, 0, 0, 0))
+
+			slot0_1._instantBlink = false
+		else
+			slot1 = slot0_1._blinkList[slot0]
+
+			slot0_1:setBlink(Color.New(slot1.r, slot1.g, slot1.b, slot1.a), slot1.peroid, slot1.duration, false)
+		end
+	end)).id
 end
 
 slot7_0.AddShaderColor = function(slot0, slot1)
@@ -280,7 +412,7 @@ slot7_0.AddShaderColor = function(slot0, slot1)
 		return
 	end
 
-	SpineAnim.AddShaderColor(slot0._go, slot1 or Color.New(0, 0, 0, 0))
+	slot0:setBlinkColor(slot1 or Color.New(0, 0, 0, 0))
 end
 
 slot7_0.GetPosition = function(slot0)
@@ -690,15 +822,37 @@ end
 slot7_0.spineSemiTransparentFade = function(slot0_1, slot1_1, slot2_1, slot3_1)
 	LeanTween.cancel(slot0_1._go)
 	onDelayTick(function ()
-		local slot0
+		local slot1, slot0_2
 		if not slot0_1._go then
 			return
 		end
 
-		slot0 = slot3_1
-		slot3_1 = slot0 or 0
+		slot0_2 = slot3_1
+		slot3_1 = slot0_2 or 0
+		slot0_2 = slot0_1._go:GetComponent(typeof(Renderer))
 
-		SpineAnim.ShaderTransparentFade(slot0_1._go, slot2_1, slot1_1, slot3_1, "_Invisible")
+		if not slot0_2 then
+			return
+		end
+
+		slot1 = function(slot0)
+			local slot1, slot6
+			slot1 = slot0_2.sharedMaterials
+
+			for slot5 = 0, slot1.Length - 1 do
+				slot6 = slot1[slot5]
+
+				if slot6 and slot6:HasProperty("_Invisible") then
+					slot6:SetFloat("_Invisible", slot0)
+				end
+			end
+		end
+
+		if slot3_1 == 0 then
+			slot1(slot2_1)
+		else
+			LeanTween.value(slot0_1._go, slot1_1, slot2_1, slot3_1):setOnUpdate(System.Action_float(slot1))
+		end
 	end, 0.06)
 end
 
@@ -932,6 +1086,7 @@ slot7_0.Dispose = function(slot0)
 
 	slot0._popNumPool = nil
 
+	slot0:cancelBlinkTween()
 	Object.Destroy(slot0._popGO)
 
 	if slot0._voicePlaybackInfo then
@@ -1085,7 +1240,7 @@ slot7_0.changeOrbitListVisible = function(slot0, slot1)
 end
 
 slot7_0.SwitchModel = function(slot0_1, slot1, slot2)
-	local slot3, slot4, slot5, slot6, slot12
+	local slot3, slot4, slot5, slot6
 	slot3 = slot0_1._go
 
 	slot0_1:SetGO(slot1)
@@ -1122,16 +1277,16 @@ slot7_0.SwitchModel = function(slot0_1, slot1, slot2)
 	end)
 	slot0_1:SwitchShader(slot0_1._shaderType, slot0_1._color)
 
-	slot5 = {}
+	slot5 = slot0_1._blinkDict
 	slot6 = {}
+	slot0_1._blinkDict = {}
+	slot0_1._blinkList = {}
 
-	for slot10, slot11 in pairs(slot0_1._blinkDict) do
-		slot12 = SpineAnim.CharBlink(slot0_1._go, slot11.r, slot11.g, slot11.b, slot11.a, slot11.peroid, slot11.duration, false)
-		slot5[slot12] = slot11
-		slot6[slot10] = slot12
+	for slot10, slot11 in pairs(slot5) do
+		slot6[slot10] = slot0_1:pushBlinkData(slot11)
+
+		slot0_1:setBlink(Color.New(slot11.r, slot11.g, slot11.b, slot11.a), slot11.peroid, slot11.duration, false)
 	end
-
-	slot0_1._blinkDict = slot5
 
 	slot0_1:PlayAction(slot0_1._actionIndex)
 
@@ -1762,9 +1917,11 @@ slot7_0.onSwitchSpine = function(slot0, slot1)
 end
 
 slot7_0.SwitchSpine = function(slot0, slot1)
-	for slot5, slot6 in pairs(slot0._blinkDict) do
-		SpineAnim.RemoveBlink(slot0._go, slot5)
-	end
+	slot0:cancelBlinkTween()
+	slot0:setBlinkColor(Color.New(0, 0, 0, 0))
+
+	slot0._instantBlink = false
+	slot0._blinkList = {}
 
 	slot0._factory:SwitchCharacterSpine(slot0, slot1)
 end

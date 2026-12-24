@@ -45,9 +45,9 @@ slot0_0.Play = function(slot0_1, slot1, slot2_1, slot3)
 	slot5_1 = slot5_1 or 3
 
 	if checkABExist("educateanim/" .. slot4) then
-		LoadAnyAsync("educateanim/" .. slot4, "", nil, function (slot0)
+		LoadAnyAsync("educateanim/" .. slot4, "", typeof(GameObject), function (slot0)
 			local slot1, slot2
-			setParent(slot0, slot0_1.root)
+			setParent(slot0, slot0_1.cpkParentTF)
 			setActive(slot0_1.bgTF, true)
 
 			slot2 = slot0.transform

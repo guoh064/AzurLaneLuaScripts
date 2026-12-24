@@ -1146,7 +1146,7 @@ slot0_0.UpdateStory = function(slot0_1)
 
 		LoadAnyAsync("ui/" .. slot20:GetCleanAnimator(), nil, typeof(GameObject), function (slot0)
 			local slot1
-			slot1 = Instantiate(slot0)
+			slot1 = slot0
 			tf(slot1).localPosition = Vector3.New(-525, 0, 380)
 
 			setParent(slot1, slot17_1)

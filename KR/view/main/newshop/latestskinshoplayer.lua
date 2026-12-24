@@ -28,6 +28,14 @@ slot0_0.Ctor = function(slot0)
 	slot0_0.super.Ctor(slot0)
 end
 
+slot0_0.OnOpenSkinCouponMultiMsgBox = function(slot0, slot1)
+	slot0.skinCouponMultiMsgBox = slot0.skinCouponMultiMsgBox or SkinCouponMultiMsgBox.New(pg.UIMgr.GetInstance().OverlayMain, slot0)
+	slot1 = slot1 or {}
+	slot1.commodityID = slot0.selectedId
+
+	slot0.skinCouponMultiMsgBox:ExecuteAction("Show", slot1)
+end
+
 slot19_0 = function(slot0)
 	if not slot0_0.obtainBtnSpriteNames then
 		slot0_0.obtainBtnSpriteNames = {
@@ -322,6 +330,10 @@ slot0_0.didEnter = function(slot0_1)
 	slot0_1:SetGiftPackLayer()
 	onDelayTick(function ()
 		local slot0
+		if slot0_1.exited then
+			return
+		end
+
 		slot0 = {}
 
 		table.insert(slot0, function (slot0)
@@ -1425,7 +1437,7 @@ slot0_0.LoadMeshPainting = function(slot0_1, slot1_1, slot2)
 	slot0_1.requestPaint = slot7:GetPainting(slot5_1, true, function (slot0)
 		pg.UIMgr.GetInstance():LoadingOff()
 		setParent(slot0, slot3_1, false)
-		ShipExpressionHelper.SetExpression(slot3_1:GetChild(0), slot6_1)
+		ShipExpressionHelper.SetExpression(slot0, slot6_1)
 
 		slot0_1.paintingName = slot5_1
 
@@ -2846,6 +2858,12 @@ slot0_0.willExit = function(slot0)
 		slot0.voucherMulOpMsgBox:Destroy()
 
 		slot0.voucherMulOpMsgBox = nil
+	end
+
+	if slot0.skinCouponMultiMsgBox then
+		slot0.skinCouponMultiMsgBox:Destroy()
+
+		slot0.skinCouponMultiMsgBox = nil
 	end
 
 	if slot0.purchaseView then

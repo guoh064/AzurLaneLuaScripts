@@ -121,6 +121,131 @@ slot0_0.IsRecrew = function(slot0)
 	return PlayerPrefs.GetInt(slot2) > 0
 end
 
+slot0_0.STATUS = {
+	READED = 3,
+	INACTIVE = 1,
+	ACTIVE = 2
+}
+
+slot0_0.CalcNodesStatus = function(slot0, slot1)
+	local slot2, slot3, slot4, slot5, slot6, slot7, slot8, slot14, slot15, slot16, slot17, slot18, slot19, slot25, slot26, slot27, slot28, slot29
+	slot2 = slot0_0.STATUS
+	slot3 = 0
+	slot4 = 0
+	slot5 = false
+	slot6 = pg.NewStoryMgr.GetInstance()
+	slot7 = getProxy(TaskProxy)
+	slot8 = {}
+
+	for slot12, slot13 in ipairs(slot0) do
+		slot8[slot13:GetConfigID()] = {}
+	end
+
+	for slot12, slot13 in ipairs(slot0) do
+		slot14 = slot13:GetConfigID()
+		slot15 = true
+		slot16 = slot2.INACTIVE
+		slot17 = slot13:GetStoryName()
+		slot18 = false
+
+		if slot17 and slot17 ~= "" then
+			slot3 = slot3 + (slot6:IsPlayed(slot17) and 1 or 0)
+			slot4 = slot4 + 1
+		end
+
+		if not slot18 then
+			slot19 = {}
+
+			for slot23, slot24 in ipairs(slot13:GetUnlockConditions()) do
+				slot25 = true
+
+				if slot24[1] == slot0_0.CONDITION.TIME then
+					slot25 = pg.TimeMgr.GetInstance():parseTimeFromConfig(slot24[2]) <= pg.TimeMgr.GetInstance():GetServerTime()
+				elseif slot24[1] == slot0_0.CONDITION.PASSCHAPTER then
+					slot25 = slot23.all(slot24[2], function (slot0)
+						return getProxy(ChapterProxy):getChapterById(slot0, true):isClear()
+					end)
+				elseif slot24[1] == slot0_0.CONDITION.PT then
+					slot26 = slot24[2][1]
+					slot27 = slot24[2][2]
+					slot28 = slot24[2][3]
+					slot29 = 0
+
+					if slot26 == DROP_TYPE_RESOURCE then
+						slot29 = getProxy(PlayerProxy):getRawData():getResource(slot27)
+					elseif slot26 == DROP_TYPE_ITEM then
+						slot29 = getProxy(BagProxy):getItemCountById(slot27)
+					end
+
+					slot25 = slot28 <= slot29
+					slot8[slot14].reuqire = slot28
+				elseif slot24[1] == slot0_0.CONDITION.PRE_PASSED then
+					slot26 = slot8[slot13:GetPreEvent()]
+					slot25 = slot26 ~= nil and slot26.status == slot2.READED
+				elseif slot24[1] == slot0_0.CONDITION.TASK_FINISHED then
+					slot26 = slot7:getFinishTaskById(slot24[2]) ~= nil
+					slot25 = slot26
+					slot8[slot14].hasTaskCondition = true
+					slot8[slot14].taskConditionFinished = slot26
+
+					if not slot26 and slot24[3] and slot24[3] ~= "" then
+						slot8[slot14].taskConditionTextKey = slot24[3]
+					end
+				end
+
+				table.insert(slot19, slot25)
+
+				slot15 = slot15 and slot25
+			end
+
+			slot8[slot14].conditionFinishedList = slot19
+		end
+
+		if slot18 then
+			slot16 = slot2.READED
+		elseif slot15 then
+			slot16 = slot2.ACTIVE
+		end
+
+		slot8[slot14].status = slot16
+
+		if slot16 == slot2.ACTIVE then
+			slot5 = true
+
+			if slot1 then
+				break
+			end
+		end
+	end
+
+	return slot8, slot3, slot4, slot5
+end
+
+slot0_0.HasReadableStory = function(slot0)
+	local slot1, slot2, slot3, slot4, slot5, slot6
+	if not slot0 then
+		return false
+	end
+
+	slot1 = slot0:getConfig("config_client").storys
+
+	if not slot1 then
+		return false
+	end
+
+	slot2 = {}
+
+	for slot6, slot7 in ipairs(slot1) do
+		table.insert(slot2, slot0_0.New({
+			configId = slot7
+		}))
+	end
+
+	slot3, slot4, slot5, slot6 = slot0_0.CalcNodesStatus(slot2, true)
+
+	return slot6
+end
+
 slot0_0.GetOptionBranchByStoryName = function(slot0, slot1_1)
 	local slot2, slot3_1, slot4_1
 	slot2 = pg.activity_sp_story

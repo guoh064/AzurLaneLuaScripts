@@ -32,7 +32,7 @@ slot0_0.OnLoad = function(slot0_1, slot1_1)
 		end
 
 		slot0_1:AdJustOrderInLayer(slot0)
-		slot0_1:InitSpecialTouch()
+		slot0_1:InitSpecialTouch(slot0)
 
 		for slot4, slot5 in ipairs(slot0_1._initCallback) do
 			slot5()
@@ -85,19 +85,19 @@ slot0_0.AdJustOrderInLayer = function(slot0, slot1)
 	end
 end
 
-slot0_0.InitSpecialTouch = function(slot0_1)
-	local slot2, slot1_1
-	slot1_1 = slot0_1.ship:getPainting()
+slot0_0.InitSpecialTouch = function(slot0_1, slot1)
+	local slot3, slot2_1
+	slot2_1 = slot0_1.ship:getPainting()
 	slot0_1.specialClickDic = {}
-	slot2 = findTF(slot0_1.spTF:GetChild(0), "hitArea")
+	slot3 = findTF(slot1:GetSpineTransform(), "hitArea")
 
-	if not slot2 then
+	if not slot3 then
 		return
 	end
 
-	eachChild(slot2, function (slot0_2)
+	eachChild(slot3, function (slot0_2)
 		local slot1
-		if slot0_1:getDragTouchAble(slot0_2.name, slot1_1) then
+		if slot0_1:getDragTouchAble(slot0_2.name, slot2_1) then
 			slot0_1.dragEvent = GetOrAddComponent(slot0_2, typeof(EventTriggerListener))
 			slot1 = slot0_1.dragEvent
 
@@ -123,7 +123,7 @@ slot0_0.InitSpecialTouch = function(slot0_1)
 
 						slot2 = nil
 
-						if slot0_1:getDragTouchAble(slot0_2.name, slot1_1) then
+						if slot0_1:getDragTouchAble(slot0_2.name, slot2_1) then
 							slot2 = slot0_1.spinePainting:readyDragAction(slot0_2.name, false)
 						end
 
@@ -189,7 +189,7 @@ slot0_0.InitSpecialTouch = function(slot0_1)
 
 				slot0 = slot0_1:GetSpecialTouchEvent(slot0_2.name)
 
-				if slot0_1:getDragTouchAble(slot0_2.name, slot1_1) then
+				if slot0_1:getDragTouchAble(slot0_2.name, slot2_1) then
 					if slot0_1.isDragAndZoomState then
 						return
 					end

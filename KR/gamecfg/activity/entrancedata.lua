@@ -394,25 +394,25 @@ return {
 		end
 	},
 	{
-		banner = "meta_entrance_970710",
+		banner = "meta_entrance_970115",
 		event = ActivityMediator.EVENT_GO_SCENE,
 		data = {
 			SCENE.METACHARACTER,
 			{
-				autoOpenShipConfigID = 9707101
+				autoOpenShipConfigID = 9701151
 			}
 		},
 		isShow = function ()
 			local slot1, slot2
 			slot1 = getProxy(MetaCharacterProxy)
 			slot2 = slot1
-			slot1 = slot1.getMetaProgressVOByID(slot2, 970710)
+			slot1 = slot1.getMetaProgressVOByID(slot2, 970115)
 
 			return slot1 and slot1:isInAct()
 		end,
 		isTip = function ()
 			local slot0, slot1
-			slot0 = 970710
+			slot0 = 970115
 			slot1 = getProxy(MetaCharacterProxy):getMetaProgressVOByID(slot0)
 
 			if slot1:isPassType() then

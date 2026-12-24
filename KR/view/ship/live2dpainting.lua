@@ -1,4 +1,4 @@
-local slot7, slot0_0, slot1_0, slot2_0, slot3_0, slot4_0, slot5_0, slot6_0, slot8_0, slot9_0, slot10_0, slot11_0, slot12_0, slot13_0, slot14_0, slot15_0, slot16_0, slot17_0, slot18_0, slot19_0, slot20_0, slot21_0, slot22_0, slot23_0, slot24_0
+local slot7, slot0_0, slot1_0, slot2_0, slot3_0, slot4_0, slot5_0, slot6_0, slot8_0, slot9_0, slot10_0, slot11_0, slot12_0, slot13_0, slot14_0, slot15_0, slot16_0, slot17_0, slot18_0, slot19_0, slot20_0, slot21_0, slot22_0, slot23_0, slot24_0, slot25_0, slot26_0, slot27_0
 slot0_0 = class("Live2DPainting")
 slot0_0.STATE_LOADING = 0
 slot0_0.STATE_INITED = 1
@@ -172,6 +172,103 @@ slot9_0 = function(slot0)
 end
 
 slot10_0 = function(slot0)
+	local slot1, slot2
+	slot1 = slot0._mouthCtrl
+
+	if not slot1 or IsNil(slot1) or not slot1.enabled then
+		return
+	end
+
+	if not slot0._mouthDestinations then
+		slot2 = slot0._mouthDestinationsProp:Get(slot1, null)
+
+		if not slot2 then
+			return
+		end
+
+		slot0._mouthDestinations = slot2:ToTable()
+	end
+
+	slot2 = slot0._mouthOpeningLateField:Get(slot1)
+
+	if not slot2 or slot2 <= 0 then
+		slot2 = slot0._mouthOpeningField:Get(slot1) or 0
+	end
+
+	if slot2 > 0 then
+		slot0._mouthOverriding = true
+	elseif slot0._mouthOverriding then
+		slot0._mouthOverriding = false
+	else
+		return
+	end
+
+	for slot6, slot7 in ipairs(slot0._mouthDestinations) do
+		slot7.Value = slot2
+	end
+end
+
+slot11_0 = function(slot0)
+	local slot1, slot2, slot3, slot4, slot5, slot6
+	slot1 = slot0._go:GetComponent("CubismMouthController")
+
+	if not slot1 then
+		return
+	end
+
+	slot2 = System.Reflection.BindingFlags
+	slot3 = bit.bor(slot2.Instance, slot2.Public, slot2.NonPublic)
+	slot4 = slot1:GetType()
+	slot5 = tolua.getfield(slot4, "BlendMode", slot3)
+	slot6 = slot5:Get(slot1)
+
+	slot5:Destroy()
+
+	if tostring(slot6) ~= tostring(CubismParameterBlendMode.Override) then
+		return
+	end
+
+	slot0._mouthCtrl = slot1
+	slot0._mouthOpeningField = tolua.getfield(slot4, "MouthOpening", slot3)
+	slot0._mouthOpeningLateField = tolua.getfield(slot4, "MouthOpeningLate", slot3)
+	slot0._mouthDestinationsProp = tolua.getproperty(slot4, "Destinations", slot3)
+	slot0._mouthDestinations = nil
+	slot0._mouthOverriding = false
+	slot0._mouthLateHandle = LateUpdateBeat:CreateListener(slot10_0, slot0)
+
+	LateUpdateBeat:AddListener(slot0._mouthLateHandle)
+end
+
+slot12_0 = function(slot0)
+	if slot0._mouthLateHandle then
+		LateUpdateBeat:RemoveListener(slot0._mouthLateHandle)
+
+		slot0._mouthLateHandle = nil
+	end
+
+	if slot0._mouthOpeningField then
+		slot0._mouthOpeningField:Destroy()
+
+		slot0._mouthOpeningField = nil
+	end
+
+	if slot0._mouthOpeningLateField then
+		slot0._mouthOpeningLateField:Destroy()
+
+		slot0._mouthOpeningLateField = nil
+	end
+
+	if slot0._mouthDestinationsProp then
+		slot0._mouthDestinationsProp:Destroy()
+
+		slot0._mouthDestinationsProp = nil
+	end
+
+	slot0._mouthCtrl = nil
+	slot0._mouthDestinations = nil
+end
+
+slot13_0 = function(slot0)
 	local slot2
 	slot2 = slot0.live2dData:GetShipSkinConfig().l2d_para_range
 
@@ -182,11 +279,11 @@ slot10_0 = function(slot0)
 	end
 end
 
-slot11_0 = function(slot0)
+slot14_0 = function(slot0)
 	return not slot0._readlyToStop
 end
 
-slot12_0 = function(slot0, slot1)
+slot15_0 = function(slot0, slot1)
 	local slot7, slot8
 	if not slot1 or slot1 == "" then
 		return false
@@ -226,16 +323,16 @@ slot12_0 = function(slot0, slot1)
 		return false
 	end
 
-	if not slot11_0(slot0) then
+	if not slot14_0(slot0) then
 		return false
 	end
 
 	return true
 end
 
-slot13_0 = function(slot0, slot1, slot2)
+slot16_0 = function(slot0, slot1, slot2)
 	local slot3
-	if not slot12_0(slot0, slot1) then
+	if not slot15_0(slot0, slot1) then
 		return false
 	end
 
@@ -284,19 +381,19 @@ slot13_0 = function(slot0, slot1, slot2)
 	return false
 end
 
-slot14_0 = function(slot0, slot1)
+slot17_0 = function(slot0, slot1)
 	slot0.liveCom:SetCenterPart("Drawables/TouchHead", Vector3.zero)
 
 	slot0.liveCom.DampingTime = 0.3
 end
 
-slot15_0 = function(slot0, slot1, slot2)
+slot18_0 = function(slot0, slot1, slot2)
 	if table.contains(Live2DPainting.NOTICE_ACTION_LIST, slot1) then
 		slot0:onListenerHandle(slot1, slot2)
 	end
 end
 
-slot16_0 = function(slot0_1, slot1, slot2)
+slot19_0 = function(slot0_1, slot1, slot2)
 	local slot3, slot5, slot7, slot8, slot9, slot10, slot11, slot12, slot13, slot17, slot4_1, slot6_1
 	if slot1 == Live2DPainting.EVENT_ACTION_APPLY then
 		slot3 = slot2.id
@@ -307,7 +404,7 @@ slot16_0 = function(slot0_1, slot1, slot2)
 		slot8 = slot2.focus
 		slot9 = slot2.react
 		slot10 = slot7.idle_focus
-		slot11 = slot11_0(slot0_1)
+		slot11 = slot14_0(slot0_1)
 		slot12 = nil
 		slot13 = false
 
@@ -328,7 +425,7 @@ slot16_0 = function(slot0_1, slot1, slot2)
 				slot0_1:changeIdleIndex(slot7.idle and slot7.idle or 0)
 			end
 
-			slot12 = slot13_0(slot0_1, slot4_1, slot8 or false)
+			slot12 = slot16_0(slot0_1, slot4_1, slot8 or false)
 
 			if slot12 then
 				print("id = " .. slot3 .. " 触发成功")
@@ -451,7 +548,7 @@ slot0_0.setDragCommonData = function(slot0, slot1, slot2)
 	slot0.dragCommonData[slot1] = slot2
 end
 
-slot17_0 = function(slot0, slot1)
+slot20_0 = function(slot0, slot1)
 	local slot2, slot12, slot14
 	if not slot0._l2dCharEnable then
 		return
@@ -527,7 +624,7 @@ slot17_0 = function(slot0, slot1)
 	end
 end
 
-slot18_0 = function(slot0)
+slot21_0 = function(slot0)
 	local slot1, slot8
 	slot1 = {}
 
@@ -542,7 +639,7 @@ slot18_0 = function(slot0)
 	return slot1
 end
 
-slot19_0 = function(slot0, slot1, slot2, slot3, slot4)
+slot22_0 = function(slot0, slot1, slot2, slot3, slot4)
 	local slot5
 	slot5 = slot1[slot2]
 
@@ -551,7 +648,7 @@ slot19_0 = function(slot0, slot1, slot2, slot3, slot4)
 	end
 end
 
-slot20_0 = function(slot0_1)
+slot23_0 = function(slot0_1)
 	local slot1, slot2, slot8, slot10, slot11, slot18
 	slot0_1.drags = {}
 	slot0_1.dragParts = {}
@@ -565,7 +662,7 @@ slot20_0 = function(slot0_1)
 	slot0_1._shopPreView = slot0_1.live2dData.shopPreView
 	slot0_1._listenerParameters = {}
 	slot0_1._listenerStepIndex = 0
-	slot1 = slot18_0(slot0_1)
+	slot1 = slot21_0(slot0_1)
 	slot2 = "live2D初始化id列表："
 
 	for slot6, slot7 in ipairs(slot0_1.live2dData.shipL2dId) do
@@ -578,10 +675,10 @@ slot20_0 = function(slot0_1)
 
 			slot10:setParameterCom(slot11)
 			slot10:setEventCallback(function (slot0, slot1)
-				slot16_0(slot0_1, slot0, slot1)
-				slot15_0(slot0_1, slot0, slot1)
+				slot19_0(slot0_1, slot0, slot1)
+				slot18_0(slot0_1, slot0, slot1)
 			end)
-			slot19_0(slot0_1, slot1, slot10.parameterName, slot10.startValue, slot8_0[slot10.mode])
+			slot22_0(slot0_1, slot1, slot10.parameterName, slot10.startValue, slot8_0[slot10.mode])
 
 			if slot8.relation_parameter and slot8.relation_parameter.list then
 				for slot16, slot17 in ipairs(slot8.relation_parameter.list) do
@@ -723,7 +820,7 @@ slot0_0.changeTriggerFlag = function(slot0, slot1)
 	slot0.useEventTriggerFlag = slot1
 end
 
-slot21_0 = function(slot0_1, slot1)
+slot24_0 = function(slot0_1, slot1)
 	local slot6
 	slot0_1._go = slot1
 	slot0_1._tf = tf(slot1)
@@ -842,22 +939,23 @@ slot21_0 = function(slot0_1, slot1)
 	end
 
 	slot9_0(slot0_1)
-	slot10_0(slot0_1)
-	slot14_0(slot0_1)
+	slot11_0(slot0_1)
+	slot13_0(slot0_1)
+	slot17_0(slot0_1)
 	slot0_1:setEnableActions({})
 	slot0_1:setIgnoreActions({})
 	slot0_1:changeIdleIndex(0)
 
 	if slot0_1.live2dData.shipL2dId and #slot0_1.live2dData.shipL2dId > 0 then
-		slot20_0(slot0_1)
+		slot23_0(slot0_1)
 		slot0_1:loadLive2dData()
 
 		slot0_1.timer = Timer.New(function ()
-			slot17_0(slot0_1)
+			slot20_0(slot0_1)
 		end, 0.03333333333333333, -1)
 
 		slot0_1.timer:Start()
-		slot17_0(slot0_1)
+		slot20_0(slot0_1)
 	end
 
 	slot0_1.state = slot0_0.STATE_INITED
@@ -891,7 +989,7 @@ slot21_0 = function(slot0_1, slot1)
 	end
 
 	slot0_1:offsetL2dPositonDelay(0.5, 5)
-	slot13_0(slot0_1, "idle", true)
+	slot16_0(slot0_1, "idle", true)
 	Live2DPainting.SetL2dSortingLayer(slot1, LayerWeightConst.L2D_DEFAULT_LAYER)
 end
 
@@ -918,7 +1016,7 @@ slot0_0.Ctor = function(slot0_1, slot1, slot2_1)
 				return
 			end
 
-			slot21_0(slot0_1, slot0)
+			slot24_0(slot0_1, slot0)
 
 			if slot2_1 then
 				slot2_1(slot0_1)
@@ -943,7 +1041,7 @@ slot0_0.SetVisible = function(slot0_1, slot1)
 		end
 
 		slot0_1:setReactPos(false)
-		slot17_0(slot0_1, true)
+		slot20_0(slot0_1, true)
 
 		if Live2dConst.GetLive2dDirty(slot0_1.live2dData.ship:getSkinId(), slot0_1.live2dData.ship.id, true) then
 			slot0_1:resetL2dData()
@@ -965,13 +1063,13 @@ slot0_0.SetVisible = function(slot0_1, slot1)
 
 			slot0:offsetL2dPositonDelay(0.5, 5, function ()
 			end)
-			slot13_0(slot0_1, "idle", true)
+			slot16_0(slot0_1, "idle", true)
 		end)
 	else
 		slot0_1:setReactPos(true)
 		slot0_1:saveLive2dData()
 		slot0_1:changeIdleIndex(0)
-		slot13_0(slot0_1, "idle", true)
+		slot16_0(slot0_1, "idle", true)
 
 		slot0_1._readlyToStop = true
 	end
@@ -1094,11 +1192,11 @@ slot0_0.changeActionIdle = function(slot0)
 	local slot1
 	slot1 = slot3_0.idleActions[math.ceil(math.random(#slot3_0.idleActions))]
 
-	slot13_0(slot0, "idle", true)
+	slot16_0(slot0, "idle", true)
 end
 
 slot0_0.enablePlayAction = function(slot0, slot1)
-	return slot12_0(slot0, slot1)
+	return slot15_0(slot0, slot1)
 end
 
 slot0_0.IgonreReactPos = function(slot0, slot1)
@@ -1188,7 +1286,7 @@ slot0_0.TriggerAction = function(slot0, slot1, slot2, slot3, slot4)
 	local slot5
 	slot0:CheckStopDrag()
 
-	slot5 = slot13_0(slot0, slot1, slot3)
+	slot5 = slot16_0(slot0, slot1, slot3)
 
 	if slot5 then
 		slot0.finishActionCB = slot2
@@ -1236,9 +1334,9 @@ slot0_0.setPurchaseOffset = function(slot0, slot1)
 	end
 end
 
-slot22_0 = 0.2
-slot23_0 = 2
-slot24_0 = 1.2
+slot25_0 = 0.2
+slot26_0 = 2
+slot27_0 = 1.2
 
 slot0_0.offsetL2dPositonDelay = function(slot0_1, slot1_1, slot2, slot3_1)
 	local slot4_1, slot5_1, slot6_1, slot7_1
@@ -1256,14 +1354,14 @@ slot0_0.offsetL2dPositonDelay = function(slot0_1, slot1_1, slot2, slot3_1)
 		slot7_1 = slot0
 		slot4_1 = slot4_1 + Time.deltaTime
 
-		if slot0 - slot7_1 < slot22_0 then
+		if slot0 - slot7_1 < slot25_0 then
 			slot5_1 = slot5_1 + 1
 		else
 			slot5_1 = 0
 		end
 
-		slot2 = slot1_1 <= slot4_1 and slot23_0 <= slot5_1
-		slot3 = slot0 - slot6_1 >= slot1_1 + slot24_0
+		slot2 = slot1_1 <= slot4_1 and slot26_0 <= slot5_1
+		slot3 = slot0 - slot6_1 >= slot1_1 + slot27_0
 
 		if not slot0_1._tf or slot2 or slot3 then
 			slot0_1:stopL2dOffsetTimer()
@@ -1318,7 +1416,7 @@ slot0_0.resetL2dData = function(slot0)
 	slot0:ResetL2dData()
 	slot0:changeIdleIndex(0)
 	slot0:loadLive2dData()
-	slot13_0(slot0, "idle", true)
+	slot16_0(slot0, "idle", true)
 end
 
 slot0_0.applyActiveData = function(slot0, slot1)
@@ -1436,7 +1534,7 @@ slot0_0.changeIdleIndex = function(slot0, slot1, slot2)
 	slot0:updateDragsSateData()
 
 	if slot2 then
-		slot13_0(slot0, "idle", true)
+		slot16_0(slot0, "idle", true)
 	end
 end
 
@@ -1610,6 +1708,7 @@ slot0_0.Dispose = function(slot0)
 	pg.CriMgr.GetInstance():DisposePaintingBgm()
 	slot0:unloadCueSheet()
 	slot0:stopL2dOffsetTimer()
+	slot12_0(slot0)
 
 	if slot0.changeBgmVolume then
 		pg.CriMgr.GetInstance():changeBGMVolume(pg.CriMgr.GetInstance():getBGMVolume())

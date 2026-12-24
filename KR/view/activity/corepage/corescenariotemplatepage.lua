@@ -188,96 +188,7 @@ slot2_0 = 2
 slot3_0 = 3
 
 slot0_0.UpdateStoryNodeStatus = function(slot0)
-	local slot1, slot2, slot3, slot6, slot13, slot15, slot16, slot17, slot4_1, slot5_1
-	slot1 = 0
-	slot2 = 0
-	slot3 = pg.NewStoryMgr.GetInstance()
-	slot4_1 = getProxy(TaskProxy)
-	slot5_1 = {}
-
-	table.Foreach(slot0.spStoryIDs, function (slot0, slot1)
-		slot5_1[slot1] = {}
-	end)
-
-	slot6 = slot0.spStoryNodes
-
-	for slot10 = 1, #slot6 do
-		local slot11_1, slot12_1, slot14_1
-		slot11_1 = slot6[slot10]
-		slot12_1 = slot11_1:GetConfigID()
-		slot13 = slot11_1:GetPreEvent()
-		slot14_1 = true
-		slot15 = slot1_0
-		slot16 = slot11_1:GetStoryName()
-		slot17 = false
-
-		if slot16 and slot16 ~= "" then
-			slot1 = slot1 + (slot3:IsPlayed(slot16) and 1 or 0)
-			slot2 = slot2 + 1
-		end
-
-		if not slot17 then
-			local slot18_1
-			slot18_1 = {}
-
-			_.each(slot11_1:GetUnlockConditions(), function (slot0)
-				local slot1, slot2, slot3, slot4, slot5
-				slot1 = true
-
-				if slot0[1] == ActivitySpStoryNode.CONDITION.TIME then
-					slot1 = pg.TimeMgr.GetInstance():parseTimeFromConfig(slot0[2]) <= pg.TimeMgr.GetInstance():GetServerTime()
-				elseif slot0[1] == ActivitySpStoryNode.CONDITION.PASSCHAPTER then
-					slot1 = _.all(slot0[2], function (slot0)
-						return getProxy(ChapterProxy):getChapterById(slot0, true):isClear()
-					end)
-				elseif slot0[1] == ActivitySpStoryNode.CONDITION.PT then
-					slot2 = slot0[2][1]
-					slot3 = slot0[2][2]
-					slot4 = slot0[2][3]
-					slot5 = 0
-
-					if slot2 == DROP_TYPE_RESOURCE then
-						slot5 = getProxy(PlayerProxy):getRawData():getResource(slot0[2][2])
-					elseif slot2 == DROP_TYPE_ITEM then
-						slot5 = getProxy(BagProxy):getItemCountById(slot3)
-					end
-
-					slot1 = slot4 <= slot5
-					slot5_1[slot12_1].reuqire = slot4
-				elseif slot0[1] == ActivitySpStoryNode.CONDITION.PRE_PASSED then
-					slot1 = slot5_1[slot11_1:GetPreEvent()].status == slot3_0
-				elseif slot0[1] == ActivitySpStoryNode.CONDITION.TASK_FINISHED then
-					slot2 = slot4_1:getFinishTaskById(slot0[2]) ~= nil
-					slot1 = slot2
-					slot5_1[slot12_1].hasTaskCondition = true
-					slot5_1[slot12_1].taskConditionFinished = slot2
-
-					if not slot2 and slot0[3] and slot0[3] ~= "" then
-						slot5_1[slot12_1].taskConditionTextKey = slot0[3]
-					end
-				end
-
-				table.insert(slot18_1, slot1)
-
-				slot2 = slot14_1
-				slot14_1 = slot2 and slot1
-			end)
-
-			slot5_1[slot12_1].conditionFinishedList = slot18_1
-		end
-
-		if slot17 then
-			slot15 = slot3_0
-		elseif slot14_1 then
-			slot15 = slot2_0
-		end
-
-		slot5_1[slot12_1].status = slot15
-	end
-
-	slot0.storyNodeStatus = slot5_1
-	slot0.storyReadMax = slot2
-	slot0.storyReadCount = slot1
+	slot0.storyNodeStatus, slot0.storyReadCount, slot0.storyReadMax = ActivitySpStoryNode.CalcNodesStatus(slot0.spStoryNodes)
 end
 
 slot0_0.checkRequireBlock = function(slot0, slot1)
@@ -738,7 +649,7 @@ slot0_0.UpdateStory = function(slot0_1, slot1_1)
 
 		LoadAnyAsync("ui/" .. slot18, "", nil, function (slot0)
 			local slot1
-			slot1 = Instantiate(slot0)
+			slot1 = slot0
 			tf(slot1).localPosition = Vector3.New(-525, 0, 0)
 
 			setParent(slot1, slot17_1)
@@ -1098,9 +1009,21 @@ slot0_0.Show = function(slot0)
 end
 
 slot0_0.Hide = function(slot0)
+	local slot1, slot2
 	slot0:UnOverlayPanel(slot0.topPage, slot0._tf)
 	slot0:UnOverlayPanel(slot0._tf, slot0._parentTf)
 	slot0_0.super.Hide(slot0)
+
+	slot1 = slot0.viewComponent
+	slot2 = slot0.coreStoryPage
+
+	if slot1 and not slot1.exited and slot2 then
+		slot2:emit(ActivityMainScene.FLUSH_TABS)
+
+		if slot2.refreshStoryPoint then
+			slot2:refreshStoryPoint()
+		end
+	end
 end
 
 slot0_0.OnDestroy = function(slot0)
