@@ -87,7 +87,7 @@ slot0_0.setShip = function(slot0_1, slot1_1)
 			return
 		end
 
-		setActive(slot0_1.npcFlagTF, slot1_1:isActivityNpc())
+		UpdateNpcTag(slot0_1.npcFlagTF, slot1_1)
 		slot0_1:setToggleEnable()
 
 		slot0 = pg.ship_skin_template[slot0_1.shipVO:getSkinId()]

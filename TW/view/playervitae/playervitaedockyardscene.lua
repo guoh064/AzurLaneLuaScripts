@@ -11,6 +11,9 @@ slot0_0.SortShips = function(slot0, slot1)
 		slot4_1[slot10] = slot5 - slot9
 	end
 
+	table.insert(slot1, 1, function (slot0)
+		return slot0:isActivityNpc() and 0 or 1
+	end)
 	table.insert(slot1, function (slot0)
 		return -(slot4_1[slot0.id] or 0)
 	end)

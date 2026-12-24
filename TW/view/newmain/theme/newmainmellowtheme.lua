@@ -178,6 +178,10 @@ slot0_0.GetAsmrChatView = function(slot0)
 	return MainAsmrChatView.New(slot0._tf:Find("frame/bottom/asmr_chat"), slot0.event)
 end
 
+slot0_0.GetNpcFlag = function(slot0)
+	return slot0._tf:Find("frame/top/npc")
+end
+
 slot0_0.OnAsmrTurnning = function(slot0, slot1)
 	slot0_0.super.OnAsmrTurnning(slot0, slot1)
 	setActive(findTF(slot0._tf, "s"), not slot1)

@@ -261,6 +261,17 @@ slot0_0.UpdateActivityGoods = function(slot0, slot1, slot2, slot3)
 	})
 end
 
+slot0_0.RefreshNpcActivityShops = function(slot0, slot1)
+	for slot5, slot6 in pairs(slot0.activityShops) do
+		if slot6:HasNpcLimit(slot1) then
+			slot0:sendNotification(slot0_0.ACTIVITY_SHOP_UPDATED, {
+				activityId = slot6.activityId,
+				shop = slot6:clone()
+			})
+		end
+	end
+end
+
 slot0_0.setFirstChargeList = function(slot0, slot1)
 	slot0.firstChargeList = slot1
 

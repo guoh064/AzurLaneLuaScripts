@@ -178,6 +178,7 @@ slot0_0.init = function(slot0)
 	slot0.dynamicIcon = slot0.adapt:Find("right/functionsAndTags/dynamic/icon")
 	slot0.showBgToggle = slot0.adapt:Find("right/functionsAndTags/showBg")
 	slot0.dynamicResToggle = slot0.adapt:Find("right/functionsAndTags/dynamic/l2d_res_state")
+	slot0.npcFlag = slot0.adapt:Find("top/title/npc")
 	slot0.tagList = UIItemList.New(slot0.adapt:Find("right/functionsAndTags/tags"), slot0.adapt:Find("right/functionsAndTags/tags/tag"))
 	slot0.giftPackBtn = slot0.adapt:Find("right/giftPackBtn")
 	slot1 = slot0.adapt
@@ -486,6 +487,10 @@ slot0_0.GetGiftPackCommodities = function(slot0)
 end
 
 slot0_0.SetSkinScroll = function(slot0_1)
+	if not slot0_1.scrollrect then
+		return
+	end
+
 	slot0_1.scrollrect.isNewLoadingMethod = true
 
 	slot0_1.scrollrect.onInitItem = function(slot0)
@@ -501,6 +506,10 @@ end
 
 slot0_0.Refresh = function(slot0_1, slot1)
 	local slot2, slot4, slot10, slot3_1
+	if not slot0_1.commodities or #slot0_1.commodities == 0 then
+		return
+	end
+
 	slot0_1:ClearCards()
 
 	slot0_1.cards = {}
@@ -976,6 +985,7 @@ slot0_0.UpdateMainView = function(slot0, slot1)
 	slot0:FlushPrice(slot1)
 	slot0:FlushObtainBtn(slot1)
 	slot0:FlushGifgPackBtn(slot1)
+	setActive(slot0.npcFlag, slot0.shipSkin:AvailableForNpc())
 
 	slot0.showingCommodity = slot1
 end
@@ -1475,14 +1485,17 @@ slot0_0.ClearMeshPainting = function(slot0_1, slot1)
 		end
 	end
 
-	if slot1 then
+	if slot1 and slot0_1._paintingManager then
 		slot3 = slot0_1._paintingManager
 
 		slot3:SetPaintingFadeOut(function ()
 			slot2_1()
 		end)
 	else
-		slot0_1._paintingManager:SetPaintingAlpha(0)
+		if slot0_1._paintingManager then
+			slot0_1._paintingManager:SetPaintingAlpha(0)
+		end
+
 		slot2_1()
 	end
 end
@@ -2822,6 +2835,10 @@ slot0_0.CheckDownloadSkinList = function(slot0, slot1)
 	local slot2
 	slot2 = {}
 
+	if not slot0.commodities then
+		slot0.commodities = {}
+	end
+
 	for slot6, slot7 in ipairs(slot0.commodities) do
 		PaintingGroupConst.AddPaintingNameBySkinID(slot2, slot7:getSkinId())
 	end
@@ -2882,6 +2899,8 @@ slot0_0.willExit = function(slot0)
 
 	if slot0._paintingManager then
 		slot0._paintingManager:Dispose()
+
+		slot0._paintingManager = nil
 	end
 
 	if slot0.interactionPreview then

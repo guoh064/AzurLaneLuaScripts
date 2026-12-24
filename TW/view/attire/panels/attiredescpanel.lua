@@ -78,7 +78,7 @@ slot0.UpdateIconDesc = function(slot0_1, slot1_1, slot2)
 
 			setParent(slot0, slot0_1.frame, false)
 		end)
-		slot6 = slot2:GetFlagShip()
+		slot6 = slot2:GetSecretaryShip()
 
 		LoadSpriteAsync("qicon/" .. slot6:getPrefab(), "", function (slot0)
 			slot0_1.icon:GetComponent(typeof(Image)).sprite = slot0
