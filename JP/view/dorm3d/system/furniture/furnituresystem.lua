@@ -16,6 +16,8 @@ slot0_0.OnInit = function(slot0)
 	slot0.slotDict = {}
 	slot0.displaySlots = nil
 	slot0.slotTriggers = {}
+	slot0.cancelSlotLoads = {}
+	slot0.slotLoadedRequests = {}
 	slot0.artSceneChanging = false
 
 	slot0:InitSlots()
@@ -111,7 +113,7 @@ slot0_0.InitSlots = function(slot0_1)
 end
 
 slot0_0.RefreshSlots = function(slot0_1, slot1, slot2_1)
-	local slot3, slot4_1, slot5_1, slot6_1
+	local slot3, slot4_1, slot5_1, slot6_1, slot7_1
 	if slot0_1.artSceneChanging then
 		existCall(slot2_1)
 
@@ -128,8 +130,12 @@ slot0_0.RefreshSlots = function(slot0_1, slot1, slot2_1)
 	slot6_1 = slot0_1:GetLoader()
 
 	slot0_1:Emit(Dorm3dRoomTemplateScene.SHOW_BLOCK)
+	slot0_1:CancelSlotLoads()
+
+	slot7_1 = false
+
 	table.ParallelIpairsAsync(slot3, function (slot0, slot1, slot2_2)
-		local slot3_2, slot4_2, slot5_2, slot6_2, slot7_2, slot8_2, slot9_2
+		local slot3_2, slot4_2, slot5_2, slot6_2, slot7_2, slot8_2, slot9_2, slot10_2, slot11_2
 		slot3_2 = slot1:GetConfigID()
 		slot4_2 = slot0_1.slotDict[slot3_2]
 
@@ -140,21 +146,16 @@ slot0_0.RefreshSlots = function(slot0_1, slot1, slot2_1)
 		slot5_2 = _.detect(slot4_1, function (slot0)
 			return slot0:GetSlotID() == slot3_2
 		end)
-
-		if slot5_2 then
-			slot6_2 = slot5_2:GetModel(slot0_1:GetTimeIndex())
-
-			if not slot6_2 then
-				slot6_2 = false
-			end
-		end
-
+		slot6_2 = slot5_2 and slot5_2:GetModel(slot0_1:GetTimeIndex())
+		slot6_2 = slot6_2 or false
 		slot7_2 = slot4_2.model
-		slot4_2.displayModelName = slot6_2
-		slot4_2.furnitureId = slot5_2 and slot5_2:GetConfigID()
 
 		slot8_2 = function(slot0_3)
-			local slot1
+			local slot1, slot2
+			slot4_2.displayModelName = slot6_2
+			slot2 = slot5_2
+			slot4_2.furnitureId = slot2 and slot5_2:GetConfigID()
+
 			if slot7_2 then
 				setActive(slot7_2, slot6_2 == "")
 			end
@@ -188,30 +189,77 @@ slot0_0.RefreshSlots = function(slot0_1, slot1, slot2_1)
 		end
 
 		if slot6_2 == false or slot6_2 == "" then
-			slot6_1:ClearRequest("slot_" .. slot3_2)
+			slot0_1:CancelSlotRequest(slot0_1.slotLoadedRequests, slot3_2)
+
+			slot4_2.loadedModel = nil
+
 			slot8_2()
 
 			return slot2_2()
 		end
 
 		slot9_2 = slot4_2.trans
+		slot10_2 = false
+		slot11_2 = nil
+		slot11_2 = slot6_1:GetPrefab("dorm3d/furniture/prefabs/" .. slot6_2, "", true, function (slot0, slot1)
+			slot10_2 = true
+			slot0_1.cancelSlotLoads[slot3_2] = nil
 
-		if slot6_1:GetLoadingRP("slot_" .. slot3_2) then
-			slot0_1:Emit(Dorm3dRoomTemplateScene.HIDE_BLOCK)
-		end
+			slot0_1:CancelSlotRequest(slot0_1.slotLoadedRequests, slot3_2)
 
-		slot6_1:GetPrefabBYStopLoading("dorm3d/furniture/prefabs/" .. slot6_2, "", function (slot0)
-			assert(slot0)
+			slot0_1.slotLoadedRequests[slot3_2] = slot1
+
 			setParent(slot0, slot9_2)
+
+			slot4_2.loadedModel = tf(slot0)
+
 			slot8_2(slot5_2)
 			slot2_2()
-		end, "slot_" .. slot3_2)
+		end)
+
+		if not slot10_2 then
+			slot0_1.cancelSlotLoads[slot3_2] = function ()
+				slot7_1 = true
+
+				slot6_1:CancelRequest(slot11_2)
+				slot2_2()
+			end
+		end
 	end, function ()
 		slot0_1:Emit(Dorm3dRoomTemplateScene.HIDE_BLOCK)
+
+		if slot7_1 then
+			return
+		end
+
 		existCall(slot2_1)
 		warning("RefreshSlots", "Done")
 		slot0_1:Emit(slot0_0.REFRESH_DONE)
 	end)
+end
+
+slot0_0.CancelSlotLoads = function(slot0)
+	slot1 = pairs
+	slot2 = slot0.cancelSlotLoads or {}
+
+	for slot4, slot5 in slot1(slot2) do
+		slot0.cancelSlotLoads[slot4] = nil
+
+		slot5()
+	end
+end
+
+slot0_0.CancelSlotRequest = function(slot0, slot1, slot2)
+	local slot3
+	slot3 = slot1[slot2]
+
+	if not slot3 then
+		return
+	end
+
+	slot1[slot2] = nil
+
+	slot0:GetLoader():CancelRequest(slot3)
 end
 
 slot0_0.RefreshSlotsDefault = function(slot0, slot1)
@@ -263,6 +311,18 @@ slot0_0.GetSlotByID = function(slot0, slot1)
 	assert(slot0.isInitialized, "FurnitureSystem is not initialized")
 
 	return slot0.displaySlots and slot0.displaySlots[slot1] and slot0.displaySlots[slot1].trans
+end
+
+slot0_0.GetFurnitureRoot = function(slot0, slot1)
+	for slot5, slot6 in pairs(slot0.slotDict) do
+		if slot6.furnitureId == slot1 then
+			if slot6.displayModelName == "" then
+				return slot6.model
+			end
+
+			return slot6.loadedModel
+		end
+	end
 end
 
 slot0_0.HideFurnitureSlots = function(slot0)
@@ -348,6 +408,8 @@ slot0_0.UpdateDisplaySlots = function(slot0, slot1_1)
 end
 
 slot0_0.OnDispose = function(slot0)
+	slot0:CancelSlotLoads()
+
 	slot1 = pairs
 	slot2 = slot0.slotTriggers or {}
 

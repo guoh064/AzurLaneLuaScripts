@@ -314,7 +314,7 @@ slot0_0.updateRecoverTime = function(slot0_1, slot1_1)
 	slot2_1 = findTF(slot0_1.seasonInfoPanel, "recover_container/time")
 
 	if slot1_1 == 0 then
-		setText(slot2_1, "")
+		setTextWithFontRuns(slot2_1, "", true)
 
 		return
 	end
@@ -324,11 +324,13 @@ slot0_0.updateRecoverTime = function(slot0_1, slot1_1)
 		slot0 = slot1_1 - pg.TimeMgr.GetInstance():GetServerTime()
 
 		if slot0 > 0 then
-			setText(slot2_1, i18n("exercise_count_recover_tip", pg.TimeMgr.GetInstance():DescCDTime(slot0)))
+			setTextWithFontRuns(slot2_1, i18n("exercise_count_recover_tip", pg.TimeMgr.GetInstance():DescCDTime(slot0)), true)
 		else
 			slot0_1.recoverTimer:Stop()
 
 			slot0_1.recoverTimer = nil
+
+			setTextWithFontRuns(slot2_1, "", true)
 		end
 	end, 1, -1)
 

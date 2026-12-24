@@ -502,6 +502,9 @@ end
 
 slot0_0.initNotificationHandleDic = function(slot0_1)
 	slot0_1.handleDic = {
+		[GAME.BUY_SKIN_GIVE_GIFT_DONE] = function (slot0, slot1)
+			slot0.viewComponent:emit(BaseUI.ON_ACHIEVE, slot1:getBody().awards)
+		end,
 		[GAME.SURVEY_DONE] = function (slot0, slot1)
 			slot0.viewComponent:removeActivity(slot1:getBody().id)
 		end,

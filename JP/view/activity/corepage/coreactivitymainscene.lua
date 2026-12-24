@@ -48,7 +48,7 @@ slot0_0.init = function(slot0_1)
 	slot1 = slot0_1.tabsList
 
 	slot1:make(function (slot0, slot1, slot2_2)
-		local slot5, slot6
+		local slot5, slot6, slot7
 		if slot0 == UIItemList.EventUpdate then
 			local slot3_2
 			slot3_2 = underscore.detect(slot0_1.activities, function (slot0)
@@ -69,6 +69,9 @@ slot0_0.init = function(slot0_1)
 					setActive(slot5, slot6)
 				end
 
+				slot7 = slot0_1
+
+				slot7:OnToggleUpdate(slot2_2, slot3_2)
 				onToggle(slot0_1, slot2_2, function (slot0)
 					if slot0 then
 						slot0_1:selectActivity(slot3_2)
@@ -343,6 +346,9 @@ end
 
 slot0_0.getActClass = function(slot0, slot1)
 	return _G[slot1]
+end
+
+slot0_0.OnToggleUpdate = function(slot0, slot1, slot2)
 end
 
 return slot0_0

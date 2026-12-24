@@ -592,32 +592,24 @@ slot0_0.GenBattleData = function(slot0_1)
 	slot1.bossConfigId = slot0_1.contextData.bossConfigId
 
 	if pg.battle_cost_template[slot2_1].global_buff_effected > 0 then
-		slot1.GlobalBuffIDs = underscore.filter(BuffHelper.GetBattleBuffs(slot2_1), function (slot0_2)
-			local slot2, slot1_2
-			slot1_2 = nil
-			slot2 = {
-				"dungeon"
-			}
+		slot4_1 = {}
 
-			if slot2_1 == SYSTEM_SCENARIO then
-				table.insert(slot2, "chapter")
+		for slot8, slot9 in ipairs(BuffHelper.GetBattleBuffs(slot2_1)) do
+			slot10 = ActivityBuff.GetBenefitCondition(slot9:getConfig("benefit_condition"))
+			slot11 = true
 
-				slot1_2 = getProxy(ChapterProxy):getActiveChapter().id
+			if slot10 and slot10[1] == "dungeon" then
+				slot11 = table.contains(slot10[2], slot0_1.contextData.stageId)
+			elseif slot10 and slot10[1] == "chapter" and slot2_1 == SYSTEM_SCENARIO then
+				slot11 = table.contains(slot10[2], getProxy(ChapterProxy):getActiveChapter().id)
 			end
 
-			return underscore.all(slot2, function (slot0)
-				return switch(slot0, {
-					chapter = function ()
-						return slot0_2:checkChaper(slot1_2)
-					end,
-					dungeon = function ()
-						return slot0_2:checkDungeon(slot0_1.contextData.stageId)
-					end
-				}, function ()
-					return false
-				end)
-			end)
-		end)
+			if slot11 then
+				table.insert(slot4_1, slot9:getConfig("benefit_effect"))
+			end
+		end
+
+		slot1.GlobalBuffIDs = slot4_1
 	end
 
 	slot3 = pg.battle_cost_template[slot2_1]

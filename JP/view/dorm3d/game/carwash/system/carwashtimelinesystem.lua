@@ -130,7 +130,7 @@ slot0_0.PlayTransition = function(slot0_1, slot1_1)
 end
 
 slot0_0.LoadTransitionAsset = function(slot0_1, slot1, slot2_1)
-	local slot5, slot3_1, slot4_1
+	local slot6, slot3_1, slot4_1, slot5_1
 	slot3_1 = slot1.type
 
 	if slot0_1.transitionAssets[slot3_1] then
@@ -143,15 +143,22 @@ slot0_0.LoadTransitionAsset = function(slot0_1, slot1, slot2_1)
 
 	assert(slot4_1, "CarWash transition asset path is nil: " .. tostring(slot1.type))
 
-	slot5 = slot0_1:GetLoader()
+	slot5_1 = false
+	slot6 = slot0_1:GetLoader()
+	slot6 = slot6:GetAsset(slot4_1, "", typeof(UnityEngine.Playables.PlayableAsset), true, function (slot0)
+		slot5_1 = true
+		slot0_1.transitionLoad = nil
 
-	slot5:LoadReference(slot4_1, "", typeof(UnityEngine.Playables.PlayableAsset), function (slot0)
 		assert(slot0, "CarWash transition asset load failed: " .. tostring(slot4_1))
 
 		slot0_1.transitionAssets[slot3_1] = slot0
 
 		existCall(slot2_1, slot0)
 	end)
+
+	if not slot5_1 then
+		slot0_1.transitionLoad = slot6
+	end
 end
 
 slot0_0.OnTransitionSignal = function(slot0, slot1)
@@ -228,6 +235,12 @@ slot0_0.OnTransitionEnd = function(slot0, slot1)
 end
 
 slot0_0.StopTransition = function(slot0)
+	if slot0.transitionLoad then
+		slot0:GetLoader():CancelRequest(slot0.transitionLoad)
+
+		slot0.transitionLoad = nil
+	end
+
 	if slot0.transitionPlayer then
 		slot0.transitionPlayer:SetSpeed(1)
 		slot0.transitionPlayer:Stop()

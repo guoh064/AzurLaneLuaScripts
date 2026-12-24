@@ -1,7 +1,5 @@
 local slot0_0
 slot0_0 = class("DOACoreActivityMsgBox", import("view.base.BaseSubView"))
-slot0_0.SKIP_TYPE_SCENE = 2
-slot0_0.SKIP_TYPE_ACTIVITY = 3
 
 slot0_0.Ctor = function(slot0, slot1, slot2, slot3)
 	slot0_0.super.Ctor(slot0, slot1, slot2, slot3)
@@ -62,9 +60,16 @@ slot0_0.Show = function(slot0_1, slot1_1)
 	UpdateOwnDisplay(slot0_1.ownTF, slot2)
 	changeToScrollText(slot0_1.title, slot2.cfg.name)
 	setText(slot0_1.desc, slot2.desc)
-	setActive(slot0_1.owner, false)
-	setActive(slot0_1.ownerLimit, true)
-	setText(slot0_1.ownerLimit:Find("Text"), slot1_1.count .. "/" .. (slot1_1.count_limit or 0))
+
+	if slot1_1.show_type == Msgbox4LinkCollectGuide.SHOW_TYPE_NORMAL then
+		setActive(slot0_1.owner, true)
+		setActive(slot0_1.ownerLimit, false)
+		setText(slot0_1.owner:Find("Text"), slot1_1.count)
+	elseif slot1_1.show_type == Msgbox4LinkCollectGuide.SHOW_TYPE_LIMIT then
+		setActive(slot0_1.owner, false)
+		setActive(slot0_1.ownerLimit, true)
+		setText(slot0_1.ownerLimit:Find("Text"), slot1_1.count .. "/" .. (slot1_1.count_limit or 0))
+	end
 
 	slot4 = #slot1_1.skipable_list
 
@@ -82,9 +87,9 @@ slot0_0.Show = function(slot0_1, slot1_1)
 
 			changeToScrollText(slot2:Find("mask/title"), slot3[3])
 			onButton(slot0_1, slot2:Find("skip_btn"), function ()
-				if slot4_2 == slot0_0.SKIP_TYPE_SCENE then
+				if slot4_2 == Msgbox4LinkCollectGuide.SKIP_TYPE_SCENE then
 					pg.m02:sendNotification(GAME.GO_SCENE, slot5_2[1], slot5_2[2] or {})
-				elseif slot4_2 == slot0_0.SKIP_TYPE_ACTIVITY then
+				elseif slot4_2 == Msgbox4LinkCollectGuide.SKIP_TYPE_ACTIVITY then
 					pg.m02:sendNotification(GAME.GO_SCENE, SCENE.ACTIVITY, {
 						id = slot5_2
 					})

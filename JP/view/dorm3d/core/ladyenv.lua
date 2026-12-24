@@ -191,7 +191,7 @@ end
 slot0_0.InitCharacterEffects = function(slot0_1)
 	local slot1
 	slot1 = function(slot0, slot1, slot2_2)
-		slot0_1:Get("loader"):GetPrefab(slot0, slot1, function (slot0)
+		slot0_1:Get("dormLoader"):GetPrefab(slot0, slot1, true, function (slot0)
 			slot0.name = slot2_2
 			slot0_1[slot2_2] = tf(slot0)
 
@@ -365,44 +365,56 @@ slot0_0.PlaySingleAction = function(slot0_1, slot1_1, slot2, slot3_1)
 
 	seriesAsync({
 		function (slot0_2)
+			local slot1, slot2_2, slot3_2
 			if not slot8_1 or slot8_1.item_prefab == "" then
 				slot0_2()
 
 				return
 			end
 
-			slot0_1:Get("loader"):GetPrefab(string.lower("dorm3d/furniture/item/" .. slot8_1.item_prefab), "", function (slot0)
-				local slot6
+			slot1 = string.lower("dorm3d/furniture/item/" .. slot8_1.item_prefab)
+			slot2_2 = slot0_1:Get("dormLoader")
+			slot3_2 = nil
+
+			slot0_1.animExtraItemCallback = function()
+				local slot0, slot1
+				if slot3_2 then
+					slot2_2:CancelRequest(slot3_2)
+				end
+
+				slot0 = pairs
+				slot1 = slot9_1
+				slot1 = slot1 or {}
+
+				for slot3, slot4 in slot0(slot1) do
+					setActive(slot0_1:Get("modelRoot"):Find(slot3), slot4)
+				end
+			end
+
+			slot3_2 = slot2_2:GetPrefab(slot1, "", true, function (slot0, slot1)
+				local slot7
+				slot3_2 = slot1
+
 				setParent(slot0, slot0_1.lady)
 
 				if slot8_1.item_shield ~= "" then
 					slot9_1 = {}
 
-					for slot4, slot5 in ipairs(slot8_1.item_shield) do
-						slot6 = slot0_1:Get("modelRoot"):Find(slot5)
+					for slot5, slot6 in ipairs(slot8_1.item_shield) do
+						slot7 = slot0_1:Get("modelRoot"):Find(slot6)
 
-						if not slot6 then
-							warning(string.format("dorm3d_anim_extraitem:%d without hide item:%s", slot8_1.id, slot5))
+						if not slot7 then
+							warning(string.format("dorm3d_anim_extraitem:%d without hide item:%s", slot8_1.id, slot6))
 						else
-							slot9_1[slot5] = isActive(slot6)
+							slot9_1[slot6] = isActive(slot7)
 
-							setActive(slot6, false)
-						end
-					end
-				end
-
-				slot0_1.animExtraItemCallback = function()
-					slot0_1:Get("loader"):ClearRequest("AnimExtraItem")
-
-					if slot9_1 then
-						for slot3, slot4 in pairs(slot9_1) do
-							setActive(slot0_1:Get("modelRoot"):Find(slot3), slot4)
+							setActive(slot7, false)
 						end
 					end
 				end
 
 				slot0_2()
-			end, "AnimExtraItem")
+			end)
 		end,
 		function (slot0)
 			slot0_1.nowState = slot1_1

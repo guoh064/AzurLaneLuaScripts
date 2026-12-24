@@ -61,7 +61,7 @@ slot0.init = function(slot0_1)
 		end
 
 		onButton(slot0_1, slot2, function ()
-			local slot3, slot4, slot0_3, slot1_3, slot2_3
+			local slot3, slot0_3, slot1_3, slot2_3
 			if not slot4_2 then
 				pg.TipsMgr.GetInstance():ShowTips(slot5_2)
 
@@ -138,12 +138,24 @@ slot0.init = function(slot0_1)
 			end
 
 			slot0_1.loadingDic[slot1_2] = true
-			slot4 = ResourceMgr.Inst
 
-			slot4:getAssetAsync("ui/" .. slot3_2.frameTfName, "", UnityEngine.Events.UnityAction_UnityEngine_Object(function (slot0)
+			Dorm3dLoader.LoadFrameInstance("ui/" .. slot3_2.frameTfName, function (slot0)
 				local slot1_4, slot2_4, slot3_4
-				slot0_1.loadingDic[slot1_2] = false
-				slot1_4 = Object.Instantiate(slot0, slot0_1.frameAdapter).transform
+				slot0_1.loadingDic[slot1_2] = nil
+
+				if IsNil(slot0) then
+					return
+				end
+
+				if slot0_1.exited then
+					Object.Destroy(slot0)
+
+					return
+				end
+
+				setParent(slot0, slot0_1.frameAdapter)
+
+				slot1_4 = slot0.transform
 				slot0_1.frameDic[slot1_2] = slot1_4
 				slot2_4 = {
 					"mask/realImage"
@@ -243,7 +255,7 @@ slot0.init = function(slot0_1)
 				else
 					setActive(slot1_4, false)
 				end
-			end), true, true)
+			end)
 		end)
 
 		if slot1_2 == 1 then
@@ -257,6 +269,10 @@ slot0.didEnter = function(slot0_1)
 		slot0_1:closeView()
 	end, SFX_CANCEL)
 	onButton(slot0_1, slot0_1.confirmBtnTrans, function ()
+		if not slot0_1.frameDic[slot0_1.selectIndex] then
+			return
+		end
+
 		slot0_1:SelectFrame()
 		slot0_1:closeView()
 	end, SFX_CANCEL)

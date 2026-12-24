@@ -558,7 +558,7 @@ slot0_0.UpdateViewFurnitureItem = function(slot0_1, slot1)
 	end
 
 	onButton(slot0_1, slot4_1, function ()
-		local slot0
+		local slot0, slot1
 		if slot3_1.count > 0 then
 			setActive(slot4_1:Find("Item/New"), false)
 
@@ -581,6 +581,14 @@ slot0_0.UpdateViewFurnitureItem = function(slot0_1, slot1)
 			slot0_1.selectSlotId = slot0
 
 			slot0_1:UpdateView()
+		end
+
+		slot1 = slot3_1.template:getConfig("camera")
+
+		if slot1 and slot1 ~= "" then
+			slot0_1.scene:SwitchFurnitureCamera(slot1)
+		elseif slot0_1.normalZones[slot0_1.zoneIndex] then
+			slot0_1.scene:SwitchFurnitureZone(slot0_1.normalZones[slot0_1.zoneIndex])
 		end
 	end)
 

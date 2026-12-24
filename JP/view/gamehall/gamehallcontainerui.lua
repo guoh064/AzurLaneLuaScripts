@@ -204,12 +204,16 @@ slot0.InitUI = function(slot0_1, slot1)
 end
 
 slot0.setCharSit = function(slot0, slot1, slot2)
+	local slot3
 	if slot1.sitFlag or slot2.sitFlag then
 		return
 	end
 
-	slot1.model:SetLocalScale(slot2_0)
-	slot0:setCharAction(slot1.model, "sit", 0, nil)
+	slot3 = slot1.model
+	slot1.curScale.x = slot2_0.x
+
+	slot3:SetLocalScale(slot1.curScale)
+	slot0:setCharAction(slot3, "sit", 0, nil)
 	slot0:setAnimAction(slot2.anim, "sit", 0, nil)
 
 	slot1.curAction = "sit"

@@ -348,6 +348,17 @@ slot0_0.getIconTip = function(slot0, slot1)
 	end
 end
 
+slot0_0.GetName = function(slot0)
+	local slot1
+	slot1 = pg.dorm3d_dorm_template[slot0]
+
+	if slot1 and slot1.name then
+		return slot1.name
+	end
+
+	return ShipGroup.getDefaultShipNameByGroupID(slot0)
+end
+
 slot0_0.getGroupConfig = function(slot0, slot1)
 	if not slot1 or slot1 == "" then
 		return nil

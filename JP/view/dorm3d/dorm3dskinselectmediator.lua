@@ -50,7 +50,7 @@ slot0_0.initNotificationHandleDic = function(slot0_1)
 		local slot2, slot4
 		slot0_1.viewComponent:FlushSkinList()
 
-		slot2 = ShipGroup.getDefaultShipNameByGroupID(slot0_1.contextData.groupId)
+		slot2 = Apartment.GetName(slot0_1.contextData.groupId)
 		slot4 = pg.NewStyleMsgboxMgr.GetInstance()
 
 		slot4:Show(pg.NewStyleMsgboxMgr.TYPE_MSGBOX, {

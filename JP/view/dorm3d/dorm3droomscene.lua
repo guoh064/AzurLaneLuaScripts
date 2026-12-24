@@ -1197,20 +1197,19 @@ slot0_0.DoTalk = function(slot0_1, slot1_1, slot2_1)
 	if slot5_1.performance_type == 0 then
 		table.insert(slot4, function (slot0_2)
 			local slot1
-			slot0_1:emit(slot0_1.HIDE_BLOCK)
+			slot1 = slot0_1
+
+			slot1:emit(slot0_1.HIDE_BLOCK)
+
+			slot1 = function()
+				slot0_1:emit(DormIkShortTimelineSystem.STOP)
+				onDelayTick(slot0_2, 0.001)
+			end
 
 			if slot0_1.contextData.isVideoTalk then
-				slot1 = slot0_1.videoPlayer
-
-				slot1:ExecuteAction("Play", slot5_1.story, function ()
-					onDelayTick(slot0_2, 0.001)
-				end)
+				slot0_1.videoPlayer:ExecuteAction("Play", slot5_1.story, slot1)
 			else
-				slot1 = pg.NewStoryMgr.GetInstance()
-
-				slot1:ForceManualPlay(slot5_1.story, function ()
-					onDelayTick(slot0_2, 0.001)
-				end, true)
+				pg.NewStoryMgr.GetInstance():ForceManualPlay(slot5_1.story, slot1, true)
 			end
 		end)
 	elseif slot5_1.performance_type == 1 then
@@ -1842,14 +1841,14 @@ slot0_0.AddUnlockDisplay = function(slot0, slot1)
 end
 
 slot0_0.PopFavorTrigger = function(slot0_1, slot1)
-	local slot2, slot3, slot6, slot8, slot10, slot13, slot4_1, slot5_1
+	local slot2, slot3, slot8, slot10, slot12, slot13, slot4_1, slot5_1, slot6_1
 	slot2 = slot1.triggerId
 	slot3 = slot1.delta
 	slot4_1 = slot1.cost
 	slot5_1 = slot1.apartment
-	slot6 = pg.dorm3d_favor_trigger[slot2]
+	slot6_1 = pg.dorm3d_favor_trigger[slot2]
 
-	if slot6.is_repeat == 0 then
+	if slot6_1.is_repeat == 0 then
 		if slot2 == getDorm3dGameset("drom3d_favir_trigger_onwer")[1] then
 			slot0_1:AddUnlockDisplay(i18n("dorm3d_own_favor"))
 		elseif slot2 == getDorm3dGameset("drom3d_favir_trigger_propose")[1] then
@@ -1858,7 +1857,7 @@ slot0_0.PopFavorTrigger = function(slot0_1, slot1)
 			slot0_1:AddUnlockDisplay(string.format("unknow favor trigger:%d unlock", slot2))
 		end
 	elseif slot1.delta > 0 then
-		local slot7_1, slot9_1, slot11_1, slot12_1
+		local slot7_1, slot9_1, slot11_1
 		slot7_1, slot8 = slot5_1:getFavor()
 		slot9_1 = slot7_1 + slot3
 
@@ -1873,23 +1872,23 @@ slot0_0.PopFavorTrigger = function(slot0_1, slot1)
 			setActive(slot0, false)
 		end)
 
-		slot12_1 = nil
+		slot12 = nil
 
-		if slot6.effect and slot6.effect ~= "" then
-			slot12_1 = slot11_1:Find(slot6.effect .. "(Clone)")
+		if slot6_1.effect and slot6_1.effect ~= "" then
+			slot12 = slot11_1:Find(slot6_1.effect .. "(Clone)")
 
-			if not slot12_1 then
+			if not slot12 then
 				table.insert(slot10, function (slot0_2)
-					LoadAndInstantiateAsync("Dorm3D/Effect/Prefab/ExpressionUI", "uifx_dorm3d_yinfu01", function (slot0)
+					local slot1
+					slot1 = slot0_1.dormLoader
+
+					slot1:GetPrefab("Dorm3D/Effect/Prefab/ExpressionUI/" .. slot6_1.effect, "", true, function (slot0)
 						setParent(slot0, slot11_1)
-
-						slot12_1 = tf(slot0)
-
 						slot0_2()
 					end)
 				end)
 			else
-				setActive(slot12_1, true)
+				setActive(slot12, true)
 			end
 		end
 
@@ -2046,6 +2045,13 @@ slot0_0.TalkingEventHandle = function(slot0_1, slot1_1)
 				end
 
 				switch(slot9_1.type, {
+					timeline_prefab = function ()
+						slot0_1:emit(DormIkShortTimelineSystem.PLAY, slot9_1.name, slot1_2)
+					end,
+					effect = function ()
+						slot0_1:emit(DormEffectSystem.PLAY_EFFECT, slot9_1.data)
+						slot1_2()
+					end,
 					action = function ()
 						slot0_1:PlaySingleAction(slot0_1:GetCurrentLadyEnv(), slot9_1.name, slot1_2)
 					end,
@@ -2068,20 +2074,15 @@ slot0_0.TalkingEventHandle = function(slot0_1, slot1_1)
 						slot1_2()
 					end,
 					timeline = function ()
-						local slot1, slot0_3
-						slot0_3 = {}
+						local slot0
+						slot0 = slot0_1
 
-						slot0_1:emit(RoomTouchSystem.GET_TOUCH_GAME_STATE, slot0_3)
+						slot0:emit(RoomTouchSystem.SUSPEND_TOUCH_PANEL)
 
-						if slot0_3.inTouchGame then
-							slot0_1:emit(RoomTouchSystem.UPDATE_TOUCH_PANEL, false)
-						end
+						slot0 = slot0_1
 
-						slot1 = slot0_1
-
-						slot1:PlayTimeline(slot9_1, function (slot0, slot1)
-							slot0_1:emit(RoomTouchSystem.GET_TOUCH_GAME_STATE, slot0_3)
-							slot0_1:emit(RoomTouchSystem.UPDATE_TOUCH_PANEL, slot0_3.inTouchGame)
+						slot0:PlayTimeline(slot9_1, function (slot0, slot1)
+							slot0_1:emit(RoomTouchSystem.RESUME_TOUCH_PANEL)
 
 							slot3_1.notifiCallback = slot1
 
